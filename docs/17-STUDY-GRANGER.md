@@ -65,3 +65,7 @@ Section top = page y 1661: a white 1400×822 panel at (20, 40), radius 40, on th
 | Photo card | Green-court photo (stretched to square), radius 40. Glass "Sportcenter" chip; glass stat card 128×129 with a tennis-ball icon, "2.88k Membership"; small avatars + "1.20k Membership"; "Chemistry Sports Partner" 42/48 px; map-pin + "NEW YORK, US" tracked +10 % |
 
 Remaining gaps: no background blur (glass reads flatter and "Membership" loses contrast over the photo), no gradient scrim on the photo card, and the right-hand paragraph wraps to three lines in Inter.
+
+## Glass and scrim verified in Figma Desktop (Program v2 `4335:3684`)
+
+The "Sportcenter" chip and the "2.88k" stat card use white `fillOpacity: 0.25` with `blur: 9.5`; the photo behind reads as frosted while the text stays fully opaque. A gradient rect scrim (transparent → 20 % black) sits over the green-court photo. The right-hand paragraph now wraps in two lines (width 370, tracking −1.5 %).

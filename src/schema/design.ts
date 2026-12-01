@@ -45,11 +45,22 @@ const surface = {
   }).optional(),
 };
 
+// Paint and effect options for frames and rectangles (POC 06). Optional and additive.
+export const gradient = z.strictObject({
+  angle: z.number().min(0).max(360), // CSS convention: 0 = towards top, 90 = right, 180 = bottom
+  stops: z.array(z.strictObject({ color: id, opacity: z.number().min(0).max(1), at: z.number().min(0).max(1) })).min(2).max(4),
+});
+const paintOptions = {
+  fillOpacity: z.number().min(0).max(1).optional(),
+  gradient: gradient.optional(),
+  backgroundBlur: z.number().min(0).max(100).optional(),
+};
+
 export const MAX_NODES = 200;
 export const MAX_DEPTH = 12;
 export const nodeData = z.discriminatedUnion('type', [
   z.strictObject({
-    ...base, ...surface, type: z.literal('frame'), fill: id.optional(),
+    ...base, ...surface, ...paintOptions, type: z.literal('frame'), fill: id.optional(),
     clip: z.boolean().optional(), wrap: z.boolean().optional(), wrapGap: spacing.optional(),
     direction: z.enum(['horizontal', 'vertical']),
     gap: spacing,
@@ -68,7 +79,7 @@ export const nodeData = z.discriminatedUnion('type', [
     textAlign: z.enum(['left', 'center', 'right', 'justify']).optional(),
     textAlignVertical: z.enum(['top', 'center', 'bottom']).optional(),
   }),
-  z.strictObject({ ...base, ...surface, type: z.literal('rectangle'), fill: id }),
+  z.strictObject({ ...base, ...surface, ...paintOptions, type: z.literal('rectangle'), fill: id.optional() }),
   z.strictObject({ ...base, ...surface, type: z.literal('image'), asset: id, scale: z.enum(['fill', 'fit']) }),
   // Named vector icon (Phosphor); SVG markup is supplied beside the document by the MCP server.
   z.strictObject({ ...base, type: z.literal('icon'), icon: z.string().regex(ICON_NAME), weight: z.enum(ICON_WEIGHTS), color: id }),
@@ -169,6 +180,17 @@ export function validateDesign(input: unknown): DesignDocument {
         }
         if (range.color && !colors.has(range.color)) throw new Error(`${where}: unknown color token "${range.color}".`);
         previous = range.end;
+      }
+    }
+    if (node.type === 'frame' || node.type === 'rectangle') {
+      if (node.gradient && node.fill) throw new Error(`${path}: use either fill or gradient, not both.`);
+      if (node.type === 'rectangle' && !node.gradient && !node.fill) throw new Error(`${path}: rectangles need a fill or a gradient.`);
+      if (node.fillOpacity !== undefined && !node.fill) throw new Error(`${path}: fillOpacity needs fill.`);
+      let at = -1;
+      for (const stop of node.gradient?.stops ?? []) {
+        if (!colors.has(stop.color)) throw new Error(`${path}: unknown color token "${stop.color}".`);
+        if (stop.at < at) throw new Error(`${path}: gradient stops must be in order.`);
+        at = stop.at;
       }
     }
     if ('stroke' in node && node.stroke && !colors.has(node.stroke.color)) {

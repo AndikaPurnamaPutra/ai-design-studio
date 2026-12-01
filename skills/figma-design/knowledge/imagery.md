@@ -14,6 +14,8 @@ Image name pattern: Image — subject, framing, light, palette, crop. Example: "
 
 One strong photo carries a premium hero: object, shadow and setting in a single shot, full bleed, text placed on it. Never assemble a hero from flat shapes when a photo is the point. To put the photo's object in front of a wordmark, repeat the same image inside a circular clipped frame aligned exactly over the object, layered after the text.
 
+Text on photos: add a rect scrim with a gradient (transparent to ink at 20–40 %) under the text. Labels and stat cards over photos use glass: white fill at fillOpacity 0.25 with blur 8–12.
+
 Choose the image role: hero object, atmosphere, evidence (work, product, UI), or human. One dominant image per viewport; others support it.
 
 Proportions carry tone: tall 4:5 or 3:4 is intimate and editorial; 16:9 and wider is cinematic; square is product and catalogue. Set height explicitly from width × ratio.

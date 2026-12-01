@@ -50,6 +50,27 @@ function configureSurface(node: Surface, spec: Exclude<DesignNode, { type: 'text
   else [node.strokeTopWeight, node.strokeRightWeight, node.strokeBottomWeight, node.strokeLeftWeight] = spec.stroke.weight;
 }
 
+type PaintSpec = Extract<DesignNode, { type: 'frame' | 'rectangle' }>;
+/** CSS-style angle (0 = up, 90 = right, 180 = down) to Figma's normalized gradient transform. */
+export function gradientTransform(angle: number): Transform {
+  const r = (angle * Math.PI) / 180;
+  const [s, c] = [Math.sin(r), Math.cos(r)];
+  return [[s, -c, 0.5 - 0.5 * s + 0.5 * c], [c, s, 0.5 - 0.5 * c - 0.5 * s]];
+}
+function fillsFor(spec: PaintSpec, paint: (id: string) => SolidPaint): Paint[] {
+  if (spec.gradient) {
+    return [{
+      type: 'GRADIENT_LINEAR', gradientTransform: gradientTransform(spec.gradient.angle),
+      gradientStops: spec.gradient.stops.map((stop) => ({ position: stop.at, color: { ...paint(stop.color).color, a: stop.opacity } })),
+    }];
+  }
+  if (!spec.fill) return [];
+  return [{ ...paint(spec.fill), ...(spec.fillOpacity !== undefined ? { opacity: spec.fillOpacity } : {}) }];
+}
+function applyEffects(node: FrameNode | RectangleNode, spec: PaintSpec) {
+  if (spec.backgroundBlur) node.effects = [{ type: 'BACKGROUND_BLUR', blurType: 'NORMAL', radius: spec.backgroundBlur, visible: true }];
+}
+
 function placeOnPage(root: FrameNode, page: PageNode) {
   const center = figma.viewport.center;
   let x = Math.round(center.x - root.width / 2);
@@ -90,7 +111,8 @@ export async function renderDesign(
       case 'frame': {
         const frame = track(figma.createFrame());
         configureFrame(frame, spec);
-        frame.fills = spec.fill ? [resources.paint(spec.fill)] : [];
+        frame.fills = fillsFor(spec, resources.paint);
+        applyEffects(frame, spec);
         frame.clipsContent = spec.clip ?? false;
         node = frame;
         break;
@@ -112,7 +134,8 @@ export async function renderDesign(
       }
       case 'rectangle':
         node = track(figma.createRectangle());
-        node.fills = [resources.paint(spec.fill)];
+        node.fills = fillsFor(spec, resources.paint);
+        applyEffects(node, spec);
         break;
       case 'icon': {
         // Native vectors from checked SVG markup, scaled from the 256 px Phosphor grid and recoloured from the palette.

@@ -21,6 +21,7 @@ mcp/index.ts  ── one per client ──┐
 - **Validation:** every design is checked before it reaches Figma. Bounded tree depth and node count; fonts are loaded before text is written; failures roll back every new layer.
 - **Approval:** a session must be approved in the plugin with a short-lived code. It stays pinned to one document and page.
 - **Images:** they come from your local `asset-library/` by ID. Bytes travel MCP → bridge → plugin and never pass through the AI.
+- **Glass and scrims:** `fillOpacity` (transparent fill, opaque children), background `blur` and linear `gradient` fills on stacks and rects render as native Figma paints and effects.
 - **Icons:** 1,512 [Phosphor](https://phosphoricons.com) icons in six weights (MIT, bundled as `@phosphor-icons/core`). The agent names an icon; the server supplies checked SVG markup, and the plugin renders a native vector recoloured from the palette.
 
 ## Requirements

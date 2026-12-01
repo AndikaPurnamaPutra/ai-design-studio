@@ -511,3 +511,26 @@ test('a failure after icon layers exist rolls back every layer', async () => {
   assert.equal(result.type, 'error');
   assert.deepEqual(plugin.page.children, [plugin.existing]);
 });
+
+// POC 06: glass (fill opacity + background blur) and gradient scrims become native paints and effects.
+test('fill opacity, gradients and background blur map to native Figma paints and effects', async () => {
+  const blueprint = { version: 1, name: 'Glass', palette: { ink: '#000000', white: '#FFFFFF', blue: '#3EA9D0' }, root: { kind: 'stack', width: 600, fill: 'blue', children: [
+    { kind: 'stack', name: 'Glass chip', fill: 'white', fillOpacity: 0.25, blur: 9.5, pad: 12, children: [
+      { kind: 'text', name: 'Chip label', text: 'Sportcenter', font: { family: 'Inter', style: 'Regular' }, fontSize: 14, lineHeight: 17, color: 'white' },
+    ] },
+    { kind: 'rect', name: 'Scrim', height: 200, gradient: { stops: [{ color: 'ink', opacity: 0 }, { color: 'ink', opacity: 0.2 }] } },
+  ] } };
+  const { plugin, result } = await renderThroughBridge(compileBlueprint(blueprint));
+  assert.equal(result.type, 'create_design', result.message);
+  const root = plugin.page.children.at(-1);
+  const glass = find(root, 'Glass chip');
+  assert.equal(glass.fills[0].opacity, 0.25);
+  assert.equal(glass.opacity, undefined, 'children stay opaque');
+  assert.deepEqual({ ...glass.effects[0] }, { type: 'BACKGROUND_BLUR', blurType: 'NORMAL', radius: 9.5, visible: true });
+  const scrim = find(root, 'Scrim');
+  assert.equal(scrim.fills[0].type, 'GRADIENT_LINEAR');
+  assert.equal(JSON.stringify(scrim.fills[0].gradientStops.map((s) => [s.position, s.color.a])), '[[0,0],[1,0.2]]');
+  const [[a, b, c], [d, e, f]] = scrim.fills[0].gradientTransform;
+  assert.deepEqual([a, b, c, d, e, f].map((v) => Math.round(v * 1000) / 1000 + 0), [0, 1, 0, -1, 0, 1]);
+  assert.equal(find(root, 'Chip label').opacity, undefined);
+});

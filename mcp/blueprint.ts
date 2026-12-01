@@ -56,10 +56,29 @@ const imageFields = {
 };
 // Phosphor icon by name (e.g. "crown-simple"); size is the square edge in pixels.
 const iconFields = { icon: z.string().regex(ICON_NAME), weight: z.enum(ICON_WEIGHTS).optional(), size: z.number().min(8).max(512).optional() };
+// Glass and scrims: fill transparency that leaves children opaque, linear gradients and background blur.
+const paint = {
+  fillOpacity: z.number().min(0).max(1).optional(),
+  gradient: z.strictObject({
+    angle: z.number().min(0).max(360).optional(),
+    stops: z.array(z.strictObject({ color: alias, opacity: z.number().min(0).max(1).optional(), at: z.number().min(0).max(1).optional() })).min(2).max(4),
+  }).optional(),
+  blur: z.number().min(0).max(100).optional(),
+};
+function paintOutput(item: { fillOpacity?: number; gradient?: z.infer<typeof paint.gradient>; blur?: number }) {
+  const stops = item.gradient?.stops;
+  return defined({
+    fillOpacity: item.fillOpacity, backgroundBlur: item.blur,
+    gradient: stops && {
+      angle: item.gradient!.angle ?? 180,
+      stops: stops.map((s, i) => ({ color: s.color, opacity: s.opacity ?? 1, at: s.at ?? i / (stops.length - 1) })),
+    },
+  });
+}
 const concrete = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.literal('stack'), ...base, ...surface, ...layout, fill: alias.optional(), children: z.array(z.unknown()).max(MAX_NODES) }),
+  z.strictObject({ kind: z.literal('stack'), ...base, ...surface, ...layout, ...paint, fill: alias.optional(), children: z.array(z.unknown()).max(MAX_NODES) }),
   z.strictObject({ kind: z.literal('text'), ...base, ...textFields }),
-  z.strictObject({ kind: z.literal('rect'), ...base, ...surface, fill: alias }),
+  z.strictObject({ kind: z.literal('rect'), ...base, ...surface, ...paint, fill: alias.optional() }),
   z.strictObject({ kind: z.literal('image'), ...base, ...surface, ...imageFields }),
   z.strictObject({ kind: z.literal('icon'), ...base, ...iconFields, color: alias }),
 ]);
@@ -67,7 +86,7 @@ const { key: _key, ...overridable } = base;
 const instance = z.strictObject({
   kind: z.literal('use'), component: alias, key: alias.optional(),
   overrides: z.strictObject({
-    ...overridable, ...surface, ...layout, fill: alias.optional(), ...textFields, ...imageFields, ...iconFields,
+    ...overridable, ...surface, ...layout, ...paint, fill: alias.optional(), ...textFields, ...imageFields, ...iconFields,
   }).partial().optional(),
 });
 function parseNode(value: unknown, path: string) {
@@ -267,7 +286,7 @@ export function compileBlueprint(input: unknown): DesignDocument {
             ? source.component : item.axis === 'horizontal' ? 'Horizontal group' : 'Vertical group'),
           height: sizing(item.height ?? 'hug'), direction: item.axis ?? 'vertical', gap: item.gap ?? 0,
           padding: { top, right, bottom, left }, align: item.align, justify: item.justify,
-          ...(item.fill ? { fill: item.fill } : {}),
+          ...(item.fill ? { fill: item.fill } : {}), ...paintOutput(item),
           ...defined({ clip: item.clip, wrap: item.wrap, wrapGap: item.rowGap }),
           children: item.children.map((child, i) => expand(child, `${path}-${i + 1}`, depth + 1, childScope)),
         };
@@ -285,7 +304,7 @@ export function compileBlueprint(input: unknown): DesignDocument {
         return { ...common, type: 'icon', name: item.name ?? `Icon ${item.icon}`, width: edge, height: edge, icon: item.icon, weight: item.weight ?? 'regular', color: item.color };
       }
       case 'rect':
-        return { ...common, type: 'rectangle', name: item.name ?? 'Color block', height: sizing(item.height ?? 1), fill: item.fill };
+        return { ...common, type: 'rectangle', name: item.name ?? 'Color block', height: sizing(item.height ?? 1), ...(item.fill ? { fill: item.fill } : {}), ...paintOutput(item) };
       case 'image':
         if (item.height === undefined) throw new Error(`${path}: image height is required.`);
         imageIds.add(item.asset ?? 'placeholder');

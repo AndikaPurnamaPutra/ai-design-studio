@@ -22,7 +22,7 @@ function strictSchema(schema: Schema | boolean): Schema {
 
 // Provider adapters keep the original POC contract; POC 04B styling fields stay Blueprint/MCP-only.
 const styling = ['opacity', 'minWidth', 'maxWidth', 'minHeight', 'maxHeight', 'radius', 'stroke', 'clip', 'wrap', 'wrapGap',
-  'letterSpacing', 'textCase', 'textAlign', 'textAlignVertical', 'position', 'runs'];
+  'letterSpacing', 'textCase', 'textAlign', 'textAlignVertical', 'position', 'runs', 'fillOpacity', 'gradient', 'backgroundBlur'];
 const original = <T extends z.ZodObject>(schema: T) =>
   schema.omit(Object.fromEntries(styling.filter((key) => key in schema.shape).map((key) => [key, true])) as never) as T;
 const [rawFrame, ...rawLeaves] = nodeData.options;

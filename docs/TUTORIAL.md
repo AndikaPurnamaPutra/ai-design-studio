@@ -137,6 +137,10 @@ AI bisa memakai **1.512 ikon Phosphor** (gratis, lisensi MIT) dalam 6 ketebalan:
 - Cari nama ikon di phosphoricons.com, misalnya `crown-simple`, `arrow-right`, `gift` atau `t-shirt`. Anda bisa menyebut nama ikon di brief, atau membiarkan AI memilih.
 - Kalau nama ikon salah, AI akan menerima saran nama yang mirip lalu memperbaikinya sendiri.
 
+### Efek kaca dan gradien
+
+Desain bisa memakai **efek kaca** (latar buram transparan, seperti chip di atas foto) dan **gradien** (misalnya bayangan gelap di bagian bawah foto, supaya teks putih terbaca). Keduanya menjadi efek dan fill asli Figma yang bisa diedit di panel Fill dan Effects. AI memakainya hanya di atas foto. Desain biasa tetap flat.
+
 ## 8. Menambahkan referensi desain
 
 1. Taruh screenshot website yang Anda sukai di `design-library/inbox/`. Folder ini privat dan tidak masuk git.
