@@ -54,6 +54,10 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 - `critique.md` states the evaluator's 35–90 character measure check (45–75 stays the typography target).
 
 ### Fixed
+- Verified in Figma Desktop:
+  - `replace` swapped the middle Work section of ATELIER v5 in place;
+  - the protocol-6 bridge was replaced automatically by protocol 7;
+  - the reopened plugin reconnected without a code.
 - Native components and variables verified in Figma Desktop: event rows rendered as instances (with nested instances) of main components in a Components frame, and the ATELIER variable collection appeared with fills bound to it.
 - `rotate`, `strokeOpacity` and instance `texts` verified in Figma Desktop (an event list from one component with distinct rows, 14% hairlines and a tilted sticker).
 - `inspect_design` and `edit_design` verified in Figma Desktop: a session frame was inspected and edited in place (fontSize, move, opacity), and an edit on a frame from an earlier session was refused. Ownership lasts one plugin session; reconnecting starts a new one.
