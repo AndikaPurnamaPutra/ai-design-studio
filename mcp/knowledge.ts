@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 // Single source of truth: the portable skill folder. The MCP server serves the same files,
 // selected only from this fixed allowlist, so no caller-controlled path ever reaches the filesystem.
 const root = new URL('../skills/figma-design/knowledge/', import.meta.url);
-export const STYLES = ['editorial', 'swiss', 'luxury', 'brutalist', 'cinematic', 'organic', 'technical', 'playful'] as const;
+export const STYLES = ['editorial', 'swiss', 'luxury', 'brutalist', 'cinematic', 'organic', 'technical', 'playful', 'sport'] as const;
 export const CORE = [
   'brief', 'direction', 'typography', 'grid', 'color', 'rhythm', 'story', 'imagery', 'a11y', 'critique', 'rubric', 'antipatterns', 'house-style',
 ] as const;

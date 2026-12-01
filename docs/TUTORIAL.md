@@ -202,6 +202,12 @@ Kalau Anda tidak menentukan gaya, AI memakai **house style** miliknya sendiri, y
 - satu band gelap dan wordmark raksasa di akhir halaman;
 - warna aksen yang sangat hemat.
 
+Untuk brief olahraga, fitness, aplikasi konsumen atau produk, AI otomatis memakai gaya **sport**, yaitu sistem yang dipelajari dari referensi Granger:
+- section berupa panel membulat dengan satu panel hitam sebagai puncak;
+- headline dengan gambar kecil di dalamnya;
+- tombol panah bulat;
+- detail yang padat tapi bermakna.
+
 Kalau mau gaya lain, sebutkan di brief, misalnya *"gaya swiss"* atau *"pakai font dan warna brand kami"*.
 
 ## 8. Menambahkan referensi desain

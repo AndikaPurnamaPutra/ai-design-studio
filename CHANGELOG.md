@@ -5,6 +5,12 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 ## 2026-12-01
 
 ### Added
+- **Sport style module** (`knowledge/styles/sport.md`, also `get_design_guidelines` module `style-sport`): the page-level system learned from the Granger study, for sport, fitness, consumer-app and product briefs. It covers:
+  - the rounded-panel page rhythm with a black peak and a bookended wordmark;
+  - one-family type with big jumps;
+  - the picture-in-headline motif;
+  - eyebrow, radius, chip and circular-CTA micro-systems;
+  - purposeful density and one overlap per section.
 - **Replace a section in place**: `create_design` accepts `replace`, a section or root ID from this session.
   - **Section in a page container:** the new design takes the same position, including a middle section.
   - **Top-level frame:** the new design keeps the same x/y and layer order.

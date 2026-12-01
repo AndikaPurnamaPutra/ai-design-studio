@@ -131,3 +131,18 @@ All seven sections were duplicated at roughly 95–97 % visual fidelity, using t
 2. Rotation.
 3. Component overrides of nested text.
 4. The 6-images-per-design budget.
+
+## System lessons (second pass, whole page)
+
+The section-by-section values above show *what* Granger is. A second read of the whole page shows *why* it holds together. These rules are now the `sport` style module (`skills/figma-design/knowledge/styles/sport.md`), which loads for sport, fitness, consumer-app and product briefs.
+
+1. **Page system:** every section is a 1400-wide rounded panel (radius 40) on a cool near-white ground with 20 px margins. Panel types rotate, one black panel is the peak about 60 % down the page, and the footer repeats the hero wordmark.
+2. **One family, big jumps:** Regular almost everywhere, with a scale of 393 / 100 / 60 / 40 / 32 / 20 / 16. Body copy is a grey (#525A63), never black.
+3. **A repeated motif:** each heading holds one inline photo pill with a cut-out object breaking out of it. Repeating it in every section turns it into a system instead of a trick.
+4. **Fixed micro-systems:**
+   - eyebrows: a dot and an upper-case label;
+   - a radius scale: 60 / 40 / 30 / 24 / 20;
+   - chips: 10/16 padding with a 20 px icon and text;
+   - circular arrow buttons as the CTA language.
+5. **Dense is right for this kind of brand:** counters, stats with units, avatar stacks and glass chips all carry real data.
+6. **One overlap per section:** for example, the ball over the wordmark or a rotated photo over a list.
