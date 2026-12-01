@@ -89,6 +89,7 @@ Penting:
 - Sesi terkunci ke **satu halaman**. Kalau pindah halaman, sambungkan ulang.
 - Setiap AI client punya kodenya sendiri.
 - **Tidak perlu pairing ulang setelah restart:** setelah pairing pertama, plugin menyimpan token sambung ulang yang berlaku **12 jam**, hanya untuk dokumen dan halaman yang sama. Kalau AI client di-restart (misalnya **Reload Window**) atau bridge berganti versi, plugin menampilkan *Reconnecting…* lalu tersambung sendiri. Ini juga berlaku kalau plugin dibuka lagi di halaman yang sama.
+- Agar plugin tetap ingat token dan frame setelah **ditutup lalu dibuka lagi**, plugin perlu dibuild dengan ID plugin dari Figma (`FIGMA_PLUGIN_ID`). Tanpa ID, sambung ulang otomatis hanya berjalan selama plugin tetap terbuka.
 - Klik **Disconnect** di plugin untuk menghapus token itu. Setelahnya, Anda perlu kode baru lagi.
 
 ## 6. Membuat desain pertama

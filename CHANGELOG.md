@@ -23,6 +23,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
   - After a bridge restart, the plugin reconnects by itself (*Reconnecting…*).
   - **Disconnect** in the plugin revokes the token.
   - Rebuild the plugin, and pair once after updating.
+- Verified in Figma Desktop: after Reload Window, the restarted client reclaimed the session without a code. Reopening the plugin still needs a code unless the plugin is built with `FIGMA_PLUGIN_ID`, because development plugins without a manifest ID do not keep `clientStorage`.
 - **Frames stay editable after reconnecting**: the plugin remembers frames the agent created, per document (in Figma client storage when available). A frame is restored only if it still exists with the same name. Page containers are remembered too, so `appendTo` keeps working.
 - **No manual restarts after protocol updates**: a restarted AI client now stops an older bridge itself, but only one it can verify as yours (its private state-file secret and process ID). A newer or unverified bridge keeps running and is reported as `BRIDGE_INCOMPATIBLE`, as before. Pair the plugin again afterwards.
 - Maximum text size raised from 256 to **640 px** for display wordmarks.
