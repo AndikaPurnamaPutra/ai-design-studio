@@ -1,0 +1,34 @@
+{
+ "id": "asset-08bd6b833523",
+ "title": "Tennis ball close-up on clay (stretched square crop)",
+ "category": "sport",
+ "subjects": [
+  "tennis-ball",
+  "clay-court",
+  "ball"
+ ],
+ "mood": [
+  "warm",
+  "energetic"
+ ],
+ "art": [
+  "close-up",
+  "hard-light",
+  "tight-crop"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "warm",
+  "dominant": [
+   "#D34E2C",
+   "#0D0A13",
+   "#E55834"
+  ]
+ },
+ "source": {
+  "url": "https://unsplash.com/photos/J05zRmCbcPw",
+  "author": "ahmed (Unsplash)",
+  "license": "Unsplash License (exported from user's Figma file)",
+  "attribution": null
+ }
+}

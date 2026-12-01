@@ -29,3 +29,20 @@ Source: the user's Figma file `hBpSvPyrJeV7IOPG0jGiAw`, node `312:7846` ("Grange
 - **No SVG icons:** the crown and sun/moon are approximated with characters.
 - **No background blur, drop shadow or stretch-fill:** the stretched photo was pre-rendered at 1922×901 instead.
 - **Fonts:** Suisse Intl is commercial. Inter is the substitute; it is slightly wider, so the final "r" clips at the right edge.
+
+## The Benefit section (duplicate root `4333:3474`)
+
+Section top = page y 901; the original coordinates were shifted by −901. Page ground #F4F5FC.
+
+| Element | Value |
+| --- | --- |
+| Eyebrow | 10 px dot #3EA9D0 + "THE BENEFIT", 20/26 px uppercase, gap 8, at (60, 100) |
+| Headline | Suisse Intl Book 60/68 px, words placed separately: "Explore" (60, 146), "our" (386, 146), "flexible of activity." (60, 214) |
+| Inline image | 90×50 pill clip at (284, 158) showing the clay-court photo; 51 px circle at (320, 143) with a stretched tennis-ball crop, overlapping the pill's top-right |
+| Chips | White pills, radius 60, padding 10/16, 20 px icon + 20 px text, gap 8, at (60, 314) |
+| Accordion | White 500×148 card, radius 20; title 24 px, body 20/28 #525A63; closed row "Sport Pacakge" (sic) below |
+| Panel | White 808×600, radius 40, at (612, 100); photo card 320×480, radius 40, at (1040, 160) |
+| Panel text | "EST — 1997" 20/28 uppercase with an orange icon; body 20/28 #525A63, width 288; title 40 px; black "Join Now!" button 288×50, radius 60 |
+| Stat card | White top 182×112 (radius 30 top); "86%" 32 px; "Member" chip #F4F6FB; bottom bar white 30 % with a #3EA9D0 120 px fill and a "Boost" label |
+
+Remaining gaps: vector icons (BowlFood, TShirt, VinylRecord, Gift, Lightning, Plus/Minus) are approximated with characters, and the orange EST icon is missing. Inter is wider than Suisse Intl, so two paragraphs wrap one line longer.

@@ -1,0 +1,35 @@
+{
+ "id": "asset-884b8418b868",
+ "title": "Two tennis balls on red clay with net shadow grid",
+ "category": "sport",
+ "subjects": [
+  "tennis-ball",
+  "clay-court",
+  "net-shadow"
+ ],
+ "mood": [
+  "warm",
+  "energetic"
+ ],
+ "art": [
+  "high-angle",
+  "hard-light",
+  "pattern-shadow",
+  "saturated"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "warm",
+  "dominant": [
+   "#D14930",
+   "#B1382A",
+   "#E75637"
+  ]
+ },
+ "source": {
+  "url": "https://unsplash.com/photos/J05zRmCbcPw",
+  "author": "ahmed (Unsplash)",
+  "license": "Unsplash License (exported from user's Figma file)",
+  "attribution": null
+ }
+}

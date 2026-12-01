@@ -527,6 +527,54 @@
    }
   },
   {
+   "id": "asset-884b8418b868",
+   "file": "granger-clay-court.jpg",
+   "sha256": "884b8418b8683fa98bedd06e48d2b008bb6e4460a9cc70118a3ca30785eaa9a3",
+   "bytes": 242916,
+   "format": "jpeg",
+   "width": 683,
+   "height": 1024,
+   "aspect": 0.667,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-884b8418b868",
+    "title": "Two tennis balls on red clay with net shadow grid",
+    "category": "sport",
+    "subjects": [
+     "tennis-ball",
+     "clay-court",
+     "net-shadow"
+    ],
+    "mood": [
+     "warm",
+     "energetic"
+    ],
+    "art": [
+     "high-angle",
+     "hard-light",
+     "pattern-shadow",
+     "saturated"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": [
+      "#D14930",
+      "#B1382A",
+      "#E75637"
+     ]
+    },
+    "source": {
+     "url": "https://unsplash.com/photos/J05zRmCbcPw",
+     "author": "ahmed (Unsplash)",
+     "license": "Unsplash License (exported from user's Figma file)",
+     "attribution": null
+    }
+   }
+  },
+  {
    "id": "asset-88e445039ce6",
    "file": "granger-hero-court.jpg",
    "sha256": "88e445039ce6bb434c311d52582e542e4e5e28daefcf8aaeefe19d0bf915facc",
@@ -572,6 +620,53 @@
     },
     "source": {
      "url": "https://unsplash.com/photos/UG5uzT7HEbU",
+     "author": "ahmed (Unsplash)",
+     "license": "Unsplash License (exported from user's Figma file)",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-08bd6b833523",
+   "file": "granger-tennis-ball-square.jpg",
+   "sha256": "08bd6b833523e141763998f1ec82ad3fdad9610be32c0b84b253916ea98ddd30",
+   "bytes": 134948,
+   "format": "jpeg",
+   "width": 600,
+   "height": 600,
+   "aspect": 1,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-08bd6b833523",
+    "title": "Tennis ball close-up on clay (stretched square crop)",
+    "category": "sport",
+    "subjects": [
+     "tennis-ball",
+     "clay-court",
+     "ball"
+    ],
+    "mood": [
+     "warm",
+     "energetic"
+    ],
+    "art": [
+     "close-up",
+     "hard-light",
+     "tight-crop"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": [
+      "#D34E2C",
+      "#0D0A13",
+      "#E55834"
+     ]
+    },
+    "source": {
+     "url": "https://unsplash.com/photos/J05zRmCbcPw",
      "author": "ahmed (Unsplash)",
      "license": "Unsplash License (exported from user's Figma file)",
      "attribution": null
@@ -678,9 +773,9 @@
  ],
  "rejected": [],
  "totals": {
-  "files": 13,
-  "unique": 13,
-  "ready": 13,
+  "files": 15,
+  "unique": 15,
+  "ready": 15,
   "rejected": 0
  }
 }
