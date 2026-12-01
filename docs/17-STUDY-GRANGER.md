@@ -146,3 +146,18 @@ The section-by-section values above show *what* Granger is. A second read of the
    - circular arrow buttons as the CTA language.
 5. **Dense is right for this kind of brand:** counters, stats with units, avatar stacks and glass chips all carry real data.
 6. **One overlap per section:** for example, the ball over the wordmark or a rotated photo over a list.
+
+## Craft lessons (third pass, side-by-side with RUTE)
+
+Comparing our RUTE page with Granger section by section showed eight craft gaps, now the `craft` knowledge module (`skills/figma-design/knowledge/craft.md`):
+
+1. Layer cards instead of lining them up.
+2. Anchor small elements to the section's corners.
+3. Give cards four to six parts.
+4. Mix three or four element types per section.
+5. Put objects inside sentences.
+6. Take colour from saturated photography.
+7. Give every number a unit and context.
+8. Keep typographic details small and exact.
+
+The RUTE Routes section re-rendered with these rules (root `4355:6809`) reads much closer to the reference. The remaining gap is cut-out objects for inline pills, which needs assets with transparent backgrounds.

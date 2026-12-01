@@ -250,8 +250,12 @@ export function createBridgeController() {
         return { type: command.type, output };
       }
       case 'export_design_preview': {
-        const node = current.frames.get(command.nodeId);
-        if (!node || node.removed || node.parent?.id !== current.page.id) {
+        // Session roots, and any frame inside them (such as one section of a page container).
+        const found = await figma.getNodeByIdAsync(command.nodeId);
+        let onPage = false;
+        for (let n: BaseNode | null = found; n; n = n.parent) if (n.id === current.page.id) { onPage = true; break; }
+        const node = found && found.type === 'FRAME' && !found.removed && onPage && owns(current, found) ? found : undefined;
+        if (!node) {
           throw new Error('Preview is limited to frames created in this session on the approved page.');
         }
         const scale = Math.min(1, (command.maxEdge ?? DEFAULT_PREVIEW_EDGE) / Math.max(node.width, node.height, 1));

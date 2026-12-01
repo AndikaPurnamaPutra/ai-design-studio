@@ -5,6 +5,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 ## 2026-12-01
 
 ### Added
+- **Craft module** (`knowledge/craft.md`, also `get_design_guidelines` module `craft`): eight rules learned by comparing our pages with the Granger reference. They cover layering, corner anchors, card anatomy, mixed element types, objects inside sentences, colour from photography, real data and typographic details. A pre-render checklist is included, and composition always loads it.
 - **Layout guides**:
   - The Blueprint `grid: {columns, gutter, margin, baseline?}` on a stack renders a Figma layout grid: stretched columns, plus an optional square baseline grid. Toggle them with Ctrl+G.
   - `edit_design` gains a `grid` operation to add, change or remove (columns 0) the guide on an existing session frame.
@@ -45,6 +46,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 - **Documentation**: a step-by-step [tutorial](docs/TUTORIAL.md) (Bahasa Indonesia) and this changelog.
 
 ### Changed
+- `export_design_preview` accepts any session frame on the approved page, including one section inside a page container, so sections can be checked at full size.
 - Maximum text size raised from 640 to **1,000 px**, so a wordmark can span all 12 columns of a 1440 page (for example, "rute" at 903 px). Bridge protocol 9: the older bridge is replaced automatically.
 - **One page, one grid**: every section of a page now uses the same layout guide. The sport style defaults to seamless full-width sections that differ only by ground; rounded section panels are kept for very dense pages. The panel grid preset was removed.
 - **The Components frame is named after the design** ("ATELIER v5 — Components", not "ATELIER v5 — 01 Hero — Components"). It is now a visible board instead of a transparent frame: a neutral light-grey board with a hairline border, a "Components" title and a note. Each main component sits in its own **card**: its name, then a plate in the colour it is used on (paper, or ink for dark bands) at its real width. Boards made by earlier versions are upgraded the next time a render uses them; moved mains stay linked and go back to their place if a render fails.
