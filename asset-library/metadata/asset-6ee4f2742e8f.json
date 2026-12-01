@@ -1,0 +1,31 @@
+{
+ "id": "asset-6ee4f2742e8f",
+ "title": "Tennis ball cut-out (stretched)",
+ "category": "sport",
+ "subjects": [
+  "tennis-ball",
+  "ball",
+  "cutout"
+ ],
+ "mood": [
+  "energetic"
+ ],
+ "art": [
+  "study"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "warm",
+  "dominant": [
+   "#FDEBB0",
+   "#F4B34F",
+   "#FACA71"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "UNVERIFIED Freepik image via user's Figma file \u2014 internal study only",
+  "attribution": null
+ }
+}

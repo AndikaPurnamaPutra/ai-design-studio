@@ -1,0 +1,31 @@
+{
+ "id": "asset-aef6a97f15c5",
+ "title": "Tennis player hitting ball, racket strings in foreground",
+ "category": "sport",
+ "subjects": [
+  "tennis",
+  "person",
+  "racket",
+  "ball"
+ ],
+ "mood": [
+  "energetic"
+ ],
+ "art": [
+  "study"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "cool",
+  "dominant": [
+   "#90C7E6",
+   "#0193D0"
+  ]
+ },
+ "source": {
+  "url": "https://unsplash.com/photos/6D2Lmtv_X8A",
+  "author": "jeffery erhunse (Unsplash)",
+  "license": "Unsplash License (exported from user's Figma file)",
+  "attribution": null
+ }
+}

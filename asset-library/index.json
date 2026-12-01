@@ -1188,6 +1188,94 @@
    }
   },
   {
+   "id": "asset-aef6a97f15c5",
+   "file": "granger-session-card.jpg",
+   "sha256": "aef6a97f15c5eaeac2e2efd59d61c22226cab141471658ebdad622c9a6a7f088",
+   "bytes": 180418,
+   "format": "jpeg",
+   "width": 820,
+   "height": 1024,
+   "aspect": 0.801,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-aef6a97f15c5",
+    "title": "Tennis player hitting ball, racket strings in foreground",
+    "category": "sport",
+    "subjects": [
+     "tennis",
+     "person",
+     "racket",
+     "ball"
+    ],
+    "mood": [
+     "energetic"
+    ],
+    "art": [
+     "study"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#90C7E6",
+      "#0193D0"
+     ]
+    },
+    "source": {
+     "url": "https://unsplash.com/photos/6D2Lmtv_X8A",
+     "author": "jeffery erhunse (Unsplash)",
+     "license": "Unsplash License (exported from user's Figma file)",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-6ee4f2742e8f",
+   "file": "granger-tennis-ball-cutout.png",
+   "sha256": "6ee4f2742e8f2a668c0762b7dfa0da591bbba8c20dbcb944deccc0a555b8496a",
+   "bytes": 751789,
+   "format": "png",
+   "width": 840,
+   "height": 760,
+   "aspect": 1.105,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-6ee4f2742e8f",
+    "title": "Tennis ball cut-out (stretched)",
+    "category": "sport",
+    "subjects": [
+     "tennis-ball",
+     "ball",
+     "cutout"
+    ],
+    "mood": [
+     "energetic"
+    ],
+    "art": [
+     "study"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "warm",
+     "dominant": [
+      "#FDEBB0",
+      "#F4B34F",
+      "#FACA71"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "UNVERIFIED Freepik image via user's Figma file — internal study only",
+     "attribution": null
+    }
+   }
+  },
+  {
    "id": "asset-08bd6b833523",
    "file": "granger-tennis-ball-square.jpg",
    "sha256": "08bd6b833523e141763998f1ec82ad3fdad9610be32c0b84b253916ea98ddd30",
@@ -1229,6 +1317,49 @@
     "source": {
      "url": "https://unsplash.com/photos/J05zRmCbcPw",
      "author": "ahmed (Unsplash)",
+     "license": "Unsplash License (exported from user's Figma file)",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-f6646ab50eda",
+   "file": "granger-testimonial-pill.jpg",
+   "sha256": "f6646ab50edac16b4a3b4db3f2b7610f44eb19a99c5acebfe7f37be56e06b776",
+   "bytes": 86882,
+   "format": "jpeg",
+   "width": 683,
+   "height": 1024,
+   "aspect": 0.667,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-f6646ab50eda",
+    "title": "Tennis player portrait crop",
+    "category": "sport",
+    "subjects": [
+     "person",
+     "tennis"
+    ],
+    "mood": [
+     "energetic"
+    ],
+    "art": [
+     "study"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#176E87",
+      "#2587A6",
+      "#15657B"
+     ]
+    },
+    "source": {
+     "url": "https://unsplash.com/photos/v7ZaiMl5L-4",
+     "author": "nina zeynep guler (Unsplash)",
      "license": "Unsplash License (exported from user's Figma file)",
      "attribution": null
     }
@@ -1378,9 +1509,9 @@
  ],
  "rejected": [],
  "totals": {
-  "files": 29,
-  "unique": 29,
-  "ready": 29,
+  "files": 32,
+  "unique": 32,
+  "ready": 32,
   "rejected": 0
  }
 }

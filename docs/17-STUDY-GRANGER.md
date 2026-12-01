@@ -96,3 +96,16 @@ Section top = page y 3483: a black 1400×967 panel, radius 40.
 | Photo | 376×424, radius 40, rotated 5° counter-clockwise (bounding box 411.5×455.2 at (800, 361)), overlapping the list. Corners and rotation were baked into a transparent PNG because the Blueprint has no rotation. |
 
 System gaps found here: node rotation, and component overrides that cannot change nested text (four list rows had to be written out instead of instances).
+
+## Testimonials section (duplicate root `4335:3943`)
+
+Section top = page y 4540; frame 1440×992.
+
+| Element | Value |
+| --- | --- |
+| Backdrop | A giant "®" mark in #E9ECF5 bleeding off the left edge, behind the cards |
+| Headline | 60/68 px: "What" + player pill with a tennis-ball cut-out + "people are" / "honestly saying right now"; right-aligned white chips "Testimonial" (dot) and "Customer Says" (chats-circle) |
+| Quote card | White 700×690, radius 40: "1/20" counter (grey "/20") with a #D2D6DA rule; quote 32/42 px, width 539; four filled stars + a half star in #FF9900 and "4.5"; author 32/42 px + 20 px #525A63 role; overlapping pager (white 60 px ring #D1D6DD under a #FF4C00 circle with arrow-right) |
+| Session card | Photo 700×690, radius 40: white chips (medal, gift), "APR — MAY 2025", "Single Session" Medium 70/90 px, subtitle 24 px, white "$99 / Session" pill (h 60), 112 px white arrow-up-right circle, "FULL GAME" dot label |
+
+No new system gaps: icons, glass-free white chips and the stacked pager were all expressible.

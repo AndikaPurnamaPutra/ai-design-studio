@@ -1,0 +1,30 @@
+{
+ "id": "asset-f6646ab50eda",
+ "title": "Tennis player portrait crop",
+ "category": "sport",
+ "subjects": [
+  "person",
+  "tennis"
+ ],
+ "mood": [
+  "energetic"
+ ],
+ "art": [
+  "study"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "cool",
+  "dominant": [
+   "#176E87",
+   "#2587A6",
+   "#15657B"
+  ]
+ },
+ "source": {
+  "url": "https://unsplash.com/photos/v7ZaiMl5L-4",
+  "author": "nina zeynep guler (Unsplash)",
+  "license": "Unsplash License (exported from user's Figma file)",
+  "attribution": null
+ }
+}
