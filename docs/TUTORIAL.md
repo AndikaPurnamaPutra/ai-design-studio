@@ -81,8 +81,13 @@ Lalu jalankan `node scripts/sync-skill.mjs` dan restart extension Codex.
 
 1. Di Figma, buka **halaman** tempat desain akan dibuat, lalu jalankan plugin.
 2. Minta AI: *"cek connection status"*. AI akan memberi kode 32 karakter.
-3. Tempel kode itu di plugin, lalu klik **Approve and connect**.
+3. Tempel kode itu ke kolom **Approval code** di plugin. Plugin langsung tersambung saat kode lengkap ditempel, atau klik **Connect**.
 4. Minta AI cek status lagi. Hasilnya harus `connected: true` dengan nama dokumen dan halaman Anda.
+
+Cara membaca panel plugin:
+- Plugin **tidak punya kolom ketik**. Semua permintaan desain diketik di chat Claude Code atau Codex. Plugin cukup dibiarkan terbuka sebagai jembatan.
+- Alur tiga langkah di panel (**Tulis di Claude/Codex → AI bekerja → Hasil di canvas**) menunjukkan posisi Anda saat ini.
+- Tombol **?** di kanan atas menjelaskan cara kerja dan menjawab pertanyaan umum.
 
 Penting:
 - Kode berlaku **5 menit**. Kalau kedaluwarsa, minta kode baru.

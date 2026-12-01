@@ -20,6 +20,19 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 - **Documentation**: a step-by-step [tutorial](docs/TUTORIAL.md) (Bahasa Indonesia) and this changelog.
 
 ### Changed
+- **New, friendlier plugin panel**: warm cards, a small animated AI ⇄ Figma illustration and plain language with no technical terms.
+  - **Language:** Indonesian or English, following the Figma or system language.
+  - **Pairing:** two step cards: copy a plain sentence ("Minta kode pairing Figma") for your AI, then paste the code. The panel connects as soon as a valid code is pasted, and there is a "Why a code?" explanation.
+  - **Errors:** shown as friendly messages.
+  - **While connected:** one-click suggestions to copy ("Try asking your AI"), a short activity list with relative times, "Creating your design…" progress, and a Disconnect that asks for confirmation.
+  - **How it works:**
+    - an always-visible three-step flow (Type in Claude/Codex → AI works → Result on canvas) highlights the current step;
+    - the "In Claude/Codex" and "Here" labels show where each pairing step happens;
+    - "Done! Check your canvas" appears after a design lands, and the working state shows elapsed seconds;
+    - a "?" sheet answers common questions.
+  - **Dark mode** and **reduced motion** are supported.
+  - **Developer tools:** the FORMA demo moved under them.
+  - Rebuild the plugin and reopen it.
 - **Reconnect without a new code** (bridge protocol 6):
   - Approving a session gives the plugin a resume token valid for 12 hours, for that document and page only. The bridge keeps only its SHA-256 hash, in a user-only grant file.
   - After an AI client restart, the Figma session waits for the restarted client (same working-folder label) to claim it.

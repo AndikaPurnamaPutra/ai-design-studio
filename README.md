@@ -57,7 +57,7 @@ FIGMA_PLUGIN_ID='<your Figma plugin id>' npm run build
      tool_timeout_sec = 30
      ```
 3. **Install the design skill:** run `node scripts/sync-skill.mjs`. It copies `skills/figma-design` into `.claude/skills/` and `.agents/skills/`.
-4. **Pair:** ask the agent for `get_connection_status`, then paste the approval code into the plugin.
+4. **Pair:** ask the agent for `get_connection_status`, then paste the approval code into the plugin. It connects as soon as a full code is pasted. The panel then shows *Ready.*, a live activity timeline, and *Back soon.* while it reconnects after a restart.
 5. **Design:** run `/figma-design <brief>` in Claude Code or `$figma-design <brief>` in Codex.
 
 Detailed steps, screenshots to expect and troubleshooting are in the [tutorial](docs/TUTORIAL.md).

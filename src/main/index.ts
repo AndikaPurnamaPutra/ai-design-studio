@@ -6,7 +6,7 @@ import { generateRequest, requestEnvelope, type PluginProgress, type PluginStatu
 import { fetchHero } from './generate';
 import { renderDesign } from './render';
 
-figma.showUI(__html__, { width: 340, height: 360, themeColors: true });
+figma.showUI(__html__, { width: 320, height: 560, themeColors: true });
 
 const bridge = createBridgeController();
 let busy = false;
