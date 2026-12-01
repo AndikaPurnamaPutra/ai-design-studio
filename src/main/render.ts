@@ -40,7 +40,7 @@ function applyRuns(text: TextNode, spec: TextSpec, font: (font: FontName) => Fon
   }
 }
 
-function configureSurface(node: Surface, spec: Exclude<DesignNode, { type: 'text' }>, paint: (id: string) => SolidPaint) {
+function configureSurface(node: Surface, spec: Exclude<DesignNode, { type: 'text' | 'icon' }>, paint: (id: string) => SolidPaint) {
   if (typeof spec.radius === 'number') node.cornerRadius = spec.radius;
   else if (spec.radius) [node.topLeftRadius, node.topRightRadius, node.bottomRightRadius, node.bottomLeftRadius] = spec.radius;
   if (!spec.stroke) return;
@@ -68,10 +68,13 @@ function placeOnPage(root: FrameNode, page: PageNode) {
   root.y = y;
 }
 
-export async function renderDesign(input: unknown, assets: ReadonlyMap<string, Uint8Array>, beforeCreate?: () => Promise<void>) {
+export async function renderDesign(
+  input: unknown, assets: ReadonlyMap<string, Uint8Array>, beforeCreate?: () => Promise<void>,
+  icons: ReadonlyMap<string, string> = new Map(),
+) {
   const design = validateDesign(input);
   const page = figma.currentPage;
-  const resources = await prepareResources(design, assets);
+  const resources = await prepareResources(design, assets, icons);
   if (beforeCreate) await beforeCreate();
   if (figma.currentPage.id !== page.id) throw new Error('The active page changed. Generate again on the intended page.');
 
@@ -111,6 +114,21 @@ export async function renderDesign(input: unknown, assets: ReadonlyMap<string, U
         node = track(figma.createRectangle());
         node.fills = [resources.paint(spec.fill)];
         break;
+      case 'icon': {
+        // Native vectors from checked SVG markup, scaled from the 256 px Phosphor grid and recoloured from the palette.
+        const icon = track(figma.createNodeFromSvg(resources.icon(spec.icon, spec.weight)));
+        icon.fills = [];
+        const edge = spec.width.mode === 'fixed' ? spec.width.value : 24;
+        icon.rescale(edge / Math.max(icon.width, 1));
+        const paint = resources.paint(spec.color);
+        for (const child of icon.findAll((n) => 'fills' in n)) {
+          const shape = child as GeometryMixin & SceneNode;
+          if (Array.isArray(shape.fills) && shape.fills.length) shape.fills = [paint];
+          if (Array.isArray(shape.strokes) && shape.strokes.length) shape.strokes = [paint];
+        }
+        node = icon;
+        break;
+      }
       case 'image':
         node = track(figma.createRectangle());
         node.fills = [{ type: 'IMAGE', imageHash: resources.image(spec.asset), scaleMode: spec.scale === 'fill' ? 'FILL' : 'FIT' }];
@@ -119,7 +137,7 @@ export async function renderDesign(input: unknown, assets: ReadonlyMap<string, U
 
     node.name = spec.name;
     if (spec.opacity !== undefined) node.opacity = spec.opacity;
-    if (node.type !== 'TEXT' && spec.type !== 'text') configureSurface(node, spec, resources.paint);
+    if (node.type !== 'TEXT' && spec.type !== 'text' && spec.type !== 'icon') configureSurface(node, spec, resources.paint);
     parent.appendChild(node);
     // Absolute children leave the Auto Layout flow before sizing; FILL is rejected for them during validation.
     if (spec.position) node.layoutPositioning = 'ABSOLUTE';

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { z } from '../src/schema/validation.ts';
 import { MAX_DEPTH, MAX_FONT_SIZE, MAX_NODES, validateDesign, type DesignDocument } from '../src/schema/design.ts';
+import { ICON_NAME, ICON_WEIGHTS } from '../src/schema/icons.ts';
 
 const alias = z.string().regex(/^[a-z][a-z0-9-]{0,47}$/);
 const label = z.string().trim().min(1).max(100);
@@ -53,17 +54,20 @@ const imageFields = {
   asset: z.union([z.literal('placeholder'), z.string().regex(/^asset-[0-9a-f]{12}$/)]).optional(),
   crop: z.enum(['fill', 'fit']).optional(),
 };
+// Phosphor icon by name (e.g. "crown-simple"); size is the square edge in pixels.
+const iconFields = { icon: z.string().regex(ICON_NAME), weight: z.enum(ICON_WEIGHTS).optional(), size: z.number().min(8).max(512).optional() };
 const concrete = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('stack'), ...base, ...surface, ...layout, fill: alias.optional(), children: z.array(z.unknown()).max(MAX_NODES) }),
   z.strictObject({ kind: z.literal('text'), ...base, ...textFields }),
   z.strictObject({ kind: z.literal('rect'), ...base, ...surface, fill: alias }),
   z.strictObject({ kind: z.literal('image'), ...base, ...surface, ...imageFields }),
+  z.strictObject({ kind: z.literal('icon'), ...base, ...iconFields, color: alias }),
 ]);
 const { key: _key, ...overridable } = base;
 const instance = z.strictObject({
   kind: z.literal('use'), component: alias, key: alias.optional(),
   overrides: z.strictObject({
-    ...overridable, ...surface, ...layout, fill: alias.optional(), ...textFields, ...imageFields,
+    ...overridable, ...surface, ...layout, fill: alias.optional(), ...textFields, ...imageFields, ...iconFields,
   }).partial().optional(),
 });
 function parseNode(value: unknown, path: string) {
@@ -180,7 +184,7 @@ export function compileBlueprint(input: unknown): DesignDocument {
   }
   function checkSurface(item: z.infer<typeof concrete>, path: string) {
     if (item.pin && item.x === undefined && item.y === undefined) throw new Error(`${path}: pin needs x or y.`);
-    if (item.kind === 'text') return;
+    if (item.kind === 'text' || item.kind === 'icon') return;
     if (item.stroke) resolveColor(item.stroke);
     else if (item.strokeWidth !== undefined || item.strokeAlign) throw new Error(`${path}: strokeWidth and strokeAlign need stroke.`);
   }
@@ -248,7 +252,7 @@ export function compileBlueprint(input: unknown): DesignDocument {
       id, width: sizing(item.width ?? (item.kind === 'text' || (placed && item.kind === 'stack') ? 'hug' : 'fill')),
       ...(placed ? { position: { x: item.x ?? 0, y: item.y ?? 0, constraints: { horizontal, vertical } } } : {}),
       ...defined({ opacity: item.opacity, minWidth: item.minWidth, maxWidth: item.maxWidth, minHeight: item.minHeight, maxHeight: item.maxHeight }),
-      ...(item.kind === 'text' ? {} : defined({
+      ...(item.kind === 'text' || item.kind === 'icon' ? {} : defined({
         radius: item.radius,
         stroke: item.stroke && { color: item.stroke, weight: item.strokeWidth ?? 1, align: item.strokeAlign ?? 'inside' },
       })),
@@ -275,6 +279,10 @@ export function compileBlueprint(input: unknown): DesignDocument {
           height: sizing(item.height ?? 'hug'), content, ...textOutput(resolveText(item, path), item.valign),
           ...(runs.length ? { runs } : {}),
         };
+      }
+      case 'icon': {
+        const edge = { mode: 'fixed' as const, value: item.size ?? 24 };
+        return { ...common, type: 'icon', name: item.name ?? `Icon ${item.icon}`, width: edge, height: edge, icon: item.icon, weight: item.weight ?? 'regular', color: item.color };
       }
       case 'rect':
         return { ...common, type: 'rectangle', name: item.name ?? 'Color block', height: sizing(item.height ?? 1), fill: item.fill };

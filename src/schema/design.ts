@@ -1,4 +1,5 @@
 import { z } from './validation.ts';
+import { ICON_NAME, ICON_WEIGHTS } from './icons.ts';
 
 const label = z.string().trim().min(1).max(100);
 const id = z.string().regex(/^[a-z][a-z0-9-]{0,63}$/);
@@ -69,6 +70,8 @@ export const nodeData = z.discriminatedUnion('type', [
   }),
   z.strictObject({ ...base, ...surface, type: z.literal('rectangle'), fill: id }),
   z.strictObject({ ...base, ...surface, type: z.literal('image'), asset: id, scale: z.enum(['fill', 'fit']) }),
+  // Named vector icon (Phosphor); SVG markup is supplied beside the document by the MCP server.
+  z.strictObject({ ...base, type: z.literal('icon'), icon: z.string().regex(ICON_NAME), weight: z.enum(ICON_WEIGHTS), color: id }),
 ]);
 
 type NodeData = z.output<typeof nodeData>;
@@ -118,6 +121,7 @@ export function validateDesign(input: unknown): DesignDocument {
       if (mode === 'fill' && (!parent || parent[axis].mode === 'hug')) {
         throw new Error(`${path}: fill ${axis} requires a fixed or fill parent ${axis}.`);
       }
+      if (node.type === 'icon' && mode !== 'fixed') throw new Error(`${path}: icons need a fixed ${axis}.`);
       if (mode === 'hug' && node.type !== 'frame' && node.type !== 'text') {
         throw new Error(`${path}: only frames and text can hug.`);
       }
@@ -171,7 +175,7 @@ export function validateDesign(input: unknown): DesignDocument {
       throw new Error(`${path}: unknown color token "${node.stroke.color}".`);
     }
 
-    const colorId = node.type === 'text' ? node.color : 'fill' in node ? node.fill : undefined;
+    const colorId = node.type === 'text' || node.type === 'icon' ? node.color : 'fill' in node ? node.fill : undefined;
     if (colorId && !colors.has(colorId)) throw new Error(`${path}: unknown color token "${colorId}".`);
     if (node.type === 'image' && !assets.has(node.asset)) {
       throw new Error(`${path}: unknown asset "${node.asset}".`);

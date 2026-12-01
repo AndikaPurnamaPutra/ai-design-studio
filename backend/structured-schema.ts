@@ -27,7 +27,8 @@ const original = <T extends z.ZodObject>(schema: T) =>
   schema.omit(Object.fromEntries(styling.filter((key) => key in schema.shape).map((key) => [key, true])) as never) as T;
 const [rawFrame, ...rawLeaves] = nodeData.options;
 const frame = original(rawFrame);
-const leaves = rawLeaves.map(original);
+// Provider adapters keep their original node set; icons are MCP-only.
+const leaves = rawLeaves.filter((leaf) => leaf.shape.type.value !== 'icon').map(original);
 const frameSchema = strictSchema(z.toJSONSchema(frame.extend({
   fill: frame.shape.fill.unwrap().nullable(),
   align: frame.shape.align.removeDefault(),

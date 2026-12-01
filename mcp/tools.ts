@@ -7,6 +7,7 @@ import { compileBlueprint } from './blueprint.ts';
 import { blueprintExample, guidance } from './guidelines.ts';
 import { KNOWLEDGE_MODULES, knowledge, knowledgeIndex } from './knowledge.ts';
 import { getDesignReferences, loadLibrary, MAX_K } from './references.ts';
+import { resolveDesignIcons } from './icons.ts';
 import { assetPreview, assetQuery, loadAssets, MAX_ASSET_K, resolveDesignAssets, searchAssets } from './assets.ts';
 import type { BridgePort } from './session.ts';
 
@@ -72,7 +73,8 @@ export function createMcp(broker: BridgePort, options: { library?: URL; assets?:
     if ((blueprint === undefined) === (design === undefined)) throw new Error('Supply exactly one of blueprint or design.');
     const compiled = blueprint === undefined ? validateDesign(design) : compileBlueprint(blueprint);
     const { design: validated, images } = resolveDesignAssets(compiled, assets);
-    return text((await broker.execute({ type: 'create_design', design: validated, ...(images ? { images } : {}) }, signal)).output);
+    const icons = resolveDesignIcons(validated);
+    return text((await broker.execute({ type: 'create_design', design: validated, ...(images ? { images } : {}), ...(icons ? { icons } : {}) }, signal)).output);
   });
 
   server.registerTool('export_design_preview', {

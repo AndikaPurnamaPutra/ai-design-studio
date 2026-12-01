@@ -1,4 +1,5 @@
 import { fontQuery, fontResult } from './schema/fonts.ts';
+import { ICON_KEY, MAX_DESIGN_ICONS, MAX_ICON_SVG } from './schema/icons.ts';
 import { ASSET_ID, MAX_DESIGN_ASSETS, MAX_DESIGN_ASSET_BYTES, MAX_ENCODED_ASSET } from './schema/image.ts';
 import { z } from './schema/validation.ts';
 
@@ -24,6 +25,10 @@ export const commandInput = z.discriminatedUnion('type', [
     images: z.record(z.string().regex(ASSET_ID), z.string().min(4).max(MAX_ENCODED_ASSET).regex(/^[A-Za-z0-9+/]+={0,2}$/))
       .refine((images) => Object.keys(images).length <= MAX_DESIGN_ASSETS, `At most ${MAX_DESIGN_ASSETS} images per design.`)
       .refine((images) => Object.values(images).reduce((sum, data) => sum + data.length * 3 / 4, 0) <= MAX_DESIGN_ASSET_BYTES, 'Design images exceed the byte budget.')
+      .optional(),
+    // Phosphor SVG markup keyed by "name:weight", resolved by the MCP server from icon names.
+    icons: z.record(z.string().regex(ICON_KEY), z.string().min(10).max(MAX_ICON_SVG))
+      .refine((icons) => Object.keys(icons).length <= MAX_DESIGN_ICONS, `At most ${MAX_DESIGN_ICONS} icons per design.`)
       .optional(),
   }),
   z.strictObject({ type: z.literal('export_design_preview'), nodeId, maxEdge: previewEdge.optional() }),

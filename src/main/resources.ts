@@ -1,5 +1,6 @@
 import { hexToRgb, type DesignDocument, type DesignNode } from '../schema/design';
 import { inspectImage } from '../schema/image';
+import { checkIconSvg, iconKey, type IconWeight } from '../schema/icons';
 
 function fontKey(font: FontName): string {
   return JSON.stringify([font.family, font.style]);
@@ -8,9 +9,11 @@ function fontKey(font: FontName): string {
 export async function prepareResources(
   design: DesignDocument,
   assets: ReadonlyMap<string, Uint8Array>,
+  iconSvgs: ReadonlyMap<string, string> = new Map(),
 ) {
   const requested = new Map<string, FontName>();
   const imageIds = new Set<string>();
+  const iconKeys = new Set<string>();
 
   function collect(node: DesignNode) {
     switch (node.type) {
@@ -19,6 +22,7 @@ export async function prepareResources(
         for (const font of [node.font, ...(node.runs ?? []).flatMap((run) => run.font ? [run.font] : [])]) requested.set(fontKey(font), font);
         break;
       case 'image': imageIds.add(node.asset); break;
+      case 'icon': iconKeys.add(iconKey(node.icon, node.weight)); break;
     }
   }
   collect(design.root);
@@ -60,11 +64,20 @@ export async function prepareResources(
     }
   }
 
+  // Every icon must arrive with checked markup before any layer is created.
+  const icons = new Map<string, string>();
+  for (const key of iconKeys) {
+    const svg = iconSvgs.get(key);
+    if (!svg) throw new Error(`Icon "${key}" was not supplied.`);
+    try { icons.set(key, checkIconSvg(svg)); } catch (error) { throw new Error(`Icon "${key}": ${(error as Error).message}`); }
+  }
+
   const colors = new Map(design.tokens.colors.map(({ id, value }) => [id, hexToRgb(value)]));
   return {
     warnings,
     font: (font: FontName): FontName => fonts.get(fontKey(font))!,
     image: (id: string): string => images.get(id)!,
+    icon: (name: string, weight: IconWeight): string => icons.get(iconKey(name, weight))!,
     paint: (id: string): SolidPaint => ({ type: 'SOLID', color: colors.get(id)! }),
   };
 }

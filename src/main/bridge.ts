@@ -90,11 +90,12 @@ export function createBridgeController() {
           try { inspectImage(bytes); } catch (error) { throw new Error(`Image "${id}": ${(error as Error).message}`); }
           assets.set(id, bytes);
         }
+        const icons = new Map(Object.entries(command.icons ?? {}));
         const { root, warnings } = await renderDesign(command.design, assets, async () => {
           check(current, deadline);
           await post('/check', { ...current.identity, requestId });
           check(current, deadline);
-        });
+        }, icons);
         current.frames.set(root.id, root);
         return { type: command.type, output: { nodeId: root.id, ...(warnings.length ? { warnings } : {}) } };
       }

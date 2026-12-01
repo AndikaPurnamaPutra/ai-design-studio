@@ -71,7 +71,7 @@ export function evaluateDesign(design: DesignDocument): Check[] {
  * a horizontal stack whose children all fill or share one fixed width (an even split).
  */
 export function skeleton(design: DesignDocument): string {
-  const letter = (n: DesignNode): string => n.type === 'text' ? 'T' : n.type === 'rectangle' ? 'R' : n.type === 'image' ? 'I'
+  const letter = (n: DesignNode): string => n.type === 'text' ? 'T' : n.type === 'rectangle' ? 'R' : n.type === 'image' ? 'I' : n.type === 'icon' ? 'C'
     : n.direction === 'horizontal' ? 'H' : 'V';
   return design.root.children.map((child) => {
     if (child.type !== 'frame') return letter(child);

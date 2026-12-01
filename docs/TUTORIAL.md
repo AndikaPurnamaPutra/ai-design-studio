@@ -130,6 +130,13 @@ Foto adalah faktor terbesar yang membuat desain terasa profesional.
 
 Foto asli tidak pernah diubah atau diunggah. Folder `inbox/` dan `prepared/` tidak ikut masuk ke git.
 
+### Ikon
+
+AI bisa memakai **1.512 ikon Phosphor** (gratis, lisensi MIT) dalam 6 ketebalan: `thin`, `light`, `regular`, `bold`, `fill` dan `duotone`. Ikon dibuat sebagai vektor asli Figma dan warnanya mengikuti palet desain, jadi bisa diedit dan diganti warnanya.
+
+- Cari nama ikon di phosphoricons.com, misalnya `crown-simple`, `arrow-right`, `gift` atau `t-shirt`. Anda bisa menyebut nama ikon di brief, atau membiarkan AI memilih.
+- Kalau nama ikon salah, AI akan menerima saran nama yang mirip lalu memperbaikinya sendiri.
+
 ## 8. Menambahkan referensi desain
 
 1. Taruh screenshot website yang Anda sukai di `design-library/inbox/`. Folder ini privat dan tidak masuk git.
@@ -171,6 +178,8 @@ Server MCP yang masih berjalan memakai kode lama sampai di-restart. Kalau tool b
 | Tool baru tidak muncul | Server MCP masih memakai kode lama | Reload Window (langkah 10) |
 | `This MCP client is not approved` | Belum pairing, atau sesi lama terputus | Minta kode baru, lalu pairing |
 | Kode pairing ditolak | Kode sudah lewat 5 menit | Minta kode baru |
+| `Unknown icon` | Nama ikon salah | Pakai salah satu nama yang disarankan di pesan error |
+| `BRIDGE_INCOMPATIBLE` | Masih ada AI client versi lama yang berjalan | Restart semua AI client (langkah 10) |
 | `Unknown asset` | Foto belum di-index atau belum `ready` | `prepare`, `index`, lalu isi metadata |
 | `changed since indexing` | File foto diubah setelah index | Jalankan `index` lagi |
 | `Used Inter Regular for …` | Font tidak terpasang | Pasang font, lalu restart Figma |

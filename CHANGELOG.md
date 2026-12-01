@@ -5,6 +5,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 ## 2026-12-01
 
 ### Added
+- **SVG icons**: a Blueprint `icon` kind with 1,512 Phosphor icons (MIT) in six weights. The agent writes a name; the MCP server supplies checked SVG markup, and the plugin renders native, palette-coloured vectors. Unknown names fail with suggestions before anything reaches Figma.
 - **Granger craft study** ([docs/17](docs/17-STUDY-GRANGER.md)): exact values from a reference Figma file, now part of the design knowledge (extreme grotesque wordmarks, one strong hero photo, object over wordmark).
 - **Asset preparation** (`node scripts/asset-library.mjs prepare [--dry-run]`): safe file names, ≤ 4 MB derivatives in `asset-library/prepared/`, and metadata drafts that hold only computed facts. Originals are never changed.
 - **Real image assets**: `search_assets` and `get_asset_preview` MCP tools. `image.asset` accepts indexed `asset-…` IDs; bytes travel to the plugin outside the AI context ([docs/16](docs/16-POC05A-ASSETS.md)).
@@ -13,7 +14,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 
 ### Changed
 - Maximum text size raised from 256 to **640 px** for display wordmarks.
-- Bridge protocol is now **2**. Restart every AI client after updating.
+- Bridge protocol is now **3** (2 added images, 3 added icons). Restart every AI client and rebuild the plugin after updating.
 - `critique.md` states the evaluator's 35–90 character measure check (45–75 stays the typography target).
 
 ### Fixed

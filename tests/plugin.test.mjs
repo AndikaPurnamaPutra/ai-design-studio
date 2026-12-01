@@ -104,6 +104,15 @@ function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom
       images.push(bytes.length);
       return { hash: images.length === 1 ? 'image-placeholder' : `image-${images.length}` };
     },
+    createNodeFromSvg(svg) {
+      assert.match(svg, /^<svg/);
+      const vector = { type: 'VECTOR', fills: [{ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }], strokes: [] };
+      return Object.assign(createNode('FRAME'), {
+        width: 256, height: 256, svg, vector,
+        rescale(scale) { this.width *= scale; this.height *= scale; this.scale = scale; },
+        findAll(filter) { return [vector].filter(filter); },
+      });
+    },
     createFrame: () => Object.assign(createNode('FRAME'), {
       async exportAsync(options) { exportScales.push(options.constraint.value); return new Uint8Array([137, 80, 78, 71]); },
     }),
@@ -286,7 +295,7 @@ test('changing page before the pre-mutation check prevents a bridge render', asy
 async function renderThroughBridge(design, options = {}) {
   const identity = { sessionId: randomUUID(), token: '1'.repeat(32) };
   const output = [];
-  let pending = { type: 'create_design', design, ...(options.images ? { images: options.images } : {}) };
+  let pending = { type: 'create_design', design, ...(options.images ? { images: options.images } : {}), ...(options.icons ? { icons: options.icons } : {}) };
   const respond = (payload) => ({ ok: true, json: async () => payload });
   const plugin = startPlugin({
     ...options,
@@ -458,6 +467,47 @@ test('invalid or missing image bytes fail before any layer is created', async ()
 
 test('a failure after image layers exist rolls back every new layer', async () => {
   const { plugin, result } = await renderThroughBridge(compileBlueprint(imageBlueprint), { images: imageBytes, failOnAppend: 'Caption' });
+  assert.equal(result.type, 'error');
+  assert.deepEqual(plugin.page.children, [plugin.existing]);
+});
+
+// SVG icons: named Phosphor icons arrive as checked markup and become recoloured native vectors.
+const crown = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M0 0h256v256H0z"/></svg>';
+const iconBlueprint = {
+  version: 1, name: 'Icons', palette: { paper: '#F4F5FC', amber: '#FF9900', ink: '#000000' },
+  root: { kind: 'stack', width: 600, pad: 20, gap: 8, fill: 'paper', children: [
+    { kind: 'icon', name: 'Crown', icon: 'crown-simple', size: 16, color: 'amber' },
+    { kind: 'icon', icon: 'crown-simple', size: 32, color: 'ink', x: 300, y: 10 },
+    { kind: 'text', name: 'After icons', text: 'Label', font: { family: 'Inter', style: 'Regular' }, fontSize: 14, lineHeight: 18, color: 'ink' },
+  ] },
+};
+
+test('icons render as native vectors, scaled and recoloured from the palette', async () => {
+  const { plugin, result } = await renderThroughBridge(compileBlueprint(iconBlueprint), { icons: { 'crown-simple:regular': crown } });
+  assert.equal(result.type, 'create_design', result.message);
+  const root = plugin.page.children.at(-1);
+  const icon = find(root, 'Crown');
+  assert.equal(icon.svg, crown);
+  assert.deepEqual([icon.width, icon.height, icon.scale], [16, 16, 16 / 256]);
+  assert.deepEqual({ ...icon.vector.fills[0].color }, { r: 1, g: 0.6, b: 0 });
+  assert.equal(icon.fills.length, 0);
+  const placed = root.children[1];
+  assert.equal(placed.positioning, 'ABSOLUTE');
+  assert.deepEqual([placed.x, placed.y, placed.width], [300, 10, 32]);
+});
+
+test('missing or unsafe icon markup fails before any layer is created', async () => {
+  const design = compileBlueprint(iconBlueprint);
+  const missing = await renderThroughBridge(design, {});
+  assert.match(missing.result.message, /Icon "crown-simple:regular" was not supplied/);
+  assert.deepEqual(missing.plugin.page.children, [missing.plugin.existing]);
+  const unsafe = await renderThroughBridge(design, { icons: { 'crown-simple:regular': '<svg><script>alert(1)</script></svg>' } });
+  assert.match(unsafe.result.message, /disallowed <script>/);
+  assert.deepEqual(unsafe.plugin.page.children, [unsafe.plugin.existing]);
+});
+
+test('a failure after icon layers exist rolls back every layer', async () => {
+  const { plugin, result } = await renderThroughBridge(compileBlueprint(iconBlueprint), { icons: { 'crown-simple:regular': crown }, failOnAppend: 'After icons' });
   assert.equal(result.type, 'error');
   assert.deepEqual(plugin.page.children, [plugin.existing]);
 });
