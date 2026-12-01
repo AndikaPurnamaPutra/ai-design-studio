@@ -5,14 +5,14 @@ description: Create original, editable Figma UI with the local ai-design-studio 
 
 # Figma design
 
-Workflow: Brief → References → Design knowledge → Direction → Assets → Composition → Blueprint → Render → Critique. Read only the knowledge files the router selects. If files are unavailable, call `get_design_guidelines` with the same module name (e.g. `brief`, `style-editorial`).
+Workflow: Brief → References → Knowledge → Direction → Assets → Composition → Blueprint → Render → Critique. Read only routed files. If unavailable, call `get_design_guidelines` with the same module name (e.g. `brief`, `style-editorial`).
 
 ## Router
 
 | Step | Read |
 | --- | --- |
 | References (once per task) | Call `get_design_references` `{brief}`; without MCP, run `node scripts/design-library.mjs search "<brief>"` instead, never both. Skip when the user fixed the style, fonts and colours. |
-| Brief and direction (always) | [brief](knowledge/brief.md), [direction](knowledge/direction.md), [antipatterns](knowledge/antipatterns.md), one style file |
+| Brief and direction (always) | [brief](knowledge/brief.md), [direction](knowledge/direction.md), [antipatterns](knowledge/antipatterns.md), [house style](knowledge/house-style.md), one style file |
 | Style by brief signal | architecture, publishing, culture → [editorial](knowledge/styles/editorial.md) · institutions, information, precision → [swiss](knowledge/styles/swiss.md) · fashion, fragrance, hospitality → [luxury](knowledge/styles/luxury.md) · experimental, music, art → [brutalist](knowledge/styles/brutalist.md) · film, games, events → [cinematic](knowledge/styles/cinematic.md) · food, wellness, outdoor → [organic](knowledge/styles/organic.md) · developer, data, B2B → [technical](knowledge/styles/technical.md) · consumer, kids, community → [playful](knowledge/styles/playful.md) |
 | Design system (only open decisions) | [typography](knowledge/typography.md), [color](knowledge/color.md), [rhythm](knowledge/rhythm.md) |
 | Assets (photography only) | [imagery](knowledge/imagery.md); `search_assets` once after the direction card |

@@ -15,7 +15,7 @@ imagery: subject, framing, light, crop
 avoid: two or three tells from antipatterns
 ```
 
-Signature moves possible with the current Blueprint (stacks, text, rects, images, one deliberate overlap, mixed runs; no rotation):
+Signature moves possible with the current Blueprint (stacks, text, rects, images, icons, one deliberate overlap, mixed runs, rotate):
 - Extreme scale contrast: a 160–240 px word or numeral beside 12 px labels.
 - Full-bleed band: a stack with zero side padding and a solid fill.
 - Edge-to-edge image or a tall narrow image column.

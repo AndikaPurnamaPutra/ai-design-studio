@@ -5,6 +5,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 ## 2026-12-01
 
 ### Added
+- **House style** (`knowledge/house-style.md`, also served as `get_design_guidelines` module `house-style`): seven rules from ATELIER v5. They cover one serif word per headline, Regular display with big scale jumps, a numbered index column, photos as captioned plates, hairline ledgers instead of cards, compression and release ending in an oversized wordmark, and accent discipline. The skill loads it by default unless the user fixes another style.
 - **Nested instance text**: `texts` keys may be dotted (`"place.city"`) to set text inside a nested instance, matched by its key or component name. Unknown paths fail before anything reaches Figma.
 - **Native Figma components**: Blueprint `figmaComponents: true` renders every used stack component once as a main component in a "<name> — Components" frame beside the design, with dependencies first. Each use becomes an instance; root overrides and `texts` (including runs) are applied as instance overrides. A failed render removes the main components too.
 - **Figma variables**: Blueprint `variables: "Collection"` creates or reuses local colour variables `color/<alias>` and binds every fill, stroke, text and icon colour to them. Existing variables are never overwritten (a differing value returns a warning), and variables created by a failed render are removed. Rebuild the plugin and restart the AI client after updating.

@@ -185,6 +185,19 @@ Minta AI memakai variabel, misalnya: *"pakai variables dengan nama koleksi ATELI
 - **Garis tipis transparan:** warna garis (stroke) bisa diberi opasitas sendiri, misalnya garis tepi kartu hitam 12%. Hasilnya garis halus yang tetap mengikuti warna palet.
 - **Komponen berulang dengan teks berbeda:** daftar seperti jadwal acara atau kartu produk dibuat dari satu komponen, dan setiap baris bisa punya teks sendiri (tanggal, judul, harga). Sebelumnya semua baris berisi teks yang sama.
 
+### House style
+
+Kalau Anda tidak menentukan gaya, AI memakai **house style** miliknya sendiri, yang lahir dari ATELIER v5:
+- satu kata serif italic di setiap headline;
+- tipografi Regular besar dengan tracking rapat;
+- kolom indeks bernomor (01, 02, …);
+- foto sebagai plate dengan caption di bawahnya;
+- garis tipis sebagai pengganti kartu;
+- satu band gelap dan wordmark raksasa di akhir halaman;
+- warna aksen yang sangat hemat.
+
+Kalau mau gaya lain, sebutkan di brief, misalnya *"gaya swiss"* atau *"pakai font dan warna brand kami"*.
+
 ## 8. Menambahkan referensi desain
 
 1. Taruh screenshot website yang Anda sukai di `design-library/inbox/`. Folder ini privat dan tidak masuk git.

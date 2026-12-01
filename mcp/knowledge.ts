@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const root = new URL('../skills/figma-design/knowledge/', import.meta.url);
 export const STYLES = ['editorial', 'swiss', 'luxury', 'brutalist', 'cinematic', 'organic', 'technical', 'playful'] as const;
 export const CORE = [
-  'brief', 'direction', 'typography', 'grid', 'color', 'rhythm', 'story', 'imagery', 'a11y', 'critique', 'rubric', 'antipatterns',
+  'brief', 'direction', 'typography', 'grid', 'color', 'rhythm', 'story', 'imagery', 'a11y', 'critique', 'rubric', 'antipatterns', 'house-style',
 ] as const;
 export const MAX_MODULE_BYTES = 3072;
 
