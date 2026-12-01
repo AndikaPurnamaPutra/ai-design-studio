@@ -83,3 +83,16 @@ Section top = page y 2583; frame 1440×880.
 | Player card | 298×298 (top radius 40) with an 18 % dim, "2025" dot label, white "View More" pill with sneaker-move icon, "COMMING SOON" (sic), and a bottom bar (white 217 px + glass) with a lightning icon and "Mood Boost" |
 
 Findings: data charts need native vector or chart support. Real sections can exceed the 6-images-per-design budget (this one needed 7; the chart layers were merged into one image to fit).
+
+## Current Events section (duplicate root `4335:3891`)
+
+Section top = page y 3483: a black 1400×967 panel, radius 40.
+
+| Element | Value |
+| --- | --- |
+| Headline | 60 px white in placed parts from x 457: inline court pill + basketball cut-out after "To win over", a 60 px green leaf icon after "consumers with" |
+| Event list | 1280 px wide at (80, 380); rows 32/42 px white with padding 32 and an arrow-up-right icon; rules #484848 under rows 3–4 |
+| Highlight row | #FF4C00, radius 24, padding 32: title + three outlined chips (white 50 % stroke ≈ #FFA680 on orange) with lightning, potted-plant and vinyl-record icons; white 56 px circle with a black arrow |
+| Photo | 376×424, radius 40, rotated 5° counter-clockwise (bounding box 411.5×455.2 at (800, 361)), overlapping the list. Corners and rotation were baked into a transparent PNG because the Blueprint has no rotation. |
+
+System gaps found here: node rotation, and component overrides that cannot change nested text (four list rows had to be written out instead of instances).

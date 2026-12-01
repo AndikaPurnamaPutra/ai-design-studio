@@ -1055,6 +1055,54 @@
    }
   },
   {
+   "id": "asset-3a61b521e920",
+   "file": "granger-legs-rotated.png",
+   "sha256": "3a61b521e920018f6fc2fb9f0c5fc827c88ba00bf16475f6e2cbb873a4cdc5b1",
+   "bytes": 976304,
+   "format": "png",
+   "width": 823,
+   "height": 910,
+   "aspect": 0.904,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-3a61b521e920",
+    "title": "Legs, sneakers and racket on green court (rounded, rotated -5deg)",
+    "category": "sport",
+    "subjects": [
+     "person",
+     "tennis",
+     "racket",
+     "grass-court"
+    ],
+    "mood": [
+     "energetic",
+     "sunny"
+    ],
+    "art": [
+     "top-down",
+     "pattern-shadow",
+     "rotated"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": [
+      "#0F2817",
+      "#51883A",
+      "#0D1411"
+     ]
+    },
+    "source": {
+     "url": "https://unsplash.com/photos/4NZ4UhIAB4Y",
+     "author": "ahmed (Unsplash)",
+     "license": "Unsplash License (exported from user's Figma file)",
+     "attribution": null
+    }
+   }
+  },
+  {
    "id": "asset-9b6bf71e2e0b",
    "file": "granger-player-card.jpg",
    "sha256": "9b6bf71e2e0bd9c2e20835b9ef43ca486d2e589b063dbde8c782460c4925e8c8",
@@ -1330,9 +1378,9 @@
  ],
  "rejected": [],
  "totals": {
-  "files": 28,
-  "unique": 28,
-  "ready": 28,
+  "files": 29,
+  "unique": 29,
+  "ready": 29,
   "rejected": 0
  }
 }
