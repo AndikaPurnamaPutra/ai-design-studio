@@ -1,0 +1,184 @@
+{
+ "schemaVersion": 1,
+ "id": "ref-b7a027101251",
+ "sha256": "b7a02710125146f6bbbcb443525474dd3826f7f7162ae9de4d8b4231ab95754c",
+ "analyzedAt": "2026-11-30",
+ "method": "Claude visual inspection of ffmpeg previews: 600 px overview plus 1000 px section crops; small text partly illegible",
+ "inspected": [
+  "overview 600x2878",
+  "hero crop",
+  "35% crop"
+ ],
+ "category": "saas-productivity",
+ "styles": [
+  "light-ui",
+  "product-showcase",
+  "soft-ui"
+ ],
+ "personality": [
+  "friendly",
+  "efficient",
+  "approachable"
+ ],
+ "summary": "Team management SaaS page: white ground, black rounded hero with avatar-studded headline over a dashboard mockup, logo strip, bento feature cards, integrations grid, alternating phone mockups, dark CTA bands.",
+ "direction": "Friendly productivity: real product UI as hero, playful avatars and cursor tags inside headlines.",
+ "typography": {
+  "observed": [
+   "Large regular-weight geometric-style sans headlines in two lines",
+   "Inline avatar group and icons embedded between headline words",
+   "Coloured cursor name-tags (Michellin, Charlotte) floating on the headline",
+   "Grey trailing words in card copy"
+  ],
+  "interpreted": [
+   "Sans family not identifiable"
+  ]
+ },
+ "hierarchy": {
+  "observed": [
+   "Headline > dashboard mockup > section headlines > card copy",
+   "Large stat '24 Solutions' and '2X'"
+  ],
+  "interpreted": []
+ },
+ "composition": {
+  "observed": [
+   "Hero headline centred over a large dashboard screenshot that overflows the hero frame bottom",
+   "Headline left with short paragraph right",
+   "Three-card bento row: one black, two white",
+   "Alternating text / phone mockup rows"
+  ],
+  "interpreted": []
+ },
+ "grid": {
+  "observed": [
+   "Consistent wide margins and 3-column card grid",
+   "Shared left edge for section headlines"
+  ],
+  "interpreted": []
+ },
+ "color": {
+  "observed": [
+   "White ground",
+   "Black hero and CTA bands",
+   "Purple, teal and orange small accents (tags, charts)"
+  ],
+  "interpreted": [
+   "Multiple small accents kept to chips and charts"
+  ],
+  "approxHex": [
+   "#FFFFFF",
+   "#0B0B0B",
+   "#7B4DFF",
+   "#2CD3A0",
+   "#F46A3D"
+  ]
+ },
+ "whitespace": {
+  "observed": [
+   "Airy sections, generous gaps between rows"
+  ],
+  "interpreted": []
+ },
+ "imagery": {
+  "observed": [
+   "Product UI screenshots and phone mockups",
+   "Memoji-style avatars",
+   "Dark abstract 3D texture in hero"
+  ],
+  "interpreted": []
+ },
+ "layering": {
+  "observed": [
+   "Dashboard overlapping hero bottom edge",
+   "Cursor tags and avatars overlapping headline"
+  ],
+  "interpreted": []
+ },
+ "components": {
+  "observed": [
+   "Pill eyebrow tags with icons",
+   "Black pill CTA with arrow",
+   "Rounded cards with thin borders",
+   "Logo strip in grey"
+  ],
+  "interpreted": []
+ },
+ "techniques": [
+  "Inline avatars/icons inside headline text",
+  "Cursor name-tags as collaboration metaphor",
+  "Product dashboard breaking out of the hero frame",
+  "One dark card leading a row of light cards"
+ ],
+ "principles": [
+  "Show the product itself as the hero visual",
+  "Make one card in a set inverted to lead the eye",
+  "Let a mockup cross a container edge to add depth"
+ ],
+ "weaknesses": [
+  "Generic SaaS section sequence",
+  "Many accent colours in small chips"
+ ],
+ "blueprint": {
+  "feasible": [
+   "Rounded black hero with clip",
+   "Mockup overlap via absolute position",
+   "One inverted card",
+   "Pill tags with radius"
+  ],
+  "gaps": [
+   "Inline images inside text runs",
+   "Real UI screenshots/photos",
+   "Icons"
+  ]
+ },
+ "retrieval": {
+  "typography": [
+   "sans",
+   "regular-weight",
+   "inline-media"
+  ],
+  "composition": [
+   "product-hero",
+   "bento",
+   "alternating-rows"
+  ],
+  "color": [
+   "light",
+   "black",
+   "multi-accent"
+  ],
+  "density": "airy"
+ },
+ "uncertain": [
+  "Typeface",
+  "Exact accent hues"
+ ],
+ "tags": {
+  "vocabulary": 1,
+  "category": "saas",
+  "style": [
+   "light",
+   "product-ui",
+   "soft-ui"
+  ],
+  "personality": [
+   "friendly",
+   "precise"
+  ],
+  "typography": [
+   "inline-media",
+   "sans"
+  ],
+  "composition": [
+   "alternating",
+   "bento",
+   "product-ui"
+  ],
+  "color": [
+   "black",
+   "light",
+   "vivid"
+  ],
+  "density": "airy"
+ }
+}

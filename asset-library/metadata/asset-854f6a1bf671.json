@@ -1,0 +1,42 @@
+{
+ "id": "asset-854f6a1bf671",
+ "title": "Corner building with street clock in low golden sun",
+ "category": "architecture",
+ "subjects": [
+  "building",
+  "facade",
+  "clock",
+  "windows",
+  "sculpture",
+  "city"
+ ],
+ "mood": [
+  "warm",
+  "quiet",
+  "nostalgic",
+  "dramatic"
+ ],
+ "art": [
+  "golden-hour",
+  "raking-light",
+  "high-contrast",
+  "eye-level",
+  "centred-subject",
+  "dark-lower-third",
+  "negative-space-left"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "neutral",
+  "dominant": [
+   "#121918",
+   "#2B2F2D"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "UNVERIFIED - user-approved for internal mockups only (2026-12-01)",
+  "attribution": null
+ }
+}

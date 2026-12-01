@@ -1,0 +1,192 @@
+{
+ "schemaVersion": 1,
+ "id": "ref-a202914044ac",
+ "sha256": "a202914044accdaff845e718581ae19a2e053bca8da84a126557aee92cbcf777",
+ "analyzedAt": "2026-11-30",
+ "method": "Claude visual inspection of ffmpeg previews: 600 px overview plus 1000 px section crops; small text partly illegible",
+ "inspected": [
+  "overview 600x2538",
+  "hero crop",
+  "35% crop"
+ ],
+ "category": "developer-tools",
+ "styles": [
+  "data-ui",
+  "gradient-atmosphere",
+  "light-ui"
+ ],
+ "personality": [
+  "precise",
+  "confident",
+  "technical"
+ ],
+ "summary": "AI API gateway page: deep navy-to-orange gradient hero with centred headline (upright then italic line), a price chart card with floating stat cards, flow diagram, a data table of models with highlighted rows, a log-scale cost chart, steps with a code snippet, and a giant wordmark on a navy footer.",
+ "direction": "Technical confidence through real data: tables and charts are the visuals, framed by one sunrise gradient.",
+ "typography": {
+  "observed": [
+   "Centred sans headline, second line in italic",
+   "Tabular figures in data tables",
+   "Small sans labels",
+   "Giant wordmark Mindbridge. at footer"
+  ],
+  "interpreted": [
+   "Sans with true italic; family not identifiable"
+  ]
+ },
+ "hierarchy": {
+  "observed": [
+   "Headline > chart card > section headlines > table data"
+  ],
+  "interpreted": []
+ },
+ "composition": {
+  "observed": [
+   "Centred hero, chart card with stat cards floating around its edges",
+   "Text left with diagram card right",
+   "Full-width data table",
+   "Centred section headlines throughout"
+  ],
+  "interpreted": []
+ },
+ "grid": {
+  "observed": [
+   "Centred, symmetric sections with table columns aligned"
+  ],
+  "interpreted": []
+ },
+ "color": {
+  "observed": [
+   "Deep navy",
+   "Orange and sky-blue gradient glows",
+   "White and light grey sections",
+   "Gradient row outlines for highlighted table rows"
+  ],
+  "interpreted": [
+   "Dusk/sunrise gradient as brand atmosphere; neutral data body"
+  ],
+  "approxHex": [
+   "#0A1B3D",
+   "#F28A1E",
+   "#4BA3D9",
+   "#FFFFFF",
+   "#F4F4F5"
+  ]
+ },
+ "whitespace": {
+  "observed": [
+   "Balanced; dense tables framed by generous section spacing"
+  ],
+  "interpreted": []
+ },
+ "imagery": {
+  "observed": [
+   "No photography; diagrams, charts, logos and a code snippet"
+  ],
+  "interpreted": []
+ },
+ "layering": {
+  "observed": [
+   "Stat cards overlapping chart card edges",
+   "Chart card overlapping gradient hero bottom"
+  ],
+  "interpreted": []
+ },
+ "components": {
+  "observed": [
+   "Data table with highlighted rows",
+   "Pill filter chips",
+   "Search input",
+   "Code block",
+   "Small white CTA buttons",
+   "Flow diagram nodes"
+  ],
+  "interpreted": []
+ },
+ "techniques": [
+  "Real data tables and charts as the hero imagery",
+  "Upright/italic switch in a centred headline",
+  "Gradient outline to highlight top table rows",
+  "Giant wordmark footer"
+ ],
+ "principles": [
+  "For technical products, let actual data be the visual",
+  "Frame neutral content with one atmospheric gradient at top and bottom",
+  "Use italic for voice rather than another colour"
+ ],
+ "weaknesses": [
+  "Very long page with many equal-weight sections",
+  "Small table text"
+ ],
+ "blueprint": {
+  "feasible": [
+   "Upright/italic runs",
+   "Tables via stacks and strokes",
+   "Floating stat cards via absolute",
+   "Giant wordmark footer",
+   "Code block styling"
+  ],
+  "gaps": [
+   "Gradients",
+   "Chart lines and diagram connectors (vectors)",
+   "Logos and icons",
+   "Shadows"
+  ]
+ },
+ "retrieval": {
+  "typography": [
+   "sans",
+   "italic-mix",
+   "tabular",
+   "oversized"
+  ],
+  "composition": [
+   "centred",
+   "data-table",
+   "floating-ui",
+   "diagram"
+  ],
+  "color": [
+   "navy",
+   "orange",
+   "gradient",
+   "light"
+  ],
+  "density": "dense"
+ },
+ "uncertain": [
+  "Typeface",
+  "Exact gradient stops"
+ ],
+ "tags": {
+  "vocabulary": 1,
+  "category": "developer",
+  "style": [
+   "data",
+   "gradient",
+   "light"
+  ],
+  "personality": [
+   "confident",
+   "precise"
+  ],
+  "typography": [
+   "oversized",
+   "sans",
+   "style-switch",
+   "tabular"
+  ],
+  "composition": [
+   "centred",
+   "data-table",
+   "diagram",
+   "floating-ui"
+  ],
+  "color": [
+   "blue",
+   "gradient",
+   "light",
+   "orange"
+  ],
+  "density": "dense"
+ }
+}

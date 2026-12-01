@@ -1,0 +1,42 @@
+{
+ "id": "asset-1f7655d44ed4",
+ "title": "City street with small delivery truck and motion-blurred traffic",
+ "category": "urban",
+ "subjects": [
+  "street",
+  "city",
+  "traffic",
+  "delivery-truck",
+  "buildings",
+  "signage"
+ ],
+ "mood": [
+  "busy",
+  "everyday",
+  "cool",
+  "muted"
+ ],
+ "art": [
+  "wide",
+  "eye-level",
+  "motion-blur",
+  "overcast-light",
+  "horizontal-bands",
+  "negative-space-bottom",
+  "muted-grade"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "neutral",
+  "dominant": [
+   "#74574D",
+   "#4E544E"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "UNVERIFIED - user-approved for internal mockups only (2026-12-01)",
+  "attribution": null
+ }
+}

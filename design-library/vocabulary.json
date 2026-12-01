@@ -1,0 +1,572 @@
+{
+ "version": 1,
+ "facets": {
+  "category": {
+   "agency": [
+    "creative-agency",
+    "studio"
+   ],
+   "events": [
+    "music-festival",
+    "festival"
+   ],
+   "fashion": [
+    "fashion-ecommerce",
+    "streetwear-shop"
+   ],
+   "finance": [
+    "fintech"
+   ],
+   "health": [
+    "healthcare",
+    "medical"
+   ],
+   "wellness": [
+    "sports-wellness",
+    "fitness"
+   ],
+   "beauty": [
+    "skincare",
+    "cosmetics"
+   ],
+   "saas": [
+    "b2b-saas",
+    "saas-productivity"
+   ],
+   "developer": [
+    "developer-tools"
+   ],
+   "consumer-app": [
+    "mobile-app"
+   ],
+   "web3": [
+    "web3-nature",
+    "blockchain"
+   ]
+  },
+  "style": {
+   "dark": [
+    "dark-mode"
+   ],
+   "light": [
+    "light-ui",
+    "light-minimal"
+   ],
+   "minimal": [
+    "light-minimal"
+   ],
+   "editorial": [
+    "editorial-grotesque"
+   ],
+   "experimental": [],
+   "photographic": [],
+   "soft-ui": [],
+   "product-ui": [
+    "product-showcase"
+   ],
+   "data": [
+    "data-ui",
+    "diagrammatic"
+   ],
+   "illustration": [
+    "3d-illustration"
+   ],
+   "gradient": [
+    "gradient-atmosphere",
+    "green-gradient",
+    "warm-gradient"
+   ],
+   "vivid": [
+    "neon-accent"
+   ],
+   "clinical": [
+    "clinical-soft"
+   ],
+   "streetwear": [],
+   "botanical": [],
+   "corporate": [
+    "corporate-clean"
+   ],
+   "bold": [
+    "bold-sans",
+    "condensed-bold"
+   ],
+   "serif-led": [
+    "serif-display",
+    "serif-italic-mix"
+   ],
+   "contemporary": []
+  },
+  "personality": {
+   "bold": [],
+   "calm": [
+    "gentle"
+   ],
+   "confident": [
+    "competent"
+   ],
+   "energetic": [
+    "sporty",
+    "nocturnal"
+   ],
+   "friendly": [
+    "approachable"
+   ],
+   "human": [
+    "warm"
+   ],
+   "precise": [
+    "clinical",
+    "efficient",
+    "scientific",
+    "technical"
+   ],
+   "trustworthy": [
+    "credible",
+    "principled",
+    "reassuring"
+   ],
+   "playful": [],
+   "poetic": [],
+   "rebellious": [
+    "defiant",
+    "urban"
+   ],
+   "polished": [
+    "modern"
+   ],
+   "optimistic": []
+  },
+  "typography": {
+   "grotesque": [],
+   "sans": [
+    "medium-weight",
+    "regular-weight"
+   ],
+   "serif": [],
+   "geometric": [],
+   "condensed": [],
+   "oversized": [],
+   "two-tone": [],
+   "style-switch": [
+    "italic-mix",
+    "highlight-word",
+    "weight-contrast"
+   ],
+   "uppercase": [],
+   "numerals": [
+    "numbered"
+   ],
+   "inline-media": [],
+   "tight": [],
+   "light-weight": [
+    "light"
+   ],
+   "staggered": [],
+   "tabular": []
+  },
+  "composition": {
+   "bento": [],
+   "floating-ui": [],
+   "full-bleed-hero": [],
+   "inset-hero": [],
+   "centred": [
+    "centred-moment"
+   ],
+   "asymmetric": [
+    "alternating-alignment"
+   ],
+   "overlap": [
+    "wordmark-overlap"
+   ],
+   "wordmark": [
+    "wordmark-overlap"
+   ],
+   "ledger": [
+    "list",
+    "ruled-list",
+    "accordion"
+   ],
+   "card-grid": [
+    "phase-columns",
+    "product-grid"
+   ],
+   "product-ui": [
+    "device-mockup",
+    "product-hero"
+   ],
+   "data-table": [],
+   "diagram": [
+    "construction-lines"
+   ],
+   "motif": [
+    "circular-motif"
+   ],
+   "scattered": [],
+   "carousel": [],
+   "alternating": [
+    "alternating-rows"
+   ],
+   "panels": [],
+   "tabs": []
+  },
+  "color": {
+   "dark": [],
+   "light": [
+    "pale",
+    "tinted",
+    "white"
+   ],
+   "dark-section": [
+    "dark-band"
+   ],
+   "monochrome": [
+    "image-colour"
+   ],
+   "vivid": [
+    "multi-accent"
+   ],
+   "gradient": [
+    "glow"
+   ],
+   "warm": [],
+   "cool": [],
+   "orange": [],
+   "blue": [
+    "navy"
+   ],
+   "green": [],
+   "lime": [],
+   "red": [],
+   "violet": [],
+   "teal": [],
+   "black": []
+  }
+ },
+ "domains": {
+  "culture": [
+   "agency",
+   "events"
+  ],
+  "commerce": [
+   "fashion"
+  ],
+  "finance": [
+   "finance"
+  ],
+  "health": [
+   "health",
+   "wellness",
+   "beauty"
+  ],
+  "technology": [
+   "saas",
+   "developer",
+   "consumer-app",
+   "web3"
+  ]
+ },
+ "brief": {
+  "agency": [
+   "category:agency"
+  ],
+  "creative": [
+   "category:agency",
+   "personality:bold"
+  ],
+  "festival": [
+   "category:events"
+  ],
+  "music": [
+   "category:events"
+  ],
+  "concert": [
+   "category:events"
+  ],
+  "event": [
+   "category:events"
+  ],
+  "events": [
+   "category:events"
+  ],
+  "nightlife": [
+   "category:events",
+   "style:dark"
+  ],
+  "fashion": [
+   "category:fashion"
+  ],
+  "apparel": [
+   "category:fashion"
+  ],
+  "streetwear": [
+   "category:fashion",
+   "style:streetwear"
+  ],
+  "clothing": [
+   "category:fashion"
+  ],
+  "ecommerce": [
+   "domain:commerce"
+  ],
+  "shop": [
+   "domain:commerce"
+  ],
+  "store": [
+   "domain:commerce"
+  ],
+  "retail": [
+   "domain:commerce"
+  ],
+  "commerce": [
+   "domain:commerce"
+  ],
+  "finance": [
+   "category:finance"
+  ],
+  "fintech": [
+   "category:finance"
+  ],
+  "banking": [
+   "category:finance"
+  ],
+  "bank": [
+   "category:finance"
+  ],
+  "wealth": [
+   "category:finance"
+  ],
+  "investment": [
+   "category:finance"
+  ],
+  "accounting": [
+   "category:finance"
+  ],
+  "advisory": [
+   "category:finance"
+  ],
+  "insurance": [
+   "category:finance"
+  ],
+  "health": [
+   "category:health"
+  ],
+  "healthcare": [
+   "category:health"
+  ],
+  "medical": [
+   "category:health"
+  ],
+  "clinic": [
+   "category:health"
+  ],
+  "hospital": [
+   "category:health"
+  ],
+  "doctor": [
+   "category:health"
+  ],
+  "patient": [
+   "category:health"
+  ],
+  "diagnostics": [
+   "category:health"
+  ],
+  "wellness": [
+   "category:wellness"
+  ],
+  "fitness": [
+   "category:wellness"
+  ],
+  "sport": [
+   "category:wellness"
+  ],
+  "sports": [
+   "category:wellness"
+  ],
+  "gym": [
+   "category:wellness"
+  ],
+  "skincare": [
+   "category:beauty"
+  ],
+  "beauty": [
+   "category:beauty"
+  ],
+  "cosmetics": [
+   "category:beauty"
+  ],
+  "saas": [
+   "category:saas"
+  ],
+  "software": [
+   "domain:technology"
+  ],
+  "productivity": [
+   "category:saas"
+  ],
+  "b2b": [
+   "category:saas"
+  ],
+  "enterprise": [
+   "category:saas"
+  ],
+  "platform": [
+   "domain:technology"
+  ],
+  "startup": [
+   "domain:technology"
+  ],
+  "technology": [
+   "domain:technology"
+  ],
+  "tech": [
+   "domain:technology"
+  ],
+  "developer": [
+   "category:developer"
+  ],
+  "developers": [
+   "category:developer"
+  ],
+  "api": [
+   "category:developer"
+  ],
+  "devtools": [
+   "category:developer"
+  ],
+  "infrastructure": [
+   "category:developer"
+  ],
+  "data": [
+   "style:data"
+  ],
+  "app": [
+   "category:consumer-app"
+  ],
+  "mobile": [
+   "category:consumer-app"
+  ],
+  "vpn": [
+   "category:consumer-app"
+  ],
+  "blockchain": [
+   "category:web3"
+  ],
+  "crypto": [
+   "category:web3"
+  ],
+  "web3": [
+   "category:web3"
+  ],
+  "climate": [
+   "color:green",
+   "personality:trustworthy"
+  ],
+  "nature": [
+   "style:botanical",
+   "personality:calm"
+  ],
+  "sustainability": [
+   "color:green"
+  ],
+  "dark": [
+   "style:dark",
+   "color:dark"
+  ],
+  "light": [
+   "style:light",
+   "color:light"
+  ],
+  "minimal": [
+   "style:minimal"
+  ],
+  "bold": [
+   "style:bold",
+   "personality:bold"
+  ],
+  "loud": [
+   "style:bold"
+  ],
+  "quiet": [
+   "personality:calm"
+  ],
+  "calm": [
+   "personality:calm"
+  ],
+  "warm": [
+   "personality:human",
+   "color:warm"
+  ],
+  "friendly": [
+   "personality:friendly"
+  ],
+  "playful": [
+   "personality:playful"
+  ],
+  "trustworthy": [
+   "personality:trustworthy"
+  ],
+  "reassuring": [
+   "personality:trustworthy"
+  ],
+  "premium": [
+   "personality:polished"
+  ],
+  "confident": [
+   "personality:confident"
+  ],
+  "energetic": [
+   "personality:energetic"
+  ],
+  "experimental": [
+   "style:experimental"
+  ],
+  "editorial": [
+   "style:editorial"
+  ],
+  "serif": [
+   "typography:serif"
+  ],
+  "elegant": [
+   "typography:serif",
+   "personality:polished"
+  ],
+  "technical": [
+   "personality:precise"
+  ],
+  "precise": [
+   "personality:precise"
+  ],
+  "optimistic": [
+   "personality:optimistic"
+  ],
+  "human": [
+   "personality:human"
+  ]
+ },
+ "uncovered": [
+  "architecture",
+  "architect",
+  "interior",
+  "luxury",
+  "jewellery",
+  "jewelry",
+  "hospitality",
+  "hotel",
+  "restaurant",
+  "food",
+  "portfolio",
+  "photographer",
+  "publishing",
+  "magazine",
+  "education",
+  "nonprofit",
+  "realestate",
+  "automotive",
+  "travel",
+  "gaming",
+  "fragrance",
+  "museum"
+ ]
+}

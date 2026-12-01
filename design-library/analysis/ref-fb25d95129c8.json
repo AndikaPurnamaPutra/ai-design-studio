@@ -1,0 +1,185 @@
+{
+ "schemaVersion": 1,
+ "id": "ref-fb25d95129c8",
+ "sha256": "fb25d95129c81c3e1bf920c95ae994c9613baf0a9c7370856de7373e6463cc40",
+ "analyzedAt": "2026-11-30",
+ "method": "Claude visual inspection of downscaled previews (1000 px wide); small text often illegible",
+ "inspected": [
+  "presentation shot, 2 tiled page columns, 1000x750"
+ ],
+ "category": "health",
+ "styles": [
+  "warm-gradient",
+  "soft-ui",
+  "contemporary"
+ ],
+ "personality": [
+  "reassuring",
+  "clinical",
+  "warm"
+ ],
+ "summary": "Health testing landing page with a blurred warm orange-teal photographic hero, white content sections, gradient stat cards, an inline chat widget and a dark closing band.",
+ "direction": "Warm, human, trustworthy science: blurred photography, plain sans, product UI fragments as proof.",
+ "typography": {
+  "observed": [
+   "Medium-weight sans headlines in two tones: dark first line, grey second line",
+   "Small uppercase eyebrows like MEDICAL BOARD",
+   "Large numerals 40+ and 100+ in stat cards"
+  ],
+  "interpreted": [
+   "Likely a geometric or grotesque sans; family not identifiable"
+  ]
+ },
+ "hierarchy": {
+  "observed": [
+   "Hero headline as a question then answer",
+   "Section headline paired with grey sub-headline",
+   "Stats as large numerals with small captions"
+  ],
+  "interpreted": []
+ },
+ "composition": {
+  "observed": [
+   "Hero inset in a rounded frame with headline left and chat widget right",
+   "Asymmetric collage: portrait card plus two stat cards",
+   "Program as three phase columns with the middle one dark",
+   "FAQ as a two-column title / ruled list"
+  ],
+  "interpreted": []
+ },
+ "grid": {
+  "observed": [
+   "Clear left text column against right content",
+   "Consistent rounded containers"
+  ],
+  "interpreted": []
+ },
+ "color": {
+  "observed": [
+   "Warm orange to rust gradients",
+   "Teal tints in hero photo",
+   "White and pale grey grounds",
+   "Black pill CTA and dark final band"
+  ],
+  "interpreted": [
+   "Warmth used to soften a clinical subject"
+  ],
+  "approxHex": [
+   "#E8772E",
+   "#B8401E",
+   "#FFFFFF",
+   "#111111",
+   "#5E8C8A"
+  ]
+ },
+ "whitespace": {
+  "observed": [
+   "Airy white sections between saturated blocks"
+  ],
+  "interpreted": []
+ },
+ "imagery": {
+  "observed": [
+   "Motion-blurred abstract portrait as hero",
+   "Sharp portrait of a person inside a card with overlaid approval UI"
+  ],
+  "interpreted": []
+ },
+ "layering": {
+  "observed": [
+   "UI widgets (chat, approval badge, 8 days pill) floating over photos",
+   "Stat cards overlapping image edge"
+  ],
+  "interpreted": []
+ },
+ "components": {
+  "observed": [
+   "Pill CTA with price prefix",
+   "Chat widget with suggestion chips",
+   "Gradient stat cards",
+   "Phase cards with checklist",
+   "Avatar stack with rating"
+  ],
+  "interpreted": []
+ },
+ "techniques": [
+  "Product UI fragments floating over photography as proof",
+  "Two-tone stacked headline (statement then grey qualifier)",
+  "Highlight one of three phase cards in dark",
+  "Blurred photograph as atmospheric gradient"
+ ],
+ "principles": [
+  "Show proof as interface fragments, not icon lists",
+  "Use one warm material gradient for emotional tone",
+  "Pair a strong claim with a quieter grey qualifier"
+ ],
+ "weaknesses": [
+  "Floating widgets can crowd the hero",
+  "Grey second lines risk low contrast"
+ ],
+ "blueprint": {
+  "feasible": [
+   "Rounded hero frame with clip",
+   "Two-tone headline with runs",
+   "Absolute floating cards over images",
+   "Three phase columns with one dark"
+  ],
+  "gaps": [
+   "Gradients and blur are not supported",
+   "Shadows not supported",
+   "Real imagery"
+  ]
+ },
+ "retrieval": {
+  "typography": [
+   "sans",
+   "two-tone",
+   "numerals"
+  ],
+  "composition": [
+   "inset-hero",
+   "floating-ui",
+   "phase-columns"
+  ],
+  "color": [
+   "warm",
+   "gradient",
+   "white"
+  ],
+  "density": "balanced"
+ },
+ "uncertain": [
+  "Exact typeface",
+  "Whether hero colours come from photo or gradient overlay"
+ ],
+ "tags": {
+  "vocabulary": 1,
+  "category": "health",
+  "style": [
+   "contemporary",
+   "gradient",
+   "soft-ui"
+  ],
+  "personality": [
+   "human",
+   "precise",
+   "trustworthy"
+  ],
+  "typography": [
+   "numerals",
+   "sans",
+   "two-tone"
+  ],
+  "composition": [
+   "card-grid",
+   "floating-ui",
+   "inset-hero"
+  ],
+  "color": [
+   "gradient",
+   "light",
+   "warm"
+  ],
+  "density": "balanced"
+ }
+}

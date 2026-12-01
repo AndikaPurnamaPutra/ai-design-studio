@@ -1,0 +1,181 @@
+{
+ "schemaVersion": 1,
+ "id": "ref-715c98a26619",
+ "sha256": "715c98a266197725548a678cbc5f408454f089040257277a00309b79e9678204",
+ "analyzedAt": "2026-11-30",
+ "method": "Claude visual inspection of downscaled previews (1000 px wide); small text often illegible",
+ "inspected": [
+  "full page 1000x4485 overview"
+ ],
+ "category": "finance",
+ "styles": [
+  "light-ui",
+  "serif-italic-mix",
+  "soft-ui"
+ ],
+ "personality": [
+  "optimistic",
+  "trustworthy",
+  "human"
+ ],
+ "summary": "Light financial advisory page with joyful outdoor photography, serif headlines mixing roman and italic, bright blue accents, soft rounded stat and testimonial cards, and a faded giant footer word.",
+ "direction": "Human, optimistic finance: sunny portraits, elegant serif-italic voice, product numbers as reassurance.",
+ "typography": {
+  "observed": [
+   "Serif headlines mixing upright and italic within one line",
+   "Sans for UI and body",
+   "Large numerals for metrics ($817,062, +182%)",
+   "Faded giant footer word"
+  ],
+  "interpreted": [
+   "Serif plus sans pairing; families not identifiable"
+  ]
+ },
+ "hierarchy": {
+  "observed": [
+   "Serif headline > metric numerals > small sans copy"
+  ],
+  "interpreted": []
+ },
+ "composition": {
+  "observed": [
+   "Rounded inset photo hero with headline lower left",
+   "Two-column sections: headline left, cards right",
+   "Mixed bento of stats, photos and lists"
+  ],
+  "interpreted": []
+ },
+ "grid": {
+  "observed": [
+   "Consistent outer margins and rounded containers",
+   "Mostly left-aligned headlines"
+  ],
+  "interpreted": []
+ },
+ "color": {
+  "observed": [
+   "White and very light grey grounds",
+   "Royal blue accents and buttons",
+   "Green pill tags",
+   "Sky blue in photography"
+  ],
+  "interpreted": [
+   "Blue for trust, green for growth"
+  ],
+  "approxHex": [
+   "#FFFFFF",
+   "#F3F4F6",
+   "#1F4FD8",
+   "#B9E58C"
+  ]
+ },
+ "whitespace": {
+  "observed": [
+   "Airy, generous spacing",
+   "Cards relatively dense inside"
+  ],
+  "interpreted": []
+ },
+ "imagery": {
+  "observed": [
+   "Smiling people outdoors, low-angle sky",
+   "UI cards overlaid on photos"
+  ],
+  "interpreted": []
+ },
+ "layering": {
+  "observed": [
+   "Stat and chart cards overlapping photos",
+   "Rating card over hero"
+  ],
+  "interpreted": []
+ },
+ "components": {
+  "observed": [
+   "Rounded cards",
+   "Small pill tags",
+   "Dark pill buttons with blue circle arrow",
+   "Testimonial cards with avatars"
+  ],
+  "interpreted": []
+ },
+ "techniques": [
+  "Roman/italic switch inside a headline for voice",
+  "Data UI overlaid on lifestyle photos",
+  "Faded oversized footer word"
+ ],
+ "principles": [
+  "Use italic runs to add warmth to a corporate serif",
+  "Pair human photography with precise numbers",
+  "Keep one accent (blue) for actions"
+ ],
+ "weaknesses": [
+  "Many similar cards can feel template-like",
+  "Faded footer text is decorative only"
+ ],
+ "blueprint": {
+  "feasible": [
+   "Serif roman/italic runs",
+   "Rounded clipped hero",
+   "Absolute stat cards over images",
+   "Pill tags and buttons via radius and stroke"
+  ],
+  "gaps": [
+   "Charts/bar graphics need vectors",
+   "Shadows",
+   "Real imagery"
+  ]
+ },
+ "retrieval": {
+  "typography": [
+   "serif",
+   "italic-mix",
+   "numerals"
+  ],
+  "composition": [
+   "inset-hero",
+   "bento",
+   "floating-ui"
+  ],
+  "color": [
+   "light",
+   "blue",
+   "green"
+  ],
+  "density": "balanced"
+ },
+ "uncertain": [
+  "Typefaces",
+  "Small copy content"
+ ],
+ "tags": {
+  "vocabulary": 1,
+  "category": "finance",
+  "style": [
+   "light",
+   "serif-led",
+   "soft-ui"
+  ],
+  "personality": [
+   "human",
+   "optimistic",
+   "trustworthy"
+  ],
+  "typography": [
+   "numerals",
+   "serif",
+   "style-switch"
+  ],
+  "composition": [
+   "bento",
+   "floating-ui",
+   "inset-hero"
+  ],
+  "color": [
+   "blue",
+   "green",
+   "light"
+  ],
+  "density": "balanced"
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "schemaVersion": 1,
+ "id": "ref-a79211d3797c",
+ "sha256": "a79211d3797c5e4fede589756fb35fe54091eea62e4f7e7865b90c79ff1a5c6a",
+ "analyzedAt": "2026-11-30",
+ "method": "Claude visual inspection of ffmpeg previews: 600 px overview plus 1000 px section crops; small text partly illegible",
+ "inspected": [
+  "overview 600x1368",
+  "hero crop"
+ ],
+ "category": "consumer-app",
+ "styles": [
+  "light-ui",
+  "3d-illustration",
+  "soft-ui"
+ ],
+ "personality": [
+  "friendly",
+  "reassuring",
+  "polished"
+ ],
+ "summary": "VPN app page in a browser frame: centred headline with one orange gradient word, phone mockup with floating UI cards and flag badges, then 3- and 6-card grids of soft 3D illustrated features on pale grey.",
+ "direction": "Friendly consumer security: soft 3D objects and app UI fragments, centred and symmetric.",
+ "typography": {
+  "observed": [
+   "Geometric sans, light first line and bold second",
+   "One word in orange gradient",
+   "Small teal eyebrow",
+   "Card titles medium weight"
+  ],
+  "interpreted": [
+   "Geometric sans; family not identifiable"
+  ]
+ },
+ "hierarchy": {
+  "observed": [
+   "Centred headline > phone mockup > card grids"
+  ],
+  "interpreted": []
+ },
+ "composition": {
+  "observed": [
+   "Centred hero stack with two CTAs",
+   "Phone mockup cropped by the next section",
+   "Equal three-up and six-up card grids",
+   "Scrolling row of country pills"
+  ],
+  "interpreted": []
+ },
+ "grid": {
+  "observed": [
+   "Symmetric centred layout",
+   "Equal card columns"
+  ],
+  "interpreted": []
+ },
+ "color": {
+  "observed": [
+   "White and pale grey",
+   "Orange accent (power button, highlight word)",
+   "Teal secondary accents",
+   "Black buttons"
+  ],
+  "interpreted": [
+   "Warm orange for action, teal for trust"
+  ],
+  "approxHex": [
+   "#FFFFFF",
+   "#F1F2F4",
+   "#F39A12",
+   "#2BB7D4",
+   "#0B0B0B"
+  ]
+ },
+ "whitespace": {
+  "observed": [
+   "Balanced; grids are dense"
+  ],
+  "interpreted": []
+ },
+ "imagery": {
+  "observed": [
+   "Soft 3D rendered icons (shield, cloud, lock, speedometer)",
+   "Phone UI mockup",
+   "Flag badges"
+  ],
+  "interpreted": []
+ },
+ "layering": {
+  "observed": [
+   "UI cards and flag badges floating around phone",
+   "Phone overlapping section boundary"
+  ],
+  "interpreted": []
+ },
+ "components": {
+  "observed": [
+   "Segmented pill nav",
+   "Gradient-outlined pill CTA",
+   "Black pill CTA",
+   "Country pills with flags",
+   "Rounded feature cards"
+  ],
+  "interpreted": []
+ },
+ "techniques": [
+  "Floating UI fragments orbiting a device mockup",
+  "One gradient-coloured word in headline",
+  "Mockup cut by the following section"
+ ],
+ "principles": [
+  "Orbit proof fragments around the core product",
+  "Highlight one word, not the whole headline"
+ ],
+ "weaknesses": [
+  "Equal card grids feel template-like",
+  "Centred everything reduces tension"
+ ],
+ "blueprint": {
+  "feasible": [
+   "Centred hero with runs for highlighted word",
+   "Floating cards via absolute",
+   "Pill nav and buttons",
+   "Card grids"
+  ],
+  "gaps": [
+   "Gradient text and gradient strokes",
+   "3D illustrations",
+   "Shadows"
+  ]
+ },
+ "retrieval": {
+  "typography": [
+   "geometric",
+   "weight-contrast",
+   "highlight-word"
+  ],
+  "composition": [
+   "centred",
+   "device-mockup",
+   "floating-ui",
+   "card-grid"
+  ],
+  "color": [
+   "light",
+   "orange",
+   "teal"
+  ],
+  "density": "balanced"
+ },
+ "uncertain": [
+  "Typeface",
+  "Lower page content beyond visible sections"
+ ],
+ "tags": {
+  "vocabulary": 1,
+  "category": "consumer-app",
+  "style": [
+   "illustration",
+   "light",
+   "soft-ui"
+  ],
+  "personality": [
+   "friendly",
+   "polished",
+   "trustworthy"
+  ],
+  "typography": [
+   "geometric",
+   "style-switch"
+  ],
+  "composition": [
+   "card-grid",
+   "centred",
+   "floating-ui",
+   "product-ui"
+  ],
+  "color": [
+   "light",
+   "orange",
+   "teal"
+  ],
+  "density": "balanced"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "synonyms": {
+  "doctor": ["clinician", "physician"],
+  "physician": ["clinician", "doctor"],
+  "nurse": ["clinician"],
+  "clinic": ["healthcare", "medical", "interior"],
+  "hospital": ["healthcare", "medical"],
+  "patient": ["person", "portrait"],
+  "person": ["portrait", "people"],
+  "people": ["person", "group"],
+  "face": ["portrait"],
+  "headshot": ["portrait"],
+  "team": ["people", "group"],
+  "office": ["interior", "workspace"],
+  "room": ["interior"],
+  "building": ["architecture", "facade"],
+  "nature": ["landscape", "botanical"],
+  "outdoor": ["landscape"],
+  "sea": ["water", "horizon"],
+  "ocean": ["water", "horizon"],
+  "calming": ["calm"],
+  "serene": ["calm"],
+  "reassuring": ["calm", "warm"],
+  "friendly": ["warm"],
+  "moody": ["dramatic", "dark"],
+  "bright": ["light"],
+  "sunlight": ["window-light", "soft-light"],
+  "minimal": ["negative-space-top", "negative-space-left", "negative-space-right"]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "asset-0c9499bc66a1",
+ "title": "Green and red hard court lines from above",
+ "category": "sport",
+ "subjects": [
+  "tennis-court",
+  "court-lines",
+  "surface"
+ ],
+ "mood": [
+  "calm",
+  "precise",
+  "graphic"
+ ],
+ "art": [
+  "top-down",
+  "geometric",
+  "flat-light",
+  "texture-detail",
+  "negative-space-right"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "neutral",
+  "dominant": [
+   "#476456",
+   "#783338",
+   "#82383D"
+  ]
+ },
+ "source": {
+  "url": "https://stocksnap.io/photo/tennis-court-T4LLIX5GEX",
+  "author": "Chris Chondrogiannis",
+  "license": "CC0 1.0 (Openverse, source: stocksnap)",
+  "attribution": null
+ }
+}

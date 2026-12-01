@@ -1,0 +1,180 @@
+{
+ "schemaVersion": 1,
+ "id": "ref-49a845e3f3ff",
+ "sha256": "49a845e3f3ffd749bc91b9734f55da1916af4dc6507dcc9c3535ceec7e3b66d0",
+ "analyzedAt": "2026-11-30",
+ "method": "Claude visual inspection of downscaled previews (1000 px wide); small text often illegible",
+ "inspected": [
+  "full page 1000x4073 overview"
+ ],
+ "category": "fashion-ecommerce",
+ "styles": [
+  "streetwear",
+  "condensed-bold",
+  "dark-mode"
+ ],
+ "personality": [
+  "bold",
+  "urban",
+  "defiant"
+ ],
+ "summary": "Streetwear brand page on black with red glow, condensed uppercase headlines, a giant wordmark crossing the hero model, product photo grids and a white inset section.",
+ "direction": "Loud streetwear editorial: condensed caps, red-black atmosphere, product as hero.",
+ "typography": {
+  "observed": [
+   "Condensed bold uppercase headlines",
+   "Giant wordmark GURAISU across hero and footer",
+   "Small uppercase body copy blocks",
+   "One large light sans statement with grey trailing words"
+  ],
+  "interpreted": [
+   "Condensed grotesque; family not identifiable"
+  ]
+ },
+ "hierarchy": {
+  "observed": [
+   "Wordmark > section headlines > small copy"
+  ],
+  "interpreted": []
+ },
+ "composition": {
+  "observed": [
+   "Model photo with wordmark overlapping",
+   "Right-aligned headlines alternating with left copy",
+   "Staggered product image cards",
+   "White rounded inset section in black page"
+  ],
+  "interpreted": []
+ },
+ "grid": {
+  "observed": [
+   "Alternating left/right alignment of headlines",
+   "Product row of five equal thumbnails"
+  ],
+  "interpreted": []
+ },
+ "color": {
+  "observed": [
+   "Black ground",
+   "Red glow gradients top and bottom",
+   "White type",
+   "One white section"
+  ],
+  "interpreted": [
+   "Red heat gives urgency and energy"
+  ],
+  "approxHex": [
+   "#000000",
+   "#C8201A",
+   "#FFFFFF",
+   "#F4F2EE"
+  ]
+ },
+ "whitespace": {
+  "observed": [
+   "Fairly dense; generous only around headlines"
+  ],
+  "interpreted": []
+ },
+ "imagery": {
+  "observed": [
+   "Cut-out or studio model",
+   "Lifestyle product shots in rounded cards"
+  ],
+  "interpreted": []
+ },
+ "layering": {
+  "observed": [
+   "Wordmark behind/through model",
+   "Search bar over wordmark"
+  ],
+  "interpreted": []
+ },
+ "components": {
+  "observed": [
+   "Pill filter chips",
+   "Logo strip",
+   "Rounded image cards"
+  ],
+  "interpreted": []
+ },
+ "techniques": [
+  "Giant wordmark interacting with the hero subject",
+  "Alternating right/left headline alignment",
+  "Inverted white section as a pause"
+ ],
+ "principles": [
+  "Repeat the wordmark at top and bottom as bookends",
+  "Use an inverted section to reset rhythm",
+  "Right-align headlines to create tension with left copy"
+ ],
+ "weaknesses": [
+  "Placeholder-like body copy mismatched to brand",
+  "Small uppercase body text hurts readability"
+ ],
+ "blueprint": {
+  "feasible": [
+   "Condensed caps with case and tracking",
+   "Giant wordmark with absolute overlap",
+   "Inverted inset section with radius",
+   "Product rows"
+  ],
+  "gaps": [
+   "Red glow gradients",
+   "Masking text behind a cut-out subject",
+   "Real imagery"
+  ]
+ },
+ "retrieval": {
+  "typography": [
+   "condensed",
+   "uppercase",
+   "oversized"
+  ],
+  "composition": [
+   "wordmark-overlap",
+   "alternating-alignment",
+   "product-grid"
+  ],
+  "color": [
+   "dark",
+   "red",
+   "glow"
+  ],
+  "density": "dense"
+ },
+ "uncertain": [
+  "Typeface",
+  "Copy text (too small to read reliably)"
+ ],
+ "tags": {
+  "vocabulary": 1,
+  "category": "fashion",
+  "style": [
+   "bold",
+   "dark",
+   "streetwear"
+  ],
+  "personality": [
+   "bold",
+   "rebellious"
+  ],
+  "typography": [
+   "condensed",
+   "oversized",
+   "uppercase"
+  ],
+  "composition": [
+   "asymmetric",
+   "card-grid",
+   "overlap",
+   "wordmark"
+  ],
+  "color": [
+   "dark",
+   "gradient",
+   "red"
+  ],
+  "density": "dense"
+ }
+}

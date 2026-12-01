@@ -1,0 +1,42 @@
+{
+ "id": "asset-e794b8e5ba15",
+ "title": "Tiered pagoda framed by dark pine branches",
+ "category": "heritage",
+ "subjects": [
+  "pagoda",
+  "temple",
+  "pine",
+  "trees",
+  "sky",
+  "architecture"
+ ],
+ "mood": [
+  "calm",
+  "contemplative",
+  "moody",
+  "serene"
+ ],
+ "art": [
+  "low-angle",
+  "framed-by-foliage",
+  "overcast-light",
+  "centred-subject",
+  "negative-space-top",
+  "dark-vignette"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "neutral",
+  "dominant": [
+   "#1A1C14",
+   "#26281A",
+   "#D8D6D0"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "UNVERIFIED - user-approved for internal mockups only (2026-12-01)",
+  "attribution": null
+ }
+}

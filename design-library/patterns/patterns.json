@@ -1,0 +1,677 @@
+{
+ "schemaVersion": 1,
+ "basis": {
+  "analyzed": 13,
+  "total": 13,
+  "date": "2026-11-30"
+ },
+ "kinds": {
+  "taste": "personal preference signal from this collection",
+  "practice": "general best practice also present here; not a taste signal"
+ },
+ "patterns": [
+  {
+   "area": "color",
+   "pattern": "Near-neutral ground with one or two saturated accents",
+   "kind": "practice",
+   "frequency": "13/13",
+   "count": 13,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-1fc9e08abad5",
+    "ref-260783cc7626",
+    "ref-49a845e3f3ff",
+    "ref-6dfbdf817b7a",
+    "ref-715c98a26619",
+    "ref-a202914044ac",
+    "ref-a79211d3797c",
+    "ref-ae0576a0ee8a",
+    "ref-b7a027101251",
+    "ref-ca3fa1a8ad3e",
+    "ref-fb25d95129c8",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "supported"
+  },
+  {
+   "area": "imagery",
+   "pattern": "Images in rounded containers",
+   "kind": "taste",
+   "frequency": "13/13",
+   "count": 13,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-1fc9e08abad5",
+    "ref-260783cc7626",
+    "ref-49a845e3f3ff",
+    "ref-6dfbdf817b7a",
+    "ref-715c98a26619",
+    "ref-a202914044ac",
+    "ref-a79211d3797c",
+    "ref-ae0576a0ee8a",
+    "ref-b7a027101251",
+    "ref-ca3fa1a8ad3e",
+    "ref-fb25d95129c8",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "supported: radius, clip"
+  },
+  {
+   "area": "ui",
+   "pattern": "Pill buttons and pill tags",
+   "kind": "taste",
+   "frequency": "13/13",
+   "count": 13,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-1fc9e08abad5",
+    "ref-260783cc7626",
+    "ref-49a845e3f3ff",
+    "ref-6dfbdf817b7a",
+    "ref-715c98a26619",
+    "ref-a202914044ac",
+    "ref-a79211d3797c",
+    "ref-ae0576a0ee8a",
+    "ref-b7a027101251",
+    "ref-ca3fa1a8ad3e",
+    "ref-fb25d95129c8",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "supported: radius, stroke"
+  },
+  {
+   "area": "typography",
+   "pattern": "Large numerals as proof (stats, counts, prices, metrics)",
+   "kind": "practice",
+   "frequency": "11/13",
+   "count": 11,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-1fc9e08abad5",
+    "ref-260783cc7626",
+    "ref-6dfbdf817b7a",
+    "ref-715c98a26619",
+    "ref-a202914044ac",
+    "ref-ae0576a0ee8a",
+    "ref-b7a027101251",
+    "ref-ca3fa1a8ad3e",
+    "ref-fb25d95129c8",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "supported"
+  },
+  {
+   "area": "typography",
+   "pattern": "Grotesque/neo-grotesque sans as primary face",
+   "kind": "taste",
+   "frequency": "11/13",
+   "count": 11,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-1fc9e08abad5",
+    "ref-260783cc7626",
+    "ref-49a845e3f3ff",
+    "ref-6dfbdf817b7a",
+    "ref-a202914044ac",
+    "ref-a79211d3797c",
+    "ref-ae0576a0ee8a",
+    "ref-b7a027101251",
+    "ref-fb25d95129c8",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "supported (font availability)"
+  },
+  {
+   "area": "color",
+   "pattern": "Light grounds",
+   "kind": "taste",
+   "frequency": "10/13",
+   "count": 10,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-6dfbdf817b7a",
+    "ref-715c98a26619",
+    "ref-a202914044ac",
+    "ref-a79211d3797c",
+    "ref-ae0576a0ee8a",
+    "ref-b7a027101251",
+    "ref-ca3fa1a8ad3e",
+    "ref-fb25d95129c8",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "supported"
+  },
+  {
+   "area": "typography",
+   "pattern": "Oversized display type or wordmark used as a graphic element",
+   "kind": "taste",
+   "frequency": "9/13",
+   "count": 9,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-1fc9e08abad5",
+    "ref-260783cc7626",
+    "ref-49a845e3f3ff",
+    "ref-6dfbdf817b7a",
+    "ref-715c98a26619",
+    "ref-a202914044ac",
+    "ref-ca3fa1a8ad3e",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "supported: fontSize ≤256, clip, absolute"
+  },
+  {
+   "area": "spacing",
+   "pattern": "Airy section spacing with density concentrated inside cards",
+   "kind": "practice",
+   "frequency": "9/13",
+   "count": 9,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-1fc9e08abad5",
+    "ref-6dfbdf817b7a",
+    "ref-715c98a26619",
+    "ref-ae0576a0ee8a",
+    "ref-b7a027101251",
+    "ref-ca3fa1a8ad3e",
+    "ref-fb25d95129c8",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "supported"
+  },
+  {
+   "area": "storytelling",
+   "pattern": "Giant wordmark closing the page",
+   "kind": "taste",
+   "frequency": "8/13",
+   "count": 8,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-1fc9e08abad5",
+    "ref-260783cc7626",
+    "ref-49a845e3f3ff",
+    "ref-6dfbdf817b7a",
+    "ref-715c98a26619",
+    "ref-a202914044ac",
+    "ref-ca3fa1a8ad3e"
+   ],
+   "blueprint": "supported"
+  },
+  {
+   "area": "composition",
+   "pattern": "UI fragments, stat cards or chips floating over photos or mockups",
+   "kind": "taste",
+   "frequency": "8/13",
+   "count": 8,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-715c98a26619",
+    "ref-a202914044ac",
+    "ref-a79211d3797c",
+    "ref-b7a027101251",
+    "ref-ca3fa1a8ad3e",
+    "ref-fb25d95129c8",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "supported: absolute; shadows missing"
+  },
+  {
+   "area": "imagery",
+   "pattern": "People-centred photography",
+   "kind": "taste",
+   "frequency": "8/13",
+   "count": 8,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-1fc9e08abad5",
+    "ref-260783cc7626",
+    "ref-49a845e3f3ff",
+    "ref-715c98a26619",
+    "ref-ca3fa1a8ad3e",
+    "ref-fb25d95129c8",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "gap: real images"
+  },
+  {
+   "area": "typography",
+   "pattern": "Two-tone headline: statement dark, continuation or selected words grey",
+   "kind": "taste",
+   "frequency": "7/13",
+   "count": 7,
+   "refs": [
+    "ref-1fc9e08abad5",
+    "ref-260783cc7626",
+    "ref-49a845e3f3ff",
+    "ref-6dfbdf817b7a",
+    "ref-b7a027101251",
+    "ref-ca3fa1a8ad3e",
+    "ref-fb25d95129c8"
+   ],
+   "blueprint": "supported: runs"
+  },
+  {
+   "area": "typography",
+   "pattern": "Small uppercase or bracketed micro-labels and indices",
+   "kind": "practice",
+   "frequency": "7/13",
+   "count": 7,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-1fc9e08abad5",
+    "ref-260783cc7626",
+    "ref-49a845e3f3ff",
+    "ref-6dfbdf817b7a",
+    "ref-fb25d95129c8",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "supported: case, tracking"
+  },
+  {
+   "area": "composition",
+   "pattern": "One inverted dark element (card, band, list) among light content",
+   "kind": "taste",
+   "frequency": "7/13",
+   "count": 7,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-a202914044ac",
+    "ref-ae0576a0ee8a",
+    "ref-b7a027101251",
+    "ref-ca3fa1a8ad3e",
+    "ref-fb25d95129c8",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "supported"
+  },
+  {
+   "area": "color",
+   "pattern": "Gradient or glow as atmosphere (hero, bands, one card)",
+   "kind": "taste",
+   "frequency": "7/13",
+   "count": 7,
+   "refs": [
+    "ref-49a845e3f3ff",
+    "ref-6dfbdf817b7a",
+    "ref-a202914044ac",
+    "ref-a79211d3797c",
+    "ref-ae0576a0ee8a",
+    "ref-ca3fa1a8ad3e",
+    "ref-fb25d95129c8"
+   ],
+   "blueprint": "gap: gradients, blur"
+  },
+  {
+   "area": "composition",
+   "pattern": "Bento collage of photo, colour and stat cards with unequal sizes",
+   "kind": "taste",
+   "frequency": "6/13",
+   "count": 6,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-1fc9e08abad5",
+    "ref-715c98a26619",
+    "ref-b7a027101251",
+    "ref-fb25d95129c8",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "supported: stacks, radius, clip"
+  },
+  {
+   "area": "imagery",
+   "pattern": "Product UI, data or charts as the main imagery",
+   "kind": "taste",
+   "frequency": "6/13",
+   "count": 6,
+   "refs": [
+    "ref-715c98a26619",
+    "ref-a202914044ac",
+    "ref-a79211d3797c",
+    "ref-ae0576a0ee8a",
+    "ref-b7a027101251",
+    "ref-fb25d95129c8"
+   ],
+   "blueprint": "partial: UI as stacks; charts need vectors"
+  },
+  {
+   "area": "composition",
+   "pattern": "Full-bleed photographic hero",
+   "kind": "taste",
+   "frequency": "5/13",
+   "count": 5,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-1fc9e08abad5",
+    "ref-260783cc7626",
+    "ref-49a845e3f3ff",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "partial: placeholder imagery"
+  },
+  {
+   "area": "composition",
+   "pattern": "Ruled or numbered list/ledger with one highlighted row",
+   "kind": "taste",
+   "frequency": "5/13",
+   "count": 5,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-1fc9e08abad5",
+    "ref-a202914044ac",
+    "ref-ca3fa1a8ad3e",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "supported: strokes, fill"
+  },
+  {
+   "area": "typography",
+   "pattern": "Inline avatars, photos or icons embedded between headline words",
+   "kind": "taste",
+   "frequency": "4/13",
+   "count": 4,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-b7a027101251",
+    "ref-ca3fa1a8ad3e",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "gap: inline media in text"
+  },
+  {
+   "area": "color",
+   "pattern": "Orange accent",
+   "kind": "taste",
+   "frequency": "4/13",
+   "count": 4,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-a202914044ac",
+    "ref-a79211d3797c",
+    "ref-fb25d95129c8"
+   ],
+   "blueprint": "supported"
+  },
+  {
+   "area": "color",
+   "pattern": "Electric or royal blue accent",
+   "kind": "taste",
+   "frequency": "4/13",
+   "count": 4,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-715c98a26619",
+    "ref-a202914044ac",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "supported"
+  },
+  {
+   "area": "ui",
+   "pattern": "Round arrow buttons",
+   "kind": "taste",
+   "frequency": "4/13",
+   "count": 4,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-6dfbdf817b7a",
+    "ref-b7a027101251",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "supported: radius"
+  },
+  {
+   "area": "typography",
+   "pattern": "Style switch inside one headline (italic line or highlighted word)",
+   "kind": "taste",
+   "frequency": "3/13",
+   "count": 3,
+   "refs": [
+    "ref-715c98a26619",
+    "ref-a202914044ac",
+    "ref-a79211d3797c"
+   ],
+   "blueprint": "supported: runs"
+  },
+  {
+   "area": "composition",
+   "pattern": "Hero subject interacting with a giant wordmark",
+   "kind": "taste",
+   "frequency": "3/13",
+   "count": 3,
+   "refs": [
+    "ref-0ae012bd4a5c",
+    "ref-49a845e3f3ff",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "partial: overlap yes, masking no"
+  },
+  {
+   "area": "composition",
+   "pattern": "Rounded inset hero frame instead of edge-to-edge",
+   "kind": "taste",
+   "frequency": "3/13",
+   "count": 3,
+   "refs": [
+    "ref-715c98a26619",
+    "ref-b7a027101251",
+    "ref-fb25d95129c8"
+   ],
+   "blueprint": "supported: radius, clip"
+  },
+  {
+   "area": "composition",
+   "pattern": "Centred symmetric hero with two CTAs",
+   "kind": "practice",
+   "frequency": "3/13",
+   "count": 3,
+   "refs": [
+    "ref-a202914044ac",
+    "ref-a79211d3797c",
+    "ref-ae0576a0ee8a"
+   ],
+   "blueprint": "supported"
+  },
+  {
+   "area": "color",
+   "pattern": "Dark grounds for the whole page",
+   "kind": "taste",
+   "frequency": "3/13",
+   "count": 3,
+   "refs": [
+    "ref-1fc9e08abad5",
+    "ref-260783cc7626",
+    "ref-49a845e3f3ff"
+   ],
+   "blueprint": "supported"
+  },
+  {
+   "area": "color",
+   "pattern": "Lime / acid green accent",
+   "kind": "taste",
+   "frequency": "3/13",
+   "count": 3,
+   "refs": [
+    "ref-1fc9e08abad5",
+    "ref-260783cc7626",
+    "ref-fdb62c08d20f"
+   ],
+   "blueprint": "supported"
+  },
+  {
+   "area": "typography",
+   "pattern": "Serif display voice",
+   "kind": "taste",
+   "frequency": "2/13",
+   "count": 2,
+   "refs": [
+    "ref-715c98a26619",
+    "ref-ca3fa1a8ad3e"
+   ],
+   "blueprint": "supported"
+  },
+  {
+   "area": "composition",
+   "pattern": "Scattered, staggered experimental layout",
+   "kind": "taste",
+   "frequency": "1/13",
+   "count": 1,
+   "refs": [
+    "ref-260783cc7626"
+   ],
+   "blueprint": "supported: absolute, separate text nodes"
+  }
+ ],
+ "tagFrequency": {
+  "color:light": 8,
+  "density:balanced": 8,
+  "style:soft-ui": 6,
+  "typography:oversized": 6,
+  "typography:numerals": 6,
+  "composition:bento": 5,
+  "style:light-ui": 5,
+  "typography:grotesque": 5,
+  "typography:sans": 4,
+  "composition:floating-ui": 4,
+  "typography:two-tone": 4,
+  "typography:inline-media": 3,
+  "density:airy": 3,
+  "composition:centred": 3,
+  "color:orange": 3,
+  "color:gradient": 3,
+  "color:blue": 3,
+  "composition:overlap": 3,
+  "color:dark": 3,
+  "color:lime": 3,
+  "composition:full-bleed-hero": 3,
+  "color:black": 2,
+  "typography:italic-mix": 2,
+  "composition:diagram": 2,
+  "density:dense": 2,
+  "typography:serif": 2,
+  "composition:inset-hero": 2,
+  "color:green": 2,
+  "composition:card-grid": 2,
+  "style:contemporary": 2,
+  "typography:uppercase": 2,
+  "style:editorial-grotesque": 2,
+  "style:dark-mode": 2,
+  "style:bold-sans": 2,
+  "style:photographic": 2,
+  "typography:regular-weight": 1,
+  "composition:product-hero": 1,
+  "composition:alternating-rows": 1,
+  "color:multi-accent": 1,
+  "style:product-showcase": 1,
+  "typography:tabular": 1,
+  "composition:data-table": 1,
+  "color:navy": 1,
+  "style:data-ui": 1,
+  "style:gradient-atmosphere": 1,
+  "style:serif-italic-mix": 1,
+  "typography:geometric": 1,
+  "typography:weight-contrast": 1,
+  "typography:highlight-word": 1,
+  "composition:device-mockup": 1,
+  "color:teal": 1,
+  "style:3d-illustration": 1,
+  "composition:phase-columns": 1,
+  "color:warm": 1,
+  "color:white": 1,
+  "style:warm-gradient": 1,
+  "typography:staggered": 1,
+  "composition:scattered": 1,
+  "composition:circular-motif": 1,
+  "color:pale": 1,
+  "style:experimental": 1,
+  "style:neon-accent": 1,
+  "composition:ruled-list": 1,
+  "color:violet": 1,
+  "typography:numbered": 1,
+  "composition:ledger": 1,
+  "typography:light": 1,
+  "composition:construction-lines": 1,
+  "composition:centred-moment": 1,
+  "color:cool": 1,
+  "color:dark-section": 1,
+  "style:clinical-soft": 1,
+  "style:serif-display": 1,
+  "style:diagrammatic": 1,
+  "composition:panels": 1,
+  "composition:list": 1,
+  "color:vivid": 1,
+  "color:tinted": 1,
+  "style:vivid": 1,
+  "typography:condensed": 1,
+  "composition:wordmark-overlap": 1,
+  "composition:alternating-alignment": 1,
+  "composition:product-grid": 1,
+  "color:red": 1,
+  "color:glow": 1,
+  "style:streetwear": 1,
+  "style:condensed-bold": 1,
+  "typography:tight": 1,
+  "composition:asymmetric": 1,
+  "composition:carousel": 1,
+  "color:monochrome": 1,
+  "color:image-colour": 1,
+  "style:light-minimal": 1,
+  "style:botanical": 1,
+  "typography:medium-weight": 1,
+  "composition:tabs": 1,
+  "composition:accordion": 1,
+  "color:dark-band": 1,
+  "style:corporate-clean": 1,
+  "style:green-gradient": 1
+ },
+ "capabilityGaps": [
+  {
+   "rank": 1,
+   "capability": "Real photography / image assets",
+   "refs": 10,
+   "importance": "high",
+   "note": "people and objects carry 8/13 heroes"
+  },
+  {
+   "rank": 2,
+   "capability": "Linear/radial gradients, glows and blur",
+   "refs": 7,
+   "importance": "high",
+   "note": "primary atmosphere in light SaaS/health pages"
+  },
+  {
+   "rank": 3,
+   "capability": "Drop shadows / elevation",
+   "refs": 6,
+   "importance": "medium-high",
+   "note": "floating cards depend on it (L F Au P U MB)"
+  },
+  {
+   "rank": 4,
+   "capability": "Icons, logos and vector shapes (charts, diagrams, ellipses, connectors)",
+   "refs": 9,
+   "importance": "medium",
+   "note": "frequent but small; text glyphs or radius approximate some"
+  },
+  {
+   "rank": 5,
+   "capability": "Masking: subject in front of and behind type",
+   "refs": 3,
+   "importance": "high where used",
+   "note": "G Gr PH signature heroes"
+  },
+  {
+   "rank": 6,
+   "capability": "Inline images inside text runs",
+   "refs": 4,
+   "importance": "low-medium",
+   "note": "Au Gr PH Mo"
+  },
+  {
+   "rank": 7,
+   "capability": "Rotation",
+   "refs": 1,
+   "importance": "low",
+   "note": "one tilted phone mockup (Au)"
+  }
+ ]
+}

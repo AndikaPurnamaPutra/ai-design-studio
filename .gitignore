@@ -1,0 +1,16 @@
+node_modules/
+dist/
+
+.env
+.env.*
+!.env.example
+
+# Third-party visual references stay private and local
+design-library/inbox/*
+!design-library/inbox/.gitkeep
+
+# User image assets stay private and local; metadata and the index may be committed by choice
+asset-library/inbox/*
+!asset-library/inbox/.gitkeep
+asset-library/previews/
+asset-library/prepared/

@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "references": [
+    {
+      "id": "ref-b7a027101251",
+      "file": "Augran - Team Management Landing Page.png",
+      "sha256": "b7a02710125146f6bbbcb443525474dd3826f7f7162ae9de4d8b4231ab95754c",
+      "bytes": 3528940,
+      "format": "png",
+      "width": 2048,
+      "height": 9825,
+      "title": "Augran - Team Management Landing Page",
+      "source": {
+        "url": null,
+        "author": null,
+        "license": null
+      },
+      "duplicates": [],
+      "status": "analyzed",
+      "analysis": "analysis/ref-b7a027101251.json"
+    },
+    {
+      "id": "ref-1fc9e08abad5",
+      "file": "Creative Agency Website Design - COMMON.png",
+      "sha256": "1fc9e08abad5e34cf003e332f552b9b197fac883f4da74c11656aa29d0a83334",
+      "bytes": 1499644,
+      "format": "png",
+      "width": 2048,
+      "height": 1536,
+      "title": "Creative Agency Website Design - COMMON",
+      "source": {
+        "url": null,
+        "author": null,
+        "license": null
+      },
+      "duplicates": [],
+      "status": "analyzed",
+      "analysis": "analysis/ref-1fc9e08abad5.json"
+    },
+    {
+      "id": "ref-6dfbdf817b7a",
+      "file": "Euronium - Nature Blockchain Website.png",
+      "sha256": "6dfbdf817b7afe754b96f3da26d167fc5b69a4466ab8011ff4fb30e79af71b34",
+      "bytes": 5600627,
+      "format": "png",
+      "width": 2048,
+      "height": 8911,
+      "title": "Euronium - Nature Blockchain Website",
+      "source": {
+        "url": null,
+        "author": null,
+        "license": null
+      },
+      "duplicates": [],
+      "status": "analyzed",
+      "analysis": "analysis/ref-6dfbdf817b7a.json"
+    },
+    {
+      "id": "ref-49a845e3f3ff",
+      "file": "Fashion E-commerce Website Design - GURAISU.png",
+      "sha256": "49a845e3f3ffd749bc91b9734f55da1916af4dc6507dcc9c3535ceec7e3b66d0",
+      "bytes": 4263471,
+      "format": "png",
+      "width": 1440,
+      "height": 5866,
+      "title": "Fashion E-commerce Website Design - GURAISU",
+      "source": {
+        "url": null,
+        "author": null,
+        "license": null
+      },
+      "duplicates": [],
+      "status": "analyzed",
+      "analysis": "analysis/ref-49a845e3f3ff.json"
+    },
+    {
+      "id": "ref-715c98a26619",
+      "file": "Financial Advisory Website Design - Ashford.png",
+      "sha256": "715c98a266197725548a678cbc5f408454f089040257277a00309b79e9678204",
+      "bytes": 5114986,
+      "format": "png",
+      "width": 1600,
+      "height": 7177,
+      "title": "Financial Advisory Website Design - Ashford",
+      "source": {
+        "url": null,
+        "author": null,
+        "license": null
+      },
+      "duplicates": [],
+      "status": "analyzed",
+      "analysis": "analysis/ref-715c98a26619.json"
+    },
+    {
+      "id": "ref-0ae012bd4a5c",
+      "file": "Granger - Health Landing page.png",
+      "sha256": "0ae012bd4a5cc1c17cda28e69edc7d78de20735374743f130d737d99e9d14637",
+      "bytes": 9404124,
+      "format": "png",
+      "width": 2048,
+      "height": 8721,
+      "title": "Granger - Health Landing page",
+      "source": {
+        "url": null,
+        "author": null,
+        "license": null
+      },
+      "duplicates": [],
+      "status": "analyzed",
+      "analysis": "analysis/ref-0ae012bd4a5c.json"
+    },
+    {
+      "id": "ref-fb25d95129c8",
+      "file": "Luminous — Blood Testing & Health Program Landing Page.png",
+      "sha256": "fb25d95129c81c3e1bf920c95ae994c9613baf0a9c7370856de7373e6463cc40",
+      "bytes": 1334348,
+      "format": "png",
+      "width": 2048,
+      "height": 1536,
+      "title": "Luminous — Blood Testing & Health Program Landing Page",
+      "source": {
+        "url": null,
+        "author": null,
+        "license": null
+      },
+      "duplicates": [],
+      "status": "analyzed",
+      "analysis": "analysis/ref-fb25d95129c8.json"
+    },
+    {
+      "id": "ref-ca3fa1a8ad3e",
+      "file": "Moosë - Skincare Landing Page.png",
+      "sha256": "ca3fa1a8ad3e1b8917c442c54ab3bbac2fc711ff2ff947994a66cb73316280b6",
+      "bytes": 3059167,
+      "format": "png",
+      "width": 1504,
+      "height": 5926,
+      "title": "Moosë - Skincare Landing Page",
+      "source": {
+        "url": null,
+        "author": null,
+        "license": null
+      },
+      "duplicates": [],
+      "status": "analyzed",
+      "analysis": "analysis/ref-ca3fa1a8ad3e.json"
+    },
+    {
+      "id": "ref-260783cc7626",
+      "file": "Music Festival Website Design - ROWFEST.png",
+      "sha256": "260783cc76269c18406ee5f6c381036bc42a48a09335d6cf4706159310318d2b",
+      "bytes": 3426571,
+      "format": "png",
+      "width": 1440,
+      "height": 6441,
+      "title": "Music Festival Website Design - ROWFEST",
+      "source": {
+        "url": null,
+        "author": null,
+        "license": null
+      },
+      "duplicates": [],
+      "status": "analyzed",
+      "analysis": "analysis/ref-260783cc7626.json"
+    },
+    {
+      "id": "ref-a79211d3797c",
+      "file": "PinVPN — LandingPage.png",
+      "sha256": "a79211d3797c5e4fede589756fb35fe54091eea62e4f7e7865b90c79ff1a5c6a",
+      "bytes": 996369,
+      "format": "png",
+      "width": 1024,
+      "height": 2335,
+      "title": "PinVPN — LandingPage",
+      "source": {
+        "url": null,
+        "author": null,
+        "license": null
+      },
+      "duplicates": [],
+      "status": "analyzed",
+      "analysis": "analysis/ref-a79211d3797c.json"
+    },
+    {
+      "id": "ref-fdb62c08d20f",
+      "file": "ProHealth - Medical Landing Page.png",
+      "sha256": "fdb62c08d20f3d48addf566affdcb7847b8e65bb9d0f925805878a20b5f68495",
+      "bytes": 6088319,
+      "format": "png",
+      "width": 2048,
+      "height": 8063,
+      "title": "ProHealth - Medical Landing Page",
+      "source": {
+        "url": null,
+        "author": null,
+        "license": null
+      },
+      "duplicates": [],
+      "status": "analyzed",
+      "analysis": "analysis/ref-fdb62c08d20f.json"
+    },
+    {
+      "id": "ref-ae0576a0ee8a",
+      "file": "Unravel Carbon's website Redesign.png",
+      "sha256": "ae0576a0ee8a3c8e797261101f684408c465975da68c8ee2c9d217e5f7cd76fe",
+      "bytes": 3360175,
+      "format": "png",
+      "width": 1440,
+      "height": 7410,
+      "title": "Unravel Carbon's website Redesign",
+      "source": {
+        "url": null,
+        "author": null,
+        "license": null
+      },
+      "duplicates": [],
+      "status": "analyzed",
+      "analysis": "analysis/ref-ae0576a0ee8a.json"
+    },
+    {
+      "id": "ref-a202914044ac",
+      "file": "Website Landing page for AI API Gateway: MindBridge.png",
+      "sha256": "a202914044accdaff845e718581ae19a2e053bca8da84a126557aee92cbcf777",
+      "bytes": 2439350,
+      "format": "png",
+      "width": 1504,
+      "height": 6361,
+      "title": "Website Landing page for AI API Gateway: MindBridge",
+      "source": {
+        "url": null,
+        "author": null,
+        "license": null
+      },
+      "duplicates": [],
+      "status": "analyzed",
+      "analysis": "analysis/ref-a202914044ac.json"
+    }
+  ],
+  "totals": {
+    "files": 13,
+    "unique": 13,
+    "analyzed": 13,
+    "pending": 0
+  }
+}

@@ -1,0 +1,189 @@
+{
+ "schemaVersion": 1,
+ "id": "ref-260783cc7626",
+ "sha256": "260783cc76269c18406ee5f6c381036bc42a48a09335d6cf4706159310318d2b",
+ "analyzedAt": "2026-11-30",
+ "method": "Claude visual inspection of downscaled previews (1000 px wide); small text often illegible",
+ "inspected": [
+  "full page 1000x4473 overview",
+  "two detail segments of the middle"
+ ],
+ "category": "music-festival",
+ "styles": [
+  "experimental",
+  "editorial-grotesque",
+  "neon-accent"
+ ],
+ "personality": [
+  "energetic",
+  "rebellious",
+  "nocturnal"
+ ],
+ "summary": "Festival site with a photographic hero and giant lime title, a huge dark circular record motif carrying lineup details, scattered staggered typography on pale grey, dark cards, and a giant parenthesised wordmark footer.",
+ "direction": "Controlled chaos: oversized type, a single circular motif, and fragmented layouts over a calm pale ground.",
+ "typography": {
+  "observed": [
+   "Tight grotesque uppercase headlines, very large",
+   "Lines split and staggered with deliberate gaps (FEEL  THE / ENERGY)",
+   "Words broken across lines (PERFOR / MANCES)",
+   "Grey and dark words mixed in one headline",
+   "Tiny uppercase micro-labels scattered around"
+  ],
+  "interpreted": [
+   "Heavy use of type as layout and rhythm"
+  ]
+ },
+ "hierarchy": {
+  "observed": [
+   "Giant title and numerals dominate",
+   "Micro-labels form a dense secondary layer"
+  ],
+  "interpreted": []
+ },
+ "composition": {
+  "observed": [
+   "Large circle as structure overlapping section boundaries",
+   "Scattered cards at different sizes and offsets",
+   "Full-width giant wordmark footer"
+  ],
+  "interpreted": []
+ },
+ "grid": {
+  "observed": [
+   "Thin outer frame lines",
+   "Loose, intentionally offset placement inside sections"
+  ],
+  "interpreted": []
+ },
+ "color": {
+  "observed": [
+   "Pale grey-blue ground",
+   "Very dark green-black",
+   "Acid lime accent",
+   "Teal registered-mark glyph"
+  ],
+  "interpreted": [
+   "Dark and lime evoke night and stage lighting"
+  ],
+  "approxHex": [
+   "#E8EDEE",
+   "#0F2420",
+   "#D8F26A",
+   "#2AA9A0"
+  ]
+ },
+ "whitespace": {
+  "observed": [
+   "Large empty fields around scattered elements",
+   "Dense hero vs open middle"
+  ],
+  "interpreted": []
+ },
+ "imagery": {
+  "observed": [
+   "Group portrait hero",
+   "Circular cropped performer photo",
+   "Monochrome stage photos in dark cards"
+  ],
+  "interpreted": []
+ },
+ "layering": {
+  "observed": [
+   "Headline text overlapping the circle",
+   "Circle extends across sections",
+   "Cards overlapping and stacked"
+  ],
+  "interpreted": []
+ },
+ "components": {
+  "observed": [
+   "Lime pill CTA with arrow",
+   "Countdown chip",
+   "Dark rounded cards with index numbers",
+   "Outlined pills"
+  ],
+  "interpreted": []
+ },
+ "techniques": [
+  "One giant geometric motif as the organising element",
+  "Staggered, split headlines",
+  "Two-tone words inside one headline",
+  "Giant wordmark footer"
+ ],
+ "principles": [
+  "Choose one shape and let it break section borders",
+  "Use offset and gaps in type to express energy",
+  "Keep the ground calm when layout is chaotic"
+ ],
+ "weaknesses": [
+  "Micro-labels are hard to read",
+  "Fragmented headlines can hurt legibility"
+ ],
+ "blueprint": {
+  "feasible": [
+   "Giant type and numerals",
+   "Staggered lines via separate text nodes",
+   "Two-tone words via runs",
+   "Cards via radius",
+   "Overlap via absolute positioning"
+  ],
+  "gaps": [
+   "True circles need ellipse nodes (rect radius approximates)",
+   "Blur and gradient footer",
+   "Rotation"
+  ]
+ },
+ "retrieval": {
+  "typography": [
+   "grotesque",
+   "oversized",
+   "staggered",
+   "uppercase"
+  ],
+  "composition": [
+   "scattered",
+   "circular-motif",
+   "overlap"
+  ],
+  "color": [
+   "dark",
+   "lime",
+   "pale"
+  ],
+  "density": "balanced"
+ },
+ "uncertain": [
+  "Typeface",
+  "Exact section order (segments overlapped)"
+ ],
+ "tags": {
+  "vocabulary": 1,
+  "category": "events",
+  "style": [
+   "editorial",
+   "experimental",
+   "vivid"
+  ],
+  "personality": [
+   "energetic",
+   "rebellious"
+  ],
+  "typography": [
+   "grotesque",
+   "oversized",
+   "staggered",
+   "uppercase"
+  ],
+  "composition": [
+   "motif",
+   "overlap",
+   "scattered"
+  ],
+  "color": [
+   "dark",
+   "light",
+   "lime"
+  ],
+  "density": "balanced"
+ }
+}

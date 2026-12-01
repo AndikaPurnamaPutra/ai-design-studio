@@ -1,0 +1,195 @@
+{
+ "schemaVersion": 1,
+ "id": "ref-fdb62c08d20f",
+ "sha256": "fdb62c08d20f3d48addf566affdcb7847b8e65bb9d0f925805878a20b5f68495",
+ "analyzedAt": "2026-11-30",
+ "method": "Claude visual inspection of ffmpeg previews: 600 px overview plus 1000 px section crops; small text partly illegible",
+ "inspected": [
+  "overview 600x2362",
+  "hero crop",
+  "35% crop"
+ ],
+ "category": "healthcare",
+ "styles": [
+  "photographic",
+  "bold-sans",
+  "soft-ui"
+ ],
+ "personality": [
+  "optimistic",
+  "modern",
+  "approachable"
+ ],
+ "summary": "Medical platform page: sky-blue portrait hero with a giant white wordmark the subject's head overlaps, lime stacked cards, then pale grey bento panels, a black numbered program list with a highlighted white row, and blue round arrow CTAs.",
+ "direction": "Optimistic, modern healthcare: human portrait, giant word, lime and electric blue accents on neutral panels.",
+ "typography": {
+  "observed": [
+   "Giant white sans wordmark Wellbeing across the hero top",
+   "Regular-weight sans headlines with an inline icon pair",
+   "Large paragraph statement in sans",
+   "Numbered list rows 201/–205/ with large titles"
+  ],
+  "interpreted": [
+   "Grotesque; family not identifiable"
+  ]
+ },
+ "hierarchy": {
+  "observed": [
+   "Wordmark > headline > paragraph > tags",
+   "Black list panel as mid-page anchor"
+  ],
+  "interpreted": []
+ },
+ "composition": {
+  "observed": [
+   "Full-bleed sky portrait with wordmark behind/around the head",
+   "Stacked lime card overlapping hero image",
+   "Bento panels mixing photo, stat and text cards",
+   "Numbered ruled list with one inverted row plus floating image"
+  ],
+  "interpreted": []
+ },
+ "grid": {
+  "observed": [
+   "Consistent panels with inner margins",
+   "Headline left, paragraph right pairing"
+  ],
+  "interpreted": []
+ },
+ "color": {
+  "observed": [
+   "Sky blue photo",
+   "Lime green cards",
+   "Electric blue round CTAs",
+   "Black panel",
+   "Pale grey ground, white panels"
+  ],
+  "interpreted": [
+   "Lime and blue read as fresh and tech-forward"
+  ],
+  "approxHex": [
+   "#4D9AD4",
+   "#C4F135",
+   "#1460F0",
+   "#0B0B0B",
+   "#F3F3F4"
+  ]
+ },
+ "whitespace": {
+  "observed": [
+   "Balanced; panels spaced evenly"
+  ],
+  "interpreted": []
+ },
+ "imagery": {
+  "observed": [
+   "Joyful portrait under sky",
+   "Anatomical models and medical photos",
+   "Monochrome image card"
+  ],
+  "interpreted": []
+ },
+ "layering": {
+  "observed": [
+   "Subject's head over wordmark",
+   "Stacked cards overlapping images",
+   "Image popping out of list row"
+  ],
+  "interpreted": []
+ },
+ "components": {
+  "observed": [
+   "Round blue arrow buttons",
+   "Pill tags with icons",
+   "Black price pill",
+   "Numbered list rows",
+   "Star rating"
+  ],
+  "interpreted": []
+ },
+ "techniques": [
+  "Portrait subject interrupting a giant wordmark",
+  "Inverted highlighted list row with an attached image",
+  "Stacked overlapping cards as a brand object"
+ ],
+ "principles": [
+  "Pair a human subject with a giant brand word",
+  "Use a numbered ledger for programs instead of cards",
+  "Limit accents to two electric colours"
+ ],
+ "weaknesses": [
+  "Shares structure and copy patterns with Granger (likely same designer)",
+  "Some placeholder copy"
+ ],
+ "blueprint": {
+  "feasible": [
+   "Giant wordmark with overlap",
+   "Numbered ledger with inverted row",
+   "Stacked cards via absolute",
+   "Round buttons"
+  ],
+  "gaps": [
+   "Subject in front of text (masking)",
+   "Real photography",
+   "Icons"
+  ]
+ },
+ "retrieval": {
+  "typography": [
+   "grotesque",
+   "oversized",
+   "numbered",
+   "inline-media"
+  ],
+  "composition": [
+   "full-bleed-hero",
+   "bento",
+   "ledger",
+   "overlap"
+  ],
+  "color": [
+   "blue",
+   "lime",
+   "black",
+   "light"
+  ],
+  "density": "balanced"
+ },
+ "uncertain": [
+  "Typeface",
+  "Whether hero is masked or layered"
+ ],
+ "tags": {
+  "vocabulary": 1,
+  "category": "health",
+  "style": [
+   "bold",
+   "photographic",
+   "soft-ui"
+  ],
+  "personality": [
+   "friendly",
+   "optimistic",
+   "polished"
+  ],
+  "typography": [
+   "grotesque",
+   "inline-media",
+   "numerals",
+   "oversized"
+  ],
+  "composition": [
+   "bento",
+   "full-bleed-hero",
+   "ledger",
+   "overlap"
+  ],
+  "color": [
+   "black",
+   "blue",
+   "light",
+   "lime"
+  ],
+  "density": "balanced"
+ }
+}

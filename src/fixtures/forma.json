@@ -1,0 +1,495 @@
+{
+  "version": "0.1",
+  "project": {
+    "name": "FORMA"
+  },
+  "tokens": {
+    "colors": [
+      {
+        "id": "paper",
+        "value": "#F3F0E8"
+      },
+      {
+        "id": "ink",
+        "value": "#242620"
+      },
+      {
+        "id": "rule",
+        "value": "#838976"
+      }
+    ]
+  },
+  "assets": [
+    {
+      "id": "placeholder",
+      "source": "Original geometric placeholder bundled with this project",
+      "license": "Original project asset"
+    }
+  ],
+  "root": {
+    "type": "frame",
+    "id": "hero",
+    "name": "FORMA / Desktop hero",
+    "width": {
+      "mode": "fixed",
+      "value": 1440
+    },
+    "height": {
+      "mode": "hug"
+    },
+    "direction": "vertical",
+    "gap": 28,
+    "padding": {
+      "top": 34,
+      "right": 64,
+      "bottom": 28,
+      "left": 64
+    },
+    "children": [
+      {
+        "type": "frame",
+        "id": "nav",
+        "name": "Navigation",
+        "width": {
+          "mode": "fill"
+        },
+        "height": {
+          "mode": "hug"
+        },
+        "direction": "horizontal",
+        "gap": 0,
+        "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "wordmark",
+            "name": "FORMA wordmark",
+            "width": {
+              "mode": "hug"
+            },
+            "height": {
+              "mode": "hug"
+            },
+            "content": "FORMA",
+            "font": {
+              "family": "Inter",
+              "style": "Bold"
+            },
+            "fontSize": 28,
+            "lineHeight": 32,
+            "color": "ink"
+          },
+          {
+            "type": "frame",
+            "id": "links",
+            "name": "Navigation links",
+            "width": {
+              "mode": "hug"
+            },
+            "height": {
+              "mode": "hug"
+            },
+            "direction": "horizontal",
+            "gap": 36,
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "children": [
+              {
+                "type": "text",
+                "id": "work",
+                "name": "Work",
+                "width": {
+                  "mode": "hug"
+                },
+                "height": {
+                  "mode": "hug"
+                },
+                "content": "Work",
+                "font": {
+                  "family": "Inter",
+                  "style": "Medium"
+                },
+                "fontSize": 14,
+                "lineHeight": 20,
+                "color": "ink"
+              },
+              {
+                "type": "text",
+                "id": "studio",
+                "name": "Studio",
+                "width": {
+                  "mode": "hug"
+                },
+                "height": {
+                  "mode": "hug"
+                },
+                "content": "Studio",
+                "font": {
+                  "family": "Inter",
+                  "style": "Medium"
+                },
+                "fontSize": 14,
+                "lineHeight": 20,
+                "color": "ink"
+              },
+              {
+                "type": "text",
+                "id": "contact",
+                "name": "Contact",
+                "width": {
+                  "mode": "hug"
+                },
+                "height": {
+                  "mode": "hug"
+                },
+                "content": "Contact",
+                "font": {
+                  "family": "Inter",
+                  "style": "Medium"
+                },
+                "fontSize": 14,
+                "lineHeight": 20,
+                "color": "ink"
+              }
+            ]
+          }
+        ],
+        "justify": "space-between",
+        "align": "center"
+      },
+      {
+        "type": "rectangle",
+        "id": "nav-rule",
+        "name": "Navigation divider",
+        "width": {
+          "mode": "fill"
+        },
+        "height": {
+          "mode": "fixed",
+          "value": 1
+        },
+        "fill": "rule"
+      },
+      {
+        "type": "frame",
+        "id": "composition",
+        "name": "Hero composition",
+        "width": {
+          "mode": "fill"
+        },
+        "height": {
+          "mode": "hug"
+        },
+        "direction": "horizontal",
+        "gap": 72,
+        "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "children": [
+          {
+            "type": "frame",
+            "id": "copy",
+            "name": "Editorial copy",
+            "width": {
+              "mode": "fixed",
+              "value": 480
+            },
+            "height": {
+              "mode": "hug"
+            },
+            "direction": "vertical",
+            "gap": 24,
+            "padding": {
+              "top": 36,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "children": [
+              {
+                "type": "text",
+                "id": "eyebrow",
+                "name": "Studio descriptor",
+                "width": {
+                  "mode": "hug"
+                },
+                "height": {
+                  "mode": "hug"
+                },
+                "content": "INDEPENDENT ARCHITECTURE STUDIO",
+                "font": {
+                  "family": "Inter",
+                  "style": "Bold"
+                },
+                "fontSize": 11,
+                "lineHeight": 16,
+                "color": "ink"
+              },
+              {
+                "type": "text",
+                "id": "heading",
+                "name": "Hero headline",
+                "width": {
+                  "mode": "fill"
+                },
+                "height": {
+                  "mode": "hug"
+                },
+                "content": "Spaces with intention.",
+                "font": {
+                  "family": "Playfair Display",
+                  "style": "Regular"
+                },
+                "fontSize": 88,
+                "lineHeight": 93,
+                "color": "ink"
+              },
+              {
+                "type": "text",
+                "id": "intro",
+                "name": "Studio introduction",
+                "width": {
+                  "mode": "fixed",
+                  "value": 360
+                },
+                "height": {
+                  "mode": "hug"
+                },
+                "content": "We design quiet, enduring places shaped by the way people live and the landscapes they inhabit.",
+                "font": {
+                  "family": "Inter",
+                  "style": "Regular"
+                },
+                "fontSize": 17,
+                "lineHeight": 27,
+                "color": "ink"
+              },
+              {
+                "type": "frame",
+                "id": "cta",
+                "name": "Primary CTA",
+                "width": {
+                  "mode": "hug"
+                },
+                "height": {
+                  "mode": "hug"
+                },
+                "direction": "vertical",
+                "gap": 0,
+                "padding": {
+                  "top": 15,
+                  "right": 22,
+                  "bottom": 15,
+                  "left": 22
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "id": "cta-label",
+                    "name": "CTA label",
+                    "width": {
+                      "mode": "hug"
+                    },
+                    "height": {
+                      "mode": "hug"
+                    },
+                    "content": "Explore our work  ↗",
+                    "font": {
+                      "family": "Inter",
+                      "style": "Medium"
+                    },
+                    "fontSize": 14,
+                    "lineHeight": 20,
+                    "color": "paper"
+                  }
+                ],
+                "fill": "ink"
+              }
+            ]
+          },
+          {
+            "type": "frame",
+            "id": "image-column",
+            "name": "Image and caption",
+            "width": {
+              "mode": "fill"
+            },
+            "height": {
+              "mode": "hug"
+            },
+            "direction": "vertical",
+            "gap": 12,
+            "padding": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "children": [
+              {
+                "type": "image",
+                "id": "image",
+                "name": "Architecture image placeholder",
+                "width": {
+                  "mode": "fill"
+                },
+                "height": {
+                  "mode": "fixed",
+                  "value": 510
+                },
+                "asset": "placeholder",
+                "scale": "fill"
+              },
+              {
+                "type": "frame",
+                "id": "caption",
+                "name": "Image caption",
+                "width": {
+                  "mode": "fill"
+                },
+                "height": {
+                  "mode": "hug"
+                },
+                "direction": "horizontal",
+                "gap": 0,
+                "padding": {
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "children": [
+                  {
+                    "type": "text",
+                    "id": "image-label",
+                    "name": "Placeholder label",
+                    "width": {
+                      "mode": "hug"
+                    },
+                    "height": {
+                      "mode": "hug"
+                    },
+                    "content": "ARCHITECTURE IMAGE PLACEHOLDER",
+                    "font": {
+                      "family": "Inter",
+                      "style": "Bold"
+                    },
+                    "fontSize": 11,
+                    "lineHeight": 16,
+                    "color": "ink"
+                  },
+                  {
+                    "type": "text",
+                    "id": "image-credit",
+                    "name": "Image index",
+                    "width": {
+                      "mode": "hug"
+                    },
+                    "height": {
+                      "mode": "hug"
+                    },
+                    "content": "FIG. 01",
+                    "font": {
+                      "family": "Inter",
+                      "style": "Regular"
+                    },
+                    "fontSize": 11,
+                    "lineHeight": 16,
+                    "color": "ink"
+                  }
+                ],
+                "justify": "space-between"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "rectangle",
+        "id": "footer-rule",
+        "name": "Footer divider",
+        "width": {
+          "mode": "fill"
+        },
+        "height": {
+          "mode": "fixed",
+          "value": 1
+        },
+        "fill": "rule"
+      },
+      {
+        "type": "frame",
+        "id": "footer",
+        "name": "Studio metadata",
+        "width": {
+          "mode": "fill"
+        },
+        "height": {
+          "mode": "hug"
+        },
+        "direction": "horizontal",
+        "gap": 0,
+        "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "children": [
+          {
+            "type": "text",
+            "id": "discipline",
+            "name": "Studio disciplines",
+            "width": {
+              "mode": "hug"
+            },
+            "height": {
+              "mode": "hug"
+            },
+            "content": "ARCHITECTURE / INTERIORS",
+            "font": {
+              "family": "Inter",
+              "style": "Bold"
+            },
+            "fontSize": 11,
+            "lineHeight": 16,
+            "color": "ink"
+          },
+          {
+            "type": "text",
+            "id": "availability",
+            "name": "Project availability",
+            "width": {
+              "mode": "hug"
+            },
+            "height": {
+              "mode": "hug"
+            },
+            "content": "AVAILABLE FOR SELECT PROJECTS",
+            "font": {
+              "family": "Inter",
+              "style": "Regular"
+            },
+            "fontSize": 11,
+            "lineHeight": 16,
+            "color": "ink"
+          }
+        ],
+        "justify": "space-between"
+      }
+    ],
+    "fill": "paper"
+  }
+}

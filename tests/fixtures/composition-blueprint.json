@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Composition Study",
+  "palette": { "paper": "#EEEAE2", "ink": "#171614", "rust": "#A3401F", "veil": "#D9D2C5" },
+  "styles": {
+    "serif": { "font": { "family": "Instrument Serif", "style": "Regular" }, "fontSize": 88, "lineHeight": 88, "color": "ink" },
+    "body": { "font": { "family": "Inter", "style": "Regular" }, "fontSize": 16, "lineHeight": 24, "color": "ink" },
+    "label": { "font": { "family": "Inter", "style": "Medium" }, "fontSize": 12, "lineHeight": 16, "color": "ink", "tracking": 10, "case": "upper" }
+  },
+  "root": { "kind": "stack", "name": "Composition study", "width": 960, "pad": 56, "gap": 24, "fill": "paper", "children": [
+    { "kind": "rect", "name": "Backdrop block", "fill": "veil", "width": 420, "height": 300, "x": 540, "y": 0, "pin": ["right", "top"] },
+    { "kind": "text", "key": "headline", "style": "serif", "width": 620, "text": [
+      "Built for ", { "text": "weather", "color": "rust" }, ", light and ",
+      { "text": "silence", "font": { "family": "Inter", "style": "Medium" }, "fontSize": 56, "tracking": -2 }, "."
+    ] },
+    { "kind": "text", "key": "unicode", "style": "body", "text": [
+      "Æsthetic notes — ", { "text": "東京", "style": "label" }, " 🌊 ", { "text": "read the brief", "underline": true, "color": "rust" }
+    ] },
+    { "kind": "stack", "name": "Plate frame", "height": 320, "clip": true, "radius": 12, "children": [
+      { "kind": "image", "name": "Concrete stair in hard noon shadow", "height": 320 },
+      { "kind": "text", "name": "Clipped numeral", "text": "07", "style": "serif", "fontSize": 240, "lineHeight": 240, "color": "paper", "x": -24, "y": 140, "pin": ["left", "bottom"] }
+    ] },
+    { "kind": "text", "name": "Caption pinned", "text": "Plate 07, overflow kept", "style": "label", "x": 700, "y": 652, "pin": ["right", "bottom"] },
+    { "kind": "stack", "name": "Overflow tab", "axis": "horizontal", "pad": [8, 12, 8, 12], "fill": "ink", "x": 880, "y": 24, "pin": ["right", "top"], "children": [
+      { "kind": "text", "text": "Extends past the edge", "style": "label", "color": "paper" }
+    ] }
+  ] }
+}

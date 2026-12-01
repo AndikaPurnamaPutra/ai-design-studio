@@ -1,0 +1,43 @@
+{
+ "id": "asset-ff03b38db9d6",
+ "title": "Board-marked concrete wall with round windows and autumn ginkgo",
+ "category": "architecture",
+ "subjects": [
+  "concrete",
+  "wall",
+  "round-windows",
+  "ginkgo",
+  "brick",
+  "architecture"
+ ],
+ "mood": [
+  "calm",
+  "precise",
+  "quiet",
+  "seasonal"
+ ],
+ "art": [
+  "texture-detail",
+  "geometric",
+  "diagonal",
+  "overcast-light",
+  "negative-space-left",
+  "muted-grade",
+  "watermarked"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "warm",
+  "dominant": [
+   "#B1A9A6",
+   "#A49B96",
+   "#99918B"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "UNVERIFIED - user-approved for internal mockups only (2026-12-01)",
+  "attribution": null
+ }
+}

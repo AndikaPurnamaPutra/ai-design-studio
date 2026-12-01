@@ -1,0 +1,41 @@
+{
+ "id": "asset-a967ef02e6f3",
+ "title": "Worn wooden bistro chairs and round tables on stone paving",
+ "category": "hospitality",
+ "subjects": [
+  "cafe",
+  "chairs",
+  "tables",
+  "furniture",
+  "paving",
+  "terrace"
+ ],
+ "mood": [
+  "warm",
+  "nostalgic",
+  "inviting",
+  "tactile"
+ ],
+ "art": [
+  "high-angle",
+  "tight-crop",
+  "soft-daylight",
+  "warm-grade",
+  "texture-detail",
+  "no-negative-space",
+  "watermarked"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "warm",
+  "dominant": [
+   "#4D070E"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "UNVERIFIED - user-approved for internal mockups only (2026-12-01)",
+  "attribution": null
+ }
+}

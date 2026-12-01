@@ -1,0 +1,185 @@
+{
+ "schemaVersion": 1,
+ "id": "ref-1fc9e08abad5",
+ "sha256": "1fc9e08abad5e34cf003e332f552b9b197fac883f4da74c11656aa29d0a83334",
+ "analyzedAt": "2026-11-30",
+ "method": "Claude visual inspection of downscaled previews (1000 px wide); small text often illegible",
+ "inspected": [
+  "presentation shot, 3 tiled page columns, 1000x750"
+ ],
+ "category": "creative-agency",
+ "styles": [
+  "dark-mode",
+  "bold-sans",
+  "contemporary"
+ ],
+ "personality": [
+  "confident",
+  "playful",
+  "polished"
+ ],
+ "summary": "Near-black agency site with large white grotesque headlines, a violet and lime accent pair, rounded image and colour cards, and an oversized marquee line of type.",
+ "direction": "Dark, confident studio voice: big statements, photo cards, small bracketed section labels.",
+ "typography": {
+  "observed": [
+   "Large neo-grotesque sans for headlines, white on black",
+   "Second half of a paragraph set in grey to fade emphasis",
+   "Small uppercase bracketed labels like [ 02 — SERVICES ]",
+   "Marquee line of very large type cropped at both edges"
+  ],
+  "interpreted": [
+   "Single sans family throughout; exact typeface not identifiable"
+  ]
+ },
+ "hierarchy": {
+  "observed": [
+   "Headline > lead paragraph > list rows > small labels",
+   "Large numerals (80k, 80+, 7x) as proof points"
+  ],
+  "interpreted": []
+ },
+ "composition": {
+  "observed": [
+   "Hero: full-bleed portrait with headline lower left",
+   "Services as a ruled list with title left and description right",
+   "Bento-style row of mixed cards (colour, photo, stat)"
+  ],
+  "interpreted": []
+ },
+ "grid": {
+  "observed": [
+   "Strong shared left edge for headlines and labels",
+   "Service rows split title / description across columns"
+  ],
+  "interpreted": []
+ },
+ "color": {
+  "observed": [
+   "Near-black ground",
+   "Violet cards and asterisk glyphs",
+   "Lime green small pill buttons",
+   "White and grey text"
+  ],
+  "interpreted": [
+   "Two accents used sparingly on small areas plus a few full cards"
+  ],
+  "approxHex": [
+   "#0B0B0C",
+   "#9B7CF2",
+   "#C8F56A",
+   "#FFFFFF"
+  ]
+ },
+ "whitespace": {
+  "observed": [
+   "Generous vertical space between sections",
+   "Dense information only inside cards"
+  ],
+  "interpreted": []
+ },
+ "imagery": {
+  "observed": [
+   "Moody portrait photography with cool tones",
+   "Architecture photo in a rounded card with overlaid label"
+  ],
+  "interpreted": []
+ },
+ "layering": {
+  "observed": [
+   "Text overlaid on photos",
+   "Small pill labels overlaid on image cards",
+   "Marquee type bleeding off both edges"
+  ],
+  "interpreted": []
+ },
+ "components": {
+  "observed": [
+   "Rounded cards (~large radius)",
+   "Small pill tags in light violet",
+   "Lime pill CTAs with arrow",
+   "Circular icon/avatar clusters",
+   "Ruled list rows"
+  ],
+  "interpreted": []
+ },
+ "techniques": [
+  "Two-tone paragraph: emphasised start, faded continuation",
+  "Oversized cropped marquee wordmark",
+  "Bracketed index labels for sections",
+  "Mixed bento cards: colour, photo, statistic"
+ ],
+ "principles": [
+  "Let one huge type line act as texture between sections",
+  "Fade secondary clauses instead of adding another size",
+  "Use a ruled list for services instead of equal cards"
+ ],
+ "weaknesses": [
+  "Grey faded text may fall below contrast on black",
+  "Many small pills add visual noise"
+ ],
+ "blueprint": {
+  "feasible": [
+   "Dark ground, white headlines, ruled service list",
+   "Two-tone paragraph via text runs",
+   "Rounded cards with radius and clip",
+   "Bracketed labels with tracking",
+   "Cropped marquee type via clip and absolute x"
+  ],
+  "gaps": [
+   "Real photography (placeholder only)",
+   "Icon glyphs like asterisk need text glyphs or assets"
+  ]
+ },
+ "retrieval": {
+  "typography": [
+   "grotesque",
+   "oversized",
+   "two-tone"
+  ],
+  "composition": [
+   "bento",
+   "ruled-list",
+   "full-bleed-hero"
+  ],
+  "color": [
+   "dark",
+   "violet",
+   "lime"
+  ],
+  "density": "balanced"
+ },
+ "uncertain": [
+  "Exact typeface",
+  "Whether all three columns are one page or separate pages"
+ ],
+ "tags": {
+  "vocabulary": 1,
+  "category": "agency",
+  "style": [
+   "bold",
+   "contemporary",
+   "dark"
+  ],
+  "personality": [
+   "confident",
+   "playful",
+   "polished"
+  ],
+  "typography": [
+   "grotesque",
+   "oversized",
+   "two-tone"
+  ],
+  "composition": [
+   "bento",
+   "full-bleed-hero",
+   "ledger"
+  ],
+  "color": [
+   "dark",
+   "lime",
+   "violet"
+  ],
+  "density": "balanced"
+ }
+}

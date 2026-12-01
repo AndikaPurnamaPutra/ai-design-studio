@@ -1,0 +1,31 @@
+{
+ "id": "asset-bae1d0be044c",
+ "title": "Dark circle study",
+ "category": "abstract",
+ "subjects": [
+  "circle",
+  "texture"
+ ],
+ "mood": [
+  "dramatic",
+  "precise"
+ ],
+ "art": [
+  "centred-subject",
+  "high-contrast"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "neutral",
+  "dominant": [
+   "#1C1C1E",
+   "#D8D3C8"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": "AI Design Studio (synthetic)",
+  "license": "Original synthetic test image, free to use",
+  "attribution": null
+ }
+}

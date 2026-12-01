@@ -1,0 +1,180 @@
+# Tutorial: memakai AI Design Studio
+
+Panduan ini membawa Anda dari nol sampai desain pertama muncul di Figma. Waktu yang dibutuhkan sekitar 15 menit untuk pertama kali dan kurang dari 1 menit untuk pemakaian berikutnya.
+
+> Dokumen ini diperbarui setiap kali ada perubahan pada plugin atau alur kerja. Lihat [CHANGELOG](../CHANGELOG.md) untuk riwayatnya.
+
+## Daftar isi
+
+1. [Persiapan](#1-persiapan)
+2. [Pasang dan build](#2-pasang-dan-build)
+3. [Pasang plugin di Figma](#3-pasang-plugin-di-figma)
+4. [Hubungkan AI client](#4-hubungkan-ai-client)
+5. [Pairing Figma dengan AI](#5-pairing-figma-dengan-ai)
+6. [Membuat desain pertama](#6-membuat-desain-pertama)
+7. [Menambahkan foto](#7-menambahkan-foto)
+8. [Menambahkan referensi desain](#8-menambahkan-referensi-desain)
+9. [Font](#9-font)
+10. [Memperbarui setelah ada perubahan](#10-memperbarui-setelah-ada-perubahan)
+11. [Masalah umum](#11-masalah-umum)
+
+---
+
+## 1. Persiapan
+
+| Kebutuhan | Cek | Cara pasang |
+| --- | --- | --- |
+| Figma **Desktop** (bukan browser) | Buka aplikasinya | figma.com/downloads |
+| Node.js 22.18 atau lebih baru | `node -v` | nodejs.org, atau `brew install node` |
+| Claude Code atau Codex | — | Extension VS Code, atau CLI |
+| ffmpeg (opsional, untuk foto) | `ffmpeg -version` | `brew install ffmpeg` |
+
+Tidak perlu API key AI. Semua berjalan lokal di komputer Anda.
+
+## 2. Pasang dan build
+
+```sh
+git clone https://github.com/AndikaPurnamaPutra/ai-design-studio.git
+cd ai-design-studio
+npm ci
+npm test
+```
+
+Kalau semua tes lulus, lanjutkan ke langkah berikutnya.
+
+## 3. Pasang plugin di Figma
+
+1. **Buat ID plugin** (sekali saja). Di Figma, buka file desain apa pun, lalu pilih **Plugins → Development → New plugin… → Figma design → Custom UI**. Simpan, lalu buka `manifest.json` yang dibuat Figma dan salin nilai `id`.
+2. **Build plugin** dengan ID tersebut:
+   ```sh
+   FIGMA_PLUGIN_ID='123456789' npm run build
+   ```
+   Perintah ini menghasilkan `dist/main.js`, `dist/ui.html` dan `dist/manifest.json`.
+3. **Impor plugin:** pilih **Plugins → Development → Import plugin from manifest…**, lalu pilih `dist/manifest.json`.
+4. **Jalankan plugin:** pilih **Plugins → Development → AI Design Studio — MCP Bridge**. Panel kecil dengan kolom kode pairing akan muncul.
+
+## 4. Hubungkan AI client
+
+Ganti `<repo>` dengan lokasi folder proyek, misalnya `/Users/nama/ai-design-studio`.
+
+**Claude Code**
+
+```sh
+claude mcp add --transport stdio ai-design-studio -- "$(command -v node)" "<repo>/mcp/index.ts"
+node scripts/sync-skill.mjs
+```
+
+Buka ulang Claude Code. Ketik `/mcp` untuk memastikan `ai-design-studio` aktif dengan 8 tool.
+
+**Codex**: tambahkan ke `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.ai-design-studio]
+command = "/usr/local/bin/node"
+args = ["<repo>/mcp/index.ts"]
+tool_timeout_sec = 30
+```
+
+Lalu jalankan `node scripts/sync-skill.mjs` dan restart extension Codex.
+
+## 5. Pairing Figma dengan AI
+
+1. Di Figma, buka **halaman** tempat desain akan dibuat, lalu jalankan plugin.
+2. Minta AI: *"cek connection status"*. AI akan memberi kode 32 karakter.
+3. Tempel kode itu di plugin, lalu klik **Approve and connect**.
+4. Minta AI cek status lagi. Hasilnya harus `connected: true` dengan nama dokumen dan halaman Anda.
+
+Penting:
+- Kode berlaku **5 menit**. Kalau kedaluwarsa, minta kode baru.
+- Sesi terkunci ke **satu halaman**. Kalau pindah halaman, sambungkan ulang.
+- Setiap AI client punya kodenya sendiri.
+
+## 6. Membuat desain pertama
+
+Di Claude Code:
+
+```
+/figma-design Hero website premium untuk studio arsitektur bernama ATELIER
+```
+
+Di Codex, gunakan `$figma-design` dengan brief yang sama.
+
+AI akan menjalankan langkah-langkah berikut:
+1. Mengambil prinsip dari referensi Anda (`get_design_references`).
+2. Menulis **direction card**: konsep, tipografi, warna dan komposisi.
+3. Mencari foto yang cocok di asset library (`search_assets`).
+4. Mengecek font (`get_available_fonts`).
+5. Membuat desain di Figma (`create_design`).
+6. Mengekspor pratinjau dan menilai hasilnya, lalu merevisi sekali bila perlu.
+
+Hasilnya berupa layer Figma asli: Auto Layout, teks yang bisa diedit, dan image fill yang bisa diganti. Frame baru selalu dibuat **di samping** desain yang sudah ada; karya Anda tidak ditimpa.
+
+Tips brief yang baik: sebutkan nama brand, jenis bisnis, halaman yang diinginkan (hero, landing page atau section), dan nuansa. Opsional: warna, font, atau desain yang ingin dihindari.
+
+## 7. Menambahkan foto
+
+Foto adalah faktor terbesar yang membuat desain terasa profesional.
+
+1. Unduh foto dari sumber berlisensi, misalnya Unsplash, Pexels atau Lummi, atau gunakan foto Anda sendiri.
+2. Taruh foto di `asset-library/inbox/`.
+3. Jalankan:
+   ```sh
+   node scripts/asset-library.mjs prepare   # rapikan nama, perkecil file > 4 MB, buat draft metadata
+   node scripts/asset-library.mjs index
+   node scripts/asset-library.mjs pending   # lihat apa yang masih perlu diisi
+   ```
+4. Buka `asset-library/metadata/<asset-id>.json` dan isi field berikut:
+   - `subjects`, `mood`, `art`: apa yang ada di foto dan nuansanya.
+   - `source.license`, misalnya "Unsplash License"; `source.author` (nama fotografer); dan `source.url`.
+5. Jalankan `index` lagi. Foto yang punya subjek **dan** lisensi akan berstatus `ready` dan bisa dipakai AI.
+
+Foto asli tidak pernah diubah atau diunggah. Folder `inbox/` dan `prepared/` tidak ikut masuk ke git.
+
+## 8. Menambahkan referensi desain
+
+1. Taruh screenshot website yang Anda sukai di `design-library/inbox/`. Folder ini privat dan tidak masuk git.
+2. Minta AI menganalisis referensi baru. Hasil analisisnya tersimpan di `design-library/analysis/`.
+3. Mulai saat itu, setiap brief akan memakai **prinsip** dari referensi tersebut. Tata letak, brand dan teksnya tidak pernah disalin.
+
+## 9. Font
+
+Figma hanya bisa memakai font yang terpasang di Mac Anda, ditambah Google Fonts yang sudah disediakan Figma.
+
+- **Google Fonts** seperti Inter, Plus Jakarta Sans, Geist, Instrument Sans dan Manrope langsung bisa dipakai.
+- **Fontshare** (gratis, contohnya Satoshi, Clash Display, General Sans, Switzer):
+  1. Unduh dari fontshare.com.
+  2. Salin file `.otf` ke `~/Library/Fonts`.
+  3. **Tutup Figma sepenuhnya** (Cmd+Q), lalu buka lagi.
+
+## 10. Memperbarui setelah ada perubahan
+
+Setelah `git pull`, atau setelah AI mengubah kode:
+
+```sh
+npm ci            # jika package.json berubah
+npm test
+FIGMA_PLUGIN_ID='123456789' npm run build
+node scripts/sync-skill.mjs
+```
+
+Lalu:
+1. Restart AI client. Di VS Code: **Cmd+Shift+P → Developer: Reload Window**.
+2. Di Figma, **tutup dan buka lagi plugin**.
+3. Lakukan pairing ulang (langkah 5).
+
+Server MCP yang masih berjalan memakai kode lama sampai di-restart. Kalau tool baru tidak muncul, penyebabnya hampir selalu ini.
+
+## 11. Masalah umum
+
+| Gejala | Penyebab | Solusi |
+| --- | --- | --- |
+| Tool baru tidak muncul | Server MCP masih memakai kode lama | Reload Window (langkah 10) |
+| `This MCP client is not approved` | Belum pairing, atau sesi lama terputus | Minta kode baru, lalu pairing |
+| Kode pairing ditolak | Kode sudah lewat 5 menit | Minta kode baru |
+| `Unknown asset` | Foto belum di-index atau belum `ready` | `prepare`, `index`, lalu isi metadata |
+| `changed since indexing` | File foto diubah setelah index | Jalankan `index` lagi |
+| `Used Inter Regular for …` | Font tidak terpasang | Pasang font, lalu restart Figma |
+| `BRIDGE_PORT_IN_USE` | Proses lain memakai port 3848 | `lsof -nP -iTCP:3848 -sTCP:LISTEN`, lalu restart client |
+| Pratinjau gagal "outside the requested dimensions" | Ada layer yang keluar dari batas frame | Aktifkan `clip` pada frame, atau minta ekspor dengan `maxEdge` lebih kecil |
+
+Log bridge tersimpan di `~/.ai-design-studio/bridge-3848.log`. Minta AI menjalankan `get_connection_status` dengan `details: true` untuk diagnosis.

@@ -1,0 +1,188 @@
+{
+ "schemaVersion": 1,
+ "id": "ref-ae0576a0ee8a",
+ "sha256": "ae0576a0ee8a3c8e797261101f684408c465975da68c8ee2c9d217e5f7cd76fe",
+ "analyzedAt": "2026-11-30",
+ "method": "Claude visual inspection of ffmpeg previews: 600 px overview plus 1000 px section crops; small text partly illegible",
+ "inspected": [
+  "overview 600x3088",
+  "hero crop",
+  "35% crop"
+ ],
+ "category": "b2b-saas",
+ "styles": [
+  "light-ui",
+  "corporate-clean",
+  "green-gradient"
+ ],
+ "personality": [
+  "credible",
+  "calm",
+  "competent"
+ ],
+ "summary": "Climate B2B SaaS redesign: centred sans hero over soft green-teal vertical light streaks, logo strip, tabbed agent selector, product screenshot on a green gradient, dark green testimonial band with stats, light feature cards with one gradient card, FAQ accordion.",
+ "direction": "Credible enterprise sustainability: restrained light UI with green gradients as the only expressive element.",
+ "typography": {
+  "observed": [
+   "Medium-weight sans headlines, centred, two lines",
+   "Large stat numerals 50% and 1000+ in a dark band",
+   "Quote set as large sans paragraph"
+  ],
+  "interpreted": [
+   "Geometric/grotesque sans; family not identifiable"
+  ]
+ },
+ "hierarchy": {
+  "observed": [
+   "Centred headline > CTAs > logo strip; section headlines consistent size"
+  ],
+  "interpreted": []
+ },
+ "composition": {
+  "observed": [
+   "Centred hero stack with two CTAs",
+   "Tabs then accordion left / screenshot right",
+   "Testimonial: photo left, quote and stats right",
+   "Asymmetric feature grid: headline plus one card, then three cards",
+   "FAQ: title left, accordion right"
+  ],
+  "interpreted": []
+ },
+ "grid": {
+  "observed": [
+   "Conventional 12-column feel, consistent margins"
+  ],
+  "interpreted": []
+ },
+ "color": {
+  "observed": [
+   "White ground",
+   "Green-to-teal gradients (CTA, hero streaks, one card)",
+   "Dark green-black band",
+   "Grey cards"
+  ],
+  "interpreted": [
+   "Green signals sustainability; gradient used as brand material"
+  ],
+  "approxHex": [
+   "#FFFFFF",
+   "#2FB67C",
+   "#14B8B0",
+   "#0F1A14",
+   "#F5F5F5"
+  ]
+ },
+ "whitespace": {
+  "observed": [
+   "Generous, conventional spacing"
+  ],
+  "interpreted": []
+ },
+ "imagery": {
+  "observed": [
+   "Product UI screenshot",
+   "Lifestyle retail photo",
+   "Glowing plant illustration in final CTA"
+  ],
+  "interpreted": []
+ },
+ "layering": {
+  "observed": [
+   "Screenshot on gradient panel",
+   "Minimal overlap otherwise"
+  ],
+  "interpreted": []
+ },
+ "components": {
+  "observed": [
+   "Gradient pill CTA",
+   "Outlined secondary button",
+   "Tabs as outlined pills, active filled black",
+   "Accordion",
+   "Testimonial carousel cards"
+  ],
+  "interpreted": []
+ },
+ "techniques": [
+  "One gradient card among neutral cards",
+  "Dark band for proof and stats",
+  "Tab row selecting product modules"
+ ],
+ "principles": [
+  "Spend expressive colour in one material (gradient) and repeat it sparingly",
+  "Put proof in a contrasting band"
+ ],
+ "weaknesses": [
+  "Conventional SaaS structure",
+  "Centred hero with two CTAs is a common pattern"
+ ],
+ "blueprint": {
+  "feasible": [
+   "Centred hero",
+   "Tabs via pills",
+   "Dark stat band with ruled dividers",
+   "Accordion visuals",
+   "Asymmetric card grid"
+  ],
+  "gaps": [
+   "Gradients and light streaks",
+   "Product screenshots",
+   "Icons"
+  ]
+ },
+ "retrieval": {
+  "typography": [
+   "sans",
+   "medium-weight",
+   "numerals"
+  ],
+  "composition": [
+   "centred",
+   "tabs",
+   "accordion",
+   "card-grid"
+  ],
+  "color": [
+   "light",
+   "green",
+   "gradient",
+   "dark-band"
+  ],
+  "density": "balanced"
+ },
+ "uncertain": [
+  "Typeface",
+  "Middle sections between crops seen only in overview"
+ ],
+ "tags": {
+  "vocabulary": 1,
+  "category": "saas",
+  "style": [
+   "corporate",
+   "gradient",
+   "light"
+  ],
+  "personality": [
+   "calm",
+   "confident",
+   "trustworthy"
+  ],
+  "typography": [
+   "numerals",
+   "sans"
+  ],
+  "composition": [
+   "card-grid",
+   "centred",
+   "ledger",
+   "tabs"
+  ],
+  "color": [
+   "dark-section",
+   "gradient",
+   "green",
+   "light"
+  ],
+  "density": "balanced"
+ }
+}

@@ -1,0 +1,168 @@
+import { validateDesign, type DesignNode, type FrameSpec } from '../schema/design';
+import { prepareResources } from './resources';
+
+const alignment = { start: 'MIN', center: 'CENTER', end: 'MAX' } as const;
+const sizing = { fixed: 'FIXED', hug: 'HUG', fill: 'FILL' } as const;
+
+function configureFrame(frame: FrameNode, spec: FrameSpec) {
+  frame.layoutMode = spec.direction === 'horizontal' ? 'HORIZONTAL' : 'VERTICAL';
+  frame.paddingTop = spec.padding.top;
+  frame.paddingRight = spec.padding.right;
+  frame.paddingBottom = spec.padding.bottom;
+  frame.paddingLeft = spec.padding.left;
+  frame.itemSpacing = spec.gap;
+  frame.counterAxisAlignItems = alignment[spec.align];
+  frame.primaryAxisAlignItems = spec.justify === 'space-between' ? 'SPACE_BETWEEN' : alignment[spec.justify];
+  if (spec.wrap) {
+    frame.layoutWrap = 'WRAP';
+    frame.counterAxisSpacing = spec.wrapGap ?? spec.gap;
+  }
+}
+
+const textAlign = { left: 'LEFT', center: 'CENTER', right: 'RIGHT', justify: 'JUSTIFIED' } as const;
+const textAlignVertical = { top: 'TOP', center: 'CENTER', bottom: 'BOTTOM' } as const;
+const textCase = { upper: 'UPPER', lower: 'LOWER', title: 'TITLE' } as const;
+const strokeAlign = { inside: 'INSIDE', center: 'CENTER', outside: 'OUTSIDE' } as const;
+const constraint = { left: 'MIN', top: 'MIN', right: 'MAX', bottom: 'MAX', center: 'CENTER', stretch: 'STRETCH', scale: 'SCALE' } as const;
+type Surface = FrameNode | RectangleNode;
+type TextSpec = Extract<DesignNode, { type: 'text' }>;
+
+function applyRuns(text: TextNode, spec: TextSpec, font: (font: FontName) => FontName, paint: (id: string) => SolidPaint) {
+  for (const run of spec.runs ?? []) {
+    const { start, end } = run;
+    if (run.font) text.setRangeFontName(start, end, font(run.font));
+    if (run.fontSize !== undefined) text.setRangeFontSize(start, end, run.fontSize);
+    if (run.lineHeight !== undefined) text.setRangeLineHeight(start, end, { unit: 'PIXELS', value: run.lineHeight });
+    if (run.color) text.setRangeFills(start, end, [paint(run.color)]);
+    if (run.letterSpacing !== undefined) text.setRangeLetterSpacing(start, end, { unit: 'PERCENT', value: run.letterSpacing });
+    if (run.textCase) text.setRangeTextCase(start, end, textCase[run.textCase]);
+    if (run.underline !== undefined) text.setRangeTextDecoration(start, end, run.underline ? 'UNDERLINE' : 'NONE');
+  }
+}
+
+function configureSurface(node: Surface, spec: Exclude<DesignNode, { type: 'text' }>, paint: (id: string) => SolidPaint) {
+  if (typeof spec.radius === 'number') node.cornerRadius = spec.radius;
+  else if (spec.radius) [node.topLeftRadius, node.topRightRadius, node.bottomRightRadius, node.bottomLeftRadius] = spec.radius;
+  if (!spec.stroke) return;
+  node.strokes = [paint(spec.stroke.color)];
+  node.strokeAlign = strokeAlign[spec.stroke.align];
+  if (typeof spec.stroke.weight === 'number') node.strokeWeight = spec.stroke.weight;
+  else [node.strokeTopWeight, node.strokeRightWeight, node.strokeBottomWeight, node.strokeLeftWeight] = spec.stroke.weight;
+}
+
+function placeOnPage(root: FrameNode, page: PageNode) {
+  const center = figma.viewport.center;
+  let x = Math.round(center.x - root.width / 2);
+  const y = Math.round(center.y - root.height / 2);
+  const gap = 80;
+  const neighbors = page.children
+    .filter((node) => node.id !== root.id)
+    .map((node) => node.absoluteBoundingBox)
+    .filter((box): box is Rect => !!box && box.y < y + root.height + gap && box.y + box.height > y - gap)
+    .sort((a, b) => a.x - b.x);
+  for (const box of neighbors) {
+    if (x + root.width + gap <= box.x) break;
+    x = Math.max(x, box.x + box.width + gap);
+  }
+  root.x = x;
+  root.y = y;
+}
+
+export async function renderDesign(input: unknown, assets: ReadonlyMap<string, Uint8Array>, beforeCreate?: () => Promise<void>) {
+  const design = validateDesign(input);
+  const page = figma.currentPage;
+  const resources = await prepareResources(design, assets);
+  if (beforeCreate) await beforeCreate();
+  if (figma.currentPage.id !== page.id) throw new Error('The active page changed. Generate again on the intended page.');
+
+  const created: SceneNode[] = [];
+  function track<T extends SceneNode>(node: T): T {
+    created.push(node);
+    return node;
+  }
+
+  function createNode(spec: DesignNode, parent: FrameNode | PageNode): FrameNode | TextNode | RectangleNode {
+    let node: FrameNode | TextNode | RectangleNode;
+    switch (spec.type) {
+      case 'frame': {
+        const frame = track(figma.createFrame());
+        configureFrame(frame, spec);
+        frame.fills = spec.fill ? [resources.paint(spec.fill)] : [];
+        frame.clipsContent = spec.clip ?? false;
+        node = frame;
+        break;
+      }
+      case 'text': {
+        const text = track(figma.createText());
+        text.fontName = resources.font(spec.font);
+        text.fontSize = spec.fontSize;
+        text.lineHeight = { unit: 'PIXELS', value: spec.lineHeight };
+        text.fills = [resources.paint(spec.color)];
+        text.characters = spec.content;
+        if (spec.letterSpacing !== undefined) text.letterSpacing = { unit: 'PERCENT', value: spec.letterSpacing };
+        if (spec.textCase) text.textCase = textCase[spec.textCase];
+        if (spec.textAlign) text.textAlignHorizontal = textAlign[spec.textAlign];
+        if (spec.textAlignVertical) text.textAlignVertical = textAlignVertical[spec.textAlignVertical];
+        applyRuns(text, spec, resources.font, resources.paint);
+        node = text;
+        break;
+      }
+      case 'rectangle':
+        node = track(figma.createRectangle());
+        node.fills = [resources.paint(spec.fill)];
+        break;
+      case 'image':
+        node = track(figma.createRectangle());
+        node.fills = [{ type: 'IMAGE', imageHash: resources.image(spec.asset), scaleMode: spec.scale === 'fill' ? 'FILL' : 'FIT' }];
+        break;
+    }
+
+    node.name = spec.name;
+    if (spec.opacity !== undefined) node.opacity = spec.opacity;
+    if (node.type !== 'TEXT' && spec.type !== 'text') configureSurface(node, spec, resources.paint);
+    parent.appendChild(node);
+    // Absolute children leave the Auto Layout flow before sizing; FILL is rejected for them during validation.
+    if (spec.position) node.layoutPositioning = 'ABSOLUTE';
+    const width = spec.width.mode === 'fixed' ? spec.width.value : node.width;
+    const height = spec.height.mode === 'fixed' ? spec.height.value : node.height;
+    if (spec.width.mode === 'fixed' || spec.height.mode === 'fixed') {
+      node.resizeWithoutConstraints(Math.max(width, 1), Math.max(height, 1));
+    }
+    if (node.type === 'TEXT') {
+      node.textAutoResize = spec.width.mode === 'hug' ? 'WIDTH_AND_HEIGHT' : spec.height.mode === 'hug' ? 'HEIGHT' : 'NONE';
+      if (spec.width.mode === 'fill') node.layoutSizingHorizontal = 'FILL';
+      if (spec.height.mode === 'fill') node.layoutSizingVertical = 'FILL';
+    } else {
+      node.layoutSizingHorizontal = sizing[spec.width.mode];
+      node.layoutSizingVertical = sizing[spec.height.mode];
+    }
+    // Min/max constraints are valid only once the node sits in Auto Layout with non-fixed sizing.
+    if (spec.minWidth !== undefined) node.minWidth = spec.minWidth;
+    if (spec.maxWidth !== undefined) node.maxWidth = spec.maxWidth;
+    if (spec.minHeight !== undefined) node.minHeight = spec.minHeight;
+    if (spec.maxHeight !== undefined) node.maxHeight = spec.maxHeight;
+    if (node.type === 'FRAME' && spec.type === 'frame') {
+      for (const child of spec.children) createNode(child, node);
+    }
+    if (spec.position) {
+      node.x = spec.position.x;
+      node.y = spec.position.y;
+      node.constraints = { horizontal: constraint[spec.position.constraints.horizontal], vertical: constraint[spec.position.constraints.vertical] };
+    }
+    return node;
+  }
+
+  try {
+    const root = createNode(design.root, page);
+    if (root.type !== 'FRAME') throw new Error('Expected a root frame.');
+    placeOnPage(root, page);
+    figma.viewport.scrollAndZoomIntoView([root]);
+    page.selection = [root];
+    return { root, warnings: resources.warnings };
+  } catch (error) {
+    for (const node of created.reverse()) {
+      if (!node.removed) node.remove();
+    }
+    throw error;
+  }
+}

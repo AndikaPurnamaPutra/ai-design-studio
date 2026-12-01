@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "name": "FORMA",
+  "palette": {
+    "paper": "#F3F0E8",
+    "ink": "#242620",
+    "rule": "#838976"
+  },
+  "styles": {
+    "t1": {
+      "font": {
+        "family": "Inter",
+        "style": "Bold"
+      },
+      "fontSize": 28,
+      "lineHeight": 32,
+      "color": "ink"
+    },
+    "t2": {
+      "font": {
+        "family": "Inter",
+        "style": "Medium"
+      },
+      "fontSize": 14,
+      "lineHeight": 20,
+      "color": "ink"
+    },
+    "t3": {
+      "font": {
+        "family": "Inter",
+        "style": "Bold"
+      },
+      "fontSize": 11,
+      "lineHeight": 16,
+      "color": "ink"
+    },
+    "t4": {
+      "font": {
+        "family": "Playfair Display",
+        "style": "Regular"
+      },
+      "fontSize": 88,
+      "lineHeight": 93,
+      "color": "ink"
+    },
+    "t5": {
+      "font": {
+        "family": "Inter",
+        "style": "Regular"
+      },
+      "fontSize": 17,
+      "lineHeight": 27,
+      "color": "ink"
+    },
+    "t6": {
+      "font": {
+        "family": "Inter",
+        "style": "Medium"
+      },
+      "fontSize": 14,
+      "lineHeight": 20,
+      "color": "paper"
+    },
+    "t7": {
+      "font": {
+        "family": "Inter",
+        "style": "Regular"
+      },
+      "fontSize": 11,
+      "lineHeight": 16,
+      "color": "ink"
+    }
+  },
+  "root": {
+    "kind": "stack",
+    "name": "FORMA / Desktop hero",
+    "width": 1440,
+    "gap": 28,
+    "pad": [
+      34,
+      64,
+      28,
+      64
+    ],
+    "fill": "paper",
+    "children": [
+      {
+        "kind": "stack",
+        "name": "Navigation",
+        "axis": "horizontal",
+        "align": "center",
+        "justify": "space-between",
+        "children": [
+          {
+            "kind": "text",
+            "name": "FORMA wordmark",
+            "text": "FORMA",
+            "style": "t1"
+          },
+          {
+            "kind": "stack",
+            "name": "Navigation links",
+            "width": "hug",
+            "axis": "horizontal",
+            "gap": 36,
+            "children": [
+              {
+                "kind": "text",
+                "name": "Work",
+                "text": "Work",
+                "style": "t2"
+              },
+              {
+                "kind": "text",
+                "name": "Studio",
+                "text": "Studio",
+                "style": "t2"
+              },
+              {
+                "kind": "text",
+                "name": "Contact",
+                "text": "Contact",
+                "style": "t2"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "rect",
+        "name": "Navigation divider",
+        "fill": "rule"
+      },
+      {
+        "kind": "stack",
+        "name": "Hero composition",
+        "axis": "horizontal",
+        "gap": 72,
+        "children": [
+          {
+            "kind": "stack",
+            "name": "Editorial copy",
+            "width": 480,
+            "gap": 24,
+            "pad": [
+              36,
+              0,
+              0,
+              0
+            ],
+            "children": [
+              {
+                "kind": "text",
+                "name": "Studio descriptor",
+                "text": "INDEPENDENT ARCHITECTURE STUDIO",
+                "style": "t3"
+              },
+              {
+                "kind": "text",
+                "name": "Hero headline",
+                "width": "fill",
+                "text": "Spaces with intention.",
+                "style": "t4"
+              },
+              {
+                "kind": "text",
+                "name": "Studio introduction",
+                "width": 360,
+                "text": "We design quiet, enduring places shaped by the way people live and the landscapes they inhabit.",
+                "style": "t5"
+              },
+              {
+                "kind": "stack",
+                "name": "Primary CTA",
+                "width": "hug",
+                "pad": [
+                  15,
+                  22,
+                  15,
+                  22
+                ],
+                "fill": "ink",
+                "children": [
+                  {
+                    "kind": "text",
+                    "name": "CTA label",
+                    "text": "Explore our work  ↗",
+                    "style": "t6"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "stack",
+            "name": "Image and caption",
+            "gap": 12,
+            "children": [
+              {
+                "kind": "image",
+                "name": "Architecture image placeholder",
+                "height": 510
+              },
+              {
+                "kind": "stack",
+                "name": "Image caption",
+                "axis": "horizontal",
+                "justify": "space-between",
+                "children": [
+                  {
+                    "kind": "text",
+                    "name": "Placeholder label",
+                    "text": "ARCHITECTURE IMAGE PLACEHOLDER",
+                    "style": "t3"
+                  },
+                  {
+                    "kind": "text",
+                    "name": "Image index",
+                    "text": "FIG. 01",
+                    "style": "t7"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "rect",
+        "name": "Footer divider",
+        "fill": "rule"
+      },
+      {
+        "kind": "stack",
+        "name": "Studio metadata",
+        "axis": "horizontal",
+        "justify": "space-between",
+        "children": [
+          {
+            "kind": "text",
+            "name": "Studio disciplines",
+            "text": "ARCHITECTURE / INTERIORS",
+            "style": "t3"
+          },
+          {
+            "kind": "text",
+            "name": "Project availability",
+            "text": "AVAILABLE FOR SELECT PROJECTS",
+            "style": "t7"
+          }
+        ]
+      }
+    ]
+  }
+}

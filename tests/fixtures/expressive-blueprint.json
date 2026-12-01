@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "Specimen Sheet",
+  "palette": { "paper": "#F2EFE8", "ink": "#191816", "line": "#8C877D", "signal": "#C2410C" },
+  "styles": {
+    "eyebrow": { "font": { "family": "Inter", "style": "Medium" }, "fontSize": 12, "lineHeight": 16, "color": "ink", "tracking": 12, "case": "upper" },
+    "display": { "font": { "family": "Inter", "style": "Regular" }, "fontSize": 72, "lineHeight": 76, "color": "ink", "tracking": -2 },
+    "body": { "font": { "family": "Inter", "style": "Regular" }, "fontSize": 16, "lineHeight": 24, "color": "ink" }
+  },
+  "root": { "kind": "stack", "name": "Specimen sheet", "width": 960, "pad": 48, "gap": 32, "fill": "paper", "children": [
+    { "kind": "stack", "name": "Header", "axis": "horizontal", "justify": "space-between", "pad": [0, 0, 16, 0], "stroke": "ink", "strokeWidth": [0, 0, 2, 0], "children": [
+      { "kind": "text", "key": "eyebrow", "text": "Specimen 04b", "style": "eyebrow" },
+      { "kind": "text", "text": "Native properties", "style": "eyebrow", "opacity": 0.6 }
+    ] },
+    { "kind": "text", "key": "display", "text": "Tracked, cased and aligned type.", "style": "display", "width": "fill", "maxWidth": 720 },
+    { "kind": "stack", "name": "Media row", "axis": "horizontal", "gap": 24, "children": [
+      { "kind": "stack", "name": "Clipped plate", "width": 360, "radius": 24, "clip": true, "children": [
+        { "kind": "image", "name": "Raw plaster surface under raking light", "height": 240 }
+      ] },
+      { "kind": "text", "name": "Centred note", "text": "Centred both ways inside a fixed box.", "style": "body", "textAlign": "center", "valign": "center", "width": "fill", "height": 240, "minWidth": 200 }
+    ] },
+    { "kind": "stack", "name": "Wrapped index", "axis": "horizontal", "wrap": true, "gap": 12, "rowGap": 12, "children": [
+      { "kind": "stack", "name": "Cell plaster", "width": "hug", "pad": [10, 16, 10, 16], "radius": [0, 12, 0, 12], "stroke": "line", "children": [{ "kind": "text", "text": "Lime plaster", "style": "body" }] },
+      { "kind": "stack", "name": "Cell oak", "width": "hug", "pad": [10, 16, 10, 16], "stroke": "line", "strokeAlign": "center", "children": [{ "kind": "text", "text": "Fumed oak", "style": "body" }] },
+      { "kind": "stack", "name": "Cell steel", "width": "hug", "pad": [10, 16, 10, 16], "stroke": "line", "strokeWidth": 1.5, "strokeAlign": "outside", "children": [{ "kind": "text", "text": "Blackened steel", "style": "body" }] },
+      { "kind": "stack", "name": "Cell terrazzo", "width": "hug", "pad": [10, 16, 10, 16], "fill": "signal", "radius": 4, "children": [{ "kind": "text", "text": "terrazzo", "style": "body", "color": "paper", "case": "title" }] }
+    ] },
+    { "kind": "rect", "name": "Faded rule", "fill": "ink", "height": 4, "opacity": 0.2, "radius": 2 }
+  ] }
+}

@@ -1,0 +1,188 @@
+{
+ "schemaVersion": 1,
+ "id": "ref-ca3fa1a8ad3e",
+ "sha256": "ca3fa1a8ad3e1b8917c442c54ab3bbac2fc711ff2ff947994a66cb73316280b6",
+ "analyzedAt": "2026-11-30",
+ "method": "Claude visual inspection of ffmpeg previews: 600 px overview plus 1000 px section crops; small text partly illegible",
+ "inspected": [
+  "overview 600x2364",
+  "hero crop",
+  "35% crop"
+ ],
+ "category": "skincare",
+ "styles": [
+  "clinical-soft",
+  "serif-display",
+  "diagrammatic"
+ ],
+ "personality": [
+  "gentle",
+  "scientific",
+  "calm"
+ ],
+ "summary": "Skincare mist page on cool pale grey with visible construction lines, a light transitional serif for headlines with grey words, soft frosted gradient panels, skin photography with annotation chips, a dark green-black science section with a circular diagram, and a giant wordmark footer.",
+ "direction": "Gentle clinical science: diagrams, construction lines and soft skin photography in a calm serif voice.",
+ "typography": {
+  "observed": [
+   "Light serif display headlines with selected words in grey",
+   "Small sans for body and labels",
+   "Large light numerals (0%, 3 sec, 100 ml)",
+   "Giant lowercase wordmark moosë at bottom"
+  ],
+  "interpreted": [
+   "Serif likely a contemporary transitional; family not identifiable"
+  ]
+ },
+ "hierarchy": {
+  "observed": [
+   "Serif headline > numerals > small sans copy",
+   "Stat row as a ruled four-column band"
+  ],
+  "interpreted": []
+ },
+ "composition": {
+  "observed": [
+   "Visible thin grid and circle construction lines as decoration",
+   "Before/after slider panel full width",
+   "Centred circular diagram in dark section",
+   "Numbered package list beside product photo"
+  ],
+  "interpreted": []
+ },
+ "grid": {
+  "observed": [
+   "Exposed dashed grid lines and column dividers",
+   "Mostly left-aligned with centred moments"
+  ],
+  "interpreted": []
+ },
+ "color": {
+  "observed": [
+   "Cool pale grey ground",
+   "Frosted blue-grey gradients",
+   "Dark green-black section",
+   "Warm skin tones in photos"
+  ],
+  "interpreted": [
+   "Cool palette signals clinical calm; skin adds warmth"
+  ],
+  "approxHex": [
+   "#F3F4F6",
+   "#C9D2DE",
+   "#0E1611",
+   "#B88A6A",
+   "#111111"
+  ]
+ },
+ "whitespace": {
+  "observed": [
+   "Airy, generous margins; calm pacing"
+  ],
+  "interpreted": []
+ },
+ "imagery": {
+  "observed": [
+   "Close-up skin and face photography",
+   "Annotation chips over skin",
+   "Before/after face comparison"
+  ],
+  "interpreted": []
+ },
+ "layering": {
+  "observed": [
+   "Diagram circles over photo",
+   "Chips floating on images",
+   "Stacked translucent cards"
+  ],
+  "interpreted": []
+ },
+ "components": {
+  "observed": [
+   "Black pill nav with white CTA",
+   "Outlined pill tags",
+   "Frosted cards",
+   "Selected list row with tint"
+  ],
+  "interpreted": []
+ },
+ "techniques": [
+  "Exposed construction lines as a science motif",
+  "Grey-word emphasis inside a serif headline",
+  "Circular diagram over a photo",
+  "Giant wordmark footer"
+ ],
+ "principles": [
+  "Visualise the mechanism instead of decorating",
+  "Use thin lines and circles as a coherent motif",
+  "Keep one dark section as the narrative climax"
+ ],
+ "weaknesses": [
+  "Frosted gradients and faint lines may not reproduce well",
+  "Low-contrast grey text"
+ ],
+ "blueprint": {
+  "feasible": [
+   "Serif headline with grey runs",
+   "Hairline dividers via strokes",
+   "Dark climax section",
+   "Annotation chips via absolute pills"
+  ],
+  "gaps": [
+   "Frosted/blurred gradients",
+   "Circles and dashed lines need vectors",
+   "Real photography"
+  ]
+ },
+ "retrieval": {
+  "typography": [
+   "serif",
+   "light",
+   "two-tone",
+   "numerals"
+  ],
+  "composition": [
+   "diagram",
+   "construction-lines",
+   "centred-moment"
+  ],
+  "color": [
+   "light",
+   "cool",
+   "dark-section"
+  ],
+  "density": "airy"
+ },
+ "uncertain": [
+  "Typeface",
+  "Whether lines are dashed or dotted"
+ ],
+ "tags": {
+  "vocabulary": 1,
+  "category": "beauty",
+  "style": [
+   "clinical",
+   "data",
+   "serif-led"
+  ],
+  "personality": [
+   "calm",
+   "precise"
+  ],
+  "typography": [
+   "light-weight",
+   "numerals",
+   "serif",
+   "two-tone"
+  ],
+  "composition": [
+   "centred",
+   "diagram"
+  ],
+  "color": [
+   "cool",
+   "dark-section",
+   "light"
+  ],
+  "density": "airy"
+ }
+}

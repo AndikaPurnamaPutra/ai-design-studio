@@ -1,0 +1,70 @@
+import { fontQuery, fontResult } from './schema/fonts.ts';
+import { ASSET_ID, MAX_DESIGN_ASSETS, MAX_DESIGN_ASSET_BYTES, MAX_ENCODED_ASSET } from './schema/image.ts';
+import { z } from './schema/validation.ts';
+
+export const BRIDGE_URL = 'http://localhost:3848';
+export const COMMAND_TIMEOUT_MS = 20_000;
+export const MAX_PREVIEW_BYTES = 1_500_000;
+/** Largest /agent/execute body: a design plus its attached library images in base64. */
+export const MAX_EXECUTE_BYTES = Math.ceil(MAX_DESIGN_ASSET_BYTES / 3) * 4 + 2_100_000;
+export const DEFAULT_PREVIEW_EDGE = 720;
+export const previewEdge = z.number().int().min(320).max(1440);
+
+const id = z.uuid();
+const token = z.string().regex(/^[0-9a-f]{32}$/);
+const nodeId = z.string().min(1).max(80);
+const name = z.string().min(1).max(200);
+export const connectInput = z.strictObject({ code: token, document: name, page: name });
+export const credentials = z.strictObject({ sessionId: id, token });
+export const commandInput = z.discriminatedUnion('type', [
+  z.strictObject({ type: z.literal('get_available_fonts'), query: fontQuery }),
+  z.strictObject({
+    type: z.literal('create_design'), design: z.record(z.string(), z.unknown()),
+    // Library image bytes resolved by the MCP server from asset IDs; never authored by the AI.
+    images: z.record(z.string().regex(ASSET_ID), z.string().min(4).max(MAX_ENCODED_ASSET).regex(/^[A-Za-z0-9+/]+={0,2}$/))
+      .refine((images) => Object.keys(images).length <= MAX_DESIGN_ASSETS, `At most ${MAX_DESIGN_ASSETS} images per design.`)
+      .refine((images) => Object.values(images).reduce((sum, data) => sum + data.length * 3 / 4, 0) <= MAX_DESIGN_ASSET_BYTES, 'Design images exceed the byte budget.')
+      .optional(),
+  }),
+  z.strictObject({ type: z.literal('export_design_preview'), nodeId, maxEdge: previewEdge.optional() }),
+]);
+export const commandEnvelope = z.strictObject({
+  requestId: id, deadline: z.number().int(), command: commandInput,
+});
+export const pollReply = z.strictObject({ command: commandEnvelope.nullable() });
+const outputs = {
+  get_available_fonts: fontResult,
+  create_design: z.strictObject({ nodeId, warnings: z.array(z.string().max(300)).max(200).optional() }),
+  export_design_preview: z.strictObject({
+    nodeId,
+    png: z.string().min(1).max(MAX_PREVIEW_BYTES * 4 / 3).regex(/^[A-Za-z0-9+/]+={0,2}$/),
+  }),
+};
+export const commandResult = z.discriminatedUnion('type', [
+  z.strictObject({ type: z.literal('get_available_fonts'), output: outputs.get_available_fonts }),
+  z.strictObject({ type: z.literal('create_design'), output: outputs.create_design }),
+  z.strictObject({ type: z.literal('export_design_preview'), output: outputs.export_design_preview }),
+  z.strictObject({ type: z.literal('error'), message: z.string().min(1).max(500) }),
+]);
+export const receipt = credentials.extend({ requestId: id });
+export const resultInput = receipt.extend({ result: commandResult });
+export const bridgeAction = z.discriminatedUnion('type', [
+  z.strictObject({ type: z.literal('bridge-connect'), code: token }),
+  z.strictObject({ type: z.literal('bridge-disconnect') }),
+  z.strictObject({ type: z.literal('bridge-status') }),
+]);
+export const bridgeState = z.strictObject({
+  type: z.literal('bridge-state'),
+  status: z.enum(['disconnected', 'connecting', 'connected']),
+  sessionId: id.optional(),
+  page: name.optional(),
+  activity: z.string().max(500).optional(),
+  error: z.string().max(500).optional(),
+});
+
+export type BridgeAction = z.infer<typeof bridgeAction>;
+export type BridgeState = z.infer<typeof bridgeState>;
+export type BridgeCommand = z.infer<typeof commandInput>;
+export type CommandEnvelope = z.infer<typeof commandEnvelope>;
+export type BridgeCredentials = z.infer<typeof credentials>;
+export type ResultInput = z.infer<typeof resultInput>;

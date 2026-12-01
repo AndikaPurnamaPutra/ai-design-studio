@@ -1,0 +1,126 @@
+{
+ "schemaVersion": 1,
+ "status": "evolving",
+ "basis": {
+  "analyzed": 13,
+  "total": 13,
+  "date": "2026-11-30"
+ },
+ "note": "Preference model from a curated collection of 13 product/marketing landing pages. Absence is not dislike. Use as emphasis, never as a template; brand briefs override.",
+ "preferences": [
+  {
+   "trait": "Big type as image: oversized headlines, numerals and a giant closing wordmark",
+   "confidence": "high",
+   "evidence": "9/13 oversized, 8/13 footer wordmark"
+  },
+  {
+   "trait": "Two-tone or switched-style headlines (grey continuation, italic line, highlighted word)",
+   "confidence": "high",
+   "evidence": "7/13 two-tone, 3/13 style switch"
+  },
+  {
+   "trait": "Layered proof: stat cards, chips and UI fragments floating over photos or mockups",
+   "confidence": "high",
+   "evidence": "8/13"
+  },
+  {
+   "trait": "Rounded everything: pill buttons and tags, large-radius image and content cards",
+   "confidence": "high",
+   "evidence": "13/13"
+  },
+  {
+   "trait": "Neutral ground with one or two vivid accents (orange, blue, lime)",
+   "confidence": "high",
+   "evidence": "13/13; orange 4, blue 4, lime 3"
+  },
+  {
+   "trait": "One inverted dark element inside light pages for rhythm",
+   "confidence": "medium-high",
+   "evidence": "7/13"
+  },
+  {
+   "trait": "Bento collages of unequal photo, colour and stat cards",
+   "confidence": "medium",
+   "evidence": "6/13"
+  },
+  {
+   "trait": "Warm, optimistic people photography",
+   "confidence": "medium",
+   "evidence": "8/13"
+  },
+  {
+   "trait": "Hero subject interacting with a giant brand word",
+   "confidence": "medium (distinctive)",
+   "evidence": "3/13"
+  }
+ ],
+ "typography": {
+  "primary": "Grotesque sans, regular to medium weight for headlines, tight at display sizes (11/13)",
+  "secondary": "Serif display only in calm, human categories (finance, skincare: 2/13)",
+  "labels": "Tiny uppercase or bracketed indices (7/13)",
+  "numerals": "Large proof numerals (11/13)"
+ },
+ "density": "Balanced (8/13): airy sections, dense cards. Airy for calm brands (3), dense for streetwear and developer data (2).",
+ "modes": [
+  {
+   "mode": "Loud dark",
+   "refs": "COMMON, ROWFEST, GURAISU",
+   "when": "agency, music, fashion",
+   "traits": "black or very dark grounds, acid/vivid accent, oversized caps, overlap and cropping",
+   "refIds": [
+    "ref-1fc9e08abad5",
+    "ref-260783cc7626",
+    "ref-49a845e3f3ff"
+   ]
+  },
+  {
+   "mode": "Bright human",
+   "refs": "Granger, ProHealth, Luminous, Ashford",
+   "when": "health, sport, finance",
+   "traits": "saturated photography, giant word or inset hero, floating proof cards, blue/orange/lime",
+   "refIds": [
+    "ref-0ae012bd4a5c",
+    "ref-fdb62c08d20f",
+    "ref-fb25d95129c8",
+    "ref-715c98a26619"
+   ]
+  },
+  {
+   "mode": "Quiet specimen",
+   "refs": "Euronium, Moosë",
+   "when": "nature, skincare, science",
+   "traits": "pale grounds, two-tone headlines, colour only from subject, construction lines, airy",
+   "refIds": [
+    "ref-6dfbdf817b7a",
+    "ref-ca3fa1a8ad3e"
+   ]
+  },
+  {
+   "mode": "Product clarity",
+   "refs": "Augran, PinVPN, Unravel, MindBridge",
+   "when": "SaaS, apps, developer tools",
+   "traits": "centred or split heroes, product UI or data as imagery, one gradient atmosphere, card grids",
+   "refIds": [
+    "ref-b7a027101251",
+    "ref-a79211d3797c",
+    "ref-ae0576a0ee8a",
+    "ref-a202914044ac"
+   ]
+  }
+ ],
+ "tensions": [
+  "Dark and loud (3) vs light and soft (10): category decides; do not average into grey.",
+  "Scattered experimental layout (ROWFEST) vs strict centred symmetry (PinVPN, Unravel, MindBridge).",
+  "Airy editorial restraint (Euronium, Moosë) vs dense product marketing (Augran, PinVPN).",
+  "Photography-led heroes (8) vs data/UI-led heroes (MindBridge, Unravel, PinVPN).",
+  "Grotesque majority vs serif voice for warmth (Ashford, Moosë)."
+ ],
+ "notTaste": [
+  "Clear hierarchy, readable contrast, one primary action, consistent margins: general practice, already in knowledge modules",
+  "Centred hero with two CTAs: common convention (3/13), not a preference signal"
+ ],
+ "gapsInCollection": [
+  "No architecture, editorial publishing, luxury or portfolio references",
+  "Almost all are product/marketing landing pages; editorial-quiet taste is underrepresented, not disliked"
+ ]
+}

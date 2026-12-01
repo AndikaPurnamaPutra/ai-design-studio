@@ -1,0 +1,34 @@
+{
+ "id": "asset-bea55338e5cf",
+ "title": "Warm arch with window light",
+ "category": "abstract",
+ "subjects": [
+  "arch",
+  "window-light",
+  "interior"
+ ],
+ "mood": [
+  "warm",
+  "calm",
+  "hopeful"
+ ],
+ "art": [
+  "soft-light",
+  "negative-space-top",
+  "centred-subject"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "warm",
+  "dominant": [
+   "#F2D8B8",
+   "#C9774A"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": "AI Design Studio (synthetic)",
+  "license": "Original synthetic test image, free to use",
+  "attribution": null
+ }
+}

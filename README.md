@@ -1,0 +1,96 @@
+# AI Design Studio
+
+AI Design Studio turns a design brief into native, editable Figma layers from an AI client you already use (Claude Code or Codex). The agent writes a compact **Design Blueprint**. A local MCP server validates it, and a Figma Desktop plugin renders it: frames with Auto Layout, text, and real image fills. Website code, deployment and custom canvas editing are out of scope.
+
+New here? Follow the **[step-by-step tutorial](docs/TUTORIAL.md)** (Bahasa Indonesia). Changes are listed in the **[changelog](CHANGELOG.md)**.
+
+## How it works
+
+```
+AI client (Claude Code / Codex)
+   │  MCP over STDIO
+   ▼
+mcp/index.ts  ── one per client ──┐
+                                  ▼
+                 shared bridge mcp/daemon.ts (127.0.0.1:3848)
+                                  ▲
+                                  │  approved, page-pinned session
+                     Figma Desktop plugin (dist/)
+```
+
+- **Validation:** every design is checked before it reaches Figma. Bounded tree depth and node count; fonts are loaded before text is written; failures roll back every new layer.
+- **Approval:** a session must be approved in the plugin with a short-lived code. It stays pinned to one document and page.
+- **Images:** they come from your local `asset-library/` by ID. Bytes travel MCP → bridge → plugin and never pass through the AI.
+
+## Requirements
+
+- macOS with **Figma Desktop**
+- **Node.js 22.18+** (`node -v`)
+- **ffmpeg**, optional: used for asset previews and resizing (`brew install ffmpeg`)
+- No AI API keys. The MCP workflow is fully local.
+
+## Quick start
+
+```sh
+npm ci
+npm test
+FIGMA_PLUGIN_ID='<your Figma plugin id>' npm run build
+```
+
+1. **Import the plugin:** in Figma, choose **Plugins → Development → Import plugin from manifest…** and pick `dist/manifest.json`.
+2. **Register the MCP server** with your AI client, using the absolute path to this repository:
+   - Claude Code:
+     ```sh
+     claude mcp add --transport stdio ai-design-studio -- "$(command -v node)" "<repo>/mcp/index.ts"
+     ```
+   - Codex, in `~/.codex/config.toml`:
+     ```toml
+     [mcp_servers.ai-design-studio]
+     command = "/usr/local/bin/node"
+     args = ["<repo>/mcp/index.ts"]
+     tool_timeout_sec = 30
+     ```
+3. **Install the design skill:** run `node scripts/sync-skill.mjs`. It copies `skills/figma-design` into `.claude/skills/` and `.agents/skills/`.
+4. **Pair:** ask the agent for `get_connection_status`, then paste the approval code into the plugin.
+5. **Design:** run `/figma-design <brief>` in Claude Code or `$figma-design <brief>` in Codex.
+
+Detailed steps, screenshots to expect and troubleshooting are in the [tutorial](docs/TUTORIAL.md).
+
+## MCP tools
+
+| Tool | Needs Figma approval | Purpose |
+| --- | --- | --- |
+| `get_connection_status` | — | Session state, or a pairing code. `{details:true}` adds bridge diagnostics. |
+| `get_design_guidelines` | No | Blueprint quick reference, schema and examples, or one design-knowledge module |
+| `get_design_references` | No | Up to 5 relevant principles from your curated `design-library/` |
+| `search_assets` | No | Licensed images from `asset-library/`, by subject, mood, orientation and colour |
+| `get_asset_preview` | No | A small preview of one asset |
+| `get_available_fonts` | Yes | Exact family and style availability in Figma |
+| `create_design` | Yes | Render a Blueprint v1 (or legacy DesignDocument v0.1). Returns the root node ID. |
+| `export_design_preview` | Yes | PNG preview of a frame created in this session |
+
+## Libraries
+
+- **`design-library/`:** reference screenshots (private, git-ignored) and their written analyses, used for principles, never copied. See [design-library/README.md](design-library/README.md).
+- **`asset-library/`:** your own or licensed photos. Import them with:
+  ```sh
+  node scripts/asset-library.mjs prepare
+  node scripts/asset-library.mjs index
+  ```
+  Originals stay untouched. See [asset-library/README.md](asset-library/README.md).
+
+## Development
+
+```sh
+npm run typecheck
+npm test                                              # unit and mock-plugin tests
+TEST_MCP_LOOPBACK=1 node --test tests/bridge.test.mjs # real child-process bridge tests
+npm run build
+node scripts/sync-skill.mjs                           # after editing skills/figma-design
+```
+
+After changing code in `mcp/` or `src/`, rebuild, restart the AI client (in VS Code: **Developer: Reload Window**) and reopen the plugin. A running MCP server keeps its old code and tool list until it restarts.
+
+The design history and decisions are in [docs/](docs/): architecture in [05](docs/05-SYSTEM-ARCHITECTURE.md), Blueprint features in [13](docs/13-POC04B-EXPRESSIVENESS.md) and [14](docs/14-POC04C-COMPOSITION.md), references in [15](docs/15-POC04E-REFERENCES.md), assets in [16](docs/16-POC05A-ASSETS.md), and the craft study in [17](docs/17-STUDY-GRANGER.md).
+
+The optional OpenAI and Gemini adapters remain in `backend/` (`npm run backend`) for experiments. The MCP workflow does not use them.

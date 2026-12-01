@@ -1,0 +1,34 @@
+{
+ "id": "asset-9283f8e8300f",
+ "title": "Cool horizon field",
+ "category": "abstract",
+ "subjects": [
+  "horizon",
+  "landscape",
+  "sky"
+ ],
+ "mood": [
+  "calm",
+  "clinical",
+  "open"
+ ],
+ "art": [
+  "wide",
+  "negative-space-top",
+  "low-horizon"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "cool",
+  "dominant": [
+   "#9DB7C9",
+   "#2F4A5C"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": "AI Design Studio (synthetic)",
+  "license": "Original synthetic test image, free to use",
+  "attribution": null
+ }
+}

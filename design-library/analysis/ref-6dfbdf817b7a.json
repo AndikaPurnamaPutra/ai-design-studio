@@ -1,0 +1,188 @@
+{
+ "schemaVersion": 1,
+ "id": "ref-6dfbdf817b7a",
+ "sha256": "6dfbdf817b7afe754b96f3da26d167fc5b69a4466ab8011ff4fb30e79af71b34",
+ "analyzedAt": "2026-11-30",
+ "method": "Claude visual inspection of ffmpeg previews: 600 px overview plus 1000 px section crops; small text partly illegible",
+ "inspected": [
+  "overview 600x2612",
+  "hero crop",
+  "35% crop"
+ ],
+ "category": "web3-nature",
+ "styles": [
+  "light-minimal",
+  "editorial-grotesque",
+  "botanical"
+ ],
+ "personality": [
+  "calm",
+  "principled",
+  "poetic"
+ ],
+ "summary": "Nature blockchain registry on white and pale grey: large tight grotesque headlines with grey second lines, cut-out flower photography with a dotted pixel texture, pill and circular stat shapes, carousel of flowers in circles, giant wordmark footer.",
+ "direction": "Quiet, poetic tech: botanical specimens as the only colour, type doing the talking.",
+ "typography": {
+  "observed": [
+   "Large tight-tracked grotesque headlines, two lines: black statement then grey continuation",
+   "Tiny uppercase meta labels and parenthesised indices (01), (02)",
+   "Very large numerals in circles (12B, 1.2K)",
+   "Giant wordmark Euronium at bottom"
+  ],
+  "interpreted": [
+   "Neo-grotesque; family not identifiable"
+  ]
+ },
+ "hierarchy": {
+  "observed": [
+   "Two-tone headline > numerals > tiny labels",
+   "Clear, consistent pattern repeated per section"
+  ],
+  "interpreted": []
+ },
+ "composition": {
+  "observed": [
+   "Hero headline top left with flower photo right overlapping the hero edge",
+   "Headlines alternate left, right and centred",
+   "Centred carousel of flower in large circle with partial neighbours cropped at edges",
+   "Floating record card bottom left of hero"
+  ],
+  "interpreted": []
+ },
+ "grid": {
+  "observed": [
+   "Strong left margin; meta labels pinned to left and right edges",
+   "Some sections deliberately right-aligned"
+  ],
+  "interpreted": []
+ },
+ "color": {
+  "observed": [
+   "White and very light grey grounds",
+   "Black text, mid-grey secondary text",
+   "Colour only from flowers: lilac, pink, orange, green",
+   "Blue-brown gradient ring around a stat"
+  ],
+  "interpreted": [
+   "Monochrome UI lets the specimens carry colour"
+  ],
+  "approxHex": [
+   "#FFFFFF",
+   "#F4F4F4",
+   "#111111",
+   "#B5B5B5",
+   "#9C86D9"
+  ]
+ },
+ "whitespace": {
+  "observed": [
+   "Very airy; large empty areas around headlines"
+  ],
+  "interpreted": []
+ },
+ "imagery": {
+  "observed": [
+   "Cut-out flowers with a dotted/pixelated texture overlay",
+   "Flowers placed in grey circles"
+  ],
+  "interpreted": []
+ },
+ "layering": {
+  "observed": [
+   "Flowers overlapping text and section edges",
+   "UI card floating over hero"
+  ],
+  "interpreted": []
+ },
+ "components": {
+  "observed": [
+   "Pill eyebrow with dot",
+   "Black pill CTAs with arrow",
+   "Large pill and circle stat containers",
+   "Carousel progress bar and round arrow buttons"
+  ],
+  "interpreted": []
+ },
+ "techniques": [
+  "Two-tone two-line headline repeated as a system",
+  "Colour supplied only by imagery",
+  "Circle and pill shapes as stat containers",
+  "Giant wordmark footer with image overlap"
+ ],
+ "principles": [
+  "Let one subject (specimens) carry all colour",
+  "Use a repeatable headline formula for rhythm",
+  "Vary headline alignment section to section"
+ ],
+ "weaknesses": [
+  "Grey second lines lower contrast",
+  "Tiny uppercase labels hard to read"
+ ],
+ "blueprint": {
+  "feasible": [
+   "Two-tone headlines via runs",
+   "Pill and circle stat via radius",
+   "Right/centre alignment",
+   "Overlap of image with absolute"
+  ],
+  "gaps": [
+   "Cut-out photography and texture",
+   "Gradient ring",
+   "True circles (radius approximates)"
+  ]
+ },
+ "retrieval": {
+  "typography": [
+   "grotesque",
+   "two-tone",
+   "tight",
+   "numerals"
+  ],
+  "composition": [
+   "asymmetric",
+   "overlap",
+   "carousel"
+  ],
+  "color": [
+   "light",
+   "monochrome",
+   "image-colour"
+  ],
+  "density": "airy"
+ },
+ "uncertain": [
+  "Typeface",
+  "Exact purpose of gradient ring"
+ ],
+ "tags": {
+  "vocabulary": 1,
+  "category": "web3",
+  "style": [
+   "botanical",
+   "editorial",
+   "light",
+   "minimal"
+  ],
+  "personality": [
+   "calm",
+   "poetic",
+   "trustworthy"
+  ],
+  "typography": [
+   "grotesque",
+   "numerals",
+   "tight",
+   "two-tone"
+  ],
+  "composition": [
+   "asymmetric",
+   "carousel",
+   "overlap"
+  ],
+  "color": [
+   "light",
+   "monochrome"
+  ],
+  "density": "airy"
+ }
+}

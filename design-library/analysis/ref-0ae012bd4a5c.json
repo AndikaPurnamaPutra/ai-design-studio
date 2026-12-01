@@ -1,0 +1,195 @@
+{
+ "schemaVersion": 1,
+ "id": "ref-0ae012bd4a5c",
+ "sha256": "0ae012bd4a5cc1c17cda28e69edc7d78de20735374743f130d737d99e9d14637",
+ "analyzedAt": "2026-11-30",
+ "method": "Claude visual inspection of ffmpeg previews: 600 px overview plus 1000 px section crops; small text partly illegible",
+ "inspected": [
+  "overview 600x2554",
+  "hero crop",
+  "35% crop"
+ ],
+ "category": "sports-wellness",
+ "styles": [
+  "photographic",
+  "soft-ui",
+  "vivid"
+ ],
+ "personality": [
+  "energetic",
+  "sporty",
+  "friendly"
+ ],
+ "summary": "Sports wellness page: full-bleed blue court photo with basketball and a giant white wordmark the ball overlaps, then pale lavender sections with rounded white panels, sports photo cards, inline image pills in headlines, orange round CTAs, and a black events list.",
+ "direction": "Bright, sporty and tactile: real sports objects, saturated photos, playful inline imagery.",
+ "typography": {
+  "observed": [
+   "Giant white sans wordmark across hero, partly behind the ball",
+   "Medium-size sans headlines with small pill-shaped photos inline between words",
+   "Small uppercase eyebrows with coloured dots",
+   "Large numerals 01/8, 2.780, 86%"
+  ],
+  "interpreted": [
+   "Grotesque sans; family not identifiable"
+  ]
+ },
+ "hierarchy": {
+  "observed": [
+   "Wordmark hero > section headlines > card content",
+   "Black events panel as a strong mid-page anchor"
+  ],
+  "interpreted": []
+ },
+ "composition": {
+  "observed": [
+   "Full-bleed photo hero with wordmark at bottom edge",
+   "Content in large rounded white panels on a lavender ground",
+   "Mixed bento rows of dark text card, photo card, stat",
+   "List rows with one highlighted orange row"
+  ],
+  "interpreted": []
+ },
+ "grid": {
+  "observed": [
+   "Consistent outer margin with panels inset",
+   "Two- and three-column card arrangements"
+  ],
+  "interpreted": []
+ },
+ "color": {
+  "observed": [
+   "Cobalt-blue court and sky photos",
+   "Orange basketball and orange CTAs",
+   "Tennis green photos",
+   "Pale lavender page ground, white panels, black panels"
+  ],
+  "interpreted": [
+   "Photography supplies saturated complementary blue/orange"
+  ],
+  "approxHex": [
+   "#1E8FC8",
+   "#F05A1A",
+   "#EEF0FA",
+   "#FFFFFF",
+   "#0B0B0B"
+  ]
+ },
+ "whitespace": {
+  "observed": [
+   "Balanced; panels provide breathing room, cards are dense"
+  ],
+  "interpreted": []
+ },
+ "imagery": {
+  "observed": [
+   "Close sports object photography (balls, rackets, courts)",
+   "People in action",
+   "Small pill-cropped photos inside headlines"
+  ],
+  "interpreted": []
+ },
+ "layering": {
+  "observed": [
+   "Ball overlaps the wordmark",
+   "Stat UI cards floating over photos",
+   "Rounded photo card overlapping list panel"
+  ],
+  "interpreted": []
+ },
+ "components": {
+  "observed": [
+   "Round orange arrow buttons",
+   "Pill tags with icons",
+   "Accordion rows",
+   "Carousel arrows",
+   "Highlighted list row"
+  ],
+  "interpreted": []
+ },
+ "techniques": [
+  "Subject overlapping a giant wordmark",
+  "Pill-shaped photos inline in headlines",
+  "One orange highlighted row in a dark list",
+  "Pale tinted page ground with white panels"
+ ],
+ "principles": [
+  "Let the hero object interact with the brand name",
+  "Use one action colour that also appears in imagery",
+  "Group sections into panels on a tinted ground"
+ ],
+ "weaknesses": [
+  "Copy feels filler-like",
+  "Many small decorations compete"
+ ],
+ "blueprint": {
+  "feasible": [
+   "Giant wordmark with absolute overlap",
+   "Panels with radius on tinted ground",
+   "Highlighted row via fill",
+   "Round buttons via radius"
+  ],
+  "gaps": [
+   "Object passing in front of and behind text (masking)",
+   "Inline images in text",
+   "Real photography",
+   "Icons"
+  ]
+ },
+ "retrieval": {
+  "typography": [
+   "grotesque",
+   "oversized",
+   "inline-media",
+   "numerals"
+  ],
+  "composition": [
+   "full-bleed-hero",
+   "panels",
+   "bento",
+   "list"
+  ],
+  "color": [
+   "vivid",
+   "blue",
+   "orange",
+   "tinted"
+  ],
+  "density": "balanced"
+ },
+ "uncertain": [
+  "Typeface",
+  "Whether hero overlap is a mask or layering"
+ ],
+ "tags": {
+  "vocabulary": 1,
+  "category": "wellness",
+  "style": [
+   "photographic",
+   "soft-ui",
+   "vivid"
+  ],
+  "personality": [
+   "energetic",
+   "friendly"
+  ],
+  "typography": [
+   "grotesque",
+   "inline-media",
+   "numerals",
+   "oversized"
+  ],
+  "composition": [
+   "bento",
+   "full-bleed-hero",
+   "ledger",
+   "panels"
+  ],
+  "color": [
+   "blue",
+   "light",
+   "orange",
+   "vivid"
+  ],
+  "density": "balanced"
+ }
+}

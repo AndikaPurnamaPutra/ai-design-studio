@@ -1,0 +1,39 @@
+{
+ "id": "asset-88e445039ce6",
+ "title": "Basketball on blue court, orange line, long shadow (stretched)",
+ "category": "sport",
+ "subjects": [
+  "basketball",
+  "ball",
+  "court",
+  "court-lines",
+  "shadow"
+ ],
+ "mood": [
+  "energetic",
+  "bold",
+  "sunny"
+ ],
+ "art": [
+  "high-angle",
+  "hard-light",
+  "long-shadow",
+  "saturated",
+  "negative-space-left"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "cool",
+  "dominant": [
+   "#2591B5",
+   "#106F92",
+   "#1C86A9"
+  ]
+ },
+ "source": {
+  "url": "https://unsplash.com/photos/UG5uzT7HEbU",
+  "author": "ahmed (Unsplash)",
+  "license": "Unsplash License (exported from user's Figma file)",
+  "attribution": null
+ }
+}

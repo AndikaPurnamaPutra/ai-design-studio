@@ -1,0 +1,38 @@
+{
+ "id": "asset-b6882d066059",
+ "title": "Tennis ball on clay court beside the baseline",
+ "category": "sport",
+ "subjects": [
+  "tennis-ball",
+  "clay-court",
+  "court-lines",
+  "ball"
+ ],
+ "mood": [
+  "warm",
+  "energetic",
+  "sunny"
+ ],
+ "art": [
+  "close-up",
+  "low-angle",
+  "hard-light",
+  "long-shadow",
+  "shallow-depth"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "warm",
+  "dominant": [
+   "#703512",
+   "#905427",
+   "#86481A"
+  ]
+ },
+ "source": {
+  "url": "https://www.rawpixel.com/image/6017327/photo-image-public-domain-free-yellow",
+  "author": null,
+  "license": "CC0 1.0 (Openverse, source: rawpixel)",
+  "attribution": null
+ }
+}

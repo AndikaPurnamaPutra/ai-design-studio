@@ -1,0 +1,38 @@
+{
+ "id": "asset-1c9839c0e2c4",
+ "title": "Basketball on grey asphalt with hard shadow",
+ "category": "sport",
+ "subjects": [
+  "basketball",
+  "ball",
+  "asphalt",
+  "shadow"
+ ],
+ "mood": [
+  "energetic",
+  "bold",
+  "everyday"
+ ],
+ "art": [
+  "close-up",
+  "hard-light",
+  "long-shadow",
+  "negative-space-left",
+  "high-angle"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "neutral",
+  "dominant": [
+   "#B0B0B1",
+   "#686D75",
+   "#46505B"
+  ]
+ },
+ "source": {
+  "url": "https://stocksnap.io/photo/basketball-ball-XREEJO0CPH",
+  "author": "Matt Moloney",
+  "license": "CC0 1.0 (Openverse, source: stocksnap)",
+  "attribution": null
+ }
+}

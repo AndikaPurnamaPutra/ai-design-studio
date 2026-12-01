@@ -1,0 +1,38 @@
+{
+ "id": "asset-09dd0411fa1d",
+ "title": "Tennis ball on red clay with net shadow pattern",
+ "category": "sport",
+ "subjects": [
+  "tennis-ball",
+  "clay-court",
+  "net-shadow",
+  "ball"
+ ],
+ "mood": [
+  "warm",
+  "bold",
+  "energetic"
+ ],
+ "art": [
+  "high-angle",
+  "hard-light",
+  "pattern-shadow",
+  "negative-space-top",
+  "saturated"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "warm",
+  "dominant": [
+   "#B52804",
+   "#921102",
+   "#AA1A02"
+  ]
+ },
+ "source": {
+  "url": "https://www.rawpixel.com/image/5914383/photo-image-public-domain-line-red",
+  "author": null,
+  "license": "CC0 1.0 (Openverse, source: rawpixel)",
+  "attribution": null
+ }
+}

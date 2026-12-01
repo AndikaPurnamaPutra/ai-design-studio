@@ -1,0 +1,463 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
+import { buildSync } from 'esbuild';
+import { requestHero } from '../src/ui/generate.ts';
+import { compileBlueprint } from '../mcp/blueprint.ts';
+import demo from './fixtures/expressive-blueprint.json' with { type: 'json' };
+import composition from './fixtures/composition-blueprint.json' with { type: 'json' };
+
+const [{ text: bundle }] = buildSync({
+  entryPoints: ['src/main/index.ts'],
+  bundle: true,
+  format: 'iife',
+  target: 'es2019',
+  loader: { '.png': 'binary' },
+  write: false,
+}).outputFiles;
+
+function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom = false, deliver = () => {}, fetch } = {}) {
+  const messages = [];
+  const loaded = new Set();
+  let nextId = 0;
+  let requestId = 0;
+  const exportScales = [];
+  const images = [];
+  function container(type) {
+    return {
+      id: String(nextId++), type, children: [],
+      appendChild(node) {
+        if (failOnAppend && node.name === (typeof failOnAppend === 'string' ? failOnAppend : 'Hero headline')) throw new Error('Mock append failure');
+        node.remove();
+        node.removed = false;
+        node.parent = this;
+        this.children.push(node);
+      },
+    };
+  }
+  const page = { ...container('PAGE'), name: 'Approved page' };
+  function createNode(type) {
+    const node = {
+      ...container(type),
+      width: 100, height: 100,
+      remove() {
+        this.parent.children.splice(this.parent.children.indexOf(this), 1);
+        this.removed = true;
+      },
+      resizeWithoutConstraints(width, height) {
+        this.width = width;
+        this.height = height;
+      },
+      get absoluteBoundingBox() {
+        return { x: this.x ?? 0, y: this.y ?? 0, width: this.width, height: this.height };
+      },
+      set layoutSizingHorizontal(mode) {
+        if (mode === 'FILL') assert.match(this.parent.layoutMode, /^(HORIZONTAL|VERTICAL)$/);
+        if (mode === 'FILL') assert.notEqual(this.positioning, 'ABSOLUTE', 'absolute children cannot fill');
+      },
+      get layoutPositioning() { return this.positioning ?? 'AUTO'; },
+      set layoutPositioning(mode) {
+        assert.match(this.parent.layoutMode, /^(HORIZONTAL|VERTICAL)$/, 'absolute positioning needs an Auto Layout parent');
+        this.positioning = mode;
+      },
+      ranges: [],
+      ...Object.fromEntries(['FontName', 'FontSize', 'LineHeight', 'Fills', 'LetterSpacing', 'TextCase', 'TextDecoration'].map((kind) => [`setRange${kind}`, function (start, end, value) {
+        assert.ok(start >= 0 && end <= this.content.length && start < end, 'range within characters');
+        if (kind === 'FontName') assert.ok(loaded.has(JSON.stringify(value)), 'range font loaded');
+        this.ranges.push([kind, start, end, JSON.parse(JSON.stringify(value))]);
+      }])),
+      set characters(value) {
+        assert.ok(loaded.has(JSON.stringify(this.fontName)));
+        this.content = value;
+      },
+    };
+    node.parent = page;
+    page.children.push(node);
+    return node;
+  }
+  const existing = createNode('RECTANGLE');
+  page.selection = [existing];
+  const figma = {
+    currentPage: page,
+    root: { id: 'document', name: 'Mock document' },
+    async listAvailableFontsAsync() { return [{ fontName: { family: 'Inter', style: 'Regular' } }]; },
+    base64Encode(bytes) { return Buffer.from(bytes).toString('base64'); },
+    viewport: {
+      center: { x: 0, y: 0 },
+      scrollAndZoomIntoView() {
+        if (failFirstZoom) {
+          failFirstZoom = false;
+          throw new Error('Mock viewport failure');
+        }
+      },
+    },
+    async loadFontAsync(font) {
+      if (missingSerif && font.family === 'Playfair Display') throw new Error('Mock font failure');
+      loaded.add(JSON.stringify(font));
+    },
+    base64Decode(data) { return new Uint8Array(Buffer.from(data, 'base64')); },
+    createImage(bytes) {
+      assert.equal(bytes[0], 137);
+      assert.equal(bytes[1], 80);
+      images.push(bytes.length);
+      return { hash: images.length === 1 ? 'image-placeholder' : `image-${images.length}` };
+    },
+    createFrame: () => Object.assign(createNode('FRAME'), {
+      async exportAsync(options) { exportScales.push(options.constraint.value); return new Uint8Array([137, 80, 78, 71]); },
+    }),
+    createText: () => createNode('TEXT'),
+    createRectangle: () => createNode('RECTANGLE'),
+    showUI() {},
+    ui: { postMessage(message) { messages.push(message); deliver(message); } },
+  };
+  runInNewContext(bundle, { Error, figma, fetch, setTimeout, clearTimeout, __html__: '<html></html>' }, { contextCodeGeneration: { strings: false } });
+  return { figma, page, existing, messages, exportScales, images, request: (message = { type: 'generate-forma', requestId: ++requestId }) => figma.ui.onmessage(message) };
+}
+
+test('bundled main rejects unexpected messages without mutating the page', async () => {
+  const { page, existing, messages, request } = startPlugin();
+  await request({ type: 'generate-forma', requestId: 1, extra: true });
+  assert.equal(messages[0].type, 'error');
+  assert.deepEqual(page.children, [existing]);
+});
+
+test('bundled main creates separate trees and reports a font fallback', async () => {
+  const { page, existing, messages, request } = startPlugin({ missingSerif: true });
+  await request();
+  await request();
+  assert.equal(messages[0].type, 'success');
+  assert.match(messages[0].warnings[0], /Playfair Display/);
+  assert.equal(messages[1].type, 'success');
+  assert.equal(page.children[0], existing);
+  assert.equal(page.children.length, 3);
+  const [, first, second] = page.children;
+  assert.equal(first.width, 1440);
+  assert.ok(second.x > first.x);
+  assert.equal(page.selection[0], second);
+  const image = first.children[2].children[1].children[0];
+  assert.equal(image.fills[0].type, 'IMAGE');
+  assert.equal(image.fills[0].imageHash, 'image-placeholder');
+});
+
+test('bundled main removes new nodes after an append failure', async () => {
+  const { page, existing, messages, request } = startPlugin({ failOnAppend: true });
+  await request();
+  assert.equal(messages[0].type, 'error');
+  assert.match(messages[0].message, /Mock append failure/);
+  assert.deepEqual(page.children, [existing]);
+  assert.deepEqual(page.selection, [existing]);
+});
+
+
+test('main completion reaches the UI without a parent event source and allows a second generation', async () => {
+  const host = new EventTarget();
+  const { page, request } = startPlugin({
+    deliver(pluginMessage) {
+      host.dispatchEvent(new MessageEvent('message', { data: { pluginMessage } }));
+    },
+  });
+  host.parent = { postMessage: ({ pluginMessage }) => { void request(pluginMessage); } };
+
+  assert.equal((await requestHero(1, host)).type, 'success');
+  assert.equal((await requestHero(2, host)).type, 'success');
+  assert.equal(page.children.length, 3);
+});
+
+test('an exception after node creation reaches the UI, rolls back, and permits a retry', async () => {
+  const host = new EventTarget();
+  const { page, existing, request } = startPlugin({
+    failFirstZoom: true,
+    deliver(pluginMessage) {
+      host.dispatchEvent(new MessageEvent('message', { data: { pluginMessage } }));
+    },
+  });
+  host.parent = { postMessage: ({ pluginMessage }) => { void request(pluginMessage); } };
+
+  const failure = await requestHero(1, host);
+  assert.equal(failure.type, 'error');
+  assert.equal(failure.message, 'Mock viewport failure');
+  assert.deepEqual(page.children, [existing]);
+  assert.equal((await requestHero(2, host)).type, 'success');
+});
+
+
+test('AI progress stays pending through network and rendering, and a failure permits an AI retry', async () => {
+  const host = new EventTarget();
+  const fixture = JSON.parse(readFileSync(new URL('../src/fixtures/forma.json', import.meta.url)));
+  fixture.root.name = 'AI composition / Desktop hero';
+  let calls = 0;
+  const { page, existing, request } = startPlugin({
+    async fetch(url, init) {
+      assert.equal(url, 'http://localhost:3847/generate');
+      assert.equal(JSON.parse(init.body).direction, 'Centered');
+      calls++;
+      if (calls === 1) throw new Error('Local backend unavailable');
+      if (calls === 2) return { ok: true, json: async () => ({ root: {} }) };
+      return { ok: true, json: async () => fixture };
+    },
+    deliver(pluginMessage) {
+      host.dispatchEvent(new MessageEvent('message', { data: { pluginMessage } }));
+    },
+  });
+  host.parent = { postMessage: ({ pluginMessage }) => { void request(pluginMessage); } };
+  const brief = { prompt: 'Music festival hero', direction: 'Centered' };
+  const stages = [];
+  const generate = (id) => requestHero(id, host, 1000, brief, (stage) => stages.push(stage));
+  assert.match((await generate(1)).message, /Could not reach the local backend/);
+  assert.match((await generate(2)).message, /invalid design/);
+  assert.deepEqual(page.children, [existing]);
+  assert.equal((await generate(3)).type, 'success');
+  assert.deepEqual(stages, ['generating', 'generating', 'generating', 'rendering']);
+  assert.equal(page.children[1].name, fixture.root.name);
+});
+
+
+test('plugin bridge renders a real mock frame, limits preview ownership, and disconnects', async () => {
+  const fixture = JSON.parse(readFileSync(new URL('../src/fixtures/forma.json', import.meta.url)));
+  const identity = { sessionId: randomUUID(), token: '1'.repeat(32) };
+  const output = [];
+  let nextCommand = { type: 'create_design', design: fixture };
+  const respond = (payload, ok = true) => ({ ok, json: async () => payload });
+
+  const plugin = startPlugin({
+    async fetch(url, init) {
+      const path = new URL(url).pathname;
+      const data = JSON.parse(init.body);
+      if (path === '/connect') {
+        assert.equal(data.page, 'Approved page');
+        return respond(identity);
+      }
+      assert.equal(data.token, identity.token);
+      if (path === '/poll') {
+        const envelope = nextCommand
+          ? { requestId: randomUUID(), deadline: Date.now() + 10_000, command: nextCommand } : null;
+        nextCommand = undefined;
+        return respond({ command: envelope });
+      }
+      if (path === '/result') {
+        output.push(data.result);
+        if (output.length === 1) nextCommand = { type: 'export_design_preview', nodeId: plugin.existing.id };
+        if (output.length === 2) nextCommand = { type: 'export_design_preview', nodeId: output[0].output.nodeId };
+        if (output.length === 3) nextCommand = { type: 'export_design_preview', nodeId: output[0].output.nodeId, maxEdge: 1200 };
+        if (output.length === 4) nextCommand = { type: 'get_available_fonts', query: { families: ['Inter'] } };
+      }
+      return respond({});
+    },
+  });
+  try {
+    await plugin.request({ type: 'bridge-connect', code: '2'.repeat(32) });
+    assert.equal(plugin.page.children.length, 2);
+    assert.equal(output[0].output.nodeId, plugin.page.children[1].id);
+    for (let index = 0; output.length < 5 && index < 100; index++) {
+      await new Promise((resolve) => setTimeout(resolve, 40));
+    }
+    assert.match(output[1].message, /limited to frames created in this session/);
+    assert.equal(output[2].output.png, 'iVBORw==');
+    assert.deepEqual(plugin.exportScales, [720 / 1440, 1200 / 1440]);
+    assert.deepEqual(output[4].output, { families: [{ family: 'Inter', styles: ['Regular'] }] });
+    assert.equal(plugin.messages.at(-1).activity, 'get_available_fonts completed.');
+  } finally {
+    await plugin.request({ type: 'bridge-disconnect' });
+  }
+  assert.equal(plugin.messages.at(-1).status, 'disconnected');
+});
+
+test('changing page before the pre-mutation check prevents a bridge render', async () => {
+  const fixture = JSON.parse(readFileSync(new URL('../src/fixtures/forma.json', import.meta.url)));
+  const plugin = startPlugin({
+    async fetch(url) {
+      switch (new URL(url).pathname) {
+        case '/connect': return { ok: true, json: async () => ({ sessionId: randomUUID(), token: '1'.repeat(32) }) };
+        case '/poll': return { ok: true, json: async () => ({
+          command: { requestId: randomUUID(), deadline: Date.now() + 10_000, command: { type: 'create_design', design: fixture } },
+        }) };
+        case '/check': plugin.figma.currentPage = { id: 'another-page', name: 'Other page' }; break;
+      }
+      return { ok: true, json: async () => ({}) };
+    },
+  });
+  await plugin.request({ type: 'bridge-connect', code: '2'.repeat(32) });
+  assert.deepEqual(plugin.page.children, [plugin.existing]);
+  assert.equal(plugin.messages.at(-1).status, 'disconnected');
+});
+
+async function renderThroughBridge(design, options = {}) {
+  const identity = { sessionId: randomUUID(), token: '1'.repeat(32) };
+  const output = [];
+  let pending = { type: 'create_design', design, ...(options.images ? { images: options.images } : {}) };
+  const respond = (payload) => ({ ok: true, json: async () => payload });
+  const plugin = startPlugin({
+    ...options,
+    async fetch(url, init) {
+      const path = new URL(url).pathname;
+      if (path === '/connect') return respond(identity);
+      if (path === '/poll') {
+        const command = pending ? { requestId: randomUUID(), deadline: Date.now() + 10_000, command: pending } : null;
+        pending = undefined;
+        return respond({ command });
+      }
+      if (path === '/result') output.push(JSON.parse(init.body).result);
+      return respond({});
+    },
+  });
+  await plugin.request({ type: 'bridge-connect', code: '2'.repeat(32) });
+  for (let i = 0; !output.length && i < 50; i++) await new Promise((resolve) => setTimeout(resolve, 20));
+  await plugin.request({ type: 'bridge-disconnect' });
+  return { plugin, result: output[0] };
+}
+
+const find = (node, name) => node.name === name ? node : (node.children ?? []).map((child) => find(child, name)).find(Boolean);
+
+test('POC 04B properties map to native Figma node properties', async () => {
+  const { plugin, result } = await renderThroughBridge(compileBlueprint(demo));
+  assert.equal(result.ok ?? true, true, result.message);
+  const root = plugin.page.children[1];
+  const header = find(root, 'Header');
+  assert.deepEqual([header.strokeTopWeight, header.strokeRightWeight, header.strokeBottomWeight, header.strokeLeftWeight, header.strokeAlign], [0, 0, 2, 0, 'INSIDE']);
+  assert.equal(header.strokes[0].type, 'SOLID');
+  const eyebrow = find(root, 'Specimen 04b');
+  assert.deepEqual([{ ...eyebrow.letterSpacing }, eyebrow.textCase, eyebrow.textAutoResize], [{ unit: 'PERCENT', value: 12 }, 'UPPER', 'WIDTH_AND_HEIGHT']);
+  assert.equal(find(root, 'Native properties').opacity, 0.6);
+  const display = find(root, 'Tracked, cased and aligned type.');
+  assert.deepEqual([display.letterSpacing.value, display.maxWidth, display.textAutoResize], [-2, 720, 'HEIGHT']);
+  const plate = find(root, 'Clipped plate');
+  assert.deepEqual([plate.clipsContent, plate.cornerRadius], [true, 24]);
+  assert.equal(find(root, 'Media row').clipsContent, false);
+  const note = find(root, 'Centred note');
+  assert.deepEqual([note.textAlignHorizontal, note.textAlignVertical, note.textAutoResize, note.minWidth], ['CENTER', 'CENTER', 'NONE', 200]);
+  const index = find(root, 'Wrapped index');
+  assert.deepEqual([index.layoutMode, index.layoutWrap, index.itemSpacing, index.counterAxisSpacing], ['HORIZONTAL', 'WRAP', 12, 12]);
+  const plaster = find(root, 'Cell plaster');
+  assert.deepEqual([plaster.topLeftRadius, plaster.topRightRadius, plaster.bottomRightRadius, plaster.bottomLeftRadius], [0, 12, 0, 12]);
+  assert.deepEqual([plaster.strokeWeight, plaster.strokeAlign], [1, 'INSIDE']);
+  assert.equal(find(root, 'Cell oak').strokeAlign, 'CENTER');
+  assert.deepEqual([find(root, 'Cell steel').strokeWeight, find(root, 'Cell steel').strokeAlign], [1.5, 'OUTSIDE']);
+  assert.equal(find(root, 'terrazzo').textCase, 'TITLE');
+  const rule = find(root, 'Faded rule');
+  assert.deepEqual([rule.opacity, rule.cornerRadius], [0.2, 2]);
+});
+
+test('legacy documents set no POC 04B properties on rendered nodes', async () => {
+  const fixture = JSON.parse(readFileSync(new URL('../src/fixtures/forma.json', import.meta.url)));
+  const { plugin } = await renderThroughBridge(fixture);
+  const seen = new Set();
+  (function walk(node) {
+    for (const key of ['opacity', 'strokes', 'cornerRadius', 'layoutWrap', 'letterSpacing', 'textCase', 'textAlignHorizontal', 'minWidth', 'maxWidth']) if (key in node) seen.add(key);
+    (node.children ?? []).forEach(walk);
+  })(plugin.page.children[1]);
+  assert.deepEqual([...seen], []);
+  assert.equal(plugin.page.children[1].clipsContent, false);
+});
+
+test('a failure after styled nodes exist rolls back every new layer', async () => {
+  const { plugin, result } = await renderThroughBridge(compileBlueprint(demo), { failOnAppend: 'Faded rule' });
+  assert.match(result.message, /Mock append failure/);
+  assert.deepEqual(plugin.page.children, [plugin.existing]);
+});
+
+test('POC 04C absolute children keep flow siblings, order, constraints and overflow', async () => {
+  const { plugin, result } = await renderThroughBridge(compileBlueprint(composition));
+  assert.equal(result.ok ?? true, true, result.message);
+  const root = plugin.page.children[1];
+  assert.deepEqual(root.children.map((child) => [child.name, child.layoutPositioning]), [
+    ['Backdrop block', 'ABSOLUTE'], ['Built for weather, light and silence.', 'AUTO'],
+    ['Æsthetic notes — 東京 🌊 read the brief', 'AUTO'], ['Plate frame', 'AUTO'],
+    ['Caption pinned', 'ABSOLUTE'], ['Overflow tab', 'ABSOLUTE'],
+  ]);
+  const backdrop = root.children[0];
+  assert.deepEqual([backdrop.x, backdrop.y, backdrop.width, backdrop.height, { ...backdrop.constraints }], [540, 0, 420, 300, { horizontal: 'MAX', vertical: 'MIN' }]);
+  const tab = find(root, 'Overflow tab');
+  assert.deepEqual([tab.x, tab.y, root.clipsContent], [880, 24, false]);
+  const plate = find(root, 'Plate frame');
+  const numeral = find(plate, 'Clipped numeral');
+  assert.deepEqual([plate.clipsContent, numeral.x, numeral.y, numeral.layoutPositioning, { ...numeral.constraints }], [true, -24, 140, 'ABSOLUTE', { horizontal: 'MIN', vertical: 'MAX' }]);
+  assert.equal(find(root, 'Caption pinned').constraints.horizontal, 'MAX');
+});
+
+test('POC 04C runs become native range styles on one text node with loaded fonts', async () => {
+  const { plugin } = await renderThroughBridge(compileBlueprint(composition));
+  const root = plugin.page.children[1];
+  const headline = root.children[1];
+  assert.equal(headline.content, 'Built for weather, light and silence.');
+  assert.deepEqual(headline.ranges.map(([kind, start, end]) => [kind, start, end]), [
+    ['Fills', 10, 17], ['FontName', 29, 36], ['FontSize', 29, 36], ['LetterSpacing', 29, 36],
+  ]);
+  const unicode = root.children[2];
+  assert.equal(unicode.content.slice(17, 19), '東京');
+  assert.equal(unicode.content.slice(19, 23), ' 🌊 ');
+  assert.deepEqual(unicode.ranges.filter(([kind]) => kind === 'TextCase' || kind === 'TextDecoration'), [['TextCase', 17, 19, 'UPPER'], ['TextDecoration', 23, 37, 'UNDERLINE']]);
+  assert.deepEqual(unicode.ranges.find(([kind]) => kind === 'LetterSpacing')[3], { unit: 'PERCENT', value: 10 });
+});
+
+test('a missing run font falls back to Inter Regular with a warning', async () => {
+  const design = compileBlueprint({ version: 1, name: 'Fallback', palette: { ink: '#111111' }, root: { kind: 'stack', width: 400, children: [
+    { kind: 'text', font: { family: 'Inter', style: 'Regular' }, fontSize: 16, lineHeight: 24, color: 'ink', text: ['Plain ', { text: 'serif', font: { family: 'Playfair Display', style: 'Italic' } }] },
+  ] } });
+  const { plugin, result } = await renderThroughBridge(design, { missingSerif: true });
+  assert.match(JSON.stringify(result), /Used Inter Regular for Playfair Display Italic/);
+  assert.deepEqual(plugin.page.children[1].children[0].ranges[0], ['FontName', 6, 11, { family: 'Inter', style: 'Regular' }]);
+});
+
+test('a failure after absolute and run-styled nodes rolls back every layer', async () => {
+  const { plugin, result } = await renderThroughBridge(compileBlueprint(composition), { failOnAppend: 'Caption pinned' });
+  assert.match(result.message, /Mock append failure/);
+  assert.deepEqual(plugin.page.children, [plugin.existing]);
+});
+
+// POC 05A: library images arrive as bytes beside the design and become native image fills.
+const { encodePng } = await import('../scripts/synthetic-png.mjs');
+const portrait = encodePng(30, 40, (x, y) => [200, 120 + (y % 9), 80]);
+const wide = encodePng(64, 36, (x) => [40, 80, 100 + (x % 7)]);
+const A = 'asset-aaaaaaaaaaaa', B = 'asset-bbbbbbbbbbbb';
+const imageBlueprint = {
+  version: 1, name: 'Image fills', palette: { paper: '#F4EFE7', ink: '#13213C' },
+  root: { kind: 'stack', width: 960, pad: 24, gap: 16, fill: 'paper', children: [
+    { kind: 'image', name: 'Clinician portrait', asset: A, height: 420, radius: 8, opacity: 0.9 },
+    { kind: 'stack', axis: 'horizontal', name: 'Strip', gap: 12, children: [
+      { kind: 'image', name: 'Horizon fit', asset: B, width: 300, height: 160, crop: 'fit' },
+      { kind: 'image', name: 'Portrait repeat', asset: A, width: 120, height: 160 },
+      { kind: 'image', name: 'Bundled placeholder', height: 160 },
+    ] },
+    { kind: 'text', name: 'Caption', text: 'Photograph: synthetic study', font: { family: 'Inter', style: 'Regular' }, fontSize: 14, lineHeight: 20, color: 'ink' },
+  ] },
+};
+const imageBytes = { [A]: portrait.toString('base64'), [B]: wide.toString('base64') };
+
+test('library images render as native image fills with crop, sizing, radius and opacity', async () => {
+  const { plugin, result } = await renderThroughBridge(compileBlueprint(imageBlueprint), { images: imageBytes });
+  assert.equal(result.type, 'create_design', result.message);
+  const root = plugin.page.children.at(-1);
+  const hero = find(root, 'Clinician portrait');
+  assert.equal(hero.type, 'RECTANGLE');
+  assert.equal(hero.fills[0].type, 'IMAGE');
+  assert.equal(hero.fills[0].scaleMode, 'FILL');
+  assert.equal(hero.height, 420);
+  assert.equal(hero.cornerRadius, 8);
+  assert.equal(hero.opacity, 0.9);
+  assert.equal(find(root, 'Horizon fit').fills[0].scaleMode, 'FIT');
+  assert.deepEqual([find(root, 'Horizon fit').width, find(root, 'Horizon fit').height], [300, 160]);
+  // Repeated asset IDs share one Figma image; the placeholder stays available beside library images.
+  assert.equal(find(root, 'Portrait repeat').fills[0].imageHash, hero.fills[0].imageHash);
+  assert.notEqual(find(root, 'Horizon fit').fills[0].imageHash, hero.fills[0].imageHash);
+  assert.equal(plugin.images.length, 3);
+  assert.ok(plugin.images.includes(portrait.length) && plugin.images.includes(wide.length));
+});
+
+test('invalid or missing image bytes fail before any layer is created', async () => {
+  const design = compileBlueprint(imageBlueprint);
+  const bad = await renderThroughBridge(design, { images: { ...imageBytes, [B]: Buffer.from('not an image at all, honestly').toString('base64') } });
+  assert.equal(bad.result.type, 'error');
+  assert.match(bad.result.message, /asset-bbbbbbbbbbbb.*Unsupported image format/);
+  assert.deepEqual(bad.plugin.page.children, [bad.plugin.existing]);
+  const missing = await renderThroughBridge(design, { images: { [A]: imageBytes[A] } });
+  assert.match(missing.result.message, /Image "asset-bbbbbbbbbbbb" was not supplied/);
+  assert.deepEqual(missing.plugin.page.children, [missing.plugin.existing]);
+});
+
+test('a failure after image layers exist rolls back every new layer', async () => {
+  const { plugin, result } = await renderThroughBridge(compileBlueprint(imageBlueprint), { images: imageBytes, failOnAppend: 'Caption' });
+  assert.equal(result.type, 'error');
+  assert.deepEqual(plugin.page.children, [plugin.existing]);
+});

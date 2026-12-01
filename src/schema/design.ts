@@ -1,0 +1,196 @@
+import { z } from './validation.ts';
+
+const label = z.string().trim().min(1).max(100);
+const id = z.string().regex(/^[a-z][a-z0-9-]{0,63}$/);
+const color = z.string().regex(/^#[0-9a-f]{6}$/i);
+const dimension = z.number().min(1).max(4096);
+const spacing = z.number().min(0).max(512);
+const size = z.discriminatedUnion('mode', [
+  z.strictObject({ mode: z.literal('fixed'), value: dimension }),
+  z.strictObject({ mode: z.literal('hug') }),
+  z.strictObject({ mode: z.literal('fill') }),
+]);
+const corners = z.union([spacing, z.tuple([spacing, spacing, spacing, spacing])]);
+const limit = dimension.optional();
+const offset = z.number().min(-4096).max(4096);
+export const position = z.strictObject({
+  x: offset, y: offset,
+  constraints: z.strictObject({
+    horizontal: z.enum(['left', 'right', 'center', 'stretch', 'scale']),
+    vertical: z.enum(['top', 'bottom', 'center', 'stretch', 'scale']),
+  }),
+});
+// Display wordmarks reach ~400 px at 1440 wide; Figma accepts far larger sizes.
+export const MAX_FONT_SIZE = 640;
+const letterSpacing = z.number().min(-20).max(100);
+const textCase = z.enum(['upper', 'lower', 'title']);
+// A styled character range. Offsets are UTF-16 code units, matching Figma's setRange* APIs.
+const run = z.strictObject({
+  start: z.number().int().min(0), end: z.number().int().min(1),
+  font: z.strictObject({ family: label, style: label }).optional(), fontSize: z.number().min(1).max(MAX_FONT_SIZE).optional(),
+  lineHeight: dimension.optional(), color: id.optional(), letterSpacing: letterSpacing.optional(),
+  textCase: textCase.optional(), underline: z.boolean().optional(),
+});
+// Optional fields are additive: documents without them render exactly as before.
+const base = {
+  id, name: label, width: size, height: size, opacity: z.number().min(0).max(1).optional(),
+  minWidth: limit, maxWidth: limit, minHeight: limit, maxHeight: limit, position: position.optional(),
+};
+const surface = {
+  radius: corners.optional(),
+  stroke: z.strictObject({
+    color: id, weight: z.union([z.number().min(0.5).max(64), z.tuple([spacing, spacing, spacing, spacing])]),
+    align: z.enum(['inside', 'center', 'outside']),
+  }).optional(),
+};
+
+export const MAX_NODES = 200;
+export const MAX_DEPTH = 12;
+export const nodeData = z.discriminatedUnion('type', [
+  z.strictObject({
+    ...base, ...surface, type: z.literal('frame'), fill: id.optional(),
+    clip: z.boolean().optional(), wrap: z.boolean().optional(), wrapGap: spacing.optional(),
+    direction: z.enum(['horizontal', 'vertical']),
+    gap: spacing,
+    padding: z.strictObject({ top: spacing, right: spacing, bottom: spacing, left: spacing }),
+    align: z.enum(['start', 'center', 'end']).default('start'),
+    justify: z.enum(['start', 'center', 'end', 'space-between']).default('start'),
+    children: z.array(z.unknown()).max(MAX_NODES),
+  }),
+  z.strictObject({
+    ...base, type: z.literal('text'), content: z.string().min(1).max(4000),
+    font: z.strictObject({ family: label, style: label }),
+    fontSize: z.number().min(1).max(MAX_FONT_SIZE), lineHeight: dimension, color: id,
+    letterSpacing: letterSpacing.optional(),
+    textCase: textCase.optional(),
+    runs: z.array(run).min(1).max(64).optional(),
+    textAlign: z.enum(['left', 'center', 'right', 'justify']).optional(),
+    textAlignVertical: z.enum(['top', 'center', 'bottom']).optional(),
+  }),
+  z.strictObject({ ...base, ...surface, type: z.literal('rectangle'), fill: id }),
+  z.strictObject({ ...base, ...surface, type: z.literal('image'), asset: id, scale: z.enum(['fill', 'fit']) }),
+]);
+
+type NodeData = z.output<typeof nodeData>;
+export type FrameSpec = Omit<Extract<NodeData, { type: 'frame' }>, 'children'> & { children: DesignNode[] };
+export type DesignNode = Exclude<NodeData, { type: 'frame' }> | FrameSpec;
+
+export const documentData = z.strictObject({
+  version: z.literal('0.1'),
+  project: z.strictObject({ name: label }),
+  tokens: z.strictObject({
+    colors: z.array(z.strictObject({ id, value: color })).max(64),
+  }),
+  assets: z.array(z.strictObject({ id, source: label, license: label })).max(32),
+  root: z.unknown(),
+});
+export type DesignDocument = Omit<z.output<typeof documentData>, 'root'> & { root: FrameSpec };
+
+function parse<T>(schema: z.ZodType<T>, input: unknown, location: string): T {
+  const result = schema.safeParse(input);
+  if (result.success) return result.data;
+  const issue = result.error.issues[0];
+  const path = [location, ...issue.path].join('.');
+  throw new Error(`${path}: ${issue.message}`);
+}
+
+function uniqueIds(entries: { id: string }[], kind: string): Set<string> {
+  const ids = new Set(entries.map((entry) => entry.id));
+  if (ids.size !== entries.length) throw new Error(`Duplicate ${kind} ID.`);
+  return ids;
+}
+
+export function validateDesign(input: unknown): DesignDocument {
+  const doc = parse(documentData, input, 'document');
+  const colors = uniqueIds(doc.tokens.colors, 'color token');
+  const assets = uniqueIds(doc.assets, 'asset');
+  const ids = new Set<string>();
+
+  function visit(value: unknown, depth: number, path: string, parent?: NodeData): DesignNode {
+    if (depth > MAX_DEPTH) throw new Error(`Design exceeds maximum depth of ${MAX_DEPTH}.`);
+    if (ids.size >= MAX_NODES) throw new Error(`Design exceeds ${MAX_NODES} nodes.`);
+    const node = parse(nodeData, value, path);
+    if (ids.has(node.id)) throw new Error(`Duplicate node ID "${node.id}".`);
+    ids.add(node.id);
+
+    for (const axis of ['width', 'height'] as const) {
+      const mode = node[axis].mode;
+      if (mode === 'fill' && (!parent || parent[axis].mode === 'hug')) {
+        throw new Error(`${path}: fill ${axis} requires a fixed or fill parent ${axis}.`);
+      }
+      if (mode === 'hug' && node.type !== 'frame' && node.type !== 'text') {
+        throw new Error(`${path}: only frames and text can hug.`);
+      }
+    }
+    if (node.type === 'text' && node.width.mode === 'hug' && node.height.mode !== 'hug') {
+      throw new Error(`${path}: text with hug width requires hug height.`);
+    }
+    for (const axis of ['Width', 'Height'] as const) {
+      const min = node[`min${axis}`], max = node[`max${axis}`];
+      if ((min !== undefined || max !== undefined) && node[axis === 'Width' ? 'width' : 'height'].mode === 'fixed') {
+        throw new Error(`${path}: min${axis}/max${axis} apply only to fill or hug ${axis.toLowerCase()}.`);
+      }
+      if (min !== undefined && max !== undefined && min > max) throw new Error(`${path}: min${axis} exceeds max${axis}.`);
+    }
+    if (node.type === 'text' && node.textAlignVertical && node.height.mode === 'hug') {
+      throw new Error(`${path}: vertical text alignment needs a fixed or fill height.`);
+    }
+    if (node.type === 'frame' && node.wrap && node.direction !== 'horizontal') {
+      throw new Error(`${path}: wrap requires a horizontal frame.`);
+    }
+    if (node.type === 'frame' && node.wrapGap !== undefined && !node.wrap) {
+      throw new Error(`${path}: wrapGap requires wrap.`);
+    }
+    if (node.position) {
+      if (!parent) throw new Error(`${path}: the root cannot be positioned.`);
+      if (node.width.mode === 'fill' || node.height.mode === 'fill') {
+        throw new Error(`${path}: positioned nodes cannot fill; use pixels or hug.`);
+      }
+      if ([node.minWidth, node.maxWidth, node.minHeight, node.maxHeight].some((v) => v !== undefined)) {
+        throw new Error(`${path}: positioned nodes cannot use min/max sizes.`);
+      }
+    }
+    if (node.type === 'text' && node.runs) {
+      let previous = 0;
+      for (const [index, range] of node.runs.entries()) {
+        const where = `${path}.runs.${index}`;
+        if (range.start < previous || range.end <= range.start || range.end > node.content.length) {
+          throw new Error(`${where}: ranges must be ordered, non-empty, non-overlapping and within the text.`);
+        }
+        for (const edge of [range.start, range.end]) {
+          const code = node.content.charCodeAt(edge);
+          if (edge < node.content.length && code >= 0xdc00 && code <= 0xdfff) {
+            throw new Error(`${where}: range splits a Unicode character.`);
+          }
+        }
+        if (range.color && !colors.has(range.color)) throw new Error(`${where}: unknown color token "${range.color}".`);
+        previous = range.end;
+      }
+    }
+    if ('stroke' in node && node.stroke && !colors.has(node.stroke.color)) {
+      throw new Error(`${path}: unknown color token "${node.stroke.color}".`);
+    }
+
+    const colorId = node.type === 'text' ? node.color : 'fill' in node ? node.fill : undefined;
+    if (colorId && !colors.has(colorId)) throw new Error(`${path}: unknown color token "${colorId}".`);
+    if (node.type === 'image' && !assets.has(node.asset)) {
+      throw new Error(`${path}: unknown asset "${node.asset}".`);
+    }
+    if (node.type !== 'frame') return node;
+    return {
+      ...node,
+      children: node.children.map((child, index) => visit(child, depth + 1, `${path}.children.${index}`, node)),
+    };
+  }
+
+  const root = visit(doc.root, 1, 'root');
+  if (root.type !== 'frame' || root.width.mode !== 'fixed') {
+    throw new Error('Root must be a frame with fixed width.');
+  }
+  return { ...doc, root };
+}
+
+export function hexToRgb(hex: string) {
+  const value = Number.parseInt(color.parse(hex).slice(1), 16);
+  return { r: (value >> 16) / 255, g: ((value >> 8) & 255) / 255, b: (value & 255) / 255 };
+}
