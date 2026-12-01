@@ -13,6 +13,8 @@ Load when: composing any section; dose by brand density (sport and product full,
 
 **6. Colour comes from photography.** Choose photos with one saturated field (court, sky, clay, grass) and let the UI stay neutral. Use a blurred photo as a ground behind a crisp card. Grey, low-contrast photos need a saturated card or accent beside them.
 
+**People.** Avatars must match the brand (runners for a running club, not office portraits). Without fitting portraits, use initial circles in palette colours. Overlap them so the initials stay readable: a step of about 0.8 × the diameter.
+
 **7. Real data everywhere.** Every number has a unit and context (86 % Member, 2.780 Cal, 1.20k Membership, 01 /8 Upcoming Event).
 
 **8. Typographic details.** Units and secondary numbers are smaller and grey ("/8", "Cal"); dates use an em dash ("EST — 1997"); labels sit next to a 10 px dot; small upper case labels at 14–20 px are not tracked wide.
