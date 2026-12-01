@@ -1,0 +1,37 @@
+{
+ "id": "asset-5a6fb68b9a3b",
+ "title": "Women's road race pack running in bright kit",
+ "category": "sport",
+ "subjects": [
+  "runners",
+  "running",
+  "race",
+  "people",
+  "road"
+ ],
+ "mood": [
+  "energetic",
+  "bright",
+  "bold"
+ ],
+ "art": [
+  "eye-level",
+  "telephoto",
+  "crowd",
+  "saturated"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "neutral",
+  "dominant": [
+   "#93908F",
+   "#0C0F0D"
+  ]
+ },
+ "source": {
+  "url": "https://commons.wikimedia.org/w/index.php?curid=145044256",
+  "author": "Whoisjohngalt",
+  "license": "CC0 1.0 (Openverse, source: Wikimedia Commons)",
+  "attribution": "Whoisjohngalt, Wikimedia Commons, CC0"
+ }
+}

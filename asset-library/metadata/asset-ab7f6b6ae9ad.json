@@ -1,0 +1,36 @@
+{
+ "id": "asset-ab7f6b6ae9ad",
+ "title": "Red running track from above, numbered lanes 1 to 8",
+ "category": "sport",
+ "subjects": [
+  "running-track",
+  "track",
+  "lanes",
+  "stadium"
+ ],
+ "mood": [
+  "energetic",
+  "bold"
+ ],
+ "art": [
+  "top-down",
+  "graphic",
+  "geometric",
+  "saturated"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "warm",
+  "dominant": [
+   "#2B2D30",
+   "#941F2D",
+   "#6E1F29"
+  ]
+ },
+ "source": {
+  "url": "https://www.rawpixel.com/image/3282474/free-photo-image-track-path-running",
+  "author": null,
+  "license": "CC0 1.0 (Openverse, source: rawpixel)",
+  "attribution": null
+ }
+}
