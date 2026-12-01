@@ -35,6 +35,10 @@ const T = {
     tryHint: 'Klik untuk menyalin, lalu tempel di chat Claude/Codex',
     copied: 'Disalin! Tempel di chat Claude/Codex.',
     flow: ['Tulis di Claude/Codex', 'AI bekerja', 'Hasil di canvas'],
+    now: 'Sekarang', yourTurn: 'Giliranmu', doneShort: 'Selesai!',
+    idleState: 'Menunggu permintaanmu', idleHint: 'Ketik permintaan desain di Claude/Codex.',
+    busyState: 'AI sedang bekerja', doneState: 'Selesai, cek canvas', doneHint: 'Desain baru sudah terpilih di canvas.',
+    seconds: (n: number) => `${n} dtk`,
     help: 'Cara kerja', close: 'Tutup',
     faq: [
       ['Di mana saya mengetik permintaan desain?', 'Di chat Claude Code atau Codex, seperti biasa. Plugin ini tidak punya kolom ketik. Ia hanya jembatan agar AI bisa menggambar di Figma.'],
@@ -84,6 +88,10 @@ const T = {
     tryHint: 'Click to copy, then paste in the Claude/Codex chat',
     copied: 'Copied! Paste it in the Claude/Codex chat.',
     flow: ['Type in Claude/Codex', 'AI works', 'Result on canvas'],
+    now: 'Now', yourTurn: 'Your turn', doneShort: 'Done!',
+    idleState: 'Waiting for your request', idleHint: 'Type a design request in Claude/Codex.',
+    busyState: 'AI is working', doneState: 'Done, check the canvas', doneHint: 'The new design is selected on the canvas.',
+    seconds: (n: number) => `${n}s`,
     help: 'How it works', close: 'Close',
     faq: [
       ['Where do I type my design request?', 'In the Claude Code or Codex chat, as usual. This plugin has no text box; it is the bridge that lets your AI draw in Figma.'],
@@ -188,14 +196,35 @@ function Card({ n, where, title, children }: { n: number; where: string; title: 
   );
 }
 
-/** The three-step mental model, with the current step highlighted (-1 shows it as a plain explainer). */
-function Flow({ active }: { active: number }) {
+/** One unmistakable status line: waiting, working (with elapsed seconds) or just done. */
+function StateBanner({ kind, task, seconds }: { kind: 'idle' | 'busy' | 'done'; task?: string; seconds: number }) {
   return (
-    <ol className="flow" aria-label={T.help}>
+    <div className={`state state-${kind}`} role="status" aria-live="polite">
+      <span className="state-icon" aria-hidden="true">{kind === 'busy' ? <span className="state-spin" /> : kind === 'done' ? <Check /> : <span className="state-dot" />}</span>
+      <span className="state-text">
+        <strong>{kind === 'busy' ? T.busyState : kind === 'done' ? T.doneState : T.idleState}</strong>
+        <span>{kind === 'busy' ? `${task ?? ''} · ${T.seconds(seconds)}` : kind === 'done' ? T.doneHint : T.idleHint}</span>
+      </span>
+    </div>
+  );
+}
+
+/** The three-step mental model, with the current step highlighted (-1 shows it as a plain explainer). */
+/**
+ * The three steps double as the live state: step 1 is "your turn", step 2 spins with elapsed seconds while
+ * the AI works, step 3 turns green when a design lands. -1 shows a plain explainer (help sheet).
+ */
+function Flow({ active, seconds = 0 }: { active: number; seconds?: number }) {
+  const badge = active === 0 ? T.yourTurn : active === 1 ? T.seconds(seconds) : active === 2 ? T.doneShort : T.now;
+  return (
+    <ol className={`flow flow-step-${active}`} aria-label={T.help}>
       {T.flow.map((label, i) => (
-        <li key={label} className={i === active ? 'on' : i < active ? 'past' : ''} aria-current={i === active ? 'step' : undefined}>
-          <span className="flow-dot">{i < active ? <Check /> : i + 1}</span>
+        <li key={label} className={i === active ? 'on' : i < active ? 'past' : 'next'} aria-current={i === active ? 'step' : undefined}>
+          <span className="flow-dot">
+            {i < active || (i === active && active === 2) ? <Check /> : i === active && active === 1 ? <span className="flow-spin" /> : i + 1}
+          </span>
           <span>{label}</span>
+          {i === active && active >= 0 && <span className="flow-now">{badge}</span>}
         </li>
       ))}
     </ol>
@@ -386,7 +415,6 @@ function App() {
     : status === 'connecting'
       ? { title: T.backTitle, lede: T.backLede }
       : { title: T.pairTitle, lede: T.pairLede };
-  const step = status !== 'connected' ? -1 : running ? 1 : justDone ? 2 : 0;
 
   return (
     <main>
@@ -402,8 +430,8 @@ function App() {
         <Link status={status} busy={Boolean(running)} />
         <h1>{head.title}</h1>
         <p>{head.lede}</p>
-        {running && <span className="progress" aria-hidden="true"><span /></span>}
-        {status === 'connected' && <Flow active={step} />}
+        {status === 'connected' && (running || justDone) && <StateBanner kind={running ? 'busy' : 'done'} task={running ? (T.running[running] ?? running).replace(/…$/, '') : undefined} seconds={seconds} />}
+        {status === 'connected' && <Flow active={running ? 1 : justDone ? 2 : 0} seconds={seconds} />}
         {status === 'connecting' && <button type="button" className="link-button" onClick={() => send({ type: 'bridge-disconnect' })}>{T.cancel}</button>}
       </section>
 

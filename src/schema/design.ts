@@ -103,11 +103,11 @@ export const documentData = z.strictObject({
   }),
   assets: z.array(z.strictObject({ id, source: label, license: label })).max(32),
   // Main components, in dependency order; each root is a frame rendered once beside the design.
-  components: z.array(z.strictObject({ name: label, root: z.unknown() })).max(16).optional(),
+  components: z.array(z.strictObject({ name: label, root: z.unknown(), backdrop: id.optional() })).max(16).optional(),
   root: z.unknown(),
 });
 export type DesignDocument = Omit<z.output<typeof documentData>, 'root' | 'components'> & {
-  root: FrameSpec; components?: { name: string; root: FrameSpec }[];
+  root: FrameSpec; components?: { name: string; root: FrameSpec; backdrop?: string }[];
 };
 
 function parse<T>(schema: z.ZodType<T>, input: unknown, location: string): T {
@@ -225,18 +225,19 @@ export function validateDesign(input: unknown): DesignDocument {
   }
   // Main components sit in a frame as wide as the root; instances must name a main defined earlier in the list.
   const mains = new Set<string>();
-  const components = (doc.components ?? []).map(({ name, root: value }, index) => {
+  const components = (doc.components ?? []).map(({ name, root: value, backdrop }, index) => {
     if (mains.has(name)) throw new Error(`Duplicate component "${name}".`);
     const main = visit(value, 2, `components.${index}`, root);
     if (main.type !== 'frame') throw new Error(`components.${index}: a main component must be a frame.`);
     if (main.position) throw new Error(`components.${index}: a main component cannot be positioned.`);
     checkInstances(main, mains, `components.${index}`);
+    if (backdrop && !colors.has(backdrop)) throw new Error(`components.${index}: unknown color token "${backdrop}".`);
     mains.add(name);
-    return { name, root: main };
+    return { name, root: main, ...(backdrop ? { backdrop } : {}) };
   });
   checkInstances(root, mains, 'root');
   const { components: _raw, ...rest } = doc;
-  return { ...rest, root, ...(doc.components ? { components: components as { name: string; root: FrameSpec }[] } : {}) };
+  return { ...rest, root, ...(doc.components ? { components: components as { name: string; root: FrameSpec; backdrop?: string }[] } : {}) };
 }
 
 function checkInstances(node: DesignNode, mains: Set<string>, path: string) {

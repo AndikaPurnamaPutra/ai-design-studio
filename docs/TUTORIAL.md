@@ -88,6 +88,10 @@ Cara membaca panel plugin:
 - Plugin **tidak punya kolom ketik**. Semua permintaan desain diketik di chat Claude Code atau Codex. Plugin cukup dibiarkan terbuka sebagai jembatan.
 - Alur tiga langkah di panel (**Tulis di Claude/Codex → AI bekerja → Hasil di canvas**) menunjukkan posisi Anda saat ini.
 - Tombol **?** di kanan atas menjelaskan cara kerja dan menjawab pertanyaan umum.
+- **Alur 1-2-3 menunjukkan keadaan saat ini:**
+  - langkah 1 bertanda *Giliranmu* saat AI menunggu permintaan;
+  - langkah 2 berputar dengan hitungan detik saat AI bekerja, di bawah banner oranye;
+  - langkah 3 berubah hijau *Selesai!* saat desain sudah ada di canvas.
 
 Penting:
 - Kode berlaku **5 menit**. Kalau kedaluwarsa, minta kode baru.
@@ -169,7 +173,7 @@ Desain bisa memakai **efek kaca** (latar buram transparan, seperti chip di atas 
 
 Minta AI memakai komponen Figma, misalnya: *"buat daftar acara pakai komponen Figma"*. Hasilnya:
 
-- Di samping desain muncul frame **"… — Components"** berisi **main component**, misalnya satu baris acara.
+- Di samping desain muncul papan abu terang **"<nama desain> — Components"**. Setiap main component ada di kartunya sendiri, dengan nama komponen di atasnya dan latar yang sama dengan tempat komponen itu dipakai (krem, atau gelap untuk band gelap). Papan ini (misalnya "ATELIER v5 — Components") memang selalu ada selama desain memakai komponen asli, karena Figma butuh main component untuk setiap instance.
 - Setiap baris di desain adalah **instance** dari main component itu, dengan teksnya sendiri, termasuk teks di komponen bertingkat (misalnya label kota di dalam baris acara).
 - Kalau Anda mengubah main component (font, warna, jarak), semua baris ikut berubah.
 - Satu halaman (page container) hanya punya **satu** frame Components. Section berikutnya menambahkan komponennya ke frame yang sama, dan komponen yang sama dipakai ulang. Frame ini jangan dihapus, karena instance-nya bergantung padanya.

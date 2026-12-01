@@ -59,3 +59,11 @@ test('dotted texts keys reach nested instances by key or component name', () => 
   assert.throws(() => compileBlueprint(bp([{ kind: 'use', component: 'card', texts: { 'tag.nope': 'x' } }], { tag, card })), /no text layer with key "nope"/);
   assert.throws(() => compileBlueprint(bp([{ kind: 'use', component: 'card', texts: { 'ghost.city': 'x' } }], { tag, card })), /no text layer with key "ghost.city"/);
 });
+
+test('the shared Components frame is named after the design, not its first section', async () => {
+  const { libraryName } = await import('../src/schema/names.ts');
+  assert.equal(libraryName('ATELIER v5 — 01 Hero — page'), 'ATELIER v5 — Components');
+  assert.equal(libraryName('ATELIER v5 — 03 Work'), 'ATELIER v5 — Components');
+  assert.equal(libraryName('Events'), 'Events — Components');
+  assert.equal(libraryName('Page — page'), 'Page — Components');
+});

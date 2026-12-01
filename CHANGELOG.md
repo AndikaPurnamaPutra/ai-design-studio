@@ -26,6 +26,12 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 - **Documentation**: a step-by-step [tutorial](docs/TUTORIAL.md) (Bahasa Indonesia) and this changelog.
 
 ### Changed
+- **The Components frame is named after the design** ("ATELIER v5 — Components", not "ATELIER v5 — 01 Hero — Components"). It is now a visible board instead of a transparent frame: a neutral light-grey board with a hairline border, a "Components" title and a note. Each main component sits in its own **card**: its name, then a plate in the colour it is used on (paper, or ink for dark bands) at its real width. Boards made by earlier versions are upgraded the next time a render uses them; moved mains stay linked and go back to their place if a render fails.
+- **Clearer plugin status**: the 1-2-3 flow is the live state.
+  - **Your turn:** step 1 is highlighted.
+  - **AI is working:** step 2 spins and counts seconds, under an orange banner with the task name.
+  - **Done:** step 3 turns green with a check, under a green banner.
+  - Steps already passed are checked and later ones fade.
 - **One Components frame per page**: sections added with `appendTo` now share one "<page> — Components" frame instead of creating one each. A main component with the same name and structure (a fingerprint stored in its description) is reused. A changed structure gets its own main ("stat 2"), so existing instances never break. The frame is found again after the plugin reopens.
 - **New, friendlier plugin panel**: warm cards, a small animated AI ⇄ Figma illustration and plain language with no technical terms.
   - **Language:** Indonesian or English, following the Figma or system language.

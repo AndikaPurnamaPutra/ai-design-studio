@@ -1,5 +1,6 @@
 import { validateDesign, type DesignNode, type FrameSpec } from '../schema/design';
 import { rotateAroundCentre } from '../schema/geometry';
+import { libraryName } from '../schema/names';
 import { prepareResources } from './resources';
 
 const alignment = { start: 'MIN', center: 'CENTER', end: 'MAX' } as const;
@@ -279,6 +280,63 @@ export async function renderDesign(
     return node;
   }
 
+  /**
+   * Styles a Components frame as a visible board in Figma's component purple, with a title header.
+   * Idempotent: older, unstyled boards are upgraded the next time a render uses them.
+   */
+  const INK = { r: 0.09, g: 0.09, b: 0.08 };
+  const GREY = { r: 0.45, g: 0.44, b: 0.42 };
+  const LINE = { r: 0, g: 0, b: 0 };
+  async function styleBoard(board: FrameNode) {
+    // A neutral, clearly bounded board: light grey fill, hairline border, rounded corners.
+    board.fills = [{ type: 'SOLID', color: { r: 0.965, g: 0.961, b: 0.953 } }];
+    board.strokes = [{ type: 'SOLID', color: LINE, opacity: 0.12 }];
+    board.strokeWeight = 1;
+    board.dashPattern = [];
+    board.cornerRadius = 24;
+    board.itemSpacing = 32;
+    board.clipsContent = false;
+    const oldHeader = board.children.find((n) => n.name === 'Components header');
+    if (oldHeader && 'children' in oldHeader) {
+      // Recolour a header made by an earlier (purple) version of the board.
+      for (const text of oldHeader.children) {
+        if (text.type === 'TEXT') text.fills = [{ type: 'SOLID', color: text.name === 'Components title' ? INK : GREY }];
+      }
+      return;
+    }
+    try {
+      const label = { family: 'Inter', style: 'Medium' };
+      await figma.loadFontAsync(label);
+      // Title and note sit together in a small header; the board's 40 px gap separates them from the mains.
+      const header = track(figma.createFrame());
+      header.name = 'Components header';
+      header.layoutMode = 'VERTICAL';
+      header.itemSpacing = 6;
+      header.fills = [];
+      board.insertChild(0, header);
+      header.layoutSizingHorizontal = 'HUG';
+      header.layoutSizingVertical = 'HUG';
+      const title = track(figma.createText());
+      title.fontName = label;
+      title.fontSize = 24;
+      title.characters = 'Components';
+      title.fills = [{ type: 'SOLID', color: INK }];
+      title.name = 'Components title';
+      header.appendChild(title);
+      const note = track(figma.createText());
+      note.fontName = label;
+      note.fontSize = 13;
+      note.characters = 'Main components. Edit here to update every instance.';
+      note.fills = [{ type: 'SOLID', color: GREY }];
+      note.name = 'Components note';
+      header.appendChild(note);
+    } catch { /* The title is optional when Inter is unavailable. */ }
+  }
+
+  // Existing mains moved onto new plates; moved back before rollback removes the plates.
+  const moved: { main: ComponentNode; parent: FrameNode; index: number }[] = [];
+  // Old plates left empty by moving their main into a card; removed only after a successful render.
+  const emptied: FrameNode[] = [];
   let restore: (() => void) | undefined;
   let unbind: (() => void) | undefined;
   try {
@@ -306,35 +364,93 @@ export async function renderDesign(
     let library: FrameNode | undefined;
     let newLibrary = false;
     if (design.components?.length) {
-      const base = wrapper ? wrapper.name.replace(/ — page$/, '') : design.root.name;
-      const libraryName = `${base} — Components`;
-      library = findLibrary?.(libraryName);
+      const name = libraryName(wrapper ? wrapper.name : design.root.name);
+      library = findLibrary?.(name);
       if (!library) {
         library = track(figma.createFrame());
         newLibrary = true;
-        library.name = libraryName;
+        library.name = name;
         library.layoutMode = 'VERTICAL';
         library.itemSpacing = 40;
         library.paddingTop = library.paddingRight = library.paddingBottom = library.paddingLeft = 40;
-        library.fills = [];
         library.clipsContent = false;
         page.appendChild(library);
         library.resizeWithoutConstraints(design.root.width.mode === 'fixed' ? design.root.width.value + 80 : 1520, 100);
         library.primaryAxisSizingMode = 'AUTO';
         library.counterAxisSizingMode = 'FIXED';
       }
-      const existing = library.children.filter((n): n is ComponentNode => n.type === 'COMPONENT');
-      for (const { name, root: spec } of design.components) {
+      await styleBoard(library);
+      // Each main sits in a card: its name, then a plate in the colour it is used on, at its real width.
+      const label = { family: 'Inter', style: 'Medium' };
+      let labels = true;
+      try { await figma.loadFontAsync(label); } catch { labels = false; }
+      const plateWidth = design.root.width.mode === 'fixed' ? design.root.width.value : 1440;
+      const makeCard = (name: string, spec: FrameSpec, backdrop?: string) => {
+        const card = track(figma.createFrame());
+        card.name = `${name} — card`;
+        card.layoutMode = 'VERTICAL';
+        card.itemSpacing = 10;
+        card.fills = [];
+        library!.appendChild(card);
+        card.layoutSizingHorizontal = 'HUG';
+        card.layoutSizingVertical = 'HUG';
+        if (labels) {
+          const text = track(figma.createText());
+          text.fontName = label;
+          text.fontSize = 12;
+          text.characters = name;
+          text.fills = [{ type: 'SOLID', color: GREY }];
+          text.name = 'Component name';
+          card.appendChild(text);
+        }
+        const plate = track(figma.createFrame());
+        plate.name = 'Plate';
+        plate.layoutMode = 'VERTICAL';
+        plate.paddingTop = plate.paddingBottom = 32;
+        plate.paddingLeft = plate.paddingRight = 40;
+        plate.cornerRadius = 12;
+        plate.fills = backdrop ? [resources.paint(backdrop)] : [{ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }];
+        plate.strokes = [{ type: 'SOLID', color: LINE, opacity: 0.08 }];
+        plate.strokeWeight = 1;
+        card.appendChild(plate);
+        if (spec.width.mode === 'fill') {
+          // Rows that fill their section are shown at the section's content width.
+          plate.resizeWithoutConstraints(plateWidth, 100);
+          plate.layoutSizingHorizontal = 'FIXED';
+        } else plate.layoutSizingHorizontal = 'HUG';
+        plate.layoutSizingVertical = 'HUG';
+        return plate;
+      };
+      const isMain = (n: SceneNode): n is ComponentNode => n.type === 'COMPONENT';
+      const existing = library.findAll ? library.findAll((n) => n.type === 'COMPONENT') as ComponentNode[]
+        : library.children.flatMap((n) => isMain(n) ? [n] : 'children' in n ? (n.children as SceneNode[]).flatMap((c) => isMain(c) ? [c] : 'children' in c ? (c.children as SceneNode[]).filter(isMain) : []) : []);
+      for (const { name, root: spec, backdrop } of design.components) {
         const signature = `ai-design-studio:${specSignature(spec)}`;
         const same = existing.find((main) => main.description === signature && (main.name === name || main.name.startsWith(`${name} `)));
-        if (same) { mains.set(name, same); continue; }
-        const frame = createNode({ ...spec, width: spec.width.mode === 'fill' ? { mode: 'fill' } : spec.width }, library);
+        if (same) {
+          // Older boards kept mains loose or on bare plates: move a reused main into a card (instances stay linked).
+          const parent = same.parent as FrameNode | null;
+          if (parent && parent.name !== 'Plate') {
+            moved.push({ main: same, parent, index: parent.children.indexOf(same) });
+            const plate = makeCard(same.name, spec, backdrop);
+            plate.appendChild(same);
+            if (parent !== library && parent.children.length === 0) emptied.push(parent);
+          }
+          mains.set(name, same);
+          continue;
+        }
+        const plate = makeCard(name, spec, backdrop);
+        const frame = createNode({ ...spec, width: spec.width.mode === 'fill' ? { mode: 'fill' } : spec.width }, plate);
         const main = track(figma.createComponentFromNode(frame));
-        const taken = new Set(library.children.filter((n) => n !== main).map((n) => n.name));
+        const taken = new Set(existing.map((n) => n.name));
         let unique = name;
         for (let i = 2; taken.has(unique); i++) unique = `${name} ${i}`;
         main.name = unique;
         main.description = signature;
+        if (unique !== name && labels) {
+          const text = plate.parent?.children[0];
+          if (text && text.type === 'TEXT') text.characters = unique;
+        }
         mains.set(name, main);
       }
     }
@@ -353,8 +469,12 @@ export async function renderDesign(
     figma.viewport.scrollAndZoomIntoView([root]);
     page.selection = [root];
     if (replace && !replace.removed) replace.remove();
+    for (const frame of emptied) if (!frame.removed && frame.children.length === 0) frame.remove();
     return { root, page: wrapper, library, warnings: resources.warnings };
   } catch (error) {
+    for (const { main, parent, index } of moved.reverse()) {
+      try { if (!main.removed && !parent.removed) parent.insertChild(Math.min(index, parent.children.length), main); } catch { /* best effort */ }
+    }
     for (const node of created.reverse()) {
       if (!node.removed) node.remove();
     }

@@ -682,15 +682,21 @@ test('figmaComponents: stack components become main components; uses become inst
   assert.equal(result.type, 'create_design', result.message);
   const [root, library] = plugin.page.children.slice(-2).sort((a) => a.name.endsWith('Components') ? 1 : -1);
   assert.equal(library.name, 'Events — Components');
-  assert.deepEqual(library.children.map((c) => [c.type, c.name]), [['COMPONENT', 'tag'], ['COMPONENT', 'row']]);
+  assert.deepEqual(library.children.map((c) => c.name), ['Components header', 'tag — card', 'row — card']);
+  const [, tagCard] = library.children;
+  assert.deepEqual(tagCard.children.map((c) => c.name), ['Component name', 'Plate']);
+  assert.equal(tagCard.children[0].characters, 'tag');
+  assert.equal(tagCard.children[1].fills[0].color.r, 1, 'the plate is the paper the component is used on');
+  const mainsOf = (frame) => (frame.children ?? []).flatMap((c) => c.type === 'COMPONENT' ? [c] : mainsOf(c));
+  assert.deepEqual(mainsOf(library).map((c) => c.name), ['tag', 'row']);
   assert.equal(library.x, root.x + root.width + 120);
   const [first, second] = root.children;
   assert.deepEqual([first.type, second.type], ['INSTANCE', 'INSTANCE']);
-  assert.equal(first.mainComponent, library.children[1]);
+  assert.equal(first.mainComponent, mainsOf(library)[1]);
   assert.equal(first.children[0].characters, 'Board games');
   assert.equal(second.children[0].characters, 'Open studio');
   assert.equal(second.fills[0].color.r, 1, 'root override applied to the instance');
-  assert.equal(library.children[1].children[0].characters, 'Event', 'the main component keeps its default text');
+  assert.equal(mainsOf(library)[1].children[0].characters, 'Event', 'the main component keeps its default text');
   assert.equal(first.children[1].type, 'INSTANCE', 'nested component stays an instance');
 });
 
@@ -719,11 +725,13 @@ test('figmaComponents: appended sections share one Components frame and reuse id
   for (const out of outputs) assert.equal(out.type, 'create_design', out.message);
   const libraries = plugin.page.children.filter((n) => n.name.endsWith('— Components'));
   assert.deepEqual(libraries.map((n) => n.name), ['Page — Components']);
-  assert.deepEqual(libraries[0].children.map((n) => n.name), ['stat', 'row', 'stat 2']);
+  const deep = (frame) => (frame.children ?? []).flatMap((c) => c.type === 'COMPONENT' ? [c] : deep(c));
+  const mains = deep(libraries[0]);
+  assert.deepEqual(mains.map((n) => n.name), ['stat', 'row', 'stat 2']);
   const page = plugin.page.children.find((n) => n.name === 'Page — page');
   const [one, two, three] = page.children;
   assert.equal(one.children[0].mainComponent, two.children[0].mainComponent, 'identical main reused');
-  assert.equal(three.children[0].mainComponent, libraries[0].children[2], 'changed structure gets its own main');
+  assert.equal(three.children[0].mainComponent, mains[2], 'changed structure gets its own main');
   assert.equal(two.children[0].children[0].characters, '2');
 });
 

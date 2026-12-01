@@ -291,7 +291,9 @@ export function compileBlueprint(input: unknown): DesignDocument {
   let expanded = 0;
   const imageIds = new Set<string>();
   const ids = new Set<string>();
-  function expand(value: unknown, path: string, depth: number, scope?: string): unknown {
+  // The fill behind each component's first use, shown behind its main component in the Components board.
+  const backdrops = new Map<string, string>();
+  function expand(value: unknown, path: string, depth: number, scope?: string, backdrop?: string): unknown {
     if (depth > MAX_DEPTH) throw new Error(`Expanded blueprint exceeds maximum depth of ${MAX_DEPTH}.`);
     if (++expanded > MAX_NODES) throw new Error(`Expanded blueprint exceeds ${MAX_NODES} nodes.`);
     const source = parseNode(value, path);
@@ -324,8 +326,9 @@ export function compileBlueprint(input: unknown): DesignDocument {
           padding: { top, right, bottom, left }, align: item.align, justify: item.justify,
           ...(item.fill ? { fill: item.fill } : {}), ...paintOutput(item),
           ...(native && source.kind === 'use' ? { component: source.component } : {}),
+          ...(native && source.kind === 'use' && backdrop && !backdrops.has(source.component) ? (backdrops.set(source.component, backdrop), {}) : {}),
           ...defined({ clip: item.clip, wrap: item.wrap, wrapGap: item.rowGap }),
-          children: item.children.map((child, i) => expand(child, `${path}-${i + 1}`, depth + 1, childScope)),
+          children: item.children.map((child, i) => expand(child, `${path}-${i + 1}`, depth + 1, childScope, item.fill ?? backdrop)),
         };
       }
       case 'text': {
@@ -368,7 +371,7 @@ export function compileBlueprint(input: unknown): DesignDocument {
       const walk = (node: any) => { for (const child of node?.children ?? []) { if (child.component) nested.add(child.component); walk(child); } };
       walk(main);
       for (const dependency of nested) add(dependency);
-      mains.push({ name, root: { ...main, name } });
+      mains.push({ name, root: { ...main, name }, ...(backdrops.has(name) ? { backdrop: backdrops.get(name) } : {}) });
     };
     for (const name of used) add(name);
   }
