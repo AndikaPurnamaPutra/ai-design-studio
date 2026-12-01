@@ -207,13 +207,14 @@ export function createBridgeController() {
             throw new Error('appendTo must be a frame created in this session on the approved page.');
           }
         }
-        const { root, page, warnings } = await renderDesign(command.design, assets, async () => {
+        const { root, page, library, warnings } = await renderDesign(command.design, assets, async () => {
           check(current, deadline);
           await post('/check', { ...current.identity, requestId });
           check(current, deadline);
         }, icons, appendTo);
         current.frames.set(root.id, root);
         if (page) current.frames.set(page.id, page);
+        if (library) current.frames.set(library.id, library);
         await remember();
         return { type: command.type, output: { nodeId: root.id, ...(page ? { pageId: page.id } : {}), ...(warnings.length ? { warnings } : {}) } };
       }

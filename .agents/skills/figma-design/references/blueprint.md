@@ -18,7 +18,7 @@ Positioning: `x` and `y` (pixels from the parent's top-left; negative or beyond 
 
 Mixed styles: `text` may be an array of strings and runs, `{text, style?, font?, fontSize?, lineHeight?, color?, tracking?, case?, underline?}`. Runs inherit the node's style and override only what they set; paragraph settings (`textAlign`, `valign`) stay on the node.
 
-Component definitions are concrete nodes, optionally with instances nested in stacks. Set the root key at each instance. Use `texts` to give each instance its own copy, such as a list of event rows. Overrides can change the component root's name, sizing, and kind-specific properties other than its kind, children, or key. Descendant keys are local to the instance. Keyed instances keep their keyed descendants' specification IDs when reordered. Expanded trees are limited to 200 nodes and 12 levels.
+Component definitions are concrete nodes, optionally with instances nested in stacks. Set the root key at each instance. Use `texts` to give each instance its own copy, such as a list of event rows. With top-level `figmaComponents: true`, every stack component that is used becomes a native Figma main component in a "<name> — Components" frame beside the design, and each use becomes an instance: root overrides and `texts` are instance overrides, so a designer can restyle every row from the main component. Overrides can change the component root's name, sizing, and kind-specific properties other than its kind, children, or key. Descendant keys are local to the instance. Keyed instances keep their keyed descendants' specification IDs when reordered. Expanded trees are limited to 200 nodes and 12 levels.
 
 ```json
 {

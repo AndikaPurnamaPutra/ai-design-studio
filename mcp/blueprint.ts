@@ -122,6 +122,8 @@ const blueprint = z.strictObject({
   version: z.literal(1), name: label, palette: z.record(alias, paletteValue).optional(),
   styles: z.record(alias, typography).optional(), components: z.record(alias, z.unknown()).optional(),
   variables: label.optional(),
+  // Render stack components as native Figma main components with instances.
+  figmaComponents: z.boolean().optional(),
   root: z.unknown(),
 });
 
@@ -312,6 +314,7 @@ export function compileBlueprint(input: unknown): DesignDocument {
           height: sizing(item.height ?? 'hug'), direction: item.axis ?? 'vertical', gap: item.gap ?? 0,
           padding: { top, right, bottom, left }, align: item.align, justify: item.justify,
           ...(item.fill ? { fill: item.fill } : {}), ...paintOutput(item),
+          ...(native && source.kind === 'use' ? { component: source.component } : {}),
           ...defined({ clip: item.clip, wrap: item.wrap, wrapGap: item.rowGap }),
           children: item.children.map((child, i) => expand(child, `${path}-${i + 1}`, depth + 1, childScope)),
         };
@@ -336,6 +339,29 @@ export function compileBlueprint(input: unknown): DesignDocument {
         return { ...common, type: 'image', name: item.name ?? (item.asset && item.asset !== 'placeholder' ? 'Image' : 'Image placeholder'), height: sizing(item.height), asset: item.asset ?? 'placeholder', scale: item.crop ?? 'fill' };
     }
   }
+  const native = spec.figmaComponents === true;
   const root = expand(spec.root, 'node', 1);
-  return validateDesign({ version: '0.1', project: { name: spec.name }, ...(spec.variables ? { variables: { collection: spec.variables } } : {}), tokens: { colors }, assets: [...imageIds].sort().map((id) => id === 'placeholder' ? placeholderAsset : { id, ...libraryAsset }), root });
+  // Main components for every stack component an instance uses, dependencies first.
+  const mains: { name: string; root: unknown }[] = [];
+  if (native) {
+    const used = new Set<string>();
+    const collect = (node: any) => {
+      if (node?.component) used.add(node.component);
+      for (const child of node?.children ?? []) collect(child);
+    };
+    collect(root);
+    const done = new Set<string>();
+    const add = (name: string) => {
+      if (done.has(name)) return;
+      done.add(name);
+      const main = expand(components.get(name), `component-${name}`, 2, `component:${name}`) as any;
+      const nested = new Set<string>();
+      const walk = (node: any) => { for (const child of node?.children ?? []) { if (child.component) nested.add(child.component); walk(child); } };
+      walk(main);
+      for (const dependency of nested) add(dependency);
+      mains.push({ name, root: { ...main, name } });
+    };
+    for (const name of used) add(name);
+  }
+  return validateDesign({ version: '0.1', project: { name: spec.name }, ...(spec.variables ? { variables: { collection: spec.variables } } : {}), tokens: { colors }, ...(mains.length ? { components: mains } : {}), assets: [...imageIds].sort().map((id) => id === 'placeholder' ? placeholderAsset : { id, ...libraryAsset }), root });
 }

@@ -63,6 +63,8 @@ export const MAX_DEPTH = 12;
 export const nodeData = z.discriminatedUnion('type', [
   z.strictObject({
     ...base, ...surface, ...paintOptions, type: z.literal('frame'), fill: id.optional(),
+    // Rendered as an instance of the main component with this name (see document.components).
+    component: label.optional(),
     clip: z.boolean().optional(), wrap: z.boolean().optional(), wrapGap: spacing.optional(),
     direction: z.enum(['horizontal', 'vertical']),
     gap: spacing,
@@ -100,9 +102,13 @@ export const documentData = z.strictObject({
     colors: z.array(z.strictObject({ id, value: color })).max(64),
   }),
   assets: z.array(z.strictObject({ id, source: label, license: label })).max(32),
+  // Main components, in dependency order; each root is a frame rendered once beside the design.
+  components: z.array(z.strictObject({ name: label, root: z.unknown() })).max(16).optional(),
   root: z.unknown(),
 });
-export type DesignDocument = Omit<z.output<typeof documentData>, 'root'> & { root: FrameSpec };
+export type DesignDocument = Omit<z.output<typeof documentData>, 'root' | 'components'> & {
+  root: FrameSpec; components?: { name: string; root: FrameSpec }[];
+};
 
 function parse<T>(schema: z.ZodType<T>, input: unknown, location: string): T {
   const result = schema.safeParse(input);
@@ -217,7 +223,26 @@ export function validateDesign(input: unknown): DesignDocument {
   if (root.type !== 'frame' || root.width.mode !== 'fixed') {
     throw new Error('Root must be a frame with fixed width.');
   }
-  return { ...doc, root };
+  // Main components sit in a frame as wide as the root; instances must name a main defined earlier in the list.
+  const mains = new Set<string>();
+  const components = (doc.components ?? []).map(({ name, root: value }, index) => {
+    if (mains.has(name)) throw new Error(`Duplicate component "${name}".`);
+    const main = visit(value, 2, `components.${index}`, root);
+    if (main.type !== 'frame') throw new Error(`components.${index}: a main component must be a frame.`);
+    if (main.position) throw new Error(`components.${index}: a main component cannot be positioned.`);
+    checkInstances(main, mains, `components.${index}`);
+    mains.add(name);
+    return { name, root: main };
+  });
+  checkInstances(root, mains, 'root');
+  const { components: _raw, ...rest } = doc;
+  return { ...rest, root, ...(doc.components ? { components: components as { name: string; root: FrameSpec }[] } : {}) };
+}
+
+function checkInstances(node: DesignNode, mains: Set<string>, path: string) {
+  if (node.type !== 'frame') return;
+  if (node.component && !mains.has(node.component)) throw new Error(`${path}: unknown component "${node.component}".`);
+  node.children.forEach((child, i) => checkInstances(child, mains, `${path}.children.${i}`));
 }
 
 export function hexToRgb(hex: string) {

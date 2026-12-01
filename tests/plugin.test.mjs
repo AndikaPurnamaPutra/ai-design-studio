@@ -136,6 +136,21 @@ function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom
     }),
     createText: () => createNode('TEXT'),
     createRectangle: () => createNode('RECTANGLE'),
+    createComponentFromNode(node) {
+      node.type = 'COMPONENT';
+      const copy = (source, type) => {
+        const clone = createNode(type ?? source.type);
+        for (const [key, value] of Object.entries(source)) {
+          const own = Object.getOwnPropertyDescriptor(source, key);
+          if (['id', 'children', 'parent', 'removed', 'type'].includes(key) || typeof value === 'function' || own.get) continue;
+          clone[key] = value;
+        }
+        for (const child of source.children ?? []) clone.appendChild(copy(child));
+        return clone;
+      };
+      node.createInstance = () => Object.assign(copy(node, 'INSTANCE'), { mainComponent: node });
+      return node;
+    },
     variables: {
       collections: [], items: new Map(), next: 0,
       async getLocalVariableCollectionsAsync() { return this.collections.filter((c) => !c.removed); },
@@ -649,6 +664,44 @@ test('variables are reused without overwriting, and new ones roll back with a fa
   const live = [...vars.items.values()].filter((v) => !v.removed).map((v) => v.name);
   assert.deepEqual(live, ['color/ink'], 'the accent variable from the failed render was removed');
   assert.equal([...vars.items.values()].find((v) => v.name === 'color/ink').valuesByMode['mode-1'].r, 0, 'existing value kept');
+});
+
+// Priority 5: native main components beside the design, instances with per-instance text.
+test('figmaComponents: stack components become main components; uses become instances with their own text', async () => {
+  const font = { font: { family: 'Inter', style: 'Regular' }, fontSize: 14, lineHeight: 18, color: 'ink' };
+  const blueprint = { version: 1, name: 'Events', figmaComponents: true, palette: { ink: '#000000', paper: '#FFFFFF' },
+    components: {
+      tag: { kind: 'stack', name: 'Tag', pad: 4, children: [{ kind: 'text', key: 'label', text: 'Tag', ...font }] },
+      row: { kind: 'stack', axis: 'horizontal', children: [{ kind: 'text', key: 'title', text: 'Event', ...font }, { kind: 'use', component: 'tag' }] },
+    },
+    root: { kind: 'stack', width: 600, fill: 'paper', children: [
+      { kind: 'use', component: 'row', texts: { title: 'Board games' } },
+      { kind: 'use', component: 'row', texts: { title: ['Open ', { text: 'studio', underline: true }] }, overrides: { fill: 'paper' } },
+    ] } };
+  const { plugin, result } = await renderThroughBridge(compileBlueprint(blueprint));
+  assert.equal(result.type, 'create_design', result.message);
+  const [root, library] = plugin.page.children.slice(-2).sort((a) => a.name.endsWith('Components') ? 1 : -1);
+  assert.equal(library.name, 'Events — Components');
+  assert.deepEqual(library.children.map((c) => [c.type, c.name]), [['COMPONENT', 'tag'], ['COMPONENT', 'row']]);
+  assert.equal(library.x, root.x + root.width + 120);
+  const [first, second] = root.children;
+  assert.deepEqual([first.type, second.type], ['INSTANCE', 'INSTANCE']);
+  assert.equal(first.mainComponent, library.children[1]);
+  assert.equal(first.children[0].characters, 'Board games');
+  assert.equal(second.children[0].characters, 'Open studio');
+  assert.equal(second.fills[0].color.r, 1, 'root override applied to the instance');
+  assert.equal(library.children[1].children[0].characters, 'Event', 'the main component keeps its default text');
+  assert.equal(first.children[1].type, 'INSTANCE', 'nested component stays an instance');
+});
+
+test('figmaComponents: a failed render removes the main components and the Components frame', async () => {
+  const font = { font: { family: 'Inter', style: 'Regular' }, fontSize: 14, lineHeight: 18, color: 'ink' };
+  const blueprint = { version: 1, name: 'Fails', figmaComponents: true, palette: { ink: '#000000' },
+    components: { row: { kind: 'stack', children: [{ kind: 'text', key: 'title', text: 'Event', ...font }] } },
+    root: { kind: 'stack', width: 600, children: [{ kind: 'use', component: 'row' }, { kind: 'rect', name: 'Boom', fill: 'ink', height: 4 }] } };
+  const { plugin, result } = await renderThroughBridge(compileBlueprint(blueprint), { failOnAppend: 'Boom' });
+  assert.equal(result.type, 'error');
+  assert.deepEqual(plugin.page.children, [plugin.existing]);
 });
 
 // Append sections: later designs stack below a session frame inside one page container.

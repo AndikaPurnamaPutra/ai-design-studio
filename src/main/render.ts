@@ -156,11 +156,29 @@ export async function renderDesign(
     return node;
   }
 
+  const mains = new Map<string, ComponentNode>();
+
+  /** Copies per-instance text (and its runs) onto an instance whose structure matches the spec. */
+  function applyInstanceTexts(spec: FrameSpec, node: ChildrenMixin) {
+    spec.children.forEach((child, index) => {
+      const target = node.children[index];
+      if (!target) return;
+      if (child.type === 'text' && target.type === 'TEXT') {
+        if (target.characters !== child.content) target.characters = child.content;
+        applyRuns(target, child, resources.font, resources.paint);
+      } else if (child.type === 'frame' && 'children' in target) {
+        applyInstanceTexts(child, target);
+      }
+    });
+  }
+
   function createNode(spec: DesignNode, parent: FrameNode | PageNode): FrameNode | TextNode | RectangleNode {
     let node: FrameNode | TextNode | RectangleNode;
     switch (spec.type) {
       case 'frame': {
-        const frame = track(figma.createFrame());
+        const main = spec.component ? mains.get(spec.component) : undefined;
+        // An instance takes its structure from the main component; root fields and texts become overrides.
+        const frame = main ? track(main.createInstance()) as unknown as FrameNode : track(figma.createFrame());
         configureFrame(frame, spec);
         frame.fills = fillsFor(spec, resources.paint);
         applyEffects(frame, spec);
@@ -233,7 +251,8 @@ export async function renderDesign(
     if (spec.maxWidth !== undefined) node.maxWidth = spec.maxWidth;
     if (spec.minHeight !== undefined) node.minHeight = spec.minHeight;
     if (spec.maxHeight !== undefined) node.maxHeight = spec.maxHeight;
-    if (node.type === 'FRAME' && spec.type === 'frame') {
+    if ((node.type as string) === 'INSTANCE' && spec.type === 'frame') applyInstanceTexts(spec, node as unknown as ChildrenMixin);
+    else if (node.type === 'FRAME' && spec.type === 'frame') {
       for (const child of spec.children) createNode(child, node);
     }
     if (spec.position) {
@@ -264,12 +283,37 @@ export async function renderDesign(
         throw new Error(`The section is ${design.root.width.value} px wide but the page is ${wrapper.width} px.`);
       }
     }
+    // Main components are built first, in a frame beside the design, so instances can refer to them.
+    let library: FrameNode | undefined;
+    if (design.components?.length) {
+      library = track(figma.createFrame());
+      library.name = `${design.root.name} — Components`;
+      library.layoutMode = 'VERTICAL';
+      library.itemSpacing = 40;
+      library.paddingTop = library.paddingRight = library.paddingBottom = library.paddingLeft = 40;
+      library.fills = [];
+      page.appendChild(library);
+      library.resizeWithoutConstraints(design.root.width.mode === 'fixed' ? design.root.width.value + 80 : 1520, 100);
+      library.primaryAxisSizingMode = 'AUTO';
+      library.counterAxisSizingMode = 'FIXED';
+      for (const { name, root: spec } of design.components) {
+        const frame = createNode({ ...spec, width: spec.width.mode === 'fill' ? { mode: 'fill' } : spec.width }, library);
+        const main = track(figma.createComponentFromNode(frame));
+        main.name = name;
+        mains.set(name, main);
+      }
+    }
     const root = createNode(design.root, container);
     if (root.type !== 'FRAME') throw new Error('Expected a root frame.');
     if (!wrapper) placeOnPage(root, page);
+    if (library) {
+      const anchor = wrapper ?? root;
+      library.x = anchor.x + anchor.width + 120;
+      library.y = anchor.y;
+    }
     figma.viewport.scrollAndZoomIntoView([root]);
     page.selection = [root];
-    return { root, page: wrapper, warnings: resources.warnings };
+    return { root, page: wrapper, library, warnings: resources.warnings };
   } catch (error) {
     for (const node of created.reverse()) {
       if (!node.removed) node.remove();
