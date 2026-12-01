@@ -46,3 +46,7 @@ Section top = page y 901; the original coordinates were shifted by −901. Page 
 | Stat card | White top 182×112 (radius 30 top); "86%" 32 px; "Member" chip #F4F6FB; bottom bar white 30 % with a #3EA9D0 120 px fill and a "Boost" label |
 
 Remaining gaps: vector icons (BowlFood, TShirt, VinylRecord, Gift, Lightning, Plus/Minus) are approximated with characters, and the orange EST icon is missing. Inter is wider than Suisse Intl, so two paragraphs wrap one line longer.
+
+## Icons verified in Figma Desktop (hero v8 `4334:3523`, Benefit v2 `4334:3553`)
+
+Phosphor icons now replace the character stand-ins: crown-simple, moon, sun-dim, bowl-food, t-shirt, minus, plus, vinyl-record (orange #FF4C00), arrow-right, gift and lightning (fill). They render as native, recoloured vectors. A −1 % tracking on 20 px body text brings Inter's line breaks in line with Suisse Intl.
