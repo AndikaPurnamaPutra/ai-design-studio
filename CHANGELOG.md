@@ -45,6 +45,8 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 - **Documentation**: a step-by-step [tutorial](docs/TUTORIAL.md) (Bahasa Indonesia) and this changelog.
 
 ### Changed
+- Maximum text size raised from 640 to **1,000 px**, so a wordmark can span all 12 columns of a 1440 page (for example, "rute" at 903 px). Bridge protocol 9: the older bridge is replaced automatically.
+- **One page, one grid**: every section of a page now uses the same layout guide. The sport style defaults to seamless full-width sections that differ only by ground; rounded section panels are kept for very dense pages. The panel grid preset was removed.
 - **The Components frame is named after the design** ("ATELIER v5 — Components", not "ATELIER v5 — 01 Hero — Components"). It is now a visible board instead of a transparent frame: a neutral light-grey board with a hairline border, a "Components" title and a note. Each main component sits in its own **card**: its name, then a plate in the colour it is used on (paper, or ink for dark bands) at its real width. Boards made by earlier versions are upgraded the next time a render uses them; moved mains stay linked and go back to their place if a render fails.
 - **Clearer plugin status**: the 1-2-3 flow is the live state.
   - **Your turn:** step 1 is highlighted.

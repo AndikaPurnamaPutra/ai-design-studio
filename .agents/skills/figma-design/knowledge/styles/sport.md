@@ -1,7 +1,7 @@
 # Style: sport (kinetic product)
 Load when: sport, fitness, wellness apps, consumer products, energetic or youthful brands. Learned from the Granger study (docs/17); adapt the system, never copy its layouts or copy.
 
-**Page system.** Cool near-white ground (#F4F5FC family). Sections are rounded panels 1400 wide with 20 px page margins, radius 40, inner padding 60–80. Panel types rotate: full-bleed photo hero → white split panel → white card panel → open split (no panel) → one **black panel** as the peak (about 60 % down) → open cards → footer. The footer repeats the hero wordmark, half hidden behind a white card: the page is bookended.
+**Page system.** Default: seamless full-width sections that differ only by ground (photo → white → black peak → light grey → white), all on ONE grid (desktop wide 12/20/40). Rounded panels (1400 wide, radius 40, 20 px gaps) only for very dense pages; boxing calm sections reads as a stack of cards. Radius belongs to photos and cards, not sections. The footer ends on an oversized wordmark.
 
 **Type.** One neo-grotesque, Regular for almost everything, Medium only for rare emphasis. Scale with big jumps: wordmark about 27 % of the frame width (−4 %), counters 100, headings 60/68, card titles 40/32, body 20/28 in a grey (#525A63), meta 14–16, labels 20 upper case. Headings are two lines of 6–10 words in sentence case.
 
@@ -23,6 +23,6 @@ Load when: sport, fitness, wellness apps, consumer products, energetic or youthf
 
 **Splits.** About 5/7: text and chips on the left (≈500), a large panel or photo on the right (≈808). A short grey paragraph sits right-aligned at the bottom of the opposite column.
 
-Layout guides: full-bleed hero `grid: {columns: 12, gutter: 16, margin: 20}`; panel sections `{columns: 12, gutter: 16, margin: 80}` (columns 92): a 5/7 split is 524 + 16 + 740.
+Layout guide: the same `grid: {columns: 12, gutter: 20, margin: 40}` on every section; a 5/7 split is 555 + 20 + 785.
 
 Avoid: equal three-card rows, centred hero stacks, gradients except photo scrims, more than one hot accent.

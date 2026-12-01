@@ -182,14 +182,13 @@ Minta AI memakai komponen Figma, misalnya: *"buat daftar acara pakai komponen Fi
 
 Setiap desain baru mendapat **layout grid** Figma, yaitu kolom merah transparan yang menunjukkan grid desain, misalnya 12 kolom dengan margin 40 px. Tekan **Ctrl+G** di Figma untuk menyalakan atau mematikannya.
 
-AI memakai preset yang umum dipakai designer, dengan lebar kolom bilangan bulat, dan menjadikannya acuan posisi setiap elemen:
+Satu halaman memakai **satu grid yang sama di semua section**, supaya tepi isi sejajar dari hero sampai footer. AI memakai preset yang umum dipakai designer, dengan lebar kolom bilangan bulat, dan menjadikannya acuan posisi setiap elemen:
 
 | Preset | Kolom / gutter / margin | Lebar kolom |
 | --- | --- | --- |
 | Desktop container 1200 (default) | 12 / 24 / 120 | 78 px |
-| Desktop lebar (house style) | 12 / 20 / 40 | 95 px |
-| Desktop full bleed (hero sport) | 12 / 16 / 20 | 102 px |
-| Desktop dalam panel (section sport) | 12 / 16 / 80 | 92 px |
+| Desktop lebar (house style, sport) | 12 / 20 / 40 | 95 px |
+| Desktop full bleed (UI tepi ke tepi) | 12 / 16 / 20 | 102 px |
 | Tablet 768 | 8 / 16 / 32 | 74 px |
 | Mobile 390 | 4 / 10 / 20 | 80 px | Untuk desain yang sudah ada, minta misalnya *"tambahkan layout guide 12 kolom ke ATELIER"*, dan AI akan menambahkannya tanpa render ulang.
 

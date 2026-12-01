@@ -5,14 +5,15 @@ Layout guide (the reference for every design): pick a preset with whole-pixel co
 | Preset | columns / gutter / margin | column | step |
 | --- | --- | --- | --- |
 | Desktop contained (default, 1200 container) | 12 / 24 / 120 | 78 | 102 |
-| Desktop wide (house style, editorial) | 12 / 20 / 40 | 95 | 115 |
-| Desktop full bleed (sport hero) | 12 / 16 / 20 | 102 | 118 |
-| Desktop in panel (sport sections: panel at 20, padding 60) | 12 / 16 / 80 | 92 | 108 |
+| Desktop wide (house style, sport, editorial) | 12 / 20 / 40 | 95 | 115 |
+| Desktop full bleed (edge-to-edge UI) | 12 / 16 / 20 | 102 | 118 |
 | Tablet 768 | 8 / 16 / 32 | 74 | 90 |
 | Mobile 390 | 4 / 10 / 20 | 80 | 90 |
 - Column k starts at x = margin + (k − 1) · step; span n = n · column + (n − 1) · gutter. Wide preset: cols start 40, 155, 270, 385…; 3 cols = 325, so an index column is 345 (3 cols + gutter) and content starts at 385.
 - Widths and x positions come from this table, never estimates. Text measure uses a column span; spacing between blocks uses the gutter or multiples of 8.
 - Optional baseline: `baseline: 8`.
+- Wordmarks across the grid: fit the visible glyphs, not the text box (letters carry side bearings). Example: Satoshi Medium "rute" at 903 px with x −61 inside a 1360 band spans exactly 40 → 1400. Set the baseline on the bottom margin; never crop through letters.
+- One page, one grid: every section of a page uses the same preset so edges align from hero to footer. Only full-bleed photos and grounds leave it.
 
 Asymmetric splits: 5/7, 4/8, 3/9, 2/10, 3/6/3, an offset start (left padding of 1–3 columns). Equal halves only when the idea is duality.
 

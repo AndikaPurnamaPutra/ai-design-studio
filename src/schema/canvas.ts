@@ -47,7 +47,7 @@ export const editOp = z.discriminatedUnion('op', [
   z.strictObject({ op: z.literal('text'), id: nodeId, text: z.string().min(1).max(4000) }),
   z.strictObject({ op: z.literal('fill'), id: nodeId, color: hex, opacity: z.number().min(0).max(1).optional() }),
   z.strictObject({ op: z.literal('opacity'), id: nodeId, value: z.number().min(0).max(1) }),
-  z.strictObject({ op: z.literal('fontSize'), id: nodeId, size: z.number().min(1).max(640) }),
+  z.strictObject({ op: z.literal('fontSize'), id: nodeId, size: z.number().min(1).max(1000) }),
   z.strictObject({ op: z.literal('move'), id: nodeId, x: num, y: num }),
   z.strictObject({ op: z.literal('resize'), id: nodeId, width: z.number().min(1).max(10_000).optional(), height: z.number().min(1).max(10_000).optional() })
     .refine((o) => o.width !== undefined || o.height !== undefined, 'resize needs width or height'),

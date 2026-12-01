@@ -5,7 +5,7 @@ import { BRIDGE_URL } from '../src/bridge.ts';
 
 /** Identifies the shared bridge; bump PROTOCOL when the adapter API changes incompatibly. */
 export const SERVICE = 'ai-design-studio-bridge';
-export const PROTOCOL = 8; // 2: images; 3: icons; 4: appendTo; 5: inspect_design and edit_design; 6: resume grants; 7: replace; 8: grid edits
+export const PROTOCOL = 9; // 2: images; 3: icons; 4: appendTo; 5: inspect_design and edit_design; 6: resume grants; 7: replace; 8: grid edits; 9: 1000 px text
 
 export type BridgeConfig = ReturnType<typeof bridgeConfig>;
 

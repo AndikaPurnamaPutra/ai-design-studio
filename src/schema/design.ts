@@ -22,8 +22,8 @@ export const position = z.strictObject({
     vertical: z.enum(['top', 'bottom', 'center', 'stretch', 'scale']),
   }),
 });
-// Display wordmarks reach ~400 px at 1440 wide; Figma accepts far larger sizes.
-export const MAX_FONT_SIZE = 640;
+// Edge-to-edge display wordmarks need up to ~900 px at 1440 wide; Figma accepts far larger sizes.
+export const MAX_FONT_SIZE = 1000;
 const letterSpacing = z.number().min(-20).max(100);
 const textCase = z.enum(['upper', 'lower', 'title']);
 // A styled character range. Offsets are UTF-16 code units, matching Figma's setRange* APIs.

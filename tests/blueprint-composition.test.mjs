@@ -86,10 +86,11 @@ test('the composition demo exercises positioning, constraints, overflow and runs
   }
 });
 
-test('display wordmarks up to 640 px compile; larger sizes are rejected', () => {
+test('display wordmarks up to 1000 px compile; larger sizes are rejected', () => {
   const doc = (fontSize) => ({ version: 1, name: 'W', palette: { ink: '#111111' }, root: { kind: 'stack', width: 1440, children: [
     { kind: 'text', text: 'Granger', font: { family: 'Inter', style: 'Regular' }, fontSize, lineHeight: Math.round(fontSize * 0.9), color: 'ink' },
   ] } });
   assert.equal(compileBlueprint(doc(415)).root.children[0].fontSize, 415);
-  assert.throws(() => compileBlueprint(doc(641)), /fontSize/);
+  assert.equal(compileBlueprint(doc(860)).root.children[0].fontSize, 860);
+  assert.throws(() => compileBlueprint(doc(1001)), /fontSize/);
 });
