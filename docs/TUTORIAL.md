@@ -156,6 +156,12 @@ AI bisa memakai **1.512 ikon Phosphor** (gratis, lisensi MIT) dalam 6 ketebalan:
 
 Desain bisa memakai **efek kaca** (latar buram transparan, seperti chip di atas foto) dan **gradien** (misalnya bayangan gelap di bagian bawah foto, supaya teks putih terbaca). Keduanya menjadi efek dan fill asli Figma yang bisa diedit di panel Fill dan Effects. AI memakainya hanya di atas foto. Desain biasa tetap flat.
 
+### Rotasi, garis tipis, dan komponen berulang
+
+- **Rotasi:** layer bisa dimiringkan (misalnya stiker, label, atau foto yang ditumpuk miring). Layer berputar di titik tengahnya, jadi posisinya tidak bergeser. Di Figma nilainya terlihat di kolom rotasi seperti biasa.
+- **Garis tipis transparan:** warna garis (stroke) bisa diberi opasitas sendiri, misalnya garis tepi kartu hitam 12%. Hasilnya garis halus yang tetap mengikuti warna palet.
+- **Komponen berulang dengan teks berbeda:** daftar seperti jadwal acara atau kartu produk dibuat dari satu komponen, dan setiap baris bisa punya teks sendiri (tanggal, judul, harga). Sebelumnya semua baris berisi teks yang sama.
+
 ## 8. Menambahkan referensi desain
 
 1. Taruh screenshot website yang Anda sukai di `design-library/inbox/`. Folder ini privat dan tidak masuk git.

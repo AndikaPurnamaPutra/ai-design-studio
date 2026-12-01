@@ -27,11 +27,13 @@ const base = {
   minWidth: px.optional(), maxWidth: px.optional(), minHeight: px.optional(), maxHeight: px.optional(),
   x: z.number().min(-4096).max(4096).optional(), y: z.number().min(-4096).max(4096).optional(),
   pin: z.tuple([z.enum(['left', 'right', 'center', 'stretch', 'scale']), z.enum(['top', 'bottom', 'center', 'stretch', 'scale'])]).optional(),
+  rotate: z.number().min(-180).max(180).optional(),
 };
 const surface = {
   radius: z.union([space, four]).optional(), stroke: alias.optional(),
   strokeWidth: z.union([z.number().min(0.5).max(64), four]).optional(),
   strokeAlign: z.enum(['inside', 'center', 'outside']).optional(),
+  strokeOpacity: z.number().min(0).max(1).optional(),
 };
 const padding = z.union([space, four]);
 const layout = {
@@ -85,10 +87,32 @@ const concrete = z.discriminatedUnion('kind', [
 const { key: _key, ...overridable } = base;
 const instance = z.strictObject({
   kind: z.literal('use'), component: alias, key: alias.optional(),
+  // Replaces the text of keyed text layers anywhere inside the component, e.g. {"title": "Board games"}.
+  texts: z.record(alias, content).optional(),
   overrides: z.strictObject({
     ...overridable, ...surface, ...layout, ...paint, fill: alias.optional(), ...textFields, ...imageFields, ...iconFields,
   }).partial().optional(),
 });
+/** Applies an instance's `texts` to keyed text layers inside the component; unknown keys are errors. */
+function withTexts(merged: Record<string, unknown>, item: z.infer<typeof instance>, path: string) {
+  const texts = item.texts;
+  if (!texts) return merged;
+  const unused = new Set(Object.keys(texts));
+  const visit = (value: unknown, top: boolean): unknown => {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
+    const node = value as Record<string, unknown>;
+    if (node.kind === 'use') return node;
+    const key = top ? undefined : node.key;
+    if (node.kind === 'text' && typeof key === 'string' && key in texts) {
+      unused.delete(key);
+      return { ...node, text: texts[key] };
+    }
+    return Array.isArray(node.children) ? { ...node, children: node.children.map((child) => visit(child, false)) } : node;
+  };
+  const result = visit(merged, true) as Record<string, unknown>;
+  if (unused.size) throw new Error(`${path}.texts: no text layer with key "${[...unused][0]}" in component "${item.component}".`);
+  return result;
+}
 function parseNode(value: unknown, path: string) {
   return value && typeof value === 'object' && 'kind' in value && value.kind === 'use'
     ? parse(instance, value, path) : parse(concrete, value, path);
@@ -195,7 +219,7 @@ export function compileBlueprint(input: unknown): DesignDocument {
     return definition;
   }
   function inspectOverride(item: z.infer<typeof instance>, definition: z.infer<typeof concrete>, path: string) {
-    const merged = parse(concrete, { ...definition, ...item.overrides, key: item.key }, path);
+    const merged = parse(concrete, withTexts({ ...definition, ...item.overrides, key: item.key }, item, path), path);
     if ('fill' in merged && merged.fill) resolveColor(merged.fill);
     checkSurface(merged, path);
     if (merged.kind === 'text') resolveRuns(merged, path);
@@ -205,7 +229,7 @@ export function compileBlueprint(input: unknown): DesignDocument {
     if (item.pin && item.x === undefined && item.y === undefined) throw new Error(`${path}: pin needs x or y.`);
     if (item.kind === 'text' || item.kind === 'icon') return;
     if (item.stroke) resolveColor(item.stroke);
-    else if (item.strokeWidth !== undefined || item.strokeAlign) throw new Error(`${path}: strokeWidth and strokeAlign need stroke.`);
+    else if (item.strokeWidth !== undefined || item.strokeAlign || item.strokeOpacity !== undefined) throw new Error(`${path}: strokeWidth, strokeAlign and strokeOpacity need stroke.`);
   }
   function resolveRuns(item: Extract<z.infer<typeof concrete>, { kind: 'text' }>, path: string) {
     const parts = typeof item.text === 'string' ? [item.text] : item.text;
@@ -270,10 +294,10 @@ export function compileBlueprint(input: unknown): DesignDocument {
     const common = {
       id, width: sizing(item.width ?? (item.kind === 'text' || (placed && item.kind === 'stack') ? 'hug' : 'fill')),
       ...(placed ? { position: { x: item.x ?? 0, y: item.y ?? 0, constraints: { horizontal, vertical } } } : {}),
-      ...defined({ opacity: item.opacity, minWidth: item.minWidth, maxWidth: item.maxWidth, minHeight: item.minHeight, maxHeight: item.maxHeight }),
+      ...defined({ opacity: item.opacity, rotation: item.rotate, minWidth: item.minWidth, maxWidth: item.maxWidth, minHeight: item.minHeight, maxHeight: item.maxHeight }),
       ...(item.kind === 'text' || item.kind === 'icon' ? {} : defined({
         radius: item.radius,
-        stroke: item.stroke && { color: item.stroke, weight: item.strokeWidth ?? 1, align: item.strokeAlign ?? 'inside' },
+        stroke: item.stroke && { color: item.stroke, weight: item.strokeWidth ?? 1, align: item.strokeAlign ?? 'inside', ...defined({ opacity: item.strokeOpacity }) },
       })),
     };
     switch (item.kind) {

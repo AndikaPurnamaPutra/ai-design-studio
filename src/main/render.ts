@@ -1,4 +1,5 @@
 import { validateDesign, type DesignNode, type FrameSpec } from '../schema/design';
+import { rotateAroundCentre } from '../schema/geometry';
 import { prepareResources } from './resources';
 
 const alignment = { start: 'MIN', center: 'CENTER', end: 'MAX' } as const;
@@ -44,7 +45,7 @@ function configureSurface(node: Surface, spec: Exclude<DesignNode, { type: 'text
   if (typeof spec.radius === 'number') node.cornerRadius = spec.radius;
   else if (spec.radius) [node.topLeftRadius, node.topRightRadius, node.bottomRightRadius, node.bottomLeftRadius] = spec.radius;
   if (!spec.stroke) return;
-  node.strokes = [paint(spec.stroke.color)];
+  node.strokes = [{ ...paint(spec.stroke.color), ...(spec.stroke.opacity !== undefined ? { opacity: spec.stroke.opacity } : {}) }];
   node.strokeAlign = strokeAlign[spec.stroke.align];
   if (typeof spec.stroke.weight === 'number') node.strokeWeight = spec.stroke.weight;
   else [node.strokeTopWeight, node.strokeRightWeight, node.strokeBottomWeight, node.strokeLeftWeight] = spec.stroke.weight;
@@ -236,6 +237,12 @@ export async function renderDesign(
       node.x = spec.position.x;
       node.y = spec.position.y;
       node.constraints = { horizontal: constraint[spec.position.constraints.horizontal], vertical: constraint[spec.position.constraints.vertical] };
+    }
+    if (spec.rotation) {
+      const { rotation, x, y } = rotateAroundCentre(node, spec.rotation);
+      node.rotation = rotation;
+      node.x = x;
+      node.y = y;
     }
     return node;
   }

@@ -22,6 +22,7 @@ mcp/index.ts  ── one per client ──┐
 - **Approval:** a session must be approved in the plugin with a short-lived code. It stays pinned to one document and page.
 - **Images:** they come from your local `asset-library/` by ID. Bytes travel MCP → bridge → plugin and never pass through the AI.
 - **Glass and scrims:** `fillOpacity` (transparent fill, opaque children), background `blur` and linear `gradient` fills on stacks and rects render as native Figma paints and effects.
+- **Rotation, hairlines and repeated rows:** `rotate` tilts any layer around its centre, `strokeOpacity` gives translucent strokes, and component instances take `texts` to change keyed text inside them (for example each row of an event list).
 - **Icons:** 1,512 [Phosphor](https://phosphoricons.com) icons in six weights (MIT, bundled as `@phosphor-icons/core`). The agent names an icon; the server supplies checked SVG markup, and the plugin renders a native vector recoloured from the palette.
 
 ## Requirements

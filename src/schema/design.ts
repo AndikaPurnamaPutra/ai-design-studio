@@ -36,12 +36,14 @@ const run = z.strictObject({
 const base = {
   id, name: label, width: size, height: size, opacity: z.number().min(0).max(1).optional(),
   minWidth: limit, maxWidth: limit, minHeight: limit, maxHeight: limit, position: position.optional(),
+  // Degrees, clockwise (CSS convention), around the layer's centre.
+  rotation: z.number().min(-180).max(180).optional(),
 };
 const surface = {
   radius: corners.optional(),
   stroke: z.strictObject({
     color: id, weight: z.union([z.number().min(0.5).max(64), z.tuple([spacing, spacing, spacing, spacing])]),
-    align: z.enum(['inside', 'center', 'outside']),
+    align: z.enum(['inside', 'center', 'outside']), opacity: z.number().min(0).max(1).optional(),
   }).optional(),
 };
 

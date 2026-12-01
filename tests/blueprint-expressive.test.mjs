@@ -55,7 +55,7 @@ test('instances override the new fields', () => {
 
 test('invalid values and combinations fail with actionable messages', () => {
   const cases = [
-    [doc({ children: [{ kind: 'rect', fill: 'ink', strokeWidth: 2 }] }), /strokeWidth and strokeAlign need stroke/],
+    [doc({ children: [{ kind: 'rect', fill: 'ink', strokeWidth: 2 }] }), /strokeWidth, strokeAlign and strokeOpacity need stroke/],
     [doc({ children: [{ kind: 'rect', fill: 'ink', stroke: 'nope' }] }), /Unknown color alias "nope"/],
     [doc({ children: [{ kind: 'stack', wrap: true, children: [] }] }), /wrap requires a horizontal frame/],
     [doc({ axis: 'horizontal', children: [], rowGap: 4 }), /wrapGap requires wrap/],

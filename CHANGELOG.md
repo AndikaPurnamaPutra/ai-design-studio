@@ -5,6 +5,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 ## 2026-12-01
 
 ### Added
+- **Rotation, translucent strokes and per-instance text**: Blueprint `rotate` (−180 to 180 degrees, clockwise, around the layer's centre) on every node, `strokeOpacity` on stacks, rects and images, and `texts: {childKey: text}` on component instances to replace keyed text layers inside the component. Unknown keys fail before anything reaches Figma. Rebuild the plugin and restart the AI client after updating.
 - **Read and edit the canvas**: `inspect_design` (read-only page and layer tree, with `owned` markers) and `edit_design` (typed, validated, all-or-nothing edits on session layers: text, fill, opacity, fontSize, move, resize, rename, remove). No generated code runs. Bridge protocol 5: close the Figma plugin, rebuild and restart AI clients after updating. Tool discovery is now 6,043 bytes.
 - **Append sections**: `create_design` accepts `appendTo` (a root or page ID from this session). The first append moves that frame into a transparent vertical Auto Layout page container; each new section stacks below it. Only session frames on the approved page are accepted, and failures restore the original frame. Bridge protocol 4: close the Figma plugin and restart AI clients after updating.
 - **Glass and gradients**: Blueprint `fillOpacity`, `blur` (background blur) and `gradient` (linear, 2–4 stops) on stacks and rects, rendered as native Figma paints and effects. Rebuild the plugin and restart the AI client after updating.

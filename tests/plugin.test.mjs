@@ -553,6 +553,20 @@ test('fill opacity, gradients and background blur map to native Figma paints and
   assert.equal(find(root, 'Chip label').opacity, undefined);
 });
 
+// Priority 3: rotation around the centre and translucent strokes.
+test('rotate and strokeOpacity map to Figma rotation and stroke paint opacity', async () => {
+  const blueprint = { version: 1, name: 'Rotate', palette: { ink: '#000000', white: '#FFFFFF' }, root: { kind: 'stack', width: 600, height: 400, fill: 'white', children: [
+    { kind: 'rect', name: 'Tilted', fill: 'ink', width: 100, height: 20, x: 100, y: 100, rotate: 90 },
+    { kind: 'rect', name: 'Card', fill: 'white', height: 40, stroke: 'ink', strokeOpacity: 0.12 },
+  ] } };
+  const { plugin, result } = await renderThroughBridge(compileBlueprint(blueprint));
+  assert.equal(result.type, 'create_design', result.message);
+  const root = plugin.page.children.at(-1);
+  const tilted = find(root, 'Tilted');
+  assert.deepEqual([tilted.rotation, tilted.x, tilted.y], [-90, 160, 60]);
+  assert.equal(find(root, 'Card').strokes[0].opacity, 0.12);
+});
+
 // Append sections: later designs stack below a session frame inside one page container.
 async function runSequence(steps, options = {}) {
   const identity = { sessionId: randomUUID(), token: '1'.repeat(32) };
