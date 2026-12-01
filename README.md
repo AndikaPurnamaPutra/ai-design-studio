@@ -68,7 +68,7 @@ Detailed steps, screenshots to expect and troubleshooting are in the [tutorial](
 | `search_assets` | No | Licensed images from `asset-library/`, by subject, mood, orientation and colour |
 | `get_asset_preview` | No | A small preview of one asset |
 | `get_available_fonts` | Yes | Exact family and style availability in Figma |
-| `create_design` | Yes | Render a Blueprint v1 (or legacy DesignDocument v0.1). Returns the root node ID. |
+| `create_design` | Yes | Render a Blueprint v1 (or legacy DesignDocument v0.1). Returns the root node ID. With `appendTo` (a root or page ID from this session) it adds the design below that frame as the next section, inside one Auto Layout page container, and also returns `pageId`. |
 | `export_design_preview` | Yes | PNG preview of a frame created in this session |
 
 ## Libraries

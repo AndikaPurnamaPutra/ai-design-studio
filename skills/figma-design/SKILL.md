@@ -29,6 +29,6 @@ User-supplied fonts, colours or copy override the knowledge files. A brief may b
 3. Call `get_connection_status` when approval or page identity is uncertain. Give the pairing code only to the person connecting Figma.
 4. If the direction needs photography, follow [imagery](knowledge/imagery.md): search once, use returned IDs as `image.asset`, credit `attribution`, else keep the placeholder and say why. Never source images from design references.
 5. Check only the fonts you will use with `get_available_fonts` `checks:[{family,style}]`. Reuse results in the session.
-6. Call `create_design` once with `{blueprint:{version:1,name,palette,styles,root}}`. Aliases and keys are lowercase letters, digits and hyphens. Name major groups; give images art-directed names.
+6. Call `create_design` once with `{blueprint:{version:1,name,palette,styles,root}}`. Aliases and keys are lowercase letters, digits and hyphens. Name major groups; give images art-directed names. Add later sections with `appendTo` (previous root or `pageId`).
 7. Export one preview of the returned root. Use a larger `maxEdge` only to inspect type or image detail.
 8. Critique against the rubric. Revise at most once, as a new root beside the first. Report the root ID, assets used with their licences (or why the placeholder stayed), scores labelled as self-assessment, deterministic results, and warnings. If creation times out, inspect the canvas before retrying.

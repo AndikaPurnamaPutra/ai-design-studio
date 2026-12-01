@@ -5,6 +5,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 ## 2026-12-01
 
 ### Added
+- **Append sections**: `create_design` accepts `appendTo` (a root or page ID from this session). The first append moves that frame into a transparent vertical Auto Layout page container; each new section stacks below it. Only session frames on the approved page are accepted, and failures restore the original frame. Bridge protocol 4: close the Figma plugin and restart AI clients after updating.
 - **Glass and gradients**: Blueprint `fillOpacity`, `blur` (background blur) and `gradient` (linear, 2–4 stops) on stacks and rects, rendered as native Figma paints and effects. Rebuild the plugin and restart the AI client after updating.
 - **SVG icons**: a Blueprint `icon` kind with 1,512 Phosphor icons (MIT) in six weights. The agent writes a name; the MCP server supplies checked SVG markup, and the plugin renders native, palette-coloured vectors. Unknown names fail with suggestions before anything reaches Figma.
 - **Granger craft study** ([docs/17](docs/17-STUDY-GRANGER.md)): exact values from a reference Figma file, now part of the design knowledge (extreme grotesque wordmarks, one strong hero photo, object over wordmark).
@@ -15,7 +16,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 
 ### Changed
 - Maximum text size raised from 256 to **640 px** for display wordmarks.
-- Bridge protocol is now **3** (2 added images, 3 added icons). Restart every AI client and rebuild the plugin after updating.
+- Bridge protocol is now **4** (2 added images, 3 added icons, 4 added appendTo). Restart every AI client and rebuild the plugin after updating.
 - `critique.md` states the evaluator's 35–90 character measure check (45–75 stays the typography target).
 
 ### Fixed

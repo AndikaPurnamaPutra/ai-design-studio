@@ -26,6 +26,8 @@ export const commandInput = z.discriminatedUnion('type', [
       .refine((images) => Object.keys(images).length <= MAX_DESIGN_ASSETS, `At most ${MAX_DESIGN_ASSETS} images per design.`)
       .refine((images) => Object.values(images).reduce((sum, data) => sum + data.length * 3 / 4, 0) <= MAX_DESIGN_ASSET_BYTES, 'Design images exceed the byte budget.')
       .optional(),
+    // Session frame to append below as a new section (see renderDesign).
+    appendTo: nodeId.optional(),
     // Phosphor SVG markup keyed by "name:weight", resolved by the MCP server from icon names.
     icons: z.record(z.string().regex(ICON_KEY), z.string().min(10).max(MAX_ICON_SVG))
       .refine((icons) => Object.keys(icons).length <= MAX_DESIGN_ICONS, `At most ${MAX_DESIGN_ICONS} icons per design.`)
@@ -39,7 +41,7 @@ export const commandEnvelope = z.strictObject({
 export const pollReply = z.strictObject({ command: commandEnvelope.nullable() });
 const outputs = {
   get_available_fonts: fontResult,
-  create_design: z.strictObject({ nodeId, warnings: z.array(z.string().max(300)).max(200).optional() }),
+  create_design: z.strictObject({ nodeId, pageId: nodeId.optional(), warnings: z.array(z.string().max(300)).max(200).optional() }),
   export_design_preview: z.strictObject({
     nodeId,
     png: z.string().min(1).max(MAX_PREVIEW_BYTES * 4 / 3).regex(/^[A-Za-z0-9+/]+={0,2}$/),

@@ -130,6 +130,15 @@ Foto adalah faktor terbesar yang membuat desain terasa profesional.
 
 Foto asli tidak pernah diubah atau diunggah. Folder `inbox/` dan `prepared/` tidak ikut masuk ke git.
 
+### Halaman dengan beberapa section
+
+AI bisa membangun satu landing page section demi section, dan semuanya tetap berada dalam **satu frame halaman**.
+
+- Section pertama (biasanya hero) dibuat seperti biasa.
+- Section berikutnya ditambahkan dengan `appendTo` ke frame sebelumnya. Plugin membungkus hero dalam satu **page container** Auto Layout vertikal, lalu menaruh setiap section baru di bawahnya.
+- Cukup minta, misalnya: *"lanjutkan section Selected work di bawah hero tadi"*.
+- Batasannya: section harus selebar halaman, dan hanya bisa ditambahkan ke frame yang dibuat **di sesi yang sama**. Frame lama tidak pernah disentuh. Kalau gagal, semuanya dikembalikan ke posisi semula.
+
 ### Ikon
 
 AI bisa memakai **1.512 ikon Phosphor** (gratis, lisensi MIT) dalam 6 ketebalan: `thin`, `light`, `regular`, `bold`, `fill` dan `duotone`. Ikon dibuat sebagai vektor asli Figma dan warnanya mengikuti palet desain, jadi bisa diedit dan diganti warnanya.

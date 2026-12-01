@@ -28,6 +28,12 @@ function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom
   function container(type) {
     return {
       id: String(nextId++), type, children: [],
+      insertChild(index, node) {
+        node.remove();
+        node.removed = false;
+        node.parent = this;
+        this.children.splice(index, 0, node);
+      },
       appendChild(node) {
         if (failOnAppend && node.name === (typeof failOnAppend === 'string' ? failOnAppend : 'Hero headline')) throw new Error('Mock append failure');
         node.remove();
@@ -63,6 +69,9 @@ function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom
         this.positioning = mode;
       },
       ranges: [],
+      data: {},
+      setPluginData(key, value) { this.data[key] = value; },
+      getPluginData(key) { return this.data[key] ?? ''; },
       ...Object.fromEntries(['FontName', 'FontSize', 'LineHeight', 'Fills', 'LetterSpacing', 'TextCase', 'TextDecoration'].map((kind) => [`setRange${kind}`, function (start, end, value) {
         assert.ok(start >= 0 && end <= this.content.length && start < end, 'range within characters');
         if (kind === 'FontName') assert.ok(loaded.has(JSON.stringify(value)), 'range font loaded');
@@ -533,4 +542,75 @@ test('fill opacity, gradients and background blur map to native Figma paints and
   const [[a, b, c], [d, e, f]] = scrim.fills[0].gradientTransform;
   assert.deepEqual([a, b, c, d, e, f].map((v) => Math.round(v * 1000) / 1000 + 0), [0, 1, 0, -1, 0, 1]);
   assert.equal(find(root, 'Chip label').opacity, undefined);
+});
+
+// Append sections: later designs stack below a session frame inside one page container.
+async function runSequence(steps, options = {}) {
+  const identity = { sessionId: randomUUID(), token: '1'.repeat(32) };
+  const outputs = [];
+  let index = 0;
+  let waiting = false;
+  const respond = (payload) => ({ ok: true, json: async () => payload });
+  const plugin = startPlugin({
+    ...options,
+    async fetch(url, init) {
+      const path = new URL(url).pathname;
+      if (path === '/connect') return respond(identity);
+      if (path === '/poll') {
+        if (waiting || index >= steps.length) return respond({ command: null });
+        waiting = true;
+        const command = steps[index++](outputs, plugin);
+        return respond({ command: { requestId: randomUUID(), deadline: Date.now() + 10_000, command } });
+      }
+      if (path === '/result') { outputs.push(JSON.parse(init.body).result); waiting = false; }
+      return respond({});
+    },
+  });
+  await plugin.request({ type: 'bridge-connect', code: '2'.repeat(32) });
+  for (let i = 0; outputs.length < steps.length && i < 200; i++) await new Promise((resolve) => setTimeout(resolve, 20));
+  await plugin.request({ type: 'bridge-disconnect' });
+  return { plugin, outputs };
+}
+const section = (name, height = 300) => compileBlueprint({ version: 1, name, palette: { paper: '#EEEAE3' },
+  root: { kind: 'stack', name, width: 1440, height, fill: 'paper', children: [{ kind: 'rect', name: `${name} block`, fill: 'paper', height: 10 }] } });
+
+test('appendTo wraps a session frame in one page container and stacks sections below it', async () => {
+  const { plugin, outputs } = await runSequence([
+    () => ({ type: 'create_design', design: section('Hero', 900) }),
+    ([hero]) => ({ type: 'create_design', design: section('Work'), appendTo: hero.output.nodeId }),
+    ([, work]) => ({ type: 'create_design', design: section('Studio'), appendTo: work.output.pageId }),
+  ]);
+  assert.deepEqual(outputs.map((o) => o.type), ['create_design', 'create_design', 'create_design']);
+  const [hero, work, studio] = outputs.map((o) => o.output);
+  assert.equal(hero.pageId, undefined);
+  assert.equal(work.pageId, studio.pageId, 'one page container is reused');
+  const wrapper = plugin.page.children.find((n) => n.id === work.pageId);
+  assert.equal(wrapper.getPluginData('role'), 'ads-page');
+  assert.equal(wrapper.layoutMode, 'VERTICAL');
+  assert.deepEqual(wrapper.children.map((n) => n.name), ['Hero', 'Work', 'Studio']);
+  assert.equal(plugin.page.children.filter((n) => n.name === 'Hero').length, 0, 'the hero moved into the container');
+});
+
+test('appendTo rejects frames outside the session and rolls back a failed append, restoring the original frame', async () => {
+  const { plugin, outputs } = await runSequence([
+    () => ({ type: 'create_design', design: section('Hero', 900) }),
+    (_, mock) => ({ type: 'create_design', design: section('Stray'), appendTo: mock.existing.id }),
+    ([hero]) => ({ type: 'create_design', design: section('Broken'), appendTo: hero.output.nodeId }),
+  ], { failOnAppend: 'Broken block' });
+  assert.match(outputs[1].message, /appendTo must be a frame created in this session/);
+  assert.equal(outputs[2].type, 'error');
+  const hero = plugin.page.children.find((n) => n.name === 'Hero');
+  assert.ok(hero, 'hero is back on the page');
+  assert.equal(plugin.page.children.some((n) => n.getPluginData?.('role') === 'ads-page'), false, 'no container left behind');
+  assert.equal(plugin.page.children.some((n) => n.name === 'Broken' || n.name === 'Stray'), false);
+});
+
+test('appendTo refuses a section wider than the page', async () => {
+  const wide = compileBlueprint({ version: 1, name: 'Wide', root: { kind: 'stack', name: 'Wide', width: 1600, children: [] } });
+  const { plugin, outputs } = await runSequence([
+    () => ({ type: 'create_design', design: section('Hero', 900) }),
+    ([hero]) => ({ type: 'create_design', design: wide, appendTo: hero.output.nodeId }),
+  ]);
+  assert.match(outputs[1].message, /1600 px wide but the page is 1440 px/);
+  assert.ok(plugin.page.children.find((n) => n.name === 'Hero'));
 });

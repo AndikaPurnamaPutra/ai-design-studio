@@ -89,9 +89,53 @@ function placeOnPage(root: FrameNode, page: PageNode) {
   root.y = y;
 }
 
+const PAGE_ROLE = 'ads-page';
+
+/**
+ * Finds or creates the vertical page container for a session frame. The first append moves the frame
+ * into a transparent Auto Layout wrapper at the same position; restore() undoes that move on failure.
+ */
+function pageContainer(target: FrameNode, page: PageNode) {
+  if (target.getPluginData('role') === PAGE_ROLE) return { wrapper: target, restore: undefined };
+  const parent = target.parent;
+  if (parent && parent.type === 'FRAME' && parent.getPluginData('role') === PAGE_ROLE) return { wrapper: parent, restore: undefined };
+  if (parent !== page) throw new Error('Sections can only be appended to a top-level frame created in this session.');
+  const index = page.children.indexOf(target);
+  const { x, y } = target;
+  const wrapper = figma.createFrame();
+  try {
+    wrapper.setPluginData('role', PAGE_ROLE);
+    wrapper.name = `${target.name} — page`;
+    wrapper.fills = [];
+    wrapper.clipsContent = false;
+    wrapper.layoutMode = 'VERTICAL';
+    wrapper.itemSpacing = 0;
+    page.insertChild(index, wrapper);
+    wrapper.resizeWithoutConstraints(target.width, Math.max(target.height, 1));
+    wrapper.primaryAxisSizingMode = 'AUTO';
+    wrapper.counterAxisSizingMode = 'FIXED';
+    wrapper.x = x;
+    wrapper.y = y;
+    wrapper.appendChild(target);
+  } catch (error) {
+    if (target.parent !== page) page.insertChild(index, target);
+    target.x = x;
+    target.y = y;
+    if (!wrapper.removed) wrapper.remove();
+    throw error;
+  }
+  const restore = () => {
+    page.insertChild(Math.min(index, page.children.length), target);
+    target.x = x;
+    target.y = y;
+    if (!wrapper.removed) wrapper.remove();
+  };
+  return { wrapper, restore };
+}
+
 export async function renderDesign(
   input: unknown, assets: ReadonlyMap<string, Uint8Array>, beforeCreate?: () => Promise<void>,
-  icons: ReadonlyMap<string, string> = new Map(),
+  icons: ReadonlyMap<string, string> = new Map(), appendTo?: FrameNode,
 ) {
   const design = validateDesign(input);
   const page = figma.currentPage;
@@ -193,17 +237,28 @@ export async function renderDesign(
     return node;
   }
 
+  let restore: (() => void) | undefined;
   try {
-    const root = createNode(design.root, page);
+    let container: FrameNode | PageNode = page;
+    let wrapper: FrameNode | undefined;
+    if (appendTo) {
+      ({ wrapper, restore } = pageContainer(appendTo, page));
+      container = wrapper;
+      if (design.root.width.mode === 'fixed' && design.root.width.value > wrapper.width) {
+        throw new Error(`The section is ${design.root.width.value} px wide but the page is ${wrapper.width} px.`);
+      }
+    }
+    const root = createNode(design.root, container);
     if (root.type !== 'FRAME') throw new Error('Expected a root frame.');
-    placeOnPage(root, page);
+    if (!wrapper) placeOnPage(root, page);
     figma.viewport.scrollAndZoomIntoView([root]);
     page.selection = [root];
-    return { root, warnings: resources.warnings };
+    return { root, page: wrapper, warnings: resources.warnings };
   } catch (error) {
     for (const node of created.reverse()) {
       if (!node.removed) node.remove();
     }
+    restore?.();
     throw error;
   }
 }

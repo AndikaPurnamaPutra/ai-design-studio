@@ -91,13 +91,22 @@ export function createBridgeController() {
           assets.set(id, bytes);
         }
         const icons = new Map(Object.entries(command.icons ?? {}));
-        const { root, warnings } = await renderDesign(command.design, assets, async () => {
+        // Appending is limited to frames (or page containers) created in this session on the approved page.
+        let appendTo: FrameNode | undefined;
+        if (command.appendTo) {
+          appendTo = current.frames.get(command.appendTo);
+          if (!appendTo || appendTo.removed || (appendTo.parent?.id !== current.page.id && appendTo.parent?.parent?.id !== current.page.id)) {
+            throw new Error('appendTo must be a frame created in this session on the approved page.');
+          }
+        }
+        const { root, page, warnings } = await renderDesign(command.design, assets, async () => {
           check(current, deadline);
           await post('/check', { ...current.identity, requestId });
           check(current, deadline);
-        }, icons);
+        }, icons, appendTo);
         current.frames.set(root.id, root);
-        return { type: command.type, output: { nodeId: root.id, ...(warnings.length ? { warnings } : {}) } };
+        if (page) current.frames.set(page.id, page);
+        return { type: command.type, output: { nodeId: root.id, ...(page ? { pageId: page.id } : {}), ...(warnings.length ? { warnings } : {}) } };
       }
       case 'export_design_preview': {
         const node = current.frames.get(command.nodeId);
