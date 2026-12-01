@@ -14,4 +14,6 @@ Load when: always before composition, and during critique.
 | Generic placeholder layer names | Art-directed image names |
 | Every element centred | Shared left edges and a deliberate grid |
 | Decorative pills, badges and emoji icons | Typographic labels and rules |
+| Every area filled with widgets (filters, ledgers, chips, stat cards) | Match density to the brand: sport and product brands can be dense; architecture, luxury and editorial need restraint — at most one chip cluster per section and two accent placements per viewport |
+| Cards in a perfect aligned grid of equal sizes | A lead card plus a smaller one set 80–120 px lower; captions below images, not on them |
 | Floating, overlapping elements everywhere | Auto Layout flow with one deliberate overlap |

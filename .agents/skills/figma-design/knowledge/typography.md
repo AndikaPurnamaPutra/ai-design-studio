@@ -17,6 +17,8 @@ Hierarchy: one dominant element per viewport, then two supporting levels. Separa
 
 Tracking and case: small uppercase labels track +8–14 %; display above 64 px tightens −1 to −3 %; wordmarks above 200 px −4 %; body stays at 0.
 
+Weight and contrast (restraint): set display, headlines and big numerals in Regular (or Light) with −4 to −5 % tracking; keep Medium for the logo, buttons and 10–12 px labels. Jump scales: pair 60–80 px with 10–13 px captions and skip the middle sizes; an all-Medium page reads machine-made.
+
 Wordmark hero (studied from a premium reference): one neo-grotesque (Inter, Satoshi, Switzer) at 350–420 px spanning margin to margin at 1440, baseline near the hero's bottom edge; logo 24 px medium, nav 16 px regular with 28 px gaps, 20 px outer margins, a 40 % white hairline under the nav. Set capitals with case, not typed capitals, so copy stays editable. Align left by default; centre only short ceremonial lines; avoid justified web text.
 
 Sizing: hug-width text is single-line unless it contains line breaks. Give paragraphs a width (or fill with maxWidth for measure) and let height hug; fix text height only to align vertically inside a box. Mixed runs: change one or two properties for emphasis (an italic or contrasting face, a colour, an underline for a link) inside one sentence; keep one paragraph style per text layer and never mix more than two faces.
