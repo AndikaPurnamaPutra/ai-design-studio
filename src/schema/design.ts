@@ -94,6 +94,8 @@ export type DesignNode = Exclude<NodeData, { type: 'frame' }> | FrameSpec;
 export const documentData = z.strictObject({
   version: z.literal('0.1'),
   project: z.strictObject({ name: label }),
+  // Optional: bind every palette colour to a local Figma variable collection with this name.
+  variables: z.strictObject({ collection: label }).optional(),
   tokens: z.strictObject({
     colors: z.array(z.strictObject({ id, value: color })).max(64),
   }),

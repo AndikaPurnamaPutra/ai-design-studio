@@ -1,6 +1,6 @@
 # Blueprint v1
 
-Send `{blueprint:{version:1,name,palette?,styles?,components?,root}}` to `create_design`. Only the root width must be an explicit fixed size. Palette values are six-digit hex or `$alias` references. A named style contains `font:{family,style}`, `fontSize`, `lineHeight` in pixels, and `color` as a palette alias.
+Send `{blueprint:{version:1,name,palette?,styles?,components?,root}}` to `create_design`. Only the root width must be an explicit fixed size. Palette values are six-digit hex or `$alias` references. Optional `variables: "Collection name"` turns every palette colour into a local Figma colour variable `color/<alias>` in that collection and binds fills, strokes and text colours to it. Existing variables with the same name are reused unchanged; use one collection per brand so later sections share it. A named style contains `font:{family,style}`, `fontSize`, `lineHeight` in pixels, and `color` as a palette alias.
 
 | Kind | Fields and defaults |
 | --- | --- |

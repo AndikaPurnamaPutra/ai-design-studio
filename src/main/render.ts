@@ -251,7 +251,10 @@ export async function renderDesign(
   }
 
   let restore: (() => void) | undefined;
+  let unbind: (() => void) | undefined;
   try {
+    unbind = await resources.bindVariables();
+    if (figma.currentPage.id !== page.id) throw new Error('The active page changed. Generate again on the intended page.');
     let container: FrameNode | PageNode = page;
     let wrapper: FrameNode | undefined;
     if (appendTo) {
@@ -272,6 +275,7 @@ export async function renderDesign(
       if (!node.removed) node.remove();
     }
     restore?.();
+    unbind?.();
     throw error;
   }
 }

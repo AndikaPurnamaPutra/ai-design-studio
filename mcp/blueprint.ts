@@ -121,6 +121,7 @@ const paletteValue = z.string().regex(/^(#[0-9a-fA-F]{6}|\$[a-z][a-z0-9-]{0,47})
 const blueprint = z.strictObject({
   version: z.literal(1), name: label, palette: z.record(alias, paletteValue).optional(),
   styles: z.record(alias, typography).optional(), components: z.record(alias, z.unknown()).optional(),
+  variables: label.optional(),
   root: z.unknown(),
 });
 
@@ -336,5 +337,5 @@ export function compileBlueprint(input: unknown): DesignDocument {
     }
   }
   const root = expand(spec.root, 'node', 1);
-  return validateDesign({ version: '0.1', project: { name: spec.name }, tokens: { colors }, assets: [...imageIds].sort().map((id) => id === 'placeholder' ? placeholderAsset : { id, ...libraryAsset }), root });
+  return validateDesign({ version: '0.1', project: { name: spec.name }, ...(spec.variables ? { variables: { collection: spec.variables } } : {}), tokens: { colors }, assets: [...imageIds].sort().map((id) => id === 'placeholder' ? placeholderAsset : { id, ...libraryAsset }), root });
 }

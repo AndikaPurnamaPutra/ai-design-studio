@@ -136,6 +136,26 @@ function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom
     }),
     createText: () => createNode('TEXT'),
     createRectangle: () => createNode('RECTANGLE'),
+    variables: {
+      collections: [], items: new Map(), next: 0,
+      async getLocalVariableCollectionsAsync() { return this.collections.filter((c) => !c.removed); },
+      async getVariableByIdAsync(id) { const v = this.items.get(id); return v && !v.removed ? v : null; },
+      createVariableCollection(name) {
+        const collection = { id: `VariableCollectionId:${this.next++}`, name, defaultModeId: 'mode-1', variableIds: [], remove() { this.removed = true; } };
+        this.collections.push(collection);
+        return collection;
+      },
+      createVariable(name, collection, resolvedType) {
+        const variable = { id: `VariableID:${this.next++}`, name, resolvedType, valuesByMode: {}, setValueForMode(mode, value) { this.valuesByMode[mode] = value; }, remove() { this.removed = true; } };
+        this.items.set(variable.id, variable);
+        collection.variableIds.push(variable.id);
+        return variable;
+      },
+      setBoundVariableForPaint(paint, field, variable) {
+        assert.equal(field, 'color');
+        return { ...paint, boundVariables: { color: { type: 'VARIABLE_ALIAS', id: variable.id } } };
+      },
+    },
     showUI() {},
     ui: { postMessage(message) { messages.push(message); deliver(message); } },
   };
@@ -592,6 +612,43 @@ test('rotate and strokeOpacity map to Figma rotation and stroke paint opacity', 
   const tilted = find(root, 'Tilted');
   assert.deepEqual([tilted.rotation, tilted.x, tilted.y], [-90, 160, 60]);
   assert.equal(find(root, 'Card').strokes[0].opacity, 0.12);
+});
+
+// Priority 5: palette colours become (or reuse) local colour variables bound to every paint.
+test('variables: palette colours become a bound variable collection, reused on the next render', async () => {
+  const blueprint = (name, ink) => ({ version: 1, name, variables: 'Atelier', palette: { ink, paper: '#FFFFFF' }, root: { kind: 'stack', width: 600, fill: 'paper', stroke: 'ink', children: [
+    { kind: 'text', name: 'Title', text: 'Hello', font: { family: 'Inter', style: 'Regular' }, fontSize: 20, lineHeight: 24, color: 'ink' },
+  ] } });
+  const { plugin, result } = await renderThroughBridge(compileBlueprint(blueprint('One', '#000000')));
+  assert.equal(result.type, 'create_design', result.message);
+  const vars = plugin.figma.variables;
+  assert.deepEqual(vars.collections.map((c) => c.name), ['Atelier']);
+  const byName = new Map([...vars.items.values()].map((v) => [v.name, v]));
+  assert.deepEqual([...byName.keys()].sort(), ['color/ink', 'color/paper']);
+  const root = plugin.page.children.at(-1);
+  assert.equal(root.fills[0].boundVariables.color.id, byName.get('color/paper').id);
+  assert.equal(root.strokes[0].boundVariables.color.id, byName.get('color/ink').id);
+  assert.equal(find(root, 'Title').fills[0].boundVariables.color.id, byName.get('color/ink').id);
+  assert.equal(byName.get('color/ink').valuesByMode['mode-1'].r, 0);
+});
+
+test('variables are reused without overwriting, and new ones roll back with a failed render', async () => {
+  const bp = (name, palette) => compileBlueprint({ version: 1, name, variables: 'Atelier', palette, root: { kind: 'stack', name, width: 600, fill: 'ink', children: [
+    { kind: 'rect', name: name === 'Fail' ? 'Boom' : 'Block', fill: Object.keys(palette).at(-1), height: 10 },
+  ] } });
+  const { plugin, outputs } = await runSequence([
+    () => ({ type: 'create_design', design: bp('One', { ink: '#000000' }) }),
+    () => ({ type: 'create_design', design: bp('Two', { ink: '#FF0000' }) }),
+    () => ({ type: 'create_design', design: bp('Fail', { ink: '#000000', accent: '#C2522B' }) }),
+  ], { failOnAppend: 'Boom' });
+  assert.equal(outputs[0].type, 'create_design', outputs[0].message);
+  assert.match(outputs[1].output.warnings[0], /Kept the existing value of variable "color\/ink"/);
+  assert.equal(outputs[2].type, 'error');
+  const vars = plugin.figma.variables;
+  assert.equal(vars.collections.filter((c) => !c.removed).length, 1);
+  const live = [...vars.items.values()].filter((v) => !v.removed).map((v) => v.name);
+  assert.deepEqual(live, ['color/ink'], 'the accent variable from the failed render was removed');
+  assert.equal([...vars.items.values()].find((v) => v.name === 'color/ink').valuesByMode['mode-1'].r, 0, 'existing value kept');
 });
 
 // Append sections: later designs stack below a session frame inside one page container.

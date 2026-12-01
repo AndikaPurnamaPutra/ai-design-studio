@@ -159,6 +159,13 @@ AI bisa memakai **1.512 ikon Phosphor** (gratis, lisensi MIT) dalam 6 ketebalan:
 
 Desain bisa memakai **efek kaca** (latar buram transparan, seperti chip di atas foto) dan **gradien** (misalnya bayangan gelap di bagian bawah foto, supaya teks putih terbaca). Keduanya menjadi efek dan fill asli Figma yang bisa diedit di panel Fill dan Effects. AI memakainya hanya di atas foto. Desain biasa tetap flat.
 
+### Warna sebagai Figma Variables
+
+Minta AI memakai variabel, misalnya: *"pakai variables dengan nama koleksi ATELIER"*. Warna palet desain akan menjadi **variabel warna** Figma (`color/ink`, `color/paper`, dan seterusnya) di panel **Local variables**, dan semua warna di desain terhubung ke variabel itu. Kalau Anda mengubah nilai variabel, seluruh desain ikut berubah.
+
+- Section berikutnya dengan nama koleksi yang sama memakai variabel yang sama.
+- Variabel yang sudah ada **tidak ditimpa**. Kalau warnanya berbeda, AI mendapat peringatan, dan nilai Anda tetap dipakai.
+
 ### Rotasi, garis tipis, dan komponen berulang
 
 - **Rotasi:** layer bisa dimiringkan (misalnya stiker, label, atau foto yang ditumpuk miring). Layer berputar di titik tengahnya, jadi posisinya tidak bergeser. Di Figma nilainya terlihat di kolom rotasi seperti biasa.
