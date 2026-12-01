@@ -1,0 +1,31 @@
+{
+ "id": "asset-5da8cc991b26",
+ "title": "Basketball players on red court from above",
+ "category": "sport",
+ "subjects": [
+  "basketball",
+  "person",
+  "court"
+ ],
+ "mood": [
+  "energetic"
+ ],
+ "art": [
+  "study"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "warm",
+  "dominant": [
+   "#C86D57",
+   "#B96753",
+   "#766B4D"
+  ]
+ },
+ "source": {
+  "url": "https://unsplash.com/photos/bH9w9jzYHwU",
+  "author": "Getty Images (Unsplash+)",
+  "license": "UNVERIFIED Unsplash+ (Getty) via user's Figma file \u2014 internal study only",
+  "attribution": null
+ }
+}

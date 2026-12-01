@@ -1,0 +1,28 @@
+{
+ "id": "asset-bd07782e7056",
+ "title": "Orange circle badge with white dot asterisk mark",
+ "category": "sport",
+ "subjects": [
+  "badge",
+  "logo-mark"
+ ],
+ "mood": [
+  "energetic"
+ ],
+ "art": [
+  "study"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "warm",
+  "dominant": [
+   "#FF4C00"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "Figma export from user's file \u2014 internal study only",
+  "attribution": null
+ }
+}

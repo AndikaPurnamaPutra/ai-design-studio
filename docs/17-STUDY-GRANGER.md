@@ -109,3 +109,25 @@ Section top = page y 4540; frame 1440×992.
 | Session card | Photo 700×690, radius 40: white chips (medal, gift), "APR — MAY 2025", "Single Session" Medium 70/90 px, subtitle 24 px, white "$99 / Session" pill (h 60), 112 px white arrow-up-right circle, "FULL GAME" dot label |
 
 No new system gaps: icons, glass-free white chips and the stacked pager were all expressible.
+
+## Footer (duplicate root `4336:4006`)
+
+Section top = page y 5562; frame 1440×1000.
+
+| Element | Value |
+| --- | --- |
+| Layering | White base 1400×928 (radius 40) → black "Granger" 393 px wordmark at y 444 → white top card 1400×605 (top radius 40) that hides the wordmark's upper half, so only its lower half shows at the bottom |
+| Top row | 230×286 photo card (radius 40, 10 % dim) with "NEW EXPERIENCE", "Explore More" 40/42 px and a 64 px white arrow; 60/68 px headline (width 640); outlined chips (#E6E6E6) with coloured icons: person-simple-bike green, lightning orange, medal blue; two link columns (gap 60) with 12 px arrow-up-right; 126 px orange badge with a dotted mark |
+| Info rows | Offices, email and credit at y 446; #E5E5E5 rule at y 570; "Privacy Policy" / "EST — 2018" / "Terms & Conditions" at y 594 |
+| Bottom | #F4F6FB chips (lightning, cookie) and "©2025 All Right Reserved" |
+
+Only difference: Inter is wider, so the third perk chip wraps to a second line.
+
+## Outcome
+
+All seven sections were duplicated at roughly 95–97 % visual fidelity, using the original photos, Phosphor icons, glass, gradients and measured values. The remaining gaps are the font (Suisse Intl is commercial) and four renderer limits:
+
+1. Vector paths and charts.
+2. Rotation.
+3. Component overrides of nested text.
+4. The 6-images-per-design budget.

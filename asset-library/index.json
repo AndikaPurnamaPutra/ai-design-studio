@@ -915,6 +915,91 @@
    }
   },
   {
+   "id": "asset-5da8cc991b26",
+   "file": "granger-explore-card.jpg",
+   "sha256": "5da8cc991b26c9968a79eccfcb590005bfe347ed34d9190c6f3f2f3068fe7730",
+   "bytes": 313978,
+   "format": "jpeg",
+   "width": 683,
+   "height": 1024,
+   "aspect": 0.667,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-5da8cc991b26",
+    "title": "Basketball players on red court from above",
+    "category": "sport",
+    "subjects": [
+     "basketball",
+     "person",
+     "court"
+    ],
+    "mood": [
+     "energetic"
+    ],
+    "art": [
+     "study"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": [
+      "#C86D57",
+      "#B96753",
+      "#766B4D"
+     ]
+    },
+    "source": {
+     "url": "https://unsplash.com/photos/bH9w9jzYHwU",
+     "author": "Getty Images (Unsplash+)",
+     "license": "UNVERIFIED Unsplash+ (Getty) via user's Figma file — internal study only",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-bd07782e7056",
+   "file": "granger-footer-badge.png",
+   "sha256": "bd07782e705631123fe3176c7b0f19f32e6db6bc545502fb7fe8a4213d05b1c8",
+   "bytes": 2892,
+   "format": "png",
+   "width": 126,
+   "height": 126,
+   "aspect": 1,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-bd07782e7056",
+    "title": "Orange circle badge with white dot asterisk mark",
+    "category": "sport",
+    "subjects": [
+     "badge",
+     "logo-mark"
+    ],
+    "mood": [
+     "energetic"
+    ],
+    "art": [
+     "study"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": [
+      "#FF4C00"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "Figma export from user's file — internal study only",
+     "attribution": null
+    }
+   }
+  },
+  {
    "id": "asset-70e1876d26c4",
    "file": "granger-green-court-square.jpg",
    "sha256": "70e1876d26c43650dd0db7a5df258ef33c5c57ec0bab58a05a7785c11d510734",
@@ -1509,9 +1594,9 @@
  ],
  "rejected": [],
  "totals": {
-  "files": 32,
-  "unique": 32,
-  "ready": 32,
+  "files": 34,
+  "unique": 34,
+  "ready": 34,
   "rejected": 0
  }
 }
