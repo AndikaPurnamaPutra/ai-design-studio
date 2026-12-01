@@ -164,7 +164,7 @@ Desain bisa memakai **efek kaca** (latar buram transparan, seperti chip di atas 
 Minta AI memakai komponen Figma, misalnya: *"buat daftar acara pakai komponen Figma"*. Hasilnya:
 
 - Di samping desain muncul frame **"… — Components"** berisi **main component**, misalnya satu baris acara.
-- Setiap baris di desain adalah **instance** dari main component itu, dengan teksnya sendiri.
+- Setiap baris di desain adalah **instance** dari main component itu, dengan teksnya sendiri, termasuk teks di komponen bertingkat (misalnya label kota di dalam baris acara).
 - Kalau Anda mengubah main component (font, warna, jarak), semua baris ikut berubah.
 
 ### Warna sebagai Figma Variables

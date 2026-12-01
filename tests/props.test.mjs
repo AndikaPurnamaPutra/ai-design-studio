@@ -50,3 +50,12 @@ test('rotate keeps the centre in place', async () => {
   const cy = node.y - Math.sin(r) * 50 + Math.cos(r) * 10;
   assert.ok(Math.abs(cx - 50) < 1e-9 && Math.abs(cy - 10) < 1e-9, `${cx}, ${cy}`);
 });
+
+test('dotted texts keys reach nested instances by key or component name', () => {
+  const tag = { kind: 'stack', children: [{ kind: 'text', key: 'city', text: 'City', ...font }] };
+  const card = { kind: 'stack', children: [{ kind: 'text', key: 'title', text: 'Event', ...font }, { kind: 'use', component: 'tag' }, { kind: 'use', component: 'tag', key: 'second' }] };
+  const [a] = compileBlueprint(bp([{ kind: 'use', component: 'card', texts: { title: 'Talk', 'tag.city': 'Lisbon', 'second.city': 'Porto' } }], { tag, card })).root.children;
+  assert.deepEqual([a.children[0].content, a.children[1].children[0].content, a.children[2].children[0].content], ['Talk', 'Lisbon', 'Porto']);
+  assert.throws(() => compileBlueprint(bp([{ kind: 'use', component: 'card', texts: { 'tag.nope': 'x' } }], { tag, card })), /no text layer with key "nope"/);
+  assert.throws(() => compileBlueprint(bp([{ kind: 'use', component: 'card', texts: { 'ghost.city': 'x' } }], { tag, card })), /no text layer with key "ghost.city"/);
+});

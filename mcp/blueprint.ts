@@ -88,7 +88,9 @@ const { key: _key, ...overridable } = base;
 const instance = z.strictObject({
   kind: z.literal('use'), component: alias, key: alias.optional(),
   // Replaces the text of keyed text layers anywhere inside the component, e.g. {"title": "Board games"}.
-  texts: z.record(alias, content).optional(),
+  // A dotted key reaches into nested instances: "place.city" sets text "city" inside the nested instance
+  // whose key (or component name) is "place".
+  texts: z.record(z.string().regex(/^[a-z][a-z0-9-]{0,47}(\.[a-z][a-z0-9-]{0,47}){0,3}$/), content).optional(),
   overrides: z.strictObject({
     ...overridable, ...surface, ...layout, ...paint, fill: alias.optional(), ...textFields, ...imageFields, ...iconFields,
   }).partial().optional(),
@@ -101,7 +103,14 @@ function withTexts(merged: Record<string, unknown>, item: z.infer<typeof instanc
   const visit = (value: unknown, top: boolean): unknown => {
     if (!value || typeof value !== 'object' || Array.isArray(value)) return value;
     const node = value as Record<string, unknown>;
-    if (node.kind === 'use') return node;
+    if (node.kind === 'use') {
+      // Forward dotted keys to the nested instance; its own expansion validates the rest of the path.
+      const prefix = `${typeof node.key === 'string' ? node.key : node.component}.`;
+      const forwarded = Object.entries(texts).filter(([k]) => k.startsWith(prefix));
+      if (!forwarded.length) return node;
+      for (const [k] of forwarded) unused.delete(k);
+      return { ...node, texts: { ...(node.texts as object ?? {}), ...Object.fromEntries(forwarded.map(([k, v]) => [k.slice(prefix.length), v])) } };
+    }
     const key = top ? undefined : node.key;
     if (node.kind === 'text' && typeof key === 'string' && key in texts) {
       unused.delete(key);

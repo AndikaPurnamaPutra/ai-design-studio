@@ -5,6 +5,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 ## 2026-12-01
 
 ### Added
+- **Nested instance text**: `texts` keys may be dotted (`"place.city"`) to set text inside a nested instance, matched by its key or component name. Unknown paths fail before anything reaches Figma.
 - **Native Figma components**: Blueprint `figmaComponents: true` renders every used stack component once as a main component in a "<name> — Components" frame beside the design, with dependencies first. Each use becomes an instance; root overrides and `texts` (including runs) are applied as instance overrides. A failed render removes the main components too.
 - **Figma variables**: Blueprint `variables: "Collection"` creates or reuses local colour variables `color/<alias>` and binds every fill, stroke, text and icon colour to them. Existing variables are never overwritten (a differing value returns a warning), and variables created by a failed render are removed. Rebuild the plugin and restart the AI client after updating.
 - **Rotation, translucent strokes and per-instance text**: Blueprint `rotate` (−180 to 180 degrees, clockwise, around the layer's centre) on every node, `strokeOpacity` on stacks, rects and images, and `texts: {childKey: text}` on component instances to replace keyed text layers inside the component. Unknown keys fail before anything reaches Figma. Rebuild the plugin and restart the AI client after updating.

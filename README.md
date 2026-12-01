@@ -25,7 +25,7 @@ mcp/index.ts  ── one per client ──┐
 - **Glass and scrims:** `fillOpacity` (transparent fill, opaque children), background `blur` and linear `gradient` fills on stacks and rects render as native Figma paints and effects.
 - **Native components:** with `figmaComponents: true`, stack components become Figma main components, placed in a Components frame beside the design. Each use becomes an instance, and root overrides and `texts` become instance overrides.
 - **Figma variables:** with `variables: "Brand"`, palette colours become local colour variables (`color/<alias>`) bound to every fill, stroke and text colour. Existing variables are reused, never overwritten, and new ones are removed if a render fails.
-- **Rotation, hairlines and repeated rows:** `rotate` tilts any layer around its centre, `strokeOpacity` gives translucent strokes, and component instances take `texts` to change keyed text inside them (for example each row of an event list).
+- **Rotation, hairlines and repeated rows:** `rotate` tilts any layer around its centre, `strokeOpacity` gives translucent strokes, and component instances take `texts` to change keyed text inside them (for example each row of an event list), including nested instances with dotted keys such as `"place.city"`.
 - **Icons:** 1,512 [Phosphor](https://phosphoricons.com) icons in six weights (MIT, bundled as `@phosphor-icons/core`). The agent names an icon; the server supplies checked SVG markup, and the plugin renders a native vector recoloured from the palette.
 
 ## Requirements
