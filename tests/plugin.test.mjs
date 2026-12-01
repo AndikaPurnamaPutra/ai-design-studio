@@ -69,9 +69,9 @@ function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom
         this.positioning = mode;
       },
       ranges: [],
-      data: {},
-      setPluginData(key, value) { this.data[key] = value; },
-      getPluginData(key) { return this.data[key] ?? ''; },
+      // Development plugins without a manifest ID cannot use plugin data; the mock enforces that.
+      setPluginData() { throw new Error('in setPluginData: Cannot set private plugin data in a plugin without an ID.'); },
+      getPluginData() { throw new Error('in getPluginData: Cannot get private plugin data in a plugin without an ID.'); },
       ...Object.fromEntries(['FontName', 'FontSize', 'LineHeight', 'Fills', 'LetterSpacing', 'TextCase', 'TextDecoration'].map((kind) => [`setRange${kind}`, function (start, end, value) {
         assert.ok(start >= 0 && end <= this.content.length && start < end, 'range within characters');
         if (kind === 'FontName') assert.ok(loaded.has(JSON.stringify(value)), 'range font loaded');
@@ -585,7 +585,7 @@ test('appendTo wraps a session frame in one page container and stacks sections b
   assert.equal(hero.pageId, undefined);
   assert.equal(work.pageId, studio.pageId, 'one page container is reused');
   const wrapper = plugin.page.children.find((n) => n.id === work.pageId);
-  assert.equal(wrapper.getPluginData('role'), 'ads-page');
+  assert.match(wrapper.name, /— page$/);
   assert.equal(wrapper.layoutMode, 'VERTICAL');
   assert.deepEqual(wrapper.children.map((n) => n.name), ['Hero', 'Work', 'Studio']);
   assert.equal(plugin.page.children.filter((n) => n.name === 'Hero').length, 0, 'the hero moved into the container');
@@ -601,7 +601,7 @@ test('appendTo rejects frames outside the session and rolls back a failed append
   assert.equal(outputs[2].type, 'error');
   const hero = plugin.page.children.find((n) => n.name === 'Hero');
   assert.ok(hero, 'hero is back on the page');
-  assert.equal(plugin.page.children.some((n) => n.getPluginData?.('role') === 'ads-page'), false, 'no container left behind');
+  assert.equal(plugin.page.children.some((n) => / — page$/.test(n.name ?? '')), false, 'no container left behind');
   assert.equal(plugin.page.children.some((n) => n.name === 'Broken' || n.name === 'Stray'), false);
 });
 

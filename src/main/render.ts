@@ -89,22 +89,23 @@ function placeOnPage(root: FrameNode, page: PageNode) {
   root.y = y;
 }
 
-const PAGE_ROLE = 'ads-page';
+// Page containers created in this plugin run. Kept in memory: plugin data needs a manifest ID,
+// and appending is limited to session frames anyway.
+const pageContainers = new Set<string>();
 
 /**
  * Finds or creates the vertical page container for a session frame. The first append moves the frame
  * into a transparent Auto Layout wrapper at the same position; restore() undoes that move on failure.
  */
 function pageContainer(target: FrameNode, page: PageNode) {
-  if (target.getPluginData('role') === PAGE_ROLE) return { wrapper: target, restore: undefined };
+  if (pageContainers.has(target.id)) return { wrapper: target, restore: undefined };
   const parent = target.parent;
-  if (parent && parent.type === 'FRAME' && parent.getPluginData('role') === PAGE_ROLE) return { wrapper: parent, restore: undefined };
+  if (parent && parent.type === 'FRAME' && pageContainers.has(parent.id)) return { wrapper: parent, restore: undefined };
   if (parent !== page) throw new Error('Sections can only be appended to a top-level frame created in this session.');
   const index = page.children.indexOf(target);
   const { x, y } = target;
   const wrapper = figma.createFrame();
   try {
-    wrapper.setPluginData('role', PAGE_ROLE);
     wrapper.name = `${target.name} — page`;
     wrapper.fills = [];
     wrapper.clipsContent = false;
@@ -124,11 +125,13 @@ function pageContainer(target: FrameNode, page: PageNode) {
     if (!wrapper.removed) wrapper.remove();
     throw error;
   }
+  pageContainers.add(wrapper.id);
   const restore = () => {
     page.insertChild(Math.min(index, page.children.length), target);
     target.x = x;
     target.y = y;
     if (!wrapper.removed) wrapper.remove();
+    pageContainers.delete(wrapper.id);
   };
   return { wrapper, restore };
 }

@@ -20,6 +20,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 - `critique.md` states the evaluator's 35–90 character measure check (45–75 stays the typography target).
 
 ### Fixed
+- Append sections no longer use plugin data, which development plugins without a manifest ID cannot read; page containers are tracked in plugin memory for the session. Verified in Figma Desktop.
 - `prepare` now reads WebP dimensions instead of encoding WebP images to a square.
 
 ## 2026-11-30
