@@ -697,6 +697,176 @@
    }
   },
   {
+   "id": "asset-d737413d86e8",
+   "file": "granger-chart-combined.png",
+   "sha256": "d737413d86e873c4773fb74f4f890608aa5b967fba2d2736c96d41720758c919",
+   "bytes": 10770,
+   "format": "png",
+   "width": 403,
+   "height": 92,
+   "aspect": 4.38,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-d737413d86e8",
+    "title": "Activity chart: dotted grid with grey and orange lines",
+    "category": "sport",
+    "subjects": [
+     "chart",
+     "line",
+     "grid"
+    ],
+    "mood": [
+     "precise"
+    ],
+    "art": [
+     "study"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": [
+      "#888888",
+      "#F6530E",
+      "#7C7C7C"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "Figma export from user's file (vector chart) — internal study only",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-04bafd3807d5",
+   "file": "granger-chart-grid.png",
+   "sha256": "04bafd3807d51d7eaddbff68e1e9c0bfd4a4761093962ab87985476652415ace",
+   "bytes": 522,
+   "format": "png",
+   "width": 382,
+   "height": 92,
+   "aspect": 4.152,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-04bafd3807d5",
+    "title": "Dotted chart grid",
+    "category": "sport",
+    "subjects": [
+     "chart",
+     "grid"
+    ],
+    "mood": [
+     "energetic"
+    ],
+    "art": [
+     "study"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "neutral",
+     "dominant": [
+      "#8D8D8D",
+      "#7E7E7E"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "Figma export from user's file (vector chart) — internal study only",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-b070e4ce34a1",
+   "file": "granger-chart-line-grey.png",
+   "sha256": "b070e4ce34a19f60149e85418156e3ae017dfd7acc320ee964444defcd6acb1d",
+   "bytes": 3459,
+   "format": "png",
+   "width": 399,
+   "height": 74,
+   "aspect": 5.392,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-b070e4ce34a1",
+    "title": "Grey activity line",
+    "category": "sport",
+    "subjects": [
+     "chart",
+     "line"
+    ],
+    "mood": [
+     "energetic"
+    ],
+    "art": [
+     "study"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "neutral",
+     "dominant": [
+      "#E1E8EF",
+      "#C9D0D6",
+      "#DCE4EB"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "Figma export from user's file (vector chart) — internal study only",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-9d63b339451d",
+   "file": "granger-chart-line-orange.png",
+   "sha256": "9d63b339451db16d09eeabea1a97bdfba8c51465e4df602ead227f3d3d58aa49",
+   "bytes": 4407,
+   "format": "png",
+   "width": 403,
+   "height": 78,
+   "aspect": 5.167,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-9d63b339451d",
+    "title": "Orange highlighted activity line",
+    "category": "sport",
+    "subjects": [
+     "chart",
+     "line"
+    ],
+    "mood": [
+     "energetic"
+    ],
+    "art": [
+     "study"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": [
+      "#FE4C01"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "Figma export from user's file (vector chart) — internal study only",
+     "attribution": null
+    }
+   }
+  },
+  {
    "id": "asset-884b8418b868",
    "file": "granger-clay-court.jpg",
    "sha256": "884b8418b8683fa98bedd06e48d2b008bb6e4460a9cc70118a3ca30785eaa9a3",
@@ -841,6 +1011,135 @@
    }
   },
   {
+   "id": "asset-a12097f3d0d2",
+   "file": "granger-hoop.jpg",
+   "sha256": "a12097f3d0d2a6f20d1e59b152735f5bfaad6f37bbf8b043eb2d6917dc1bc797",
+   "bytes": 179164,
+   "format": "jpeg",
+   "width": 683,
+   "height": 1024,
+   "aspect": 0.667,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-a12097f3d0d2",
+    "title": "Basketball hoop and net from below, blurred sky",
+    "category": "sport",
+    "subjects": [
+     "basketball-hoop",
+     "sky",
+     "net"
+    ],
+    "mood": [
+     "energetic"
+    ],
+    "art": [
+     "study"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "neutral",
+     "dominant": [
+      "#F7F7E7",
+      "#67B9F3",
+      "#F3EDD7"
+     ]
+    },
+    "source": {
+     "url": "https://unsplash.com/photos/G8_3rCcrcjs",
+     "author": "jason hawke (Unsplash)",
+     "license": "Unsplash License (exported from user's Figma file)",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-9b6bf71e2e0b",
+   "file": "granger-player-card.jpg",
+   "sha256": "9b6bf71e2e0bd9c2e20835b9ef43ca486d2e589b063dbde8c782460c4925e8c8",
+   "bytes": 129134,
+   "format": "jpeg",
+   "width": 900,
+   "height": 900,
+   "aspect": 1,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-9b6bf71e2e0b",
+    "title": "Young man holding basketball outdoors (stretched square)",
+    "category": "sport",
+    "subjects": [
+     "person",
+     "basketball",
+     "court"
+    ],
+    "mood": [
+     "energetic"
+    ],
+    "art": [
+     "study"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "warm",
+     "dominant": [
+      "#EEF4FB"
+     ]
+    },
+    "source": {
+     "url": "https://unsplash.com/photos/_zYX2IzvzkY",
+     "author": "Getty Images (Unsplash+)",
+     "license": "UNVERIFIED Unsplash+ (Getty) via user's Figma file — internal study only",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-5be231256de3",
+   "file": "granger-player-pill.jpg",
+   "sha256": "5be231256de32f41fd4d2b02f16c2407c7dd2a491bf1f6523220a2ea6c9b43a3",
+   "bytes": 151554,
+   "format": "jpeg",
+   "width": 732,
+   "height": 1024,
+   "aspect": 0.715,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-5be231256de3",
+    "title": "Basketball player portrait crop",
+    "category": "sport",
+    "subjects": [
+     "person",
+     "basketball"
+    ],
+    "mood": [
+     "energetic"
+    ],
+    "art": [
+     "study"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "warm",
+     "dominant": [
+      "#180B16",
+      "#362B35",
+      "#241826"
+     ]
+    },
+    "source": {
+     "url": "https://unsplash.com/photos/o5UlVmTwVz8",
+     "author": "bailey burton (Unsplash)",
+     "license": "Unsplash License (exported from user's Figma file)",
+     "attribution": null
+    }
+   }
+  },
+  {
    "id": "asset-08bd6b833523",
    "file": "granger-tennis-ball-square.jpg",
    "sha256": "08bd6b833523e141763998f1ec82ad3fdad9610be32c0b84b253916ea98ddd30",
@@ -883,6 +1182,50 @@
      "url": "https://unsplash.com/photos/J05zRmCbcPw",
      "author": "ahmed (Unsplash)",
      "license": "Unsplash License (exported from user's Figma file)",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-8316ea3a20d6",
+   "file": "granger-wilson-ball.png",
+   "sha256": "8316ea3a20d66d60582c43804b73e27c46863b06ffa0bfe37c8e6780a85d5243",
+   "bytes": 564600,
+   "format": "png",
+   "width": 600,
+   "height": 600,
+   "aspect": 1,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-8316ea3a20d6",
+    "title": "Wilson basketball cut-out (stretched square)",
+    "category": "sport",
+    "subjects": [
+     "basketball",
+     "ball",
+     "cutout"
+    ],
+    "mood": [
+     "energetic"
+    ],
+    "art": [
+     "study"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "warm",
+     "dominant": [
+      "#281424",
+      "#902C03",
+      "#AD3501"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "UNVERIFIED Freepik image via user's Figma file — internal study only",
      "attribution": null
     }
    }
@@ -987,9 +1330,9 @@
  ],
  "rejected": [],
  "totals": {
-  "files": 20,
-  "unique": 20,
-  "ready": 20,
+  "files": 28,
+  "unique": 28,
+  "ready": 28,
   "rejected": 0
  }
 }

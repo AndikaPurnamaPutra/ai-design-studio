@@ -1,0 +1,29 @@
+{
+ "id": "asset-9b6bf71e2e0b",
+ "title": "Young man holding basketball outdoors (stretched square)",
+ "category": "sport",
+ "subjects": [
+  "person",
+  "basketball",
+  "court"
+ ],
+ "mood": [
+  "energetic"
+ ],
+ "art": [
+  "study"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "warm",
+  "dominant": [
+   "#EEF4FB"
+  ]
+ },
+ "source": {
+  "url": "https://unsplash.com/photos/_zYX2IzvzkY",
+  "author": "Getty Images (Unsplash+)",
+  "license": "UNVERIFIED Unsplash+ (Getty) via user's Figma file \u2014 internal study only",
+  "attribution": null
+ }
+}

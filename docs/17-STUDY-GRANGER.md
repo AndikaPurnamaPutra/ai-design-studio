@@ -69,3 +69,17 @@ Remaining gaps: no background blur (glass reads flatter and "Membership" loses c
 ## Glass and scrim verified in Figma Desktop (Program v2 `4335:3684`)
 
 The "Sportcenter" chip and the "2.88k" stat card use white `fillOpacity: 0.25` with `blur: 9.5`; the photo behind reads as frosted while the text stays fully opaque. A gradient rect scrim (transparent → 20 % black) sits over the green-court photo. The right-hand paragraph now wraps in two lines (width 370, tracking −1.5 %).
+
+## Activity tracking section (duplicate root `4335:3760`)
+
+Section top = page y 2583; frame 1440×880.
+
+| Element | Value |
+| --- | --- |
+| Left photo | Hoop photo 691×800, radius 40, under a black 17 % glass layer with blur 5 |
+| Activity card | White 445×434, radius 30: fire icon in a 50 px outlined circle, "Activity" 22 px; orange "87%" badge; "2.780" 52 px + "Cal" 20 px #9BA6B6; caption 14 px; chart; three stats (dot + 16 px label, 32 px value + "Cal") |
+| Chart | Dotted grid with a grey line and an orange highlighted segment, plus a 1 px marker and a 22 px orange dot with a white ring. Exported from Figma as one transparent image, because the Blueprint has no vector paths. |
+| Right column | "FEATURED FEATURES"; 60/70 px headline with an inline player pill and a Wilson ball cut-out; three 100 px white icon circles + an orange "8+" badge; "Record — …" 24/34 px #525A63 and "WITH GPT 4.0"; 140 px orange arrow-up-right button; right-aligned "EXPLORE MORE" |
+| Player card | 298×298 (top radius 40) with an 18 % dim, "2025" dot label, white "View More" pill with sneaker-move icon, "COMMING SOON" (sic), and a bottom bar (white 217 px + glass) with a lightning icon and "Mood Boost" |
+
+Findings: data charts need native vector or chart support. Real sections can exceed the 6-images-per-design budget (this one needed 7; the chart layers were merged into one image to fit).

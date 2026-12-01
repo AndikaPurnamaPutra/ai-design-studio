@@ -1,0 +1,31 @@
+{
+ "id": "asset-a12097f3d0d2",
+ "title": "Basketball hoop and net from below, blurred sky",
+ "category": "sport",
+ "subjects": [
+  "basketball-hoop",
+  "sky",
+  "net"
+ ],
+ "mood": [
+  "energetic"
+ ],
+ "art": [
+  "study"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "neutral",
+  "dominant": [
+   "#F7F7E7",
+   "#67B9F3",
+   "#F3EDD7"
+  ]
+ },
+ "source": {
+  "url": "https://unsplash.com/photos/G8_3rCcrcjs",
+  "author": "jason hawke (Unsplash)",
+  "license": "Unsplash License (exported from user's Figma file)",
+  "attribution": null
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "asset-04bafd3807d5",
+ "title": "Dotted chart grid",
+ "category": "sport",
+ "subjects": [
+  "chart",
+  "grid"
+ ],
+ "mood": [
+  "energetic"
+ ],
+ "art": [
+  "study"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "neutral",
+  "dominant": [
+   "#8D8D8D",
+   "#7E7E7E"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "Figma export from user's file (vector chart) \u2014 internal study only",
+  "attribution": null
+ }
+}
