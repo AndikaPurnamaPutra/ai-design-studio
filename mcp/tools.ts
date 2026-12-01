@@ -8,6 +8,7 @@ import { blueprintExample, guidance } from './guidelines.ts';
 import { KNOWLEDGE_MODULES, knowledge, knowledgeIndex } from './knowledge.ts';
 import { getDesignReferences, loadLibrary, MAX_K } from './references.ts';
 import { resolveDesignIcons } from './icons.ts';
+import { editList, inspectQuery, MAX_EDITS } from '../src/schema/canvas.ts';
 import { assetPreview, assetQuery, loadAssets, MAX_ASSET_K, resolveDesignAssets, searchAssets } from './assets.ts';
 import type { BridgePort } from './session.ts';
 
@@ -76,6 +77,29 @@ export function createMcp(broker: BridgePort, options: { library?: URL; assets?:
     const { design: validated, images } = resolveDesignAssets(compiled, assets);
     const icons = resolveDesignIcons(validated);
     return text((await broker.execute({ type: 'create_design', design: validated, ...(images ? { images } : {}), ...(icons ? { icons } : {}), ...(appendTo ? { appendTo } : {}) }, signal)).output);
+  });
+
+  server.registerTool('inspect_design', {
+    description: 'Read the approved page: no nodeId lists top-level frames; a nodeId returns its compact layer tree (depth 1-6, default 3). owned marks layers editable with edit_design.',
+    inputSchema: inspectQuery.shape,
+    annotations: { readOnlyHint: true },
+  }, async (args, { signal }) => text((await broker.execute({ type: 'inspect_design', query: inspectQuery.parse(args) }, signal)).output));
+
+  server.registerTool('edit_design', {
+    description: 'Apply typed edits to layers created in this session: text, fill, opacity, fontSize, move (absolute or top-level only), resize, rename, remove. All-or-nothing; inspect_design first.',
+    // A flat advertised shape keeps discovery small; each edit is then validated per operation by editList.
+    inputSchema: {
+      edits: z.array(z.object({
+        op: z.enum(['text', 'fill', 'opacity', 'fontSize', 'move', 'resize', 'rename', 'remove']), id: z.string().max(80),
+        text: z.string().optional(), color: z.string().optional(), opacity: z.number().optional(), value: z.number().optional(),
+        size: z.number().optional(), x: z.number().optional(), y: z.number().optional(),
+        width: z.number().optional(), height: z.number().optional(), name: z.string().optional(),
+      })).min(1).max(MAX_EDITS),
+    },
+    annotations: { destructiveHint: true, idempotentHint: false },
+  }, async ({ edits }, { signal }) => {
+    const checked = editList.parse(edits.map((edit) => Object.fromEntries(Object.entries(edit).filter(([, v]) => v !== undefined))));
+    return text((await broker.execute({ type: 'edit_design', edits: checked }, signal)).output);
   });
 
   server.registerTool('export_design_preview', {

@@ -26,9 +26,9 @@ User-supplied fonts, colours or copy override the knowledge files. A brief may b
 
 1. Interpret the brief. Assume sensible defaults; ask only when the brand or purpose is unknown.
 2. Retrieve references once (see router). Borrow principles, never layouts, branding, copy or imagery. Respect `coverage`: on `weak`, design from the brief alone; use the taste `mode` only when it fits the brand, audience and goal. Show a direction card of at most 120 words: concept, personality, audience, type, composition, colour, imagery, and one line naming borrowed principles with their reference IDs. Continue without waiting for confirmation.
-3. Call `get_connection_status` when approval or page identity is uncertain. Give the pairing code only to the person connecting Figma.
+3. Call `get_connection_status` when approval or page is uncertain; give the pairing code only to the person connecting.
 4. If the direction needs photography, follow [imagery](knowledge/imagery.md): search once, use returned IDs as `image.asset`, credit `attribution`, else keep the placeholder and say why. Never source images from design references.
 5. Check only the fonts you will use with `get_available_fonts` `checks:[{family,style}]`. Reuse results in the session.
 6. Call `create_design` once with `{blueprint:{version:1,name,palette,styles,root}}`. Aliases and keys are lowercase letters, digits and hyphens. Name major groups; give images art-directed names. Add later sections with `appendTo` (previous root or `pageId`).
 7. Export one preview of the returned root. Use a larger `maxEdge` only to inspect type or image detail.
-8. Critique against the rubric. Revise at most once, as a new root beside the first. Report the root ID, assets used with their licences (or why the placeholder stayed), scores labelled as self-assessment, deterministic results, and warnings. If creation times out, inspect the canvas before retrying.
+8. Critique against the rubric. Fix small issues in place (`inspect_design`, then `edit_design`); revise structure once, as a new root. Report the root ID, assets used with their licences (or why the placeholder stayed), scores labelled as self-assessment, deterministic results, and warnings. If creation times out, inspect the canvas before retrying.

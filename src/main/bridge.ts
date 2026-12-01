@@ -6,6 +6,7 @@ import { lookupFonts } from '../schema/fonts';
 import { formaAssets } from '../fixtures/assets';
 import { inspectImage } from '../schema/image';
 import { renderDesign } from './render';
+import { applyEdits, inspectCanvas } from './canvas';
 
 type Session = {
   identity: BridgeCredentials;
@@ -44,6 +45,15 @@ async function post(route: string, body: object): Promise<unknown> {
     return data;
   };
   return within(operation(), 4000, 'The local bridge did not respond. Reconnect in Figma.');
+}
+
+/** A layer is session-owned when it, or an ancestor, is a root or page container created in this session. */
+function owns(current: Session, node: BaseNode) {
+  for (let n: BaseNode | null = node; n && n.type !== 'PAGE'; n = n.parent) {
+    const frame = current.frames.get(n.id);
+    if (frame && !frame.removed) return true;
+  }
+  return false;
 }
 
 export function createBridgeController() {
@@ -107,6 +117,19 @@ export function createBridgeController() {
         current.frames.set(root.id, root);
         if (page) current.frames.set(page.id, page);
         return { type: command.type, output: { nodeId: root.id, ...(page ? { pageId: page.id } : {}), ...(warnings.length ? { warnings } : {}) } };
+      }
+      case 'inspect_design': {
+        const output = await inspectCanvas(current.page, (node) => owns(current, node), command.query);
+        check(current, deadline);
+        return { type: command.type, output };
+      }
+      case 'edit_design': {
+        const output = await applyEdits(current.page, (node) => owns(current, node), command.edits, async () => {
+          check(current, deadline);
+          await post('/check', { ...current.identity, requestId });
+          check(current, deadline);
+        });
+        return { type: command.type, output };
       }
       case 'export_design_preview': {
         const node = current.frames.get(command.nodeId);

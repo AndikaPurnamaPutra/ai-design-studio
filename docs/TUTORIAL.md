@@ -130,6 +130,12 @@ Foto adalah faktor terbesar yang membuat desain terasa profesional.
 
 Foto asli tidak pernah diubah atau diunggah. Folder `inbox/` dan `prepared/` tidak ikut masuk ke git.
 
+### Membaca dan merevisi desain
+
+- **Membaca canvas:** AI bisa melihat struktur frame di halaman yang disetujui (nama layer, ukuran, Auto Layout, warna, teks dan font). Ini termasuk desain yang Anda buat sendiri, supaya AI paham konteksnya. Membaca tidak mengubah apa pun.
+- **Revisi kecil di tempat:** untuk desain yang dibuat AI **di sesi yang sama**, AI bisa mengganti teks, warna, opasitas, ukuran font, posisi, ukuran, nama layer, atau menghapus layer, tanpa membuat ulang seluruh frame. Contoh permintaan: *"ganti judulnya jadi …"*, *"buat tombolnya hitam"*.
+- **Batasan:** layer buatan Anda sendiri atau dari sesi sebelumnya hanya bisa dibaca, tidak bisa diedit. Kalau satu perubahan gagal, semua perubahan dalam permintaan itu dibatalkan.
+
 ### Halaman dengan beberapa section
 
 AI bisa membangun satu landing page section demi section, dan semuanya tetap berada dalam **satu frame halaman**.

@@ -99,7 +99,7 @@ test('unrelated listener on the port is reported, STDIO keeps working, nothing i
   await new Promise((resolve) => foreign.listen(box.port, '127.0.0.1', resolve));
   t.after(() => foreign.close());
   const a = await box.start();
-  assert.equal((await a.client.listTools()).tools.length, 8);
+  assert.equal((await a.client.listTools()).tools.length, 10);
   const status = result(await a.call('get_connection_status'));
   assert.equal(status.mcp, 'ok');
   assert.equal(status.bridge, 'unavailable');

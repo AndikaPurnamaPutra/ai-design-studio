@@ -47,7 +47,9 @@ function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom
   function createNode(type) {
     const node = {
       ...container(type),
-      width: 100, height: 100,
+      width: 100, height: 100, visible: true, x: 0, y: 0,
+      resize(width, height) { this.width = width; this.height = height; },
+      getRangeAllFontNames() { return [this.fontName]; },
       remove() {
         this.parent.children.splice(this.parent.children.indexOf(this), 1);
         this.removed = true;
@@ -77,6 +79,7 @@ function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom
         if (kind === 'FontName') assert.ok(loaded.has(JSON.stringify(value)), 'range font loaded');
         this.ranges.push([kind, start, end, JSON.parse(JSON.stringify(value))]);
       }])),
+      get characters() { return this.content ?? ''; },
       set characters(value) {
         assert.ok(loaded.has(JSON.stringify(this.fontName)));
         this.content = value;
@@ -87,9 +90,15 @@ function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom
     return node;
   }
   const existing = createNode('RECTANGLE');
+  existing.name = 'Existing user layer';
   page.selection = [existing];
   const figma = {
     currentPage: page,
+    mixed: Symbol('mixed'),
+    async getNodeByIdAsync(id) {
+      const find = (n) => n.id === id ? n : (n.children ?? []).map(find).find(Boolean);
+      return find(page) ?? null;
+    },
     root: { id: 'document', name: 'Mock document' },
     async listAvailableFontsAsync() { return [{ fontName: { family: 'Inter', style: 'Regular' } }]; },
     base64Encode(bytes) { return Buffer.from(bytes).toString('base64'); },
@@ -613,4 +622,69 @@ test('appendTo refuses a section wider than the page', async () => {
   ]);
   assert.match(outputs[1].message, /1600 px wide but the page is 1440 px/);
   assert.ok(plugin.page.children.find((n) => n.name === 'Hero'));
+});
+
+// Canvas reading and structured edits (priority 1 and 2).
+const editable = compileBlueprint({ version: 1, name: 'Editable', palette: { paper: '#EEEAE3', ink: '#151412' },
+  root: { kind: 'stack', name: 'Editable', width: 800, height: 400, fill: 'paper', pad: 20, gap: 10, children: [
+    { kind: 'text', name: 'Headline', text: 'Old headline', font: { family: 'Inter', style: 'Regular' }, fontSize: 40, lineHeight: 44, color: 'ink' },
+    { kind: 'rect', name: 'Swatch', fill: 'ink', width: 40, height: 40 },
+    { kind: 'rect', name: 'Floating', fill: 'ink', width: 20, height: 20, x: 600, y: 300 },
+  ] } });
+const findName = (root, name) => find(root, name);
+
+test('inspect_design lists page frames and describes a layer tree with ownership', async () => {
+  const { plugin, outputs } = await runSequence([
+    () => ({ type: 'create_design', design: editable }),
+    () => ({ type: 'inspect_design', query: {} }),
+    ([made]) => ({ type: 'inspect_design', query: { nodeId: made.output.nodeId, depth: 2 } }),
+    (_, mock) => ({ type: 'inspect_design', query: { nodeId: mock.existing.id } }),
+  ]);
+  const list = outputs[1].output;
+  assert.equal(list.page, 'Approved page');
+  assert.deepEqual(list.frames.map((f) => [f.name ?? '', f.owned]).filter(([n]) => n === 'Editable'), [['Editable', true]]);
+  const tree = outputs[2].output.node;
+  assert.equal(tree.owned, true);
+  assert.equal(tree.layout.mode, 'V');
+  assert.equal(tree.fill, '#EEEAE3');
+  const headline = tree.children.find((c) => c.name === 'Headline');
+  assert.equal(headline.text.chars, 'Old headline');
+  assert.equal(headline.text.font, 'Inter Regular');
+  assert.equal(tree.children.find((c) => c.name === 'Floating').absolute, true);
+  assert.equal(outputs[3].output.node.owned, false, 'pre-existing layers are readable but not owned');
+});
+
+test('edit_design applies typed edits to session layers and refuses others without partial changes', async () => {
+  const ids = {};
+  const { plugin, outputs } = await runSequence([
+    () => ({ type: 'create_design', design: editable }),
+    ([made], mock) => {
+      const root = mock.page.children.find((n) => n.id === made.output.nodeId);
+      for (const name of ['Headline', 'Swatch', 'Floating']) ids[name] = findName(root, name).id;
+      return { type: 'edit_design', edits: [
+        { op: 'text', id: ids.Headline, text: 'New headline' },
+        { op: 'fontSize', id: ids.Headline, size: 56 },
+        { op: 'fill', id: ids.Swatch, color: '#C2522B', opacity: 0.5 },
+        { op: 'move', id: ids.Floating, x: 10, y: 12 },
+        { op: 'rename', id: ids.Swatch, name: 'Accent swatch' },
+      ] };
+    },
+    () => ({ type: 'edit_design', edits: [{ op: 'text', id: ids.Headline, text: 'Should not apply' }, { op: 'move', id: ids.Headline, x: 0, y: 0 }] }),
+    (_, mock) => ({ type: 'edit_design', edits: [{ op: 'rename', id: mock.existing.id, name: 'Hijack' }] }),
+    () => ({ type: 'edit_design', edits: [{ op: 'remove', id: ids.Floating }] }),
+  ]);
+  assert.equal(outputs[1].type, 'edit_design', outputs[1].message);
+  assert.equal(outputs[1].output.applied, 5);
+  const root = plugin.page.children.find((n) => n.name === 'Editable');
+  const headline = findName(root, 'Headline');
+  assert.equal(headline.content, 'New headline');
+  assert.equal(headline.fontSize, 56);
+  const swatch = findName(root, 'Accent swatch');
+  assert.equal(swatch.fills[0].opacity, 0.5);
+  assert.match(outputs[2].message, /placed by Auto Layout/);
+  assert.equal(headline.content, 'New headline', 'a refused batch changes nothing');
+  assert.match(outputs[3].message, /not created in this session/);
+  assert.notEqual(plugin.existing.name, 'Hijack');
+  assert.equal(outputs[4].output.applied, 1);
+  assert.equal(findName(root, 'Floating'), undefined);
 });

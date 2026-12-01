@@ -1,4 +1,5 @@
 import { fontQuery, fontResult } from './schema/fonts.ts';
+import { editList, editResult, inspectQuery, inspectResult } from './schema/canvas.ts';
 import { ICON_KEY, MAX_DESIGN_ICONS, MAX_ICON_SVG } from './schema/icons.ts';
 import { ASSET_ID, MAX_DESIGN_ASSETS, MAX_DESIGN_ASSET_BYTES, MAX_ENCODED_ASSET } from './schema/image.ts';
 import { z } from './schema/validation.ts';
@@ -34,12 +35,16 @@ export const commandInput = z.discriminatedUnion('type', [
       .optional(),
   }),
   z.strictObject({ type: z.literal('export_design_preview'), nodeId, maxEdge: previewEdge.optional() }),
+  z.strictObject({ type: z.literal('inspect_design'), query: inspectQuery }),
+  z.strictObject({ type: z.literal('edit_design'), edits: editList }),
 ]);
 export const commandEnvelope = z.strictObject({
   requestId: id, deadline: z.number().int(), command: commandInput,
 });
 export const pollReply = z.strictObject({ command: commandEnvelope.nullable() });
 const outputs = {
+  inspect_design: inspectResult,
+  edit_design: editResult,
   get_available_fonts: fontResult,
   create_design: z.strictObject({ nodeId, pageId: nodeId.optional(), warnings: z.array(z.string().max(300)).max(200).optional() }),
   export_design_preview: z.strictObject({
@@ -51,6 +56,8 @@ export const commandResult = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('get_available_fonts'), output: outputs.get_available_fonts }),
   z.strictObject({ type: z.literal('create_design'), output: outputs.create_design }),
   z.strictObject({ type: z.literal('export_design_preview'), output: outputs.export_design_preview }),
+  z.strictObject({ type: z.literal('inspect_design'), output: outputs.inspect_design }),
+  z.strictObject({ type: z.literal('edit_design'), output: outputs.edit_design }),
   z.strictObject({ type: z.literal('error'), message: z.string().min(1).max(500) }),
 ]);
 export const receipt = credentials.extend({ requestId: id });
