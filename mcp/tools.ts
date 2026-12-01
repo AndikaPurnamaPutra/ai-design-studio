@@ -88,14 +88,15 @@ export function createMcp(broker: BridgePort, options: { library?: URL; assets?:
   }, async (args, { signal }) => text((await broker.execute({ type: 'inspect_design', query: inspectQuery.parse(args) }, signal)).output));
 
   server.registerTool('edit_design', {
-    description: 'Apply typed edits to layers created in this session: text, fill, opacity, fontSize, move (absolute or top-level only), resize, rename, remove. All-or-nothing; inspect_design first.',
+    description: 'Apply typed edits to layers created in this session: text, fill, opacity, fontSize, move (absolute or top-level only), resize, rename, remove, grid (layout guide: columns, gutter, margin, baseline; columns 0 removes). All-or-nothing; inspect_design first.',
     // A flat advertised shape keeps discovery small; each edit is then validated per operation by editList.
     inputSchema: {
       edits: z.array(z.object({
-        op: z.enum(['text', 'fill', 'opacity', 'fontSize', 'move', 'resize', 'rename', 'remove']), id: z.string().max(80),
+        op: z.enum(['text', 'fill', 'opacity', 'fontSize', 'move', 'resize', 'rename', 'remove', 'grid']), id: z.string().max(80),
         text: z.string().optional(), color: z.string().optional(), opacity: z.number().optional(), value: z.number().optional(),
         size: z.number().optional(), x: z.number().optional(), y: z.number().optional(),
         width: z.number().optional(), height: z.number().optional(), name: z.string().optional(),
+        columns: z.number().optional(), gutter: z.number().optional(), margin: z.number().optional(), baseline: z.number().optional(),
       })).min(1).max(MAX_EDITS),
     },
     annotations: { destructiveHint: true, idempotentHint: false },

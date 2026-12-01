@@ -47,7 +47,7 @@ function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom
   function createNode(type) {
     const node = {
       ...container(type),
-      width: 100, height: 100, visible: true, x: 0, y: 0,
+      width: 100, height: 100, visible: true, x: 0, y: 0, layoutGrids: [],
       resize(width, height) { this.width = width; this.height = height; },
       getRangeAllFontNames() { return [this.fontName]; },
       remove() {
@@ -647,6 +647,20 @@ test('variables: palette colours become a bound variable collection, reused on t
   assert.equal(byName.get('color/ink').valuesByMode['mode-1'].r, 0);
 });
 
+test('variables: translucent fills and strokes keep their opacity (unbound), opaque paints stay bound', async () => {
+  const blueprint = { version: 1, name: 'Glass', variables: 'Brand', palette: { ink: '#000000', white: '#FFFFFF' }, root: { kind: 'stack', width: 600, fill: 'ink', children: [
+    { kind: 'stack', name: 'Glass card', fill: 'white', fillOpacity: 0.18, stroke: 'white', strokeOpacity: 0.28, children: [] },
+  ] } };
+  const { plugin, result } = await renderThroughBridge(compileBlueprint(blueprint));
+  assert.equal(result.type, 'create_design', result.message);
+  const root = plugin.page.children.at(-1);
+  const card = find(root, 'Glass card');
+  assert.equal(card.fills[0].opacity, 0.18);
+  assert.equal(card.fills[0].boundVariables, undefined);
+  assert.equal(card.strokes[0].opacity, 0.28);
+  assert.ok(root.fills[0].boundVariables, 'opaque fills stay bound to the variable');
+});
+
 test('variables are reused without overwriting, and new ones roll back with a failed render', async () => {
   const bp = (name, palette) => compileBlueprint({ version: 1, name, variables: 'Atelier', palette, root: { kind: 'stack', name, width: 600, fill: 'ink', children: [
     { kind: 'rect', name: name === 'Fail' ? 'Boom' : 'Block', fill: Object.keys(palette).at(-1), height: 10 },
@@ -757,6 +771,29 @@ test('replace swaps a middle section in place and a top-level frame at its posit
   assert.ok(plugin.page.children.some((n) => n.name === 'Solo2'));
   assert.equal(plugin.page.children.some((n) => n.name === 'Boom'), false);
   assert.match(outputs[7].message, /not a whole page container/);
+});
+
+// Layout guides: Blueprint grid renders Figma layout grids; edit_design can add, change or remove them.
+test('grid renders a column layout guide (and baseline) and the grid edit changes or removes it', async () => {
+  const blueprint = { version: 1, name: 'Grid', palette: { ink: '#000000' }, root: { kind: 'stack', width: 1440, fill: 'ink', grid: { columns: 12, gutter: 20, margin: 40, baseline: 8 }, children: [] } };
+  const { plugin, outputs } = await runSequence([
+    () => ({ type: 'create_design', design: compileBlueprint(blueprint) }),
+    (out) => ({ type: 'edit_design', edits: [{ op: 'grid', id: out[0].output.nodeId, columns: 6, gutter: 24, margin: 80 }] }),
+    (out) => ({ type: 'edit_design', edits: [{ op: 'grid', id: out[0].output.nodeId, columns: 0 }] }),
+  ]);
+  for (const out of outputs) assert.notEqual(out.type, 'error', out.message);
+  const root = plugin.page.children.find((n) => n.name === 'Grid');
+  assert.equal(root.layoutGrids.length, 0, 'columns 0 removes the guides');
+});
+
+test('grid edit sets columns on a session frame', async () => {
+  const { plugin, outputs } = await runSequence([
+    () => ({ type: 'create_design', design: compileBlueprint({ version: 1, name: 'G2', palette: { ink: '#000000' }, root: { kind: 'stack', width: 1440, fill: 'ink', grid: { columns: 12, gutter: 20, margin: 40, baseline: 8 }, children: [] } }) }),
+  ]);
+  const root = plugin.page.children.find((n) => n.name === 'G2');
+  assert.equal(JSON.stringify(root.layoutGrids.map((g) => g.pattern)), '["COLUMNS","GRID"]');
+  assert.equal(JSON.stringify([root.layoutGrids[0].count, root.layoutGrids[0].gutterSize, root.layoutGrids[0].offset, root.layoutGrids[1].sectionSize]), '[12,20,40,8]');
+  assert.equal(outputs[0].type, 'create_design');
 });
 
 // Append sections: later designs stack below a session frame inside one page container.

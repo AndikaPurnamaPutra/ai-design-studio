@@ -1,6 +1,7 @@
 import { validateDesign, type DesignNode, type FrameSpec } from '../schema/design';
 import { rotateAroundCentre } from '../schema/geometry';
 import { libraryName } from '../schema/names';
+import { gridWarning, layoutGrids } from '../schema/grid';
 import { prepareResources } from './resources';
 
 const alignment = { start: 'MIN', center: 'CENTER', end: 'MAX' } as const;
@@ -42,11 +43,19 @@ function applyRuns(text: TextNode, spec: TextSpec, font: (font: FontName) => Fon
   }
 }
 
+/**
+ * A translucent solid paint. Figma resets the opacity of paints bound to a colour variable on regular
+ * frames, so translucent paints keep the palette colour unbound; opaque paints stay bound.
+ */
+function translucent(paint: SolidPaint, opacity: number): SolidPaint {
+  return { type: 'SOLID', color: paint.color, opacity };
+}
+
 function configureSurface(node: Surface, spec: Exclude<DesignNode, { type: 'text' | 'icon' }>, paint: (id: string) => SolidPaint) {
   if (typeof spec.radius === 'number') node.cornerRadius = spec.radius;
   else if (spec.radius) [node.topLeftRadius, node.topRightRadius, node.bottomRightRadius, node.bottomLeftRadius] = spec.radius;
   if (!spec.stroke) return;
-  node.strokes = [{ ...paint(spec.stroke.color), ...(spec.stroke.opacity !== undefined ? { opacity: spec.stroke.opacity } : {}) }];
+  node.strokes = [spec.stroke.opacity !== undefined ? translucent(paint(spec.stroke.color), spec.stroke.opacity) : paint(spec.stroke.color)];
   node.strokeAlign = strokeAlign[spec.stroke.align];
   if (typeof spec.stroke.weight === 'number') node.strokeWeight = spec.stroke.weight;
   else [node.strokeTopWeight, node.strokeRightWeight, node.strokeBottomWeight, node.strokeLeftWeight] = spec.stroke.weight;
@@ -75,7 +84,7 @@ function fillsFor(spec: PaintSpec, paint: (id: string) => SolidPaint): Paint[] {
     }];
   }
   if (!spec.fill) return [];
-  return [{ ...paint(spec.fill), ...(spec.fillOpacity !== undefined ? { opacity: spec.fillOpacity } : {}) }];
+  return [spec.fillOpacity !== undefined ? translucent(paint(spec.fill), spec.fillOpacity) : paint(spec.fill)];
 }
 function applyEffects(node: FrameNode | RectangleNode, spec: PaintSpec) {
   if (spec.backgroundBlur) node.effects = [{ type: 'BACKGROUND_BLUR', blurType: 'NORMAL', radius: spec.backgroundBlur, visible: true }];
@@ -194,6 +203,11 @@ export async function renderDesign(
         frame.fills = fillsFor(spec, resources.paint);
         applyEffects(frame, spec);
         frame.clipsContent = spec.clip ?? false;
+        if (spec.grid) {
+          frame.layoutGrids = layoutGrids(spec.grid) as LayoutGrid[];
+          const warning = spec.width.mode === 'fixed' ? gridWarning(spec.name, spec.width.value, spec.grid) : undefined;
+          if (warning) resources.warnings.push(warning);
+        }
         node = frame;
         break;
       }

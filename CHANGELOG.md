@@ -5,6 +5,19 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 ## 2026-12-01
 
 ### Added
+- **Layout guides**:
+  - The Blueprint `grid: {columns, gutter, margin, baseline?}` on a stack renders a Figma layout grid: stretched columns, plus an optional square baseline grid. Toggle them with Ctrl+G.
+  - `edit_design` gains a `grid` operation to add, change or remove (columns 0) the guide on an existing session frame.
+  - **Grid presets as the design reference** (`knowledge/grid.md`), all with whole-pixel columns:
+    - desktop contained 12/24/120 (columns 78);
+    - desktop wide 12/20/40 (95);
+    - full bleed 12/16/20 (102);
+    - in panel 12/16/80 (92);
+    - tablet 8/16/32 (74);
+    - mobile 4/10/20 (80).
+  - Every edge is placed on the grid. The house style index column is now three columns + gutter (content at x 385).
+  - A grid with fractional columns returns a warning from `create_design` and `edit_design`.
+  - Bridge protocol 8: rebuild the plugin and restart the AI client.
 - **Sport style module** (`knowledge/styles/sport.md`, also `get_design_guidelines` module `style-sport`): the page-level system learned from the Granger study, for sport, fitness, consumer-app and product briefs. It covers:
   - the rounded-panel page rhythm with a black peak and a bookended wordmark;
   - one-family type with big jumps;
@@ -66,6 +79,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 - `critique.md` states the evaluator's 35–90 character measure check (45–75 stays the typography target).
 
 ### Fixed
+- **Translucent fills and strokes with `variables`**: Figma resets the opacity of variable-bound paints on regular frames, so glass cards and 16 % hairlines rendered opaque. Translucent paints now keep the palette colour unbound; opaque paints stay bound.
 - Verified in Figma Desktop:
   - `replace` swapped the middle Work section of ATELIER v5 in place;
   - the protocol-6 bridge was replaced automatically by protocol 7;

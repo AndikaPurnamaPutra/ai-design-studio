@@ -74,7 +74,7 @@ Detailed steps, screenshots to expect and troubleshooting are in the [tutorial](
 | `get_available_fonts` | Yes | Exact family and style availability in Figma |
 | `create_design` | Yes | Render a Blueprint v1 (or legacy DesignDocument v0.1). Returns the root node ID. With `appendTo` (a root or page ID from this session) it adds the design below that frame as the next section, inside one Auto Layout page container, and also returns `pageId`. With `replace` (a section or root ID from this session) it swaps that layer in place: same position in the page, or the same x/y on the canvas. The old layer is removed only after the new one renders. |
 | `inspect_design` | Yes | Read the approved page: a list of top-level frames, or a compact layer tree (type, size, Auto Layout, fills, text, fonts). `owned` marks layers created in this session. |
-| `edit_design` | Yes | Typed edits to session layers: `text`, `fill`, `opacity`, `fontSize`, `move` (absolute or top-level), `resize`, `rename`, `remove`. Validated, all-or-nothing, removals last. Frames the agent created stay editable after reconnecting. The plugin remembers them per document, and a frame is restored only if it still exists with the same name. Your own frames stay read-only. |
+| `edit_design` | Yes | Typed edits to session layers: `text`, `fill`, `opacity`, `fontSize`, `move` (absolute or top-level), `resize`, `rename`, `remove`, `grid` (layout guide). Validated, all-or-nothing, removals last. Frames the agent created stay editable after reconnecting. The plugin remembers them per document, and a frame is restored only if it still exists with the same name. Your own frames stay read-only. |
 | `export_design_preview` | Yes | PNG preview of a frame created in this session |
 
 ## Libraries

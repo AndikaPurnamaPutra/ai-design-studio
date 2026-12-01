@@ -1,4 +1,5 @@
 import { z } from './validation.ts';
+import { layoutGrid } from './grid.ts';
 import { ICON_NAME, ICON_WEIGHTS } from './icons.ts';
 
 const label = z.string().trim().min(1).max(100);
@@ -63,6 +64,8 @@ export const MAX_DEPTH = 12;
 export const nodeData = z.discriminatedUnion('type', [
   z.strictObject({
     ...base, ...surface, ...paintOptions, type: z.literal('frame'), fill: id.optional(),
+    // Layout guide (Figma layout grid) shown on this frame.
+    grid: layoutGrid.optional(),
     // Rendered as an instance of the main component with this name (see document.components).
     component: label.optional(),
     clip: z.boolean().optional(), wrap: z.boolean().optional(), wrapGap: spacing.optional(),

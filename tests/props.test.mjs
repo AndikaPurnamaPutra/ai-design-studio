@@ -67,3 +67,11 @@ test('the shared Components frame is named after the design, not its first secti
   assert.equal(libraryName('Events'), 'Events — Components');
   assert.equal(libraryName('Page — page'), 'Page — Components');
 });
+
+test('grid presets give whole-pixel columns; other grids warn', async () => {
+  const { gridWarning } = await import('../src/schema/grid.ts');
+  for (const [width, columns, gutter, margin] of [[1440, 12, 24, 120], [1440, 12, 20, 40], [1440, 12, 16, 20], [1440, 12, 16, 80], [768, 8, 16, 32], [390, 4, 10, 20]]) {
+    assert.equal(gridWarning('x', width, { columns, gutter, margin }), undefined, `${width} ${columns}/${gutter}/${margin}`);
+  }
+  assert.match(gridWarning('Hero', 1440, { columns: 12, gutter: 24, margin: 40 }), /91.33 px/);
+});

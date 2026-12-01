@@ -1,0 +1,40 @@
+{
+ "id": "asset-fb3fe955d44b",
+ "title": "Runner on asphalt from above, long shadow and yellow road lines",
+ "category": "sport",
+ "subjects": [
+  "runner",
+  "running",
+  "road",
+  "asphalt",
+  "shadow",
+  "person"
+ ],
+ "mood": [
+  "energetic",
+  "bold",
+  "bright"
+ ],
+ "art": [
+  "top-down",
+  "hard-light",
+  "long-shadow",
+  "negative-space-right",
+  "graphic"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "neutral",
+  "dominant": [
+   "#5B646E",
+   "#666E78",
+   "#545C66"
+  ]
+ },
+ "source": {
+  "url": "https://www.rawpixel.com/image/5922463/photo-image-public-domain-black-person",
+  "author": null,
+  "license": "CC0 1.0 (Openverse, source: rawpixel)",
+  "attribution": null
+ }
+}

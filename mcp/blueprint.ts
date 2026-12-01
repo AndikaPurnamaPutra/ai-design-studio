@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { z } from '../src/schema/validation.ts';
 import { MAX_DEPTH, MAX_FONT_SIZE, MAX_NODES, validateDesign, type DesignDocument } from '../src/schema/design.ts';
 import { ICON_NAME, ICON_WEIGHTS } from '../src/schema/icons.ts';
+import { layoutGrid } from '../src/schema/grid.ts';
 
 const alias = z.string().regex(/^[a-z][a-z0-9-]{0,47}$/);
 const label = z.string().trim().min(1).max(100);
@@ -40,6 +41,7 @@ const layout = {
   axis: z.enum(['vertical', 'horizontal']).optional(), gap: space.optional(), pad: padding.optional(),
   align: align.optional(), justify: z.enum(['start', 'center', 'end', 'space-between']).optional(),
   wrap: z.boolean().optional(), rowGap: space.optional(), clip: z.boolean().optional(),
+  grid: layoutGrid.optional(),
 };
 const run = z.strictObject({
   text: z.string().min(1).max(4000), style: alias.optional(), font: typography.shape.font.optional(),
@@ -327,7 +329,7 @@ export function compileBlueprint(input: unknown): DesignDocument {
           ...(item.fill ? { fill: item.fill } : {}), ...paintOutput(item),
           ...(native && source.kind === 'use' ? { component: source.component } : {}),
           ...(native && source.kind === 'use' && backdrop && !backdrops.has(source.component) ? (backdrops.set(source.component, backdrop), {}) : {}),
-          ...defined({ clip: item.clip, wrap: item.wrap, wrapGap: item.rowGap }),
+          ...defined({ clip: item.clip, wrap: item.wrap, wrapGap: item.rowGap, grid: item.grid }),
           children: item.children.map((child, i) => expand(child, `${path}-${i + 1}`, depth + 1, childScope, item.fill ?? backdrop)),
         };
       }

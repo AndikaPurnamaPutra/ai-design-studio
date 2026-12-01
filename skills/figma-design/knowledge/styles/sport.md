@@ -23,4 +23,6 @@ Load when: sport, fitness, wellness apps, consumer products, energetic or youthf
 
 **Splits.** About 5/7: text and chips on the left (≈500), a large panel or photo on the right (≈808). A short grey paragraph sits right-aligned at the bottom of the opposite column.
 
+Layout guides: full-bleed hero `grid: {columns: 12, gutter: 16, margin: 20}`; panel sections `{columns: 12, gutter: 16, margin: 80}` (columns 92): a 5/7 split is 524 + 16 + 740.
+
 Avoid: equal three-card rows, centred hero stacks, gradients except photo scrims, more than one hot accent.

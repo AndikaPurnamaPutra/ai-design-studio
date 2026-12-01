@@ -1,9 +1,18 @@
 # Composition and grids
 Load when: planning layout, columns or section rhythm.
 
-Grid maths for a 1440 root
-- 12 columns, margin M, gutter G: column = (1440 − 2M − 11G) / 12. Example M 64, G 24 → 87.33; span n = n·col + (n−1)·G (4 → 421.3, 5 → 532.7, 7 → 755.3, 8 → 866.7). Round to whole pixels and let one column fill the remainder.
-- Use fixed widths for text measure and the narrow side; use fill for the wide side.
+Layout guide (the reference for every design): pick a preset with whole-pixel columns, put it on every root as `grid`, and place every edge on it.
+| Preset | columns / gutter / margin | column | step |
+| --- | --- | --- | --- |
+| Desktop contained (default, 1200 container) | 12 / 24 / 120 | 78 | 102 |
+| Desktop wide (house style, editorial) | 12 / 20 / 40 | 95 | 115 |
+| Desktop full bleed (sport hero) | 12 / 16 / 20 | 102 | 118 |
+| Desktop in panel (sport sections: panel at 20, padding 60) | 12 / 16 / 80 | 92 | 108 |
+| Tablet 768 | 8 / 16 / 32 | 74 | 90 |
+| Mobile 390 | 4 / 10 / 20 | 80 | 90 |
+- Column k starts at x = margin + (k − 1) · step; span n = n · column + (n − 1) · gutter. Wide preset: cols start 40, 155, 270, 385…; 3 cols = 325, so an index column is 345 (3 cols + gutter) and content starts at 385.
+- Widths and x positions come from this table, never estimates. Text measure uses a column span; spacing between blocks uses the gutter or multiples of 8.
+- Optional baseline: `baseline: 8`.
 
 Asymmetric splits: 5/7, 4/8, 3/9, 2/10, 3/6/3, an offset start (left padding of 1–3 columns). Equal halves only when the idea is duality.
 
@@ -21,4 +30,4 @@ Native spacing: set distance with gap and pad, borders with per-side strokes, ta
 
 Overlap: keep everything in Auto Layout flow by default; it stays responsive and editable. Position a node only when it must cross another edge: a numeral over a plate, a tag over a seam, a block behind a headline. Use at most one or two per viewport, never for ordinary alignment, columns or spacing. Pin to the edge it belongs to, list backdrops first and overlays last, and keep text off busy image areas.
 
-Current limits: no rotation. Root height may be fixed (for example 900) for a single viewport; children must then fit.
+Root height may be fixed (for example 900) for a single viewport; children must then fit.

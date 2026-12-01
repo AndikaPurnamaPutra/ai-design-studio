@@ -53,6 +53,8 @@ export const editOp = z.discriminatedUnion('op', [
     .refine((o) => o.width !== undefined || o.height !== undefined, 'resize needs width or height'),
   z.strictObject({ op: z.literal('rename'), id: nodeId, name: z.string().trim().min(1).max(100) }),
   z.strictObject({ op: z.literal('remove'), id: nodeId }),
+  // Layout guide on a frame; columns 0 removes every layout grid.
+  z.strictObject({ op: z.literal('grid'), id: nodeId, columns: z.number().int().min(0).max(24), gutter: z.number().min(0).max(200).optional(), margin: z.number().min(0).max(400).optional(), baseline: z.number().int().min(2).max(64).optional() }),
 ]);
 export type EditOp = z.infer<typeof editOp>;
 export const editList = z.array(editOp).min(1).max(MAX_EDITS);

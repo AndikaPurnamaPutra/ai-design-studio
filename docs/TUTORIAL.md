@@ -178,6 +178,21 @@ Minta AI memakai komponen Figma, misalnya: *"buat daftar acara pakai komponen Fi
 - Kalau Anda mengubah main component (font, warna, jarak), semua baris ikut berubah.
 - Satu halaman (page container) hanya punya **satu** frame Components. Section berikutnya menambahkan komponennya ke frame yang sama, dan komponen yang sama dipakai ulang. Frame ini jangan dihapus, karena instance-nya bergantung padanya.
 
+### Layout guide (grid)
+
+Setiap desain baru mendapat **layout grid** Figma, yaitu kolom merah transparan yang menunjukkan grid desain, misalnya 12 kolom dengan margin 40 px. Tekan **Ctrl+G** di Figma untuk menyalakan atau mematikannya.
+
+AI memakai preset yang umum dipakai designer, dengan lebar kolom bilangan bulat, dan menjadikannya acuan posisi setiap elemen:
+
+| Preset | Kolom / gutter / margin | Lebar kolom |
+| --- | --- | --- |
+| Desktop container 1200 (default) | 12 / 24 / 120 | 78 px |
+| Desktop lebar (house style) | 12 / 20 / 40 | 95 px |
+| Desktop full bleed (hero sport) | 12 / 16 / 20 | 102 px |
+| Desktop dalam panel (section sport) | 12 / 16 / 80 | 92 px |
+| Tablet 768 | 8 / 16 / 32 | 74 px |
+| Mobile 390 | 4 / 10 / 20 | 80 px | Untuk desain yang sudah ada, minta misalnya *"tambahkan layout guide 12 kolom ke ATELIER"*, dan AI akan menambahkannya tanpa render ulang.
+
 ### Warna sebagai Figma Variables
 
 Minta AI memakai variabel, misalnya: *"pakai variables dengan nama koleksi ATELIER"*. Warna palet desain akan menjadi **variabel warna** Figma (`color/ink`, `color/paper`, dan seterusnya) di panel **Local variables**, dan semua warna di desain terhubung ke variabel itu. Kalau Anda mengubah nilai variabel, seluruh desain ikut berubah.

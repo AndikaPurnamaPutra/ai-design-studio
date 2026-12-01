@@ -1,5 +1,6 @@
 // Read-only canvas inspection and typed, reversible edits on session-owned layers.
 import { hexToRgb } from '../schema/design';
+import { gridWarning, layoutGrids } from '../schema/grid';
 import {
   MAX_INSPECT_NODES, MAX_TEXT_PREVIEW, type EditOp, type InspectedNode,
 } from '../schema/canvas';
@@ -103,6 +104,7 @@ export async function applyEdits(page: PageNode, owned: Owned, edits: EditOp[], 
     if (op.op === 'fontSize' && node.type === 'TEXT' && node.fontSize === figma.mixed) throw new Error(`${where}: text has mixed sizes.`);
     if (op.op === 'fill' && !('fills' in node)) throw new Error(`${where}: layer has no fills.`);
     if (op.op === 'resize' && !('resize' in node)) throw new Error(`${where}: layer cannot be resized.`);
+    if (op.op === 'grid' && !('layoutGrids' in node)) throw new Error(`${where}: only frames can show a layout guide.`);
     if (op.op === 'move') {
       const parent = node.parent;
       const inFlow = parent && 'layoutMode' in parent && parent.layoutMode !== 'NONE' && !('layoutPositioning' in node && node.layoutPositioning === 'ABSOLUTE');
@@ -118,6 +120,7 @@ export async function applyEdits(page: PageNode, owned: Owned, edits: EditOp[], 
   if (figma.currentPage.id !== page.id) throw new Error('The active page changed. Edit again on the approved page.');
 
   const undo: (() => void)[] = [];
+  const warnings: string[] = [];
   try {
     for (const { op, node } of resolved) {
       switch (op.op) {
@@ -138,6 +141,15 @@ export async function applyEdits(page: PageNode, owned: Owned, edits: EditOp[], 
           break;
         }
         case 'rename': { const prev = node.name; node.name = op.name; undo.push(() => { node.name = prev; }); break; }
+        case 'grid': {
+          const n = node as FrameNode; const prev = n.layoutGrids;
+          const spec = { columns: op.columns, gutter: op.gutter ?? 20, margin: op.margin ?? 40, baseline: op.baseline };
+          n.layoutGrids = op.columns === 0 ? [] : layoutGrids(spec) as LayoutGrid[];
+          const warning = op.columns === 0 ? undefined : gridWarning(n.name, n.width, spec);
+          if (warning) warnings.push(warning);
+          undo.push(() => { n.layoutGrids = prev; });
+          break;
+        }
         case 'remove': break;
       }
     }
@@ -146,5 +158,5 @@ export async function applyEdits(page: PageNode, owned: Owned, edits: EditOp[], 
     throw error;
   }
   for (const { op, node } of resolved) if (op.op === 'remove' && !node.removed) node.remove();
-  return { applied: resolved.length };
+  return { applied: resolved.length, ...(warnings.length ? { warnings } : {}) };
 }
