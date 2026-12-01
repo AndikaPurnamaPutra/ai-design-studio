@@ -1,0 +1,29 @@
+{
+ "id": "asset-6ddeeee98cc5",
+ "title": "Smiling woman, arms crossed, plain background",
+ "category": "people",
+ "subjects": [
+  "person",
+  "portrait",
+  "avatar"
+ ],
+ "mood": [
+  "friendly"
+ ],
+ "art": [
+  "studio"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "neutral",
+  "dominant": [
+   "#010100"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "UNVERIFIED Freepik image via user's Figma file \u2014 internal study only",
+  "attribution": null
+ }
+}

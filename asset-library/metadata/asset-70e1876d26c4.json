@@ -1,0 +1,31 @@
+{
+ "id": "asset-70e1876d26c4",
+ "title": "Tennis balls and racket on green court (stretched square)",
+ "category": "sport",
+ "subjects": [
+  "tennis-ball",
+  "racket",
+  "grass-court"
+ ],
+ "mood": [
+  "energetic"
+ ],
+ "art": [
+  "high-angle"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "warm",
+  "dominant": [
+   "#4C7534",
+   "#689446",
+   "#59843C"
+  ]
+ },
+ "source": {
+  "url": "https://unsplash.com/photos/7rArZj3CSmg",
+  "author": "ahmed (Unsplash)",
+  "license": "Unsplash License (exported from user's Figma file)",
+  "attribution": null
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "asset-1a47e3c38c5e",
+ "title": "Young man looking at camera, plain background",
+ "category": "people",
+ "subjects": [
+  "person",
+  "portrait",
+  "avatar"
+ ],
+ "mood": [
+  "friendly"
+ ],
+ "art": [
+  "studio"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "neutral",
+  "dominant": [
+   "#010101",
+   "#C6D0D8"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "UNVERIFIED Freepik image via user's Figma file \u2014 internal study only",
+  "attribution": null
+ }
+}

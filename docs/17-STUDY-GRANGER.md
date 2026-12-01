@@ -50,3 +50,18 @@ Remaining gaps: vector icons (BowlFood, TShirt, VinylRecord, Gift, Lightning, Pl
 ## Icons verified in Figma Desktop (hero v8 `4334:3523`, Benefit v2 `4334:3553`)
 
 Phosphor icons now replace the character stand-ins: crown-simple, moon, sun-dim, bowl-food, t-shirt, minus, plus, vinyl-record (orange #FF4C00), arrow-right, gift and lightning (fill). They render as native, recoloured vectors. A −1 % tracking on 20 px body text brings Inter's line breaks in line with Suisse Intl.
+
+## The Program section (duplicate root `4334:3610`)
+
+Section top = page y 1661: a white 1400×822 panel at (20, 40), radius 40, on the #F4F5FC ground.
+
+| Element | Value |
+| --- | --- |
+| Chips | #F4F6FB pills, padding 10/16, Phosphor dribbble-logo and trophy icons, 20 px text, at (80, 100) |
+| Headline | 60/68 px in three placed parts. The inline pill (120×50) shows the hero court crop, with a basketball cut-out (59×63) rising above it. |
+| Counter | "01" 100 px, "/8" 32 px #B3B6BB, "Upcoming Event" 20/26 px #525A63 |
+| Arrows | 80 px circles at the bottom left: white with a light stroke and arrow-left; #FF4C00 with a white arrow-right |
+| Coach card | Black 453 px square, radius 40. Copy at 40/50 px white, words placed around three overlapping 44 px avatars (−18 px overlap) and a clover icon. Broadcast icon + "Live" and an outlined "granger.com" pill at the bottom. |
+| Photo card | Green-court photo (stretched to square), radius 40. Glass "Sportcenter" chip; glass stat card 128×129 with a tennis-ball icon, "2.88k Membership"; small avatars + "1.20k Membership"; "Chemistry Sports Partner" 42/48 px; map-pin + "NEW YORK, US" tracked +10 % |
+
+Remaining gaps: no background blur (glass reads flatter and "Membership" loses contrast over the photo), no gradient scrim on the photo card, and the right-hand paragraph wraps to three lines in Inter.

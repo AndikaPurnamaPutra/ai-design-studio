@@ -1,0 +1,29 @@
+{
+ "id": "asset-dc0f38221c7e",
+ "title": "Smiling man, arms crossed, plain background",
+ "category": "people",
+ "subjects": [
+  "person",
+  "portrait",
+  "avatar"
+ ],
+ "mood": [
+  "friendly"
+ ],
+ "art": [
+  "studio"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "neutral",
+  "dominant": [
+   "#000000"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "UNVERIFIED Freepik image via user's Figma file \u2014 internal study only",
+  "attribution": null
+ }
+}

@@ -527,6 +527,176 @@
    }
   },
   {
+   "id": "asset-dc0f38221c7e",
+   "file": "granger-avatar-1.jpg",
+   "sha256": "dc0f38221c7e1ee114639e90464d0bcc5efe126c36b09e9e348523b54bbab254",
+   "bytes": 48144,
+   "format": "jpeg",
+   "width": 800,
+   "height": 534,
+   "aspect": 1.498,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-dc0f38221c7e",
+    "title": "Smiling man, arms crossed, plain background",
+    "category": "people",
+    "subjects": [
+     "person",
+     "portrait",
+     "avatar"
+    ],
+    "mood": [
+     "friendly"
+    ],
+    "art": [
+     "studio"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "neutral",
+     "dominant": [
+      "#000000"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "UNVERIFIED Freepik image via user's Figma file — internal study only",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-1a47e3c38c5e",
+   "file": "granger-avatar-2.jpg",
+   "sha256": "1a47e3c38c5e2b248c514268d33324f6dda0846e1d356c1bd38b6e577360bf28",
+   "bytes": 29758,
+   "format": "jpeg",
+   "width": 800,
+   "height": 582,
+   "aspect": 1.375,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-1a47e3c38c5e",
+    "title": "Young man looking at camera, plain background",
+    "category": "people",
+    "subjects": [
+     "person",
+     "portrait",
+     "avatar"
+    ],
+    "mood": [
+     "friendly"
+    ],
+    "art": [
+     "studio"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "neutral",
+     "dominant": [
+      "#010101",
+      "#C6D0D8"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "UNVERIFIED Freepik image via user's Figma file — internal study only",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-6ddeeee98cc5",
+   "file": "granger-avatar-3.jpg",
+   "sha256": "6ddeeee98cc5b1576e96e72375a426df4bc9a113bd33577cedf0a1199effa88d",
+   "bytes": 45242,
+   "format": "jpeg",
+   "width": 800,
+   "height": 534,
+   "aspect": 1.498,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-6ddeeee98cc5",
+    "title": "Smiling woman, arms crossed, plain background",
+    "category": "people",
+    "subjects": [
+     "person",
+     "portrait",
+     "avatar"
+    ],
+    "mood": [
+     "friendly"
+    ],
+    "art": [
+     "studio"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "neutral",
+     "dominant": [
+      "#010100"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "UNVERIFIED Freepik image via user's Figma file — internal study only",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-953f6f48660d",
+   "file": "granger-basketball-cutout.png",
+   "sha256": "953f6f48660d4e9b0306f95d4c6027f819e54b7dc48515ad0538cf02c368e8a2",
+   "bytes": 470000,
+   "format": "png",
+   "width": 472,
+   "height": 504,
+   "aspect": 0.937,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-953f6f48660d",
+    "title": "Basketball cut-out with transparency",
+    "category": "sport",
+    "subjects": [
+     "basketball",
+     "ball",
+     "cutout"
+    ],
+    "mood": [
+     "energetic"
+    ],
+    "art": [
+     "high-angle"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": [
+      "#FA904F",
+      "#F16F37"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "UNVERIFIED Freepik image via user's Figma file — internal study only",
+     "attribution": null
+    }
+   }
+  },
+  {
    "id": "asset-884b8418b868",
    "file": "granger-clay-court.jpg",
    "sha256": "884b8418b8683fa98bedd06e48d2b008bb6e4460a9cc70118a3ca30785eaa9a3",
@@ -568,6 +738,50 @@
     },
     "source": {
      "url": "https://unsplash.com/photos/J05zRmCbcPw",
+     "author": "ahmed (Unsplash)",
+     "license": "Unsplash License (exported from user's Figma file)",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-70e1876d26c4",
+   "file": "granger-green-court-square.jpg",
+   "sha256": "70e1876d26c43650dd0db7a5df258ef33c5c57ec0bab58a05a7785c11d510734",
+   "bytes": 230378,
+   "format": "jpeg",
+   "width": 906,
+   "height": 906,
+   "aspect": 1,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-70e1876d26c4",
+    "title": "Tennis balls and racket on green court (stretched square)",
+    "category": "sport",
+    "subjects": [
+     "tennis-ball",
+     "racket",
+     "grass-court"
+    ],
+    "mood": [
+     "energetic"
+    ],
+    "art": [
+     "high-angle"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": [
+      "#4C7534",
+      "#689446",
+      "#59843C"
+     ]
+    },
+    "source": {
+     "url": "https://unsplash.com/photos/7rArZj3CSmg",
      "author": "ahmed (Unsplash)",
      "license": "Unsplash License (exported from user's Figma file)",
      "attribution": null
@@ -773,9 +987,9 @@
  ],
  "rejected": [],
  "totals": {
-  "files": 15,
-  "unique": 15,
-  "ready": 15,
+  "files": 20,
+  "unique": 20,
+  "ready": 20,
   "rejected": 0
  }
 }
