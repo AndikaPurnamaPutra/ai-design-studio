@@ -22,6 +22,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 - `critique.md` states the evaluator's 35–90 character measure check (45–75 stays the typography target).
 
 ### Fixed
+- `rotate`, `strokeOpacity` and instance `texts` verified in Figma Desktop (an event list from one component with distinct rows, 14% hairlines and a tilted sticker).
 - `inspect_design` and `edit_design` verified in Figma Desktop: a session frame was inspected and edited in place (fontSize, move, opacity), and an edit on a frame from an earlier session was refused. Ownership lasts one plugin session; reconnecting starts a new one.
 - Append sections no longer use plugin data, which development plugins without a manifest ID cannot read; page containers are tracked in plugin memory for the session. Verified in Figma Desktop.
 - `prepare` now reads WebP dimensions instead of encoding WebP images to a square.
