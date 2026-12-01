@@ -1,7 +1,7 @@
 # Craft: what separates premium from plain
 Load when: composing any section; dose by brand density (sport and product full, editorial and luxury light). Learned by comparing our pages with the Granger reference (docs/17).
 
-**1. Layer, do not line up.** At least one card per section overlaps another surface: a stat card crossing the bottom edge of a photo card by 40–60 px, a white card floating over a blurred photo, a pager circle over a card corner. Flat side-by-side cards read as a template.
+**1. Layer, do not line up.** At least one card per section overlaps another surface: a stat card crossing the bottom edge of a photo card by 40–60 px, a white card floating over a blurred photo, a pager circle over a card corner. Flat side-by-side cards read as a template. A floating card must never hide the photo's subject; shift the crop so the subject sits beside it.
 
 **2. Anchor to corners.** Spread a section's small elements to its corners instead of one column: chips top left, eyebrow top right, a short grey paragraph right-aligned under the heading, pager or CTA bottom left. Leave one large quiet area between them.
 
