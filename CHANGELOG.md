@@ -21,6 +21,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 - **Documentation**: a step-by-step [tutorial](docs/TUTORIAL.md) (Bahasa Indonesia) and this changelog.
 
 ### Changed
+- **One Components frame per page**: sections added with `appendTo` now share one "<page> — Components" frame instead of creating one each. A main component with the same name and structure (a fingerprint stored in its description) is reused. A changed structure gets its own main ("stat 2"), so existing instances never break. The frame is found again after the plugin reopens.
 - **New, friendlier plugin panel**: warm cards, a small animated AI ⇄ Figma illustration and plain language with no technical terms.
   - **Language:** Indonesian or English, following the Figma or system language.
   - **Pairing:** two step cards: copy a plain sentence ("Minta kode pairing Figma") for your AI, then paste the code. The panel connects as soon as a valid code is pasted, and there is a "Why a code?" explanation.

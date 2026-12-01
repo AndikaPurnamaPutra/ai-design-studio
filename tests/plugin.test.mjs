@@ -704,6 +704,29 @@ test('figmaComponents: a failed render removes the main components and the Compo
   assert.deepEqual(plugin.page.children, [plugin.existing]);
 });
 
+test('figmaComponents: appended sections share one Components frame and reuse identical mains', async () => {
+  const font = { font: { family: 'Inter', style: 'Regular' }, fontSize: 14, lineHeight: 18, color: 'ink' };
+  const stat = { kind: 'stack', name: 'Stat', children: [{ kind: 'text', key: 'value', text: '00', ...font }] };
+  const statV2 = { kind: 'stack', name: 'Stat', pad: 8, children: [{ kind: 'text', key: 'value', text: '00', ...font }] };
+  const row = { kind: 'stack', name: 'Row', axis: 'horizontal', children: [{ kind: 'text', key: 'title', text: 'Row', ...font }] };
+  const section = (name, components, uses) => compileBlueprint({ version: 1, name, figmaComponents: true, palette: { ink: '#000000' }, components,
+    root: { kind: 'stack', name, width: 600, children: uses.map(([component, value]) => ({ kind: 'use', component, texts: { [component === 'row' ? 'title' : 'value']: value } })) } });
+  const { plugin, outputs } = await runSequence([
+    () => ({ type: 'create_design', design: section('Page', { stat }, [['stat', '1']]) }),
+    (out) => ({ type: 'create_design', design: section('Two', { stat, row }, [['stat', '2'], ['row', 'R']]), appendTo: out[0].output.nodeId }),
+    (out) => ({ type: 'create_design', design: section('Three', { stat: statV2 }, [['stat', '3']]), appendTo: out[1].output.pageId }),
+  ]);
+  for (const out of outputs) assert.equal(out.type, 'create_design', out.message);
+  const libraries = plugin.page.children.filter((n) => n.name.endsWith('— Components'));
+  assert.deepEqual(libraries.map((n) => n.name), ['Page — Components']);
+  assert.deepEqual(libraries[0].children.map((n) => n.name), ['stat', 'row', 'stat 2']);
+  const page = plugin.page.children.find((n) => n.name === 'Page — page');
+  const [one, two, three] = page.children;
+  assert.equal(one.children[0].mainComponent, two.children[0].mainComponent, 'identical main reused');
+  assert.equal(three.children[0].mainComponent, libraries[0].children[2], 'changed structure gets its own main');
+  assert.equal(two.children[0].children[0].characters, '2');
+});
+
 // Append sections: later designs stack below a session frame inside one page container.
 async function runSequence(steps, options = {}) {
   const identity = { sessionId: randomUUID(), token: '1'.repeat(32) };

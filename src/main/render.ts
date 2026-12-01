@@ -51,6 +51,14 @@ function configureSurface(node: Surface, spec: Exclude<DesignNode, { type: 'text
   else [node.strokeTopWeight, node.strokeRightWeight, node.strokeBottomWeight, node.strokeLeftWeight] = spec.stroke.weight;
 }
 
+/** Stable fingerprint of a main component's specification (IDs excluded), stored in its description. */
+export function specSignature(spec: unknown): string {
+  const text = JSON.stringify(spec, (key, value) => key === 'id' ? undefined : value);
+  let hash = 5381;
+  for (let i = 0; i < text.length; i++) hash = ((hash * 33) ^ text.charCodeAt(i)) >>> 0;
+  return hash.toString(16).padStart(8, '0') + text.length.toString(16);
+}
+
 type PaintSpec = Extract<DesignNode, { type: 'frame' | 'rectangle' }>;
 /** CSS-style angle (0 = up, 90 = right, 180 = down) to Figma's normalized gradient transform. */
 export function gradientTransform(angle: number): Transform {
@@ -143,6 +151,7 @@ function pageContainer(target: FrameNode, page: PageNode) {
 export async function renderDesign(
   input: unknown, assets: ReadonlyMap<string, Uint8Array>, beforeCreate?: () => Promise<void>,
   icons: ReadonlyMap<string, string> = new Map(), appendTo?: FrameNode,
+  findLibrary?: (name: string) => FrameNode | undefined,
 ) {
   const design = validateDesign(input);
   const page = figma.currentPage;
@@ -283,30 +292,47 @@ export async function renderDesign(
         throw new Error(`The section is ${design.root.width.value} px wide but the page is ${wrapper.width} px.`);
       }
     }
-    // Main components are built first, in a frame beside the design, so instances can refer to them.
+    // Main components are built first, in one shared frame per page, so instances can refer to them.
+    // Sections appended to the same page reuse that frame and any main with the same name and structure.
     let library: FrameNode | undefined;
+    let newLibrary = false;
     if (design.components?.length) {
-      library = track(figma.createFrame());
-      library.name = `${design.root.name} — Components`;
-      library.layoutMode = 'VERTICAL';
-      library.itemSpacing = 40;
-      library.paddingTop = library.paddingRight = library.paddingBottom = library.paddingLeft = 40;
-      library.fills = [];
-      page.appendChild(library);
-      library.resizeWithoutConstraints(design.root.width.mode === 'fixed' ? design.root.width.value + 80 : 1520, 100);
-      library.primaryAxisSizingMode = 'AUTO';
-      library.counterAxisSizingMode = 'FIXED';
+      const base = wrapper ? wrapper.name.replace(/ — page$/, '') : design.root.name;
+      const libraryName = `${base} — Components`;
+      library = findLibrary?.(libraryName);
+      if (!library) {
+        library = track(figma.createFrame());
+        newLibrary = true;
+        library.name = libraryName;
+        library.layoutMode = 'VERTICAL';
+        library.itemSpacing = 40;
+        library.paddingTop = library.paddingRight = library.paddingBottom = library.paddingLeft = 40;
+        library.fills = [];
+        library.clipsContent = false;
+        page.appendChild(library);
+        library.resizeWithoutConstraints(design.root.width.mode === 'fixed' ? design.root.width.value + 80 : 1520, 100);
+        library.primaryAxisSizingMode = 'AUTO';
+        library.counterAxisSizingMode = 'FIXED';
+      }
+      const existing = library.children.filter((n): n is ComponentNode => n.type === 'COMPONENT');
       for (const { name, root: spec } of design.components) {
+        const signature = `ai-design-studio:${specSignature(spec)}`;
+        const same = existing.find((main) => main.description === signature && (main.name === name || main.name.startsWith(`${name} `)));
+        if (same) { mains.set(name, same); continue; }
         const frame = createNode({ ...spec, width: spec.width.mode === 'fill' ? { mode: 'fill' } : spec.width }, library);
         const main = track(figma.createComponentFromNode(frame));
-        main.name = name;
+        const taken = new Set(library.children.filter((n) => n !== main).map((n) => n.name));
+        let unique = name;
+        for (let i = 2; taken.has(unique); i++) unique = `${name} ${i}`;
+        main.name = unique;
+        main.description = signature;
         mains.set(name, main);
       }
     }
     const root = createNode(design.root, container);
     if (root.type !== 'FRAME') throw new Error('Expected a root frame.');
     if (!wrapper) placeOnPage(root, page);
-    if (library) {
+    if (library && newLibrary) {
       const anchor = wrapper ?? root;
       library.x = anchor.x + anchor.width + 120;
       library.y = anchor.y;

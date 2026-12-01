@@ -171,6 +171,7 @@ Minta AI memakai komponen Figma, misalnya: *"buat daftar acara pakai komponen Fi
 - Di samping desain muncul frame **"… — Components"** berisi **main component**, misalnya satu baris acara.
 - Setiap baris di desain adalah **instance** dari main component itu, dengan teksnya sendiri, termasuk teks di komponen bertingkat (misalnya label kota di dalam baris acara).
 - Kalau Anda mengubah main component (font, warna, jarak), semua baris ikut berubah.
+- Satu halaman (page container) hanya punya **satu** frame Components. Section berikutnya menambahkan komponennya ke frame yang sama, dan komponen yang sama dipakai ulang. Frame ini jangan dihapus, karena instance-nya bergantung padanya.
 
 ### Warna sebagai Figma Variables
 

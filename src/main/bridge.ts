@@ -211,7 +211,13 @@ export function createBridgeController() {
           check(current, deadline);
           await post('/check', { ...current.identity, requestId });
           check(current, deadline);
-        }, icons, appendTo);
+        }, icons, appendTo, (name) => {
+          // Reuse a Components frame the agent created for this page, if it is still on the approved page.
+          for (const frame of current.frames.values()) {
+            if (!frame.removed && frame.name === name && frame.parent?.id === current.page.id) return frame;
+          }
+          return undefined;
+        });
         current.frames.set(root.id, root);
         if (page) current.frames.set(page.id, page);
         if (library) current.frames.set(library.id, library);
