@@ -1,0 +1,35 @@
+{
+ "id": "asset-7580b708c320",
+ "title": "Timber house raised among pine trees",
+ "category": "architecture",
+ "subjects": [
+  "house",
+  "architecture",
+  "trees",
+  "forest"
+ ],
+ "mood": [
+  "warm",
+  "calm",
+  "natural"
+ ],
+ "art": [
+  "eye-level",
+  "framed-by-foliage"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "warm",
+  "dominant": [
+   "#332E2C",
+   "#544E4B",
+   "#504C32"
+  ]
+ },
+ "source": {
+  "url": "https://stocksnap.io/photo/modern-architecture-XABHOVA4DD",
+  "author": "Matt Bango",
+  "license": "CC0 1.0 (Openverse, source: stocksnap)",
+  "attribution": null
+ }
+}

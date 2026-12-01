@@ -1,0 +1,33 @@
+{
+ "id": "asset-5e8a00a5a88d",
+ "title": "Cantilevered roof edge and clerestory window at dusk",
+ "category": "architecture",
+ "subjects": [
+  "architecture",
+  "roof",
+  "facade"
+ ],
+ "mood": [
+  "precise",
+  "calm"
+ ],
+ "art": [
+  "low-angle",
+  "geometric",
+  "negative-space-left"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "cool",
+  "dominant": [
+   "#B3CAF2",
+   "#92B0E5"
+  ]
+ },
+ "source": {
+  "url": "https://stocksnap.io/photo/modern-design-APYMC719T1",
+  "author": "Matt Bango",
+  "license": "CC0 1.0 (Openverse, source: stocksnap)",
+  "attribution": null
+ }
+}

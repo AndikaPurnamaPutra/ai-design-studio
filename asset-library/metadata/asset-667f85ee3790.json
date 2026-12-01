@@ -1,0 +1,36 @@
+{
+ "id": "asset-667f85ee3790",
+ "title": "Dark gabled houses in a row under a dramatic sky",
+ "category": "architecture",
+ "subjects": [
+  "house",
+  "architecture",
+  "landscape",
+  "sky"
+ ],
+ "mood": [
+  "quiet",
+  "moody",
+  "calm"
+ ],
+ "art": [
+  "wide",
+  "low-horizon",
+  "negative-space-top"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "neutral",
+  "dominant": [
+   "#09130D",
+   "#8F9392",
+   "#ABADAC"
+  ]
+ },
+ "source": {
+  "url": "https://stocksnap.io/photo/dramatic-sky-DYJIQYHO19",
+  "author": "Alex Andrews",
+  "license": "CC0 1.0 (Openverse, source: stocksnap)",
+  "attribution": null
+ }
+}

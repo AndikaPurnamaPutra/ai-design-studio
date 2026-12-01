@@ -169,6 +169,102 @@
    "folder": "prepared"
   },
   {
+   "id": "asset-26b35914942e",
+   "file": "kirana-nasi-rattan.jpg",
+   "sha256": "26b35914942e3816e3fb685fe0c3d02703ef24c9bf31404e874f7e5478efcd38",
+   "bytes": 359227,
+   "format": "jpeg",
+   "width": 1024,
+   "height": 791,
+   "aspect": 1.295,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-26b35914942e",
+    "title": "Balinese rice plate on banana leaf and woven rattan tray",
+    "category": "food",
+    "subjects": [
+     "food",
+     "rice",
+     "indonesian-food",
+     "rattan"
+    ],
+    "mood": [
+     "warm",
+     "festive",
+     "inviting"
+    ],
+    "art": [
+     "top-down",
+     "soft-daylight",
+     "centred-subject"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": []
+    },
+    "source": {
+     "url": "https://www.rawpixel.com/image/5941324/free-public-domain-cc0-photo",
+     "author": "rawpixel",
+     "license": "CC0 1.0 (Openverse, source: rawpixel)",
+     "attribution": null
+    }
+   },
+   "folder": "prepared"
+  },
+  {
+   "id": "asset-27d192b6bdfb",
+   "file": "kirana-satay-grill.jpg",
+   "sha256": "27d192b6bdfbcaf14949031264f092f46a3d448f5862530e2a22dd8f1539bb4e",
+   "bytes": 201391,
+   "format": "jpeg",
+   "width": 1024,
+   "height": 683,
+   "aspect": 1.499,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-27d192b6bdfb",
+    "title": "Satay skewers grilling over charcoal with smoke and flame",
+    "category": "food",
+    "subjects": [
+     "satay",
+     "grill",
+     "food",
+     "fire",
+     "street-food"
+    ],
+    "mood": [
+     "warm",
+     "smoky",
+     "energetic"
+    ],
+    "art": [
+     "low-light",
+     "close-up",
+     "negative-space-top"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "neutral",
+     "dominant": [
+      "#101415",
+      "#2D2F2D"
+     ]
+    },
+    "source": {
+     "url": "https://www.rawpixel.com/image/447747/free-photo-image-grilling-grill-",
+     "author": "rawpixel",
+     "license": "CC0 1.0 (Openverse, source: rawpixel)",
+     "attribution": null
+    }
+   },
+   "folder": "prepared"
+  },
+  {
    "id": "asset-ff03b38db9d6",
    "file": "laura adai.jpg",
    "sha256": "ff03b38db9d6cd901c49b3af36c554cef179a247b23356042b17e2b850e26dc7",
@@ -380,6 +476,149 @@
      "url": null,
      "author": null,
      "license": "UNVERIFIED - user-approved for internal mockups only (2026-12-01)",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-667f85ee3790",
+   "file": "atelier-barn-houses.jpg",
+   "sha256": "667f85ee37906259a94b9c646b278953b1c67e5eef80ec4070f3d502f8060a82",
+   "bytes": 315064,
+   "format": "jpeg",
+   "width": 960,
+   "height": 642,
+   "aspect": 1.495,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-667f85ee3790",
+    "title": "Dark gabled houses in a row under a dramatic sky",
+    "category": "architecture",
+    "subjects": [
+     "house",
+     "architecture",
+     "landscape",
+     "sky"
+    ],
+    "mood": [
+     "quiet",
+     "moody",
+     "calm"
+    ],
+    "art": [
+     "wide",
+     "low-horizon",
+     "negative-space-top"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "neutral",
+     "dominant": [
+      "#09130D",
+      "#8F9392",
+      "#ABADAC"
+     ]
+    },
+    "source": {
+     "url": "https://stocksnap.io/photo/dramatic-sky-DYJIQYHO19",
+     "author": "Alex Andrews",
+     "license": "CC0 1.0 (Openverse, source: stocksnap)",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-7580b708c320",
+   "file": "atelier-house-pines.jpg",
+   "sha256": "7580b708c320bda5bcc8248f679f0b4bf419d7a176d6d5a6604506509032d746",
+   "bytes": 770781,
+   "format": "jpeg",
+   "width": 960,
+   "height": 640,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-7580b708c320",
+    "title": "Timber house raised among pine trees",
+    "category": "architecture",
+    "subjects": [
+     "house",
+     "architecture",
+     "trees",
+     "forest"
+    ],
+    "mood": [
+     "warm",
+     "calm",
+     "natural"
+    ],
+    "art": [
+     "eye-level",
+     "framed-by-foliage"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": [
+      "#332E2C",
+      "#544E4B",
+      "#504C32"
+     ]
+    },
+    "source": {
+     "url": "https://stocksnap.io/photo/modern-architecture-XABHOVA4DD",
+     "author": "Matt Bango",
+     "license": "CC0 1.0 (Openverse, source: stocksnap)",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-5e8a00a5a88d",
+   "file": "atelier-roof-edge.jpg",
+   "sha256": "5e8a00a5a88dd445bee361eb81b0065747e5355029cefb1d3835a68a634d8008",
+   "bytes": 409509,
+   "format": "jpeg",
+   "width": 960,
+   "height": 640,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-5e8a00a5a88d",
+    "title": "Cantilevered roof edge and clerestory window at dusk",
+    "category": "architecture",
+    "subjects": [
+     "architecture",
+     "roof",
+     "facade"
+    ],
+    "mood": [
+     "precise",
+     "calm"
+    ],
+    "art": [
+     "low-angle",
+     "geometric",
+     "negative-space-left"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#B3CAF2",
+      "#92B0E5"
+     ]
+    },
+    "source": {
+     "url": "https://stocksnap.io/photo/modern-design-APYMC719T1",
+     "author": "Matt Bango",
+     "license": "CC0 1.0 (Openverse, source: stocksnap)",
      "attribution": null
     }
    }
@@ -1594,9 +1833,9 @@
  ],
  "rejected": [],
  "totals": {
-  "files": 34,
-  "unique": 34,
-  "ready": 34,
+  "files": 39,
+  "unique": 39,
+  "ready": 39,
   "rejected": 0
  }
 }
