@@ -207,6 +207,16 @@ export function createBridgeController() {
             throw new Error('appendTo must be a frame created in this session on the approved page.');
           }
         }
+        let replace: FrameNode | undefined;
+        if (command.replace) {
+          if (command.appendTo) throw new Error('Use either appendTo or replace, not both.');
+          replace = current.frames.get(command.replace);
+          const parent = replace?.parent;
+          const inContainer = parent?.type === 'FRAME' && isPageContainer(parent.id) && parent.parent?.id === current.page.id;
+          if (!replace || replace.removed || isPageContainer(replace.id) || !(parent?.id === current.page.id || inContainer)) {
+            throw new Error('replace must be a root or section created in this session on the approved page (not a whole page container).');
+          }
+        }
         const { root, page, library, warnings } = await renderDesign(command.design, assets, async () => {
           check(current, deadline);
           await post('/check', { ...current.identity, requestId });
@@ -217,7 +227,8 @@ export function createBridgeController() {
             if (!frame.removed && frame.name === name && frame.parent?.id === current.page.id) return frame;
           }
           return undefined;
-        });
+        }, replace);
+        if (replace) current.frames.delete(replace.id);
         current.frames.set(root.id, root);
         if (page) current.frames.set(page.id, page);
         if (library) current.frames.set(library.id, library);

@@ -32,6 +32,8 @@ export const commandInput = z.discriminatedUnion('type', [
       .optional(),
     // Session frame to append below as a new section (see renderDesign).
     appendTo: nodeId.optional(),
+    // Session frame or section to replace in place, after the new design renders (see renderDesign).
+    replace: nodeId.optional(),
     // Phosphor SVG markup keyed by "name:weight", resolved by the MCP server from icon names.
     icons: z.record(z.string().regex(ICON_KEY), z.string().min(10).max(MAX_ICON_SVG))
       .refine((icons) => Object.keys(icons).length <= MAX_DESIGN_ICONS, `At most ${MAX_DESIGN_ICONS} icons per design.`)

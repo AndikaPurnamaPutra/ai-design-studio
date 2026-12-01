@@ -5,6 +5,11 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 ## 2026-12-01
 
 ### Added
+- **Replace a section in place**: `create_design` accepts `replace`, a section or root ID from this session.
+  - **Section in a page container:** the new design takes the same position, including a middle section.
+  - **Top-level frame:** the new design keeps the same x/y and layer order.
+  - **Safety:** the old layer is removed only after the new one renders; failures change nothing. `replace` cannot be combined with `appendTo` or target a whole page container.
+  - **Update:** bridge protocol 7. Older bridges are replaced automatically; rebuild and reopen the plugin.
 - **House style** (`knowledge/house-style.md`, also served as `get_design_guidelines` module `house-style`): seven rules from ATELIER v5. They cover one serif word per headline, Regular display with big scale jumps, a numbered index column, photos as captioned plates, hairline ledgers instead of cards, compression and release ending in an oversized wordmark, and accent discipline. The skill loads it by default unless the user fixes another style.
 - **Nested instance text**: `texts` keys may be dotted (`"place.city"`) to set text inside a nested instance, matched by its key or component name. Unknown paths fail before anything reaches Figma.
 - **Native Figma components**: Blueprint `figmaComponents: true` renders every used stack component once as a main component in a "<name> — Components" frame beside the design, with dependencies first. Each use becomes an instance; root overrides and `texts` (including runs) are applied as instance overrides. A failed render removes the main components too.
@@ -45,7 +50,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 - **Frames stay editable after reconnecting**: the plugin remembers frames the agent created, per document (in Figma client storage when available). A frame is restored only if it still exists with the same name. Page containers are remembered too, so `appendTo` keeps working.
 - **No manual restarts after protocol updates**: a restarted AI client now stops an older bridge itself, but only one it can verify as yours (its private state-file secret and process ID). A newer or unverified bridge keeps running and is reported as `BRIDGE_INCOMPATIBLE`, as before. Pair the plugin again afterwards.
 - Maximum text size raised from 256 to **640 px** for display wordmarks.
-- Bridge protocol is now **5** (2 images, 3 icons, 4 appendTo, 5 inspect and edit). Restart every AI client and rebuild the plugin after updating.
+- Bridge protocol is now **7** (2 images, 3 icons, 4 appendTo, 5 inspect and edit, 6 resume grants, 7 replace). Restart every AI client and rebuild the plugin after updating.
 - `critique.md` states the evaluator's 35–90 character measure check (45–75 stays the typography target).
 
 ### Fixed

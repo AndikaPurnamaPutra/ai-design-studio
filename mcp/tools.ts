@@ -64,19 +64,21 @@ export function createMcp(broker: BridgePort, options: { library?: URL; assets?:
   }, async (args, { signal }) => text((await broker.execute({ type: 'get_available_fonts', query: fontQuery.parse(args) }, signal)).output));
 
   server.registerTool('create_design', {
-    description: 'Render native editable layers on the approved page. Supply either a v1 blueprint or a legacy v0.1 design. Set appendTo to a root or page ID from this session to add the design below it as the next section.',
+    description: 'Render native editable layers on the approved page. Supply either a v1 blueprint or a legacy v0.1 design. Set appendTo to a root or page ID from this session to add the design below it as the next section, or replace to a section or root ID from this session to swap it in place (same position; the old one is removed only after the new one renders).',
     inputSchema: {
       appendTo: z.string().min(1).max(80).optional(),
+      replace: z.string().min(1).max(80).optional(),
       blueprint: z.record(z.string(), z.unknown()).optional(),
       design: z.record(z.string(), z.unknown()).optional(),
     },
     annotations: { destructiveHint: false, idempotentHint: false },
-  }, async ({ blueprint, design, appendTo }, { signal }) => {
+  }, async ({ blueprint, design, appendTo, replace }, { signal }) => {
     if ((blueprint === undefined) === (design === undefined)) throw new Error('Supply exactly one of blueprint or design.');
+    if (appendTo && replace) throw new Error('Use either appendTo or replace, not both.');
     const compiled = blueprint === undefined ? validateDesign(design) : compileBlueprint(blueprint);
     const { design: validated, images } = resolveDesignAssets(compiled, assets);
     const icons = resolveDesignIcons(validated);
-    return text((await broker.execute({ type: 'create_design', design: validated, ...(images ? { images } : {}), ...(icons ? { icons } : {}), ...(appendTo ? { appendTo } : {}) }, signal)).output);
+    return text((await broker.execute({ type: 'create_design', design: validated, ...(images ? { images } : {}), ...(icons ? { icons } : {}), ...(appendTo ? { appendTo } : {}), ...(replace ? { replace } : {}) }, signal)).output);
   });
 
   server.registerTool('inspect_design', {

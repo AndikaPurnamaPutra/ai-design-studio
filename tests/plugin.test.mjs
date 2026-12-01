@@ -727,6 +727,30 @@ test('figmaComponents: appended sections share one Components frame and reuse id
   assert.equal(two.children[0].children[0].characters, '2');
 });
 
+// replace: swap a section in place; the old one is removed only after the new one renders.
+test('replace swaps a middle section in place and a top-level frame at its position', async () => {
+  const { plugin, outputs } = await runSequence([
+    () => ({ type: 'create_design', design: section('A') }),
+    (out) => ({ type: 'create_design', design: section('B'), appendTo: out[0].output.nodeId }),
+    (out) => ({ type: 'create_design', design: section('C'), appendTo: out[1].output.pageId }),
+    (out) => ({ type: 'create_design', design: section('B2'), replace: out[1].output.nodeId }),
+    () => ({ type: 'create_design', design: section('Solo') }),
+    (out, p) => { const solo = p.page.children.find((n) => n.name === 'Solo'); solo.x = 777; solo.y = 333; return { type: 'create_design', design: section('Solo2'), replace: out[4].output.nodeId }; },
+    (out) => ({ type: 'create_design', design: section('Boom'), replace: out[5].output.nodeId }),
+    (out) => ({ type: 'create_design', design: section('X'), replace: out[1].output.pageId }),
+  ], { failOnAppend: 'Boom block' });
+  for (const out of outputs.slice(0, 6)) assert.equal(out.type, 'create_design', out.message);
+  const page = plugin.page.children.find((n) => n.name === 'A — page');
+  assert.deepEqual(page.children.map((n) => n.name), ['A', 'B2', 'C']);
+  const solo = plugin.page.children.find((n) => n.name === 'Solo2');
+  assert.deepEqual([solo.x, solo.y], [777, 333]);
+  assert.equal(plugin.page.children.some((n) => n.name === 'Solo'), false);
+  assert.equal(outputs[6].type, 'error', 'a failed replacement keeps the original');
+  assert.ok(plugin.page.children.some((n) => n.name === 'Solo2'));
+  assert.equal(plugin.page.children.some((n) => n.name === 'Boom'), false);
+  assert.match(outputs[7].message, /not a whole page container/);
+});
+
 // Append sections: later designs stack below a session frame inside one page container.
 async function runSequence(steps, options = {}) {
   const identity = { sessionId: randomUUID(), token: '1'.repeat(32) };
@@ -750,7 +774,7 @@ async function runSequence(steps, options = {}) {
     },
   });
   await plugin.request({ type: 'bridge-connect', code: '2'.repeat(32) });
-  for (let i = 0; outputs.length < steps.length && i < 200; i++) await new Promise((resolve) => setTimeout(resolve, 20));
+  for (let i = 0; outputs.length < steps.length && i < 600; i++) await new Promise((resolve) => setTimeout(resolve, 20));
   await plugin.request({ type: 'bridge-disconnect' });
   return { plugin, outputs };
 }

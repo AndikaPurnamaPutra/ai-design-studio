@@ -150,6 +150,7 @@ AI bisa membangun satu landing page section demi section, dan semuanya tetap ber
 
 - Section pertama (biasanya hero) dibuat seperti biasa.
 - Section berikutnya ditambahkan dengan `appendTo` ke frame sebelumnya. Plugin membungkus hero dalam satu **page container** Auto Layout vertikal, lalu menaruh setiap section baru di bawahnya.
+- **Mengganti satu section:** minta misalnya *"buat ulang section Work"*. AI memakai `replace`, sehingga section baru menempati **posisi yang sama**, termasuk section di tengah halaman. Section lama baru dihapus setelah yang baru berhasil dibuat. Kalau gagal, tidak ada yang berubah.
 - Cukup minta, misalnya: *"lanjutkan section Selected work di bawah hero tadi"*.
 - Batasannya: section harus selebar halaman, dan hanya bisa ditambahkan ke frame yang dibuat **di sesi yang sama**. Frame lama tidak pernah disentuh. Kalau gagal, semuanya dikembalikan ke posisi semula.
 

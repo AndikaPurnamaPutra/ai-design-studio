@@ -152,6 +152,7 @@ export async function renderDesign(
   input: unknown, assets: ReadonlyMap<string, Uint8Array>, beforeCreate?: () => Promise<void>,
   icons: ReadonlyMap<string, string> = new Map(), appendTo?: FrameNode,
   findLibrary?: (name: string) => FrameNode | undefined,
+  replace?: FrameNode,
 ) {
   const design = validateDesign(input);
   const page = figma.currentPage;
@@ -285,7 +286,15 @@ export async function renderDesign(
     if (figma.currentPage.id !== page.id) throw new Error('The active page changed. Generate again on the intended page.');
     let container: FrameNode | PageNode = page;
     let wrapper: FrameNode | undefined;
-    if (appendTo) {
+    // Replacing a section renders into its page container; replacing a top-level frame renders on the page.
+    const replaceParent = replace?.parent;
+    if (replace && replaceParent?.type === 'FRAME' && pageContainers.has(replaceParent.id)) {
+      wrapper = replaceParent;
+      container = wrapper;
+      if (design.root.width.mode === 'fixed' && design.root.width.value > wrapper.width) {
+        throw new Error(`The section is ${design.root.width.value} px wide but the page is ${wrapper.width} px.`);
+      }
+    } else if (appendTo) {
       ({ wrapper, restore } = pageContainer(appendTo, page));
       container = wrapper;
       if (design.root.width.mode === 'fixed' && design.root.width.value > wrapper.width) {
@@ -331,7 +340,11 @@ export async function renderDesign(
     }
     const root = createNode(design.root, container);
     if (root.type !== 'FRAME') throw new Error('Expected a root frame.');
-    if (!wrapper) placeOnPage(root, page);
+    if (replace && replaceParent && 'children' in replaceParent) {
+      // Take the old layer's place in its parent's order (and, on the page, its position), then remove it last.
+      replaceParent.insertChild(replaceParent.children.indexOf(replace), root);
+      if (replaceParent.type === 'PAGE') { root.x = replace.x; root.y = replace.y; }
+    } else if (!wrapper) placeOnPage(root, page);
     if (library && newLibrary) {
       const anchor = wrapper ?? root;
       library.x = anchor.x + anchor.width + 120;
@@ -339,6 +352,7 @@ export async function renderDesign(
     }
     figma.viewport.scrollAndZoomIntoView([root]);
     page.selection = [root];
+    if (replace && !replace.removed) replace.remove();
     return { root, page: wrapper, library, warnings: resources.warnings };
   } catch (error) {
     for (const node of created.reverse()) {
