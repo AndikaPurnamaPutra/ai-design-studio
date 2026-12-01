@@ -110,6 +110,40 @@ test('unrelated listener on the port is reported, STDIO keeps working, nothing i
   assert.equal(result(await a.call('get_design_guidelines')).guidance.length > 0, true);
 });
 
+// Priority 4: an older bridge of ours is replaced automatically; anything unverified or newer is left alone.
+async function fakeBridge(t, box, protocol, writeState = true) {
+  const { spawn } = await import('node:child_process');
+  const child = spawn(process.execPath, ['tests/fixtures/old-bridge.mjs', String(box.port), join(box.env.AI_DESIGN_STUDIO_HOME, `bridge-${box.port}.json`), String(protocol), writeState ? '1' : '0'], { stdio: ['ignore', 'pipe', 'ignore'] });
+  await new Promise((resolve) => child.stdout.once('data', resolve));
+  const exited = new Promise((resolve) => child.once('exit', resolve));
+  t.after(() => { if (child.exitCode === null) child.kill('SIGTERM'); });
+  return { child, exited };
+}
+
+test('an older verified bridge is stopped and replaced by this version', { skip }, async (t) => {
+  const box = sandbox(t);
+  const old = await fakeBridge(t, box, 1);
+  const a = await box.start();
+  const status = result(await a.call('get_connection_status', { details: true }));
+  assert.equal(status.bridge, 'ok', JSON.stringify(status.error));
+  await old.exited;
+  assert.notEqual(status.bridgeInfo.pid, old.child.pid);
+  assert.equal(await box.bridgePid(), status.bridgeInfo.pid);
+});
+
+test('an unverified or newer bridge is never stopped', { skip }, async (t) => {
+  for (const [protocol, writeState] of [[1, false], [99, true]]) {
+    const box = sandbox(t);
+    const other = await fakeBridge(t, box, protocol, writeState);
+    const a = await box.start();
+    const status = result(await a.call('get_connection_status'));
+    assert.equal(status.error.code, 'BRIDGE_INCOMPATIBLE');
+    assert.equal(other.child.exitCode, null, `protocol ${protocol} bridge must keep running`);
+    other.child.kill('SIGTERM');
+    await other.exited;
+  }
+});
+
 test('single client renders legacy and Blueprint designs through the shared bridge', { skip }, async (t) => {
   const box = sandbox(t);
   const a = await box.start();

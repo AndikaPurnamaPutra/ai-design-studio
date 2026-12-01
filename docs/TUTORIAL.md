@@ -191,7 +191,7 @@ node scripts/sync-skill.mjs
 
 Lalu:
 1. Restart AI client. Di VS Code: **Cmd+Shift+P → Developer: Reload Window**.
-2. Di Figma, **tutup plugin sepenuhnya**, tunggu sekitar 1,5 menit sampai bridge lama berhenti sendiri, lalu buka lagi. Langkah ini wajib kalau CHANGELOG menyebut versi protokol naik; kalau dilewati, muncul `BRIDGE_INCOMPATIBLE`.
+2. Buka lagi plugin di Figma dan pairing ulang dengan kode baru. Kalau versi protokol naik, AI client yang baru otomatis menghentikan bridge lama milik Anda sendiri (identitasnya dicek dulu), jadi Anda tidak perlu menunggu atau menghentikan proses secara manual.
 3. Lakukan pairing ulang (langkah 5).
 
 Server MCP yang masih berjalan memakai kode lama sampai di-restart. Kalau tool baru tidak muncul, penyebabnya hampir selalu ini.
@@ -204,7 +204,7 @@ Server MCP yang masih berjalan memakai kode lama sampai di-restart. Kalau tool b
 | `This MCP client is not approved` | Belum pairing, atau sesi lama terputus | Minta kode baru, lalu pairing |
 | Kode pairing ditolak | Kode sudah lewat 5 menit | Minta kode baru |
 | `Unknown icon` | Nama ikon salah | Pakai salah satu nama yang disarankan di pesan error |
-| `BRIDGE_INCOMPATIBLE` | Bridge versi lama masih hidup, biasanya karena plugin Figma masih terhubung | Tutup plugin, tunggu ~1,5 menit, buka lagi. Atau hentikan proses dari `lsof -nP -iTCP:3848 -sTCP:LISTEN` |
+| `BRIDGE_INCOMPATIBLE` | AI client lain masih menjalankan versi **lebih baru** (bridge lama sudah diganti otomatis), atau bridge tidak bisa diverifikasi | Restart semua AI client yang memakai ai-design-studio supaya versinya sama |
 | `Unknown asset` | Foto belum di-index atau belum `ready` | `prepare`, `index`, lalu isi metadata |
 | `changed since indexing` | File foto diubah setelah index | Jalankan `index` lagi |
 | `Used Inter Regular for …` | Font tidak terpasang | Pasang font, lalu restart Figma |

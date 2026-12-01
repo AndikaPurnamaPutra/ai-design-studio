@@ -17,6 +17,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 - **Documentation**: a step-by-step [tutorial](docs/TUTORIAL.md) (Bahasa Indonesia) and this changelog.
 
 ### Changed
+- **No manual restarts after protocol updates**: a restarted AI client now stops an older bridge itself, but only one it can verify as yours (its private state-file secret and process ID). A newer or unverified bridge keeps running and is reported as `BRIDGE_INCOMPATIBLE`, as before. Pair the plugin again afterwards.
 - Maximum text size raised from 256 to **640 px** for display wordmarks.
 - Bridge protocol is now **5** (2 images, 3 icons, 4 appendTo, 5 inspect and edit). Restart every AI client and rebuild the plugin after updating.
 - `critique.md` states the evaluator's 35–90 character measure check (45–75 stays the typography target).

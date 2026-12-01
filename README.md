@@ -94,7 +94,7 @@ npm run build
 node scripts/sync-skill.mjs                           # after editing skills/figma-design
 ```
 
-After changing code in `mcp/` or `src/`, rebuild, restart the AI client (in VS Code: **Developer: Reload Window**) and reopen the plugin. A running MCP server keeps its old code and tool list until it restarts.
+After changing code in `mcp/` or `src/`, rebuild, restart the AI client (in VS Code: **Developer: Reload Window**) and reopen the plugin. A running MCP server keeps its old code and tool list until it restarts. When the bridge protocol changes, the restarted client stops the older bridge by itself after verifying it is yours (same private secret and process); a newer or unverified bridge is never stopped. Pair the plugin again afterwards.
 
 The design history and decisions are in [docs/](docs/): architecture in [05](docs/05-SYSTEM-ARCHITECTURE.md), Blueprint features in [13](docs/13-POC04B-EXPRESSIVENESS.md) and [14](docs/14-POC04C-COMPOSITION.md), references in [15](docs/15-POC04E-REFERENCES.md), assets in [16](docs/16-POC05A-ASSETS.md), and the craft study in [17](docs/17-STUDY-GRANGER.md).
 

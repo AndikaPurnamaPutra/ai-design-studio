@@ -34,6 +34,8 @@ export function createBridgeClient(config: BridgeConfig, options: { name: string
   let connecting: Promise<void> | undefined;
   let lastError: ConnectionError | undefined;
   let recoveries = 0;
+  let replaceable: number | undefined; // pid of a verified older bridge of ours
+  let replaced = 0;
   let closed = false;
   const spawns: number[] = [];
 
@@ -74,7 +76,12 @@ export function createBridgeClient(config: BridgeConfig, options: { name: string
     } catch { return undefined; }
   }
 
+  function statePid() {
+    try { return JSON.parse(readFileSync(config.stateFile, 'utf8')).pid as unknown; } catch { return undefined; }
+  }
+
   async function probe(): Promise<Probe> {
+    replaceable = undefined;
     const nonce = randomBytes(16).toString('hex');
     let reply: Reply;
     try {
@@ -85,8 +92,13 @@ export function createBridgeClient(config: BridgeConfig, options: { name: string
     }
     const body = reply.body;
     if (reply.status !== 200 || body?.service !== SERVICE) return 'foreign';
-    if (body.protocol !== PROTOCOL) return 'incompatible';
     const candidate = readSecret();
+    if (body.protocol !== PROTOCOL) {
+      // An older bridge started by this user (same private secret, same pid) may be replaced; a newer one never.
+      replaceable = typeof body.protocol === 'number' && body.protocol < PROTOCOL && candidate && body.proof === proof(candidate, nonce)
+        && Number.isInteger(body.pid) && body.pid > 1 && statePid() === body.pid ? body.pid : undefined;
+      return 'incompatible';
+    }
     if (!candidate || body.proof !== proof(candidate, nonce)) return 'unverified';
     secret = candidate;
     bridgePid = Number(body.pid);
@@ -127,9 +139,15 @@ export function createBridgeClient(config: BridgeConfig, options: { name: string
         throw new ConnectionError('BRIDGE_PORT_IN_USE', `Port ${config.port} is used by a process that is not the AI Design Studio bridge.`,
           `Run "lsof -nP -iTCP:${config.port} -sTCP:LISTEN" to find its owner. An older ai-design-studio MCP version also causes this: update or restart that client.`);
       }
+      if (state === 'incompatible' && replaceable !== undefined && replaced === 0) {
+        // Stop the verified older bridge; the next probe finds the port free and starts this version.
+        try { process.kill(replaceable, 'SIGTERM'); replaced = replaceable; } catch { /* already gone */ }
+        await delay(DISCOVERY_DELAY_MS * 3);
+        continue;
+      }
       if (state === 'incompatible') {
         throw new ConnectionError('BRIDGE_INCOMPATIBLE', `A bridge with a different protocol version already owns port ${config.port}.`,
-          'Restart every AI client that uses ai-design-studio so they run the same version.');
+          'Another AI client runs a newer ai-design-studio version. Restart every AI client so they run the same version.');
       }
       if (state === 'absent' && !spawned && options.spawnDaemon !== false) {
         startDaemon();
