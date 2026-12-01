@@ -61,11 +61,40 @@ test('clients are isolated: approval is per client and owner loss ends only its 
   assert.equal(broker.status(a).connected, true);
   assert.throws(() => broker.status(b), /not registered/);
   broker.unregister(a);
-  assert.throws(() => broker.poll(figma), /expired or disconnected/);
+  // The session waits for a restarted client with the same label; others still cannot use it.
+  assert.equal(broker.poll(figma), null);
   const c = broker.register('c');
+  assert.equal(broker.status(c).authorized, false);
+  const again = broker.register('a-restarted', 'a');
+  assert.equal(broker.status(again).authorized, true);
+  broker.revoke(figma);
   await new Promise((resolve) => setTimeout(resolve, 60));
   assert.equal(broker.sweep(), true);
   assert.throws(() => broker.touch(c), /not registered/);
+});
+
+test('resume grants reconnect the same page without a code and end on Disconnect', async () => {
+  const { createGrantStore } = await import('../mcp/grants.ts');
+  const grants = createGrantStore();
+  const first = createSessionBroker(20_000, 30_000, grants);
+  const owner = first.register('mcp-1', 'cwd-x');
+  const { resume, ...figma } = first.approve({ ...input, code: first.status(owner).approvalCode });
+  assert.match(resume, /^[0-9a-f]{32}$/);
+  first.disconnect('bridge stopped');
+
+  // A new bridge (same grant file) accepts the token for the same document and page only.
+  const second = createSessionBroker(20_000, 30_000, grants);
+  assert.throws(() => second.resume({ resume, document: input.document, page: 'Other page' }), /Pair again/);
+  assert.throws(() => second.resume({ resume: '9'.repeat(32), ...input }), /Pair again/);
+  const resumed = second.resume({ resume, document: input.document, page: input.page });
+  const stranger = second.register('mcp-2', 'cwd-y');
+  assert.equal(second.status(stranger).authorized, false);
+  const restarted = second.register('mcp-3', 'cwd-x');
+  assert.equal(second.status(restarted).authorized, true);
+  assert.equal(second.status(stranger).authorized, false, 'the first matching client keeps the session');
+  second.revoke(resumed);
+  assert.throws(() => second.resume({ resume, document: input.document, page: input.page }), /Pair again/);
+  assert.ok(figma.sessionId);
 });
 
 test('timed-out and canceled commands cannot be claimed or completed', async () => {

@@ -88,6 +88,8 @@ Penting:
 - Kode berlaku **5 menit**. Kalau kedaluwarsa, minta kode baru.
 - Sesi terkunci ke **satu halaman**. Kalau pindah halaman, sambungkan ulang.
 - Setiap AI client punya kodenya sendiri.
+- **Tidak perlu pairing ulang setelah restart:** setelah pairing pertama, plugin menyimpan token sambung ulang yang berlaku **12 jam**, hanya untuk dokumen dan halaman yang sama. Kalau AI client di-restart (misalnya **Reload Window**) atau bridge berganti versi, plugin menampilkan *Reconnecting…* lalu tersambung sendiri. Ini juga berlaku kalau plugin dibuka lagi di halaman yang sama.
+- Klik **Disconnect** di plugin untuk menghapus token itu. Setelahnya, Anda perlu kode baru lagi.
 
 ## 6. Membuat desain pertama
 
@@ -134,7 +136,7 @@ Foto asli tidak pernah diubah atau diunggah. Folder `inbox/` dan `prepared/` tid
 
 - **Membaca canvas:** AI bisa melihat struktur frame di halaman yang disetujui (nama layer, ukuran, Auto Layout, warna, teks dan font). Ini termasuk desain yang Anda buat sendiri, supaya AI paham konteksnya. Membaca tidak mengubah apa pun.
 - **Revisi kecil di tempat:** untuk desain yang dibuat AI **di sesi yang sama**, AI bisa mengganti teks, warna, opasitas, ukuran font, posisi, ukuran, nama layer, atau menghapus layer, tanpa membuat ulang seluruh frame. Contoh permintaan: *"ganti judulnya jadi …"*, *"buat tombolnya hitam"*.
-- **Batasan:** layer buatan Anda sendiri atau dari sesi sebelumnya hanya bisa dibaca, tidak bisa diedit. Sesi baru dimulai setiap kali plugin ditutup, AI client di-restart, atau Anda pairing ulang, sehingga pesan *"was not created in this session"* untuk frame lama memang wajar. Kalau satu perubahan gagal, semua perubahan dalam permintaan itu dibatalkan.
+- **Batasan:** layer buatan Anda sendiri hanya bisa dibaca, tidak bisa diedit. Frame buatan AI tetap bisa diedit setelah restart atau sambung ulang, karena plugin mengingatnya per dokumen. Kalau nama frame itu Anda ganti manual atau frame-nya dihapus, AI tidak lagi menganggapnya miliknya. Kalau satu perubahan gagal, semua perubahan dalam permintaan itu dibatalkan.
 
 ### Halaman dengan beberapa section
 
@@ -191,7 +193,7 @@ node scripts/sync-skill.mjs
 
 Lalu:
 1. Restart AI client. Di VS Code: **Cmd+Shift+P → Developer: Reload Window**.
-2. Buka lagi plugin di Figma dan pairing ulang dengan kode baru. Kalau versi protokol naik, AI client yang baru otomatis menghentikan bridge lama milik Anda sendiri (identitasnya dicek dulu), jadi Anda tidak perlu menunggu atau menghentikan proses secara manual.
+2. Plugin biasanya tersambung kembali sendiri (*Reconnecting…*). Pairing ulang dengan kode baru hanya perlu kalau token 12 jam sudah habis atau Anda menekan Disconnect. Kalau versi protokol naik, AI client yang baru otomatis menghentikan bridge lama milik Anda sendiri (identitasnya dicek dulu), jadi Anda tidak perlu menunggu atau menghentikan proses secara manual.
 3. Lakukan pairing ulang (langkah 5).
 
 Server MCP yang masih berjalan memakai kode lama sampai di-restart. Kalau tool baru tidak muncul, penyebabnya hampir selalu ini.

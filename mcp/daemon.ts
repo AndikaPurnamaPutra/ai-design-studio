@@ -8,10 +8,12 @@ import { chmodSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync }
 import { PROTOCOL, bridgeConfig } from './config.ts';
 import { createBridgeHttp } from './http.ts';
 import { createSessionBroker } from './session.ts';
+import { createGrantStore } from './grants.ts';
+import { join } from 'node:path';
 
 const config = bridgeConfig();
 const secret = randomBytes(32).toString('hex');
-const broker = createSessionBroker(undefined, config.clientLeaseMs);
+const broker = createSessionBroker(undefined, config.clientLeaseMs, createGrantStore(join(config.home, `grants-${config.port}.json`)));
 const startedAt = Date.now();
 const http = createBridgeHttp(broker, {
   port: config.port, secret, diagnostics: () => ({ uptimeSeconds: Math.round((Date.now() - startedAt) / 1000) }),

@@ -254,7 +254,7 @@ test('plugin bridge renders a real mock frame, limits preview ownership, and dis
       const data = JSON.parse(init.body);
       if (path === '/connect') {
         assert.equal(data.page, 'Approved page');
-        return respond(identity);
+        return respond({ ...identity, resume: '3'.repeat(32) });
       }
       assert.equal(data.token, identity.token);
       if (path === '/poll') {
@@ -291,12 +291,39 @@ test('plugin bridge renders a real mock frame, limits preview ownership, and dis
   assert.equal(plugin.messages.at(-1).status, 'disconnected');
 });
 
+test('a lost session reconnects with the resume token; Disconnect forgets it', async () => {
+  const calls = [];
+  let polls = 0;
+  const respond = (payload, ok = true) => ({ ok, json: async () => payload });
+  const plugin = startPlugin({
+    async fetch(url, init) {
+      const path = new URL(url).pathname;
+      const data = JSON.parse(init.body);
+      calls.push([path, data]);
+      if (path === '/connect') return respond({ sessionId: randomUUID(), token: '1'.repeat(32), resume: '3'.repeat(32) });
+      if (path === '/resume') return respond({ sessionId: randomUUID(), token: '4'.repeat(32) });
+      if (path === '/poll') return ++polls === 1 ? respond({ error: 'Session expired or disconnected.' }, false) : respond({ command: null });
+      return respond({});
+    },
+  });
+  void plugin.request({ type: 'bridge-connect', code: '2'.repeat(32) });
+  for (let i = 0; i < 100 && !calls.some(([path]) => path === '/resume'); i++) await new Promise((r) => setTimeout(r, 20));
+  const resume = calls.find(([path]) => path === '/resume');
+  assert.ok(resume, 'plugin tried to resume');
+  assert.deepEqual(resume[1], { resume: '3'.repeat(32), document: plugin.messages.length ? resume[1].document : '', page: 'Approved page' });
+  for (let i = 0; i < 50 && plugin.messages.at(-1).status !== 'connected'; i++) await new Promise((r) => setTimeout(r, 20));
+  assert.equal(plugin.messages.at(-1).status, 'connected');
+  await plugin.request({ type: 'bridge-disconnect' });
+  assert.equal(plugin.messages.at(-1).status, 'disconnected');
+  assert.ok(calls.some(([path, data]) => path === '/disconnect' && data.token === '4'.repeat(32)));
+});
+
 test('changing page before the pre-mutation check prevents a bridge render', async () => {
   const fixture = JSON.parse(readFileSync(new URL('../src/fixtures/forma.json', import.meta.url)));
   const plugin = startPlugin({
     async fetch(url) {
       switch (new URL(url).pathname) {
-        case '/connect': return { ok: true, json: async () => ({ sessionId: randomUUID(), token: '1'.repeat(32) }) };
+        case '/connect': return { ok: true, json: async () => ({ sessionId: randomUUID(), token: '1'.repeat(32), resume: '3'.repeat(32) }) };
         case '/poll': return { ok: true, json: async () => ({
           command: { requestId: randomUUID(), deadline: Date.now() + 10_000, command: { type: 'create_design', design: fixture } },
         }) };
@@ -319,7 +346,7 @@ async function renderThroughBridge(design, options = {}) {
     ...options,
     async fetch(url, init) {
       const path = new URL(url).pathname;
-      if (path === '/connect') return respond(identity);
+      if (path === '/connect') return respond({ ...identity, resume: '3'.repeat(32) });
       if (path === '/poll') {
         const command = pending ? { requestId: randomUUID(), deadline: Date.now() + 10_000, command: pending } : null;
         pending = undefined;
@@ -578,7 +605,7 @@ async function runSequence(steps, options = {}) {
     ...options,
     async fetch(url, init) {
       const path = new URL(url).pathname;
-      if (path === '/connect') return respond(identity);
+      if (path === '/connect') return respond({ ...identity, resume: '3'.repeat(32) });
       if (path === '/poll') {
         if (waiting || index >= steps.length) return respond({ command: null });
         waiting = true;

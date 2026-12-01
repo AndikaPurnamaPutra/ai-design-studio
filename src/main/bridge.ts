@@ -1,11 +1,11 @@
 import {
-  BRIDGE_URL, DEFAULT_PREVIEW_EDGE, MAX_PREVIEW_BYTES, commandResult, credentials, pollReply,
+  BRIDGE_URL, DEFAULT_PREVIEW_EDGE, MAX_PREVIEW_BYTES, approval, commandResult, credentials, pollReply,
   type BridgeAction, type BridgeCredentials, type BridgeState, type CommandEnvelope, type ResultInput,
 } from '../bridge';
 import { lookupFonts } from '../schema/fonts';
 import { formaAssets } from '../fixtures/assets';
 import { inspectImage } from '../schema/image';
-import { renderDesign } from './render';
+import { adoptPageContainer, isPageContainer, renderDesign } from './render';
 import { applyEdits, inspectCanvas } from './canvas';
 
 type Session = {
@@ -25,6 +25,23 @@ function within<T>(operation: Promise<T>, milliseconds: number, message: string)
   });
 }
 
+/** The bridge answered with an error (as opposed to being unreachable). */
+class Rejected extends Error {}
+
+const RESUME_RETRY_MS = 2_000;
+const RESUME_WINDOW_MS = 10 * 60 * 1000;
+const MAX_REMEMBERED = 200;
+type Resume = { token: string; document: string; pageId: string; page: string };
+type Remembered = { id: string; name: string; container?: boolean };
+
+/** clientStorage is best effort: development plugins without a manifest ID may not support it. */
+async function stored<T>(key: string): Promise<T | undefined> {
+  try { return await figma.clientStorage.getAsync(key) as T | undefined; } catch { return undefined; }
+}
+async function store(key: string, value: unknown) {
+  try { if (value === undefined) await figma.clientStorage.deleteAsync(key); else await figma.clientStorage.setAsync(key, value); } catch { /* unavailable */ }
+}
+
 async function post(route: string, body: object): Promise<unknown> {
   const operation = async () => {
     let response: FetchResponse;
@@ -40,14 +57,14 @@ async function post(route: string, body: object): Promise<unknown> {
     if (!response.ok) {
       const message = data && typeof data === 'object' && 'error' in data && typeof data.error === 'string'
         ? data.error.slice(0, 500) : 'The local bridge rejected the request.';
-      throw new Error(message);
+      throw new Rejected(message);
     }
     return data;
   };
   return within(operation(), 4000, 'The local bridge did not respond. Reconnect in Figma.');
 }
 
-/** A layer is session-owned when it, or an ancestor, is a root or page container created in this session. */
+/** A layer is owned when it, or an ancestor, is a root or page container the agent created (this run or remembered). */
 function owns(current: Session, node: BaseNode) {
   for (let n: BaseNode | null = node; n && n.type !== 'PAGE'; n = n.parent) {
     const frame = current.frames.get(n.id);
@@ -61,6 +78,36 @@ export function createBridgeController() {
   let connectionAttempt = 0;
   let pollTimer: number | undefined;
   let state: BridgeState = { type: 'bridge-state', status: 'disconnected' };
+  // Frames the agent created, kept across sessions while the plugin runs and remembered per document.
+  const owned = new Map<string, FrameNode>();
+  let resume: Resume | undefined;
+  const docName = () => figma.root.name.slice(0, 200) || 'Figma Design';
+  const ownedKey = () => `owned:${docName()}`;
+
+  async function remember() {
+    const items: Remembered[] = [];
+    for (const [id, frame] of owned) if (!frame.removed) items.push({ id, name: frame.name, ...(isPageContainer(id) ? { container: true } : {}) });
+    await store(ownedKey(), items.slice(-MAX_REMEMBERED));
+  }
+
+  /** Restores remembered frames that still exist with the same name; anything else stays read-only. */
+  const restored = (async () => {
+    const items = await stored<Remembered[]>(ownedKey());
+    for (const item of Array.isArray(items) ? items.slice(-MAX_REMEMBERED) : []) {
+      if (!item || typeof item.id !== 'string' || typeof item.name !== 'string') continue;
+      const node = await figma.getNodeByIdAsync(item.id).catch(() => null);
+      if (!node || node.type !== 'FRAME' || node.removed || node.name !== item.name) continue;
+      owned.set(node.id, node);
+      if (item.container) adoptPageContainer(node.id);
+    }
+    const saved = await stored<Resume>('resume');
+    if (saved && typeof saved.token === 'string' && /^[0-9a-f]{32}$/.test(saved.token)) resume = saved;
+  })();
+
+  function setResume(next: Resume | undefined) {
+    resume = next;
+    void store('resume', next);
+  }
 
   function update(next: Omit<BridgeState, 'type'>) {
     state = { type: 'bridge-state', ...next };
@@ -75,6 +122,57 @@ export function createBridgeController() {
     if (previous) void post('/disconnect', previous.identity).catch(() => {});
     update({ status: 'disconnected', error });
   }
+
+  /** The user pressed Disconnect: revoke the session and forget the resume token. */
+  function userDisconnect() {
+    setResume(undefined);
+    disconnect();
+  }
+
+  /** The session was lost (bridge or AI client restart): reconnect with the resume token if it fits this page. */
+  function lost(error: string) {
+    connectionAttempt++;
+    if (pollTimer !== undefined) clearTimeout(pollTimer);
+    session = undefined;
+    if (resume && resume.document === docName() && resume.pageId === figma.currentPage.id) void reconnect();
+    else update({ status: 'disconnected', error });
+  }
+
+  async function start(identity: BridgeCredentials, attempt: number) {
+    const page = figma.currentPage;
+    if (attempt !== connectionAttempt || page.id !== (resume?.pageId ?? page.id)) {
+      void post('/disconnect', identity).catch(() => {});
+      return;
+    }
+    const current: Session = { identity, documentId: figma.root.id, page, frames: owned };
+    session = current;
+    update({ status: 'connected', sessionId: identity.sessionId, page: page.name.slice(0, 200) || 'Page', activity: 'Waiting for a command.' });
+    await poll(current);
+  }
+
+  async function reconnect() {
+    const attempt = ++connectionAttempt;
+    const until = Date.now() + RESUME_WINDOW_MS;
+    const page = figma.currentPage;
+    update({ status: 'connecting', page: page.name.slice(0, 200) || 'Page', activity: 'Reconnecting…' });
+    while (attempt === connectionAttempt && resume && Date.now() < until) {
+      if (figma.currentPage.id !== resume.pageId) break;
+      try {
+        const identity = credentials.parse(await post('/resume', { resume: resume.token, document: resume.document, page: resume.page }));
+        await start(identity, attempt);
+        return;
+      } catch (error) {
+        if (error instanceof Rejected) {
+          setResume(undefined);
+          if (attempt === connectionAttempt) disconnect(error.message);
+          return;
+        }
+      }
+      await new Promise((resolve) => setTimeout(resolve, RESUME_RETRY_MS));
+    }
+    if (attempt === connectionAttempt) disconnect('Could not reconnect. Pair again with a new code.');
+  }
+
 
   function check(current: Session, deadline = Infinity) {
     if (session !== current || figma.root.id !== current.documentId || figma.currentPage.id !== current.page.id) {
@@ -116,6 +214,7 @@ export function createBridgeController() {
         }, icons, appendTo);
         current.frames.set(root.id, root);
         if (page) current.frames.set(page.id, page);
+        await remember();
         return { type: command.type, output: { nodeId: root.id, ...(page ? { pageId: page.id } : {}), ...(warnings.length ? { warnings } : {}) } };
       }
       case 'inspect_design': {
@@ -129,6 +228,7 @@ export function createBridgeController() {
           await post('/check', { ...current.identity, requestId });
           check(current, deadline);
         });
+        await remember(); // Renames and removals change what can be restored later.
         return { type: command.type, output };
       }
       case 'export_design_preview': {
@@ -172,9 +272,14 @@ export function createBridgeController() {
       }
       pollTimer = setTimeout(() => { void poll(current); }, 750);
     } catch (error) {
-      if (session === current) disconnect(error instanceof Error ? error.message : 'The bridge disconnected.');
+      if (session === current) lost(error instanceof Error ? error.message : 'The bridge disconnected.');
     }
   }
+
+  // Reopening the plugin on the same page reconnects with a saved resume token.
+  void restored.then(() => {
+    if (state.status === 'disconnected' && resume && resume.document === docName() && resume.pageId === figma.currentPage.id) void reconnect();
+  });
 
   return {
     async handle(action: BridgeAction) {
@@ -183,27 +288,25 @@ export function createBridgeController() {
         return;
       }
       if (action.type === 'bridge-disconnect') {
-        disconnect();
+        userDisconnect();
         return;
       }
       if (state.status !== 'disconnected') return;
+      await restored;
       const attempt = ++connectionAttempt;
       const document = figma.root;
       const page = figma.currentPage;
       update({ status: 'connecting', page: page.name.slice(0, 200) || 'Page' });
       try {
-        const identity = credentials.parse(await post('/connect', {
-          code: action.code, document: document.name.slice(0, 200) || 'Figma Design', page: page.name.slice(0, 200) || 'Page',
-        }));
+        const names = { document: document.name.slice(0, 200) || 'Figma Design', page: page.name.slice(0, 200) || 'Page' };
+        const { resume: token, ...identity } = approval.parse(await post('/connect', { code: action.code, ...names }));
+        setResume({ token, document: names.document, page: names.page, pageId: page.id });
         if (attempt !== connectionAttempt || figma.currentPage.id !== page.id || figma.root.id !== document.id) {
           void post('/disconnect', identity).catch(() => {});
           if (attempt === connectionAttempt) disconnect('The active page changed. Connect again on the intended page.');
           return;
         }
-        const current = { identity, documentId: document.id, page, frames: new Map<string, FrameNode>() };
-        session = current;
-        update({ status: 'connected', sessionId: identity.sessionId, page: page.name.slice(0, 200) || 'Page', activity: 'Waiting for a command.' });
-        await poll(current);
+        await start(identity, attempt);
       } catch (error) {
         if (attempt === connectionAttempt) disconnect(error instanceof Error ? error.message : 'Could not connect.');
       }

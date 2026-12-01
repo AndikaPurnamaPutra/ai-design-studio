@@ -27,7 +27,7 @@ type Probe = 'ok' | 'absent' | 'unverified' | 'incompatible' | 'foreign';
  * MCP-side adapter. Finds the shared bridge, verifies it by challenge response before sending any
  * secret, starts it when absent, and never lets bridge failures escape as process exits.
  */
-export function createBridgeClient(config: BridgeConfig, options: { name: string; spawnDaemon?: boolean }) {
+export function createBridgeClient(config: BridgeConfig, options: { name: string; label?: string; spawnDaemon?: boolean }) {
   let secret: string | undefined;
   let identity: { clientId: string; token: string } | undefined;
   let bridgePid: number | undefined;
@@ -130,7 +130,7 @@ export function createBridgeClient(config: BridgeConfig, options: { name: string
     for (let attempt = 0; attempt < DISCOVERY_ATTEMPTS && !closed; attempt++) {
       const state = await probe();
       if (state === 'ok') {
-        const reply = await call('/agent/register', { name: options.name });
+        const reply = await call('/agent/register', { name: options.name, ...(options.label ? { label: options.label } : {}) });
         if (reply.status !== 200) throw new ConnectionError('BRIDGE_REJECTED', reply.body?.error ?? 'The bridge refused registration.', 'Retry get_connection_status.');
         identity = reply.body;
         return;

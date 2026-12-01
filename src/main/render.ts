@@ -93,6 +93,9 @@ function placeOnPage(root: FrameNode, page: PageNode) {
 // Page containers created in this plugin run. Kept in memory: plugin data needs a manifest ID,
 // and appending is limited to session frames anyway.
 const pageContainers = new Set<string>();
+export const isPageContainer = (id: string) => pageContainers.has(id);
+/** Restores a page container remembered from an earlier plugin run (verified by the caller). */
+export const adoptPageContainer = (id: string) => { pageContainers.add(id); };
 
 /**
  * Finds or creates the vertical page container for a session frame. The first append moves the frame

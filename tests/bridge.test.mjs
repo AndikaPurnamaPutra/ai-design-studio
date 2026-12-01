@@ -1,7 +1,7 @@
 // Real child-process tests for the shared bridge. Opt-in: TEST_MCP_LOOPBACK=1 node --test tests/bridge.test.mjs
 // Each test uses its own port and state directory, so a running user bridge on 3848 is never touched.
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createHash, randomBytes } from 'node:crypto';
 import { encodePng } from '../scripts/synthetic-png.mjs';
 import { createServer } from 'node:http';
@@ -48,7 +48,7 @@ function sandbox(t, extra = {}) {
   const pids = new Set();
   async function start(name = 'test') {
     const client = new Client({ name, version: '1' });
-    const transport = new StdioClientTransport({ command: process.execPath, args: ['mcp/index.ts'], env, stderr: 'ignore' });
+    const transport = new StdioClientTransport({ command: process.execPath, args: ['mcp/index.ts'], env: { ...env, AI_DESIGN_STUDIO_CLIENT_LABEL: name }, stderr: 'ignore' });
     await client.connect(transport);
     clients.push(client);
     return { client, transport, call: (tool, args = {}) => client.callTool({ name: tool, arguments: args }) };
@@ -60,7 +60,9 @@ function sandbox(t, extra = {}) {
     const status = result(await mcp.call('get_connection_status'));
     const reply = await post('/connect', { ...input, code: status.approvalCode });
     assert.equal(reply.status, 200);
-    return reply.json();
+    const { resume, ...identity } = await reply.json();
+    assert.match(resume, /^[0-9a-f]{32}$/);
+    return identity;
   }
   async function nextJob(identity) {
     return waitFor(async () => (await (await post('/poll', identity)).json()).command, 'a Figma command');
@@ -210,7 +212,7 @@ test('concurrent mutations are serialized in arrival order', { skip }, async (t)
   assert.deepEqual(result(await second), { nodeId: '2:1' });
 });
 
-test('one client disconnecting leaves the other authorized; owner loss ends its session', { skip }, async (t) => {
+test('one client disconnecting leaves the other authorized; a restarted owner reclaims the session', { skip }, async (t) => {
   const box = sandbox(t, { AI_DESIGN_STUDIO_CLIENT_LEASE_MS: '1500' });
   const [a, b] = await Promise.all([box.start('a'), box.start('b')]);
   const figma = await box.connectFigma(a);
@@ -223,10 +225,35 @@ test('one client disconnecting leaves the other authorized; owner loss ends its 
   const families = { families: [{ family: 'Inter', styles: ['Regular'] }] };
   await box.post('/result', { ...figma, requestId: job.requestId, result: { type: 'get_available_fonts', output: families } });
   assert.deepEqual(result(await fonts), families);
-  // A crashed adapter (no unregister) is detected by lease expiry.
+  // A crashed adapter (no unregister) loses ownership by lease expiry; the Figma session stays for its restart.
   process.kill(a.transport.pid, 'SIGKILL');
-  await waitFor(async () => (await box.post('/poll', figma)).status === 409, 'stale owner expiry');
+  const other = await box.start('other');
+  await sleep(2_000);
+  assert.equal((await box.post('/poll', figma)).status, 200);
+  assert.equal(result(await other.call('get_connection_status')).authorized, false);
+  const restarted = await box.start('a');
+  assert.equal(result(await restarted.call('get_connection_status')).authorized, true);
   assert.equal(alive(pid), true, 'bridge survives a crashed client');
+});
+
+test('after a bridge restart the plugin resumes from the private grant file without a code', { skip }, async (t) => {
+  const box = sandbox(t);
+  const a = await box.start('a');
+  const status = result(await a.call('get_connection_status'));
+  const { resume } = await (await box.post('/connect', { ...input, code: status.approvalCode })).json();
+  const grantFile = join(box.env.AI_DESIGN_STUDIO_HOME, `grants-${box.port}.json`);
+  assert.equal(statSync(grantFile).mode & 0o777, 0o600);
+  assert.ok(!readFileSync(grantFile, 'utf8').includes(resume), 'only the hash is stored');
+  const pid = await box.bridgePid();
+  process.kill(pid, 'SIGTERM');
+  await waitFor(() => !alive(pid), 'old bridge exit');
+  assert.equal(result(await a.call('get_connection_status')).authorized, false); // starts a new bridge
+  assert.equal((await box.post('/resume', { resume, document: input.document, page: 'Elsewhere' })).status, 409);
+  const resumed = await box.post('/resume', { resume, ...input });
+  assert.equal(resumed.status, 200);
+  assert.equal(result(await a.call('get_connection_status')).authorized, true);
+  assert.equal((await box.post('/disconnect', await resumed.json())).status, 200);
+  assert.equal((await box.post('/resume', { resume, ...input })).status, 409, 'Disconnect revokes the grant');
 });
 
 test('bridge restart is recovered transparently on the next call', { skip }, async (t) => {

@@ -1,17 +1,17 @@
 import { timingSafeEqual } from 'node:crypto';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { z } from '../src/schema/validation.ts';
-import { MAX_EXECUTE_BYTES, commandInput, connectInput, credentials, receipt, resultInput } from '../src/bridge.ts';
+import { MAX_EXECUTE_BYTES, commandInput, connectInput, credentials, receipt, resultInput, resumeInput } from '../src/bridge.ts';
 import { PROTOCOL, SERVICE, proof } from './config.ts';
 import { BridgeError, type SessionBroker } from './session.ts';
 
 const origins = new Set(['null', 'https://www.figma.com', 'https://figma.com']);
-const pluginRoutes = new Set(['/connect', '/poll', '/check', '/result', '/disconnect']);
+const pluginRoutes = new Set(['/connect', '/resume', '/poll', '/check', '/result', '/disconnect']);
 const agentRoutes = new Set(['/agent/hello', '/agent/register', '/agent/ping', '/agent/status', '/agent/execute', '/agent/unregister']);
 
 const clientCreds = z.strictObject({ clientId: z.uuid(), token: z.string().regex(/^[0-9a-f]{32}$/) });
 const hello = z.strictObject({ nonce: z.string().regex(/^[0-9a-f]{32,64}$/) });
-const register = z.strictObject({ name: z.string().min(1).max(80) });
+const register = z.strictObject({ name: z.string().min(1).max(80), label: z.string().regex(/^[0-9a-z-]{1,80}$/).optional() });
 const status = clientCreds.extend({ details: z.boolean().optional() });
 const execute = clientCreds.extend({ command: commandInput });
 
@@ -83,6 +83,9 @@ export function createBridgeHttp(broker: SessionBroker, options: { port: number;
         case '/connect':
           reply(response, 200, broker.approve(connectInput.parse(data)));
           break;
+        case '/resume':
+          reply(response, 200, broker.resume(resumeInput.parse(data)));
+          break;
         case '/poll':
           reply(response, 200, { command: broker.poll(credentials.parse(data)) });
           break;
@@ -102,7 +105,10 @@ export function createBridgeHttp(broker: SessionBroker, options: { port: number;
           reply(response, 200, { service: SERVICE, protocol: PROTOCOL, pid: process.pid, proof: proof(options.secret, hello.parse(data).nonce) });
           break;
         case '/agent/register':
-          reply(response, 200, broker.register(register.parse(data).name));
+          {
+            const { name, label } = register.parse(data);
+            reply(response, 200, broker.register(name, label));
+          }
           break;
         case '/agent/ping':
           broker.touch(clientCreds.parse(data));

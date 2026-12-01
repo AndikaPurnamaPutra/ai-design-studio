@@ -1,4 +1,5 @@
 import { randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
+import { createGrantStore, type GrantStore } from './grants.ts';
 import { COMMAND_TIMEOUT_MS, type BridgeCommand, type BridgeCredentials, type CommandEnvelope, type ResultInput } from '../src/bridge.ts';
 
 const LEASE_MS = 35_000;
@@ -22,9 +23,12 @@ type Result = Exclude<ResultInput['result'], { type: 'error' }>;
  * A Figma session belongs to the client whose approval code the user entered; other
  * clients must obtain their own approval and can never read the owner's commands or results.
  */
-export function createSessionBroker(commandTimeoutMs = COMMAND_TIMEOUT_MS, clientLeaseMs = CLIENT_LEASE_MS) {
-  const clients = new Map<string, { token: string; name: string; expiresAt: number; approval?: { code: string; expiresAt: number } }>();
-  let session: (BridgeCredentials & { owner: string; document: string; page: string; expiresAt: number }) | undefined;
+export function createSessionBroker(commandTimeoutMs = COMMAND_TIMEOUT_MS, clientLeaseMs = CLIENT_LEASE_MS, grants: GrantStore = createGrantStore()) {
+  const clients = new Map<string, { token: string; name: string; label: string; expiresAt: number; approval?: { code: string; expiresAt: number } }>();
+  // owner is undefined while a resumed session waits for a client with the same label to claim it.
+  let session: (BridgeCredentials & {
+    owner?: string; label: string; document: string; page: string; expiresAt: number; resume: string; resumeUntil: number;
+  }) | undefined;
   let pending: {
     envelope: CommandEnvelope;
     delivered: boolean;
@@ -40,7 +44,16 @@ export function createSessionBroker(commandTimeoutMs = COMMAND_TIMEOUT_MS, clien
 
   function active() {
     if (session && session.expiresAt <= Date.now()) disconnect('The Figma session expired.');
+    else if (session && !session.owner && session.resumeUntil <= Date.now()) disconnect('The resume period ended. Pair again.');
     return session;
+  }
+
+  /** A resumed session is claimed by the first live client whose label matches the approving client's. */
+  function owner(clientId: string) {
+    const current = active();
+    if (!current) return undefined;
+    if (!current.owner && clients.get(clientId)?.label === current.label) current.owner = clientId;
+    return current.owner === clientId ? current : undefined;
   }
 
   function authorize(input: BridgeCredentials) {
@@ -62,7 +75,10 @@ export function createSessionBroker(commandTimeoutMs = COMMAND_TIMEOUT_MS, clien
 
   function drop(clientId: string) {
     clients.delete(clientId);
-    if (session?.owner === clientId) disconnect('The MCP client that approved this session disconnected.');
+    if (session?.owner !== clientId) return;
+    // Keep the Figma session for a restarted client with the same label; its commands end here.
+    session.owner = undefined;
+    pending?.finish(new BridgeError('The MCP client that approved this session disconnected.', 'FIGMA_DISCONNECTED'));
   }
 
   async function acquire(signal?: AbortSignal) {
@@ -96,11 +112,11 @@ export function createSessionBroker(commandTimeoutMs = COMMAND_TIMEOUT_MS, clien
   }
 
   return {
-    register(name: string): ClientCredentials {
+    register(name: string, label = name): ClientCredentials {
       sweep();
       if (clients.size >= MAX_CLIENTS) throw new BridgeError('Too many MCP clients are registered.', 'TOO_MANY_CLIENTS');
       const identity = { clientId: randomUUID(), token: secret() };
-      clients.set(identity.clientId, { token: identity.token, name: name.slice(0, 80), expiresAt: Date.now() + clientLeaseMs });
+      clients.set(identity.clientId, { token: identity.token, name: name.slice(0, 80), label: label.slice(0, 80), expiresAt: Date.now() + clientLeaseMs });
       return identity;
     },
 
@@ -119,8 +135,9 @@ export function createSessionBroker(commandTimeoutMs = COMMAND_TIMEOUT_MS, clien
 
     status(input: ClientCredentials) {
       const entry = client(input);
-      const current = active();
-      if (current?.owner === input.clientId) {
+      const owned = owner(input.clientId);
+      if (owned) {
+        const current = owned;
         return {
           connected: true as const, authorized: true as const, document: current.document, page: current.page,
           activity: pending?.envelope.command.type ?? 'idle', queued: waiters.length,
@@ -132,11 +149,11 @@ export function createSessionBroker(commandTimeoutMs = COMMAND_TIMEOUT_MS, clien
       return {
         connected: false as const, authorized: false as const,
         approvalCode: entry.approval.code, expiresAt: entry.approval.expiresAt,
-        ...(current ? { note: 'Figma is connected to another MCP client. Disconnect it in the plugin, then enter this code.' } : {}),
+        ...(active() ? { note: 'Figma is connected to another MCP client. Disconnect it in the plugin, then enter this code.' } : {}),
       };
     },
 
-    approve(input: { code: string; document: string; page: string }): BridgeCredentials {
+    approve(input: { code: string; document: string; page: string }): BridgeCredentials & { resume: string } {
       if (active()) throw new BridgeError('Another Figma session is already connected.');
       const now = Date.now();
       const owner = [...clients].find(([, entry]) => entry.expiresAt > now && entry.approval
@@ -144,7 +161,23 @@ export function createSessionBroker(commandTimeoutMs = COMMAND_TIMEOUT_MS, clien
       if (!owner) throw new BridgeError('Approval code is invalid or expired. Get a fresh code from the agent.');
       owner[1].approval = undefined;
       const identity = { sessionId: randomUUID(), token: secret() };
-      session = { ...identity, owner: owner[0], document: input.document, page: input.page, expiresAt: now + LEASE_MS };
+      const label = owner[1].label;
+      const grant = grants.issue({ label, document: input.document, page: input.page });
+      session = { ...identity, owner: owner[0], label, document: input.document, page: input.page, expiresAt: now + LEASE_MS, resume: grant.token, resumeUntil: grant.expiresAt };
+      return { ...identity, resume: grant.token };
+    },
+
+    /** Reconnects a plugin with a resume token from an earlier approval, without a new code. */
+    resume(input: { resume: string; document: string; page: string }): BridgeCredentials {
+      const current = active();
+      if (current) {
+        if (!matches(current.resume, input.resume)) throw new BridgeError('Another Figma session is already connected.');
+        disconnect('The plugin reconnected.'); // The same plugin lost its session (e.g. a poll timed out).
+      }
+      const grant = grants.redeem(input.resume, input.document, input.page);
+      if (!grant) throw new BridgeError('The saved connection expired or belongs to another page. Pair again with a new code.', 'RESUME_REJECTED');
+      const identity = { sessionId: randomUUID(), token: secret() };
+      session = { ...identity, label: grant.label, document: grant.document, page: grant.page, expiresAt: Date.now() + LEASE_MS, resume: input.resume, resumeUntil: grant.expiresAt };
       return identity;
     },
 
@@ -179,8 +212,10 @@ export function createSessionBroker(commandTimeoutMs = COMMAND_TIMEOUT_MS, clien
       pending.finish(undefined, input.result);
     },
 
+    /** The user pressed Disconnect: end the session and forget its resume grant. */
     revoke(input: BridgeCredentials) {
-      authorize(input);
+      const current = authorize(input);
+      grants.revoke(current.resume);
       disconnect();
     },
 
@@ -189,7 +224,7 @@ export function createSessionBroker(commandTimeoutMs = COMMAND_TIMEOUT_MS, clien
     /** Commands from the owning client run one at a time, in arrival order. */
     execute(input: ClientCredentials, command: BridgeCommand, signal?: AbortSignal): Promise<Result> {
       const ensureOwner = () => {
-        if (active()?.owner !== input.clientId) {
+        if (!owner(input.clientId)) {
           throw new BridgeError('This MCP client is not approved for the Figma session. Call get_connection_status.', 'NOT_AUTHORIZED');
         }
       };

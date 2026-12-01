@@ -20,6 +20,7 @@ mcp/index.ts  ── one per client ──┐
 
 - **Validation:** every design is checked before it reaches Figma. Bounded tree depth and node count; fonts are loaded before text is written; failures roll back every new layer.
 - **Approval:** a session must be approved in the plugin with a short-lived code. It stays pinned to one document and page.
+- **Reconnecting:** approval also gives the plugin a resume token, valid for 12 hours, for that document and page only. After an AI client or bridge restart, the plugin reconnects by itself, and the restarted client claims the session. The bridge stores only the token's hash, in a user-only file (`~/.ai-design-studio/grants-3848.json`). Clients are matched by a label: by default a hash of the working folder, or `AI_DESIGN_STUDIO_CLIENT_LABEL`. Pressing **Disconnect** in the plugin revokes the token.
 - **Images:** they come from your local `asset-library/` by ID. Bytes travel MCP → bridge → plugin and never pass through the AI.
 - **Glass and scrims:** `fillOpacity` (transparent fill, opaque children), background `blur` and linear `gradient` fills on stacks and rects render as native Figma paints and effects.
 - **Rotation, hairlines and repeated rows:** `rotate` tilts any layer around its centre, `strokeOpacity` gives translucent strokes, and component instances take `texts` to change keyed text inside them (for example each row of an event list).
@@ -71,7 +72,7 @@ Detailed steps, screenshots to expect and troubleshooting are in the [tutorial](
 | `get_available_fonts` | Yes | Exact family and style availability in Figma |
 | `create_design` | Yes | Render a Blueprint v1 (or legacy DesignDocument v0.1). Returns the root node ID. With `appendTo` (a root or page ID from this session) it adds the design below that frame as the next section, inside one Auto Layout page container, and also returns `pageId`. |
 | `inspect_design` | Yes | Read the approved page: a list of top-level frames, or a compact layer tree (type, size, Auto Layout, fills, text, fonts). `owned` marks layers created in this session. |
-| `edit_design` | Yes | Typed edits to session layers: `text`, `fill`, `opacity`, `fontSize`, `move` (absolute or top-level), `resize`, `rename`, `remove`. Validated, all-or-nothing, removals last. Ownership lasts one plugin session: after reconnecting, earlier frames are read-only. |
+| `edit_design` | Yes | Typed edits to session layers: `text`, `fill`, `opacity`, `fontSize`, `move` (absolute or top-level), `resize`, `rename`, `remove`. Validated, all-or-nothing, removals last. Frames the agent created stay editable after reconnecting. The plugin remembers them per document, and a frame is restored only if it still exists with the same name. Your own frames stay read-only. |
 | `export_design_preview` | Yes | PNG preview of a frame created in this session |
 
 ## Libraries

@@ -18,6 +18,9 @@ const nodeId = z.string().min(1).max(80);
 const name = z.string().min(1).max(200);
 export const connectInput = z.strictObject({ code: token, document: name, page: name });
 export const credentials = z.strictObject({ sessionId: id, token });
+// The approval reply adds a resume token the plugin can use to reconnect without a new code.
+export const approval = credentials.extend({ resume: token });
+export const resumeInput = z.strictObject({ resume: token, document: name, page: name });
 export const commandInput = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('get_available_fonts'), query: fontQuery }),
   z.strictObject({
