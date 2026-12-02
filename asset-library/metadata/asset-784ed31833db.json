@@ -1,0 +1,35 @@
+{
+ "id": "asset-784ed31833db",
+ "title": "Two padel players mid-rally on a blue court (expo hall; crop out banners)",
+ "category": "sport",
+ "subjects": [
+  "padel",
+  "players",
+  "racket",
+  "court",
+  "action"
+ ],
+ "mood": [
+  "energetic",
+  "bold"
+ ],
+ "art": [
+  "eye-level",
+  "action",
+  "saturated"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "cool",
+  "dominant": [
+   "#4EACF1",
+   "#3095EB"
+  ]
+ },
+ "source": {
+  "url": "https://commons.wikimedia.org/w/index.php?curid=31134565",
+  "author": "Ordercrazy",
+  "license": "CC0 1.0 (Openverse, source: Wikimedia Commons)",
+  "attribution": "Ordercrazy, Wikimedia Commons, CC0"
+ }
+}

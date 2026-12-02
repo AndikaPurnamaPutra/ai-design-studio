@@ -190,7 +190,9 @@ Satu halaman memakai **satu grid yang sama di semua section**, supaya tepi isi s
 | Desktop lebar (house style, sport) | 12 / 20 / 40 | 95 px |
 | Desktop full bleed (UI tepi ke tepi) | 12 / 16 / 20 | 102 px |
 | Tablet 768 | 8 / 16 / 32 | 74 px |
-| Mobile 390 | 4 / 10 / 20 | 80 px | Untuk desain yang sudah ada, minta misalnya *"tambahkan layout guide 12 kolom ke ATELIER"*, dan AI akan menambahkannya tanpa render ulang.
+| Mobile 390 | 4 / 10 / 20 | 80 px |
+
+Untuk desain yang sudah ada, minta misalnya *"tambahkan layout guide 12 kolom ke ATELIER"*, dan AI akan menambahkannya tanpa render ulang.
 
 ### Warna sebagai Figma Variables
 
@@ -204,6 +206,16 @@ Minta AI memakai variabel, misalnya: *"pakai variables dengan nama koleksi ATELI
 - **Rotasi:** layer bisa dimiringkan (misalnya stiker, label, atau foto yang ditumpuk miring). Layer berputar di titik tengahnya, jadi posisinya tidak bergeser. Di Figma nilainya terlihat di kolom rotasi seperti biasa.
 - **Garis tipis transparan:** warna garis (stroke) bisa diberi opasitas sendiri, misalnya garis tepi kartu hitam 12%. Hasilnya garis halus yang tetap mengikuti warna palet.
 - **Komponen berulang dengan teks berbeda:** daftar seperti jadwal acara atau kartu produk dibuat dari satu komponen, dan setiap baris bisa punya teks sendiri (tanggal, judul, harga). Sebelumnya semua baris berisi teks yang sama.
+
+### Fondasi desain (token)
+
+Setiap desain wajib memakai token yang sama, dan AI mengecek semua ukuran sebelum render. Nilai di luar skala dianggap bug.
+- **Skala tipografi (1.25):** display 96, h1 64, h2 48, h3 32, h4 24, body-l 20, body 16, small 14, caption 12 (huruf kapital, minimum). Satu peran berarti satu ukuran di seluruh halaman.
+- **Skala spacing (8-point):** 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 120. Tidak ada 6, 10, 14, 18 dan seterusnya. Padding kartu 24 atau 32, judul ke isi 48, section 120.
+- **Radius:** 8 (input, slot), 16 (chip), 24 (kartu), penuh (pill, avatar).
+- **Ukuran kontrol:** 40, 48 (default) atau 56; ikon 16, 20, 24, 32 (Phosphor, versi fill hanya untuk keadaan aktif).
+- **State interaktif:** default, hover, pressed, focus, selected, disabled dan unavailable dirancang untuk tombol, chip, slot dan kartu. AI menyiapkan **board foundations dan states** di samping UI produk.
+- **Ergonomi:** target sentuh minimal 44 pt (iOS) / 48 dp (Android), teks minimal 12 px dengan body 16 px, dan kontras teks WCAG AA 4.5:1. AI juga mengikuti pedoman Web, iOS HIG dan Material 3.
 
 ### House style
 

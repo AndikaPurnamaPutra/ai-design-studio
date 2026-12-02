@@ -2,6 +2,24 @@
 
 User-facing changes to the plugin, MCP tools, skill and libraries. Newest first. Every change that affects setup, tools or behaviour must add an entry here and update [README.md](README.md) and [docs/TUTORIAL.md](docs/TUTORIAL.md) where relevant.
 
+## 2026-12-02
+
+### Added
+- **Foundations module** (`knowledge/foundations.md`, also `get_design_guidelines` module `foundations`, always loaded). It defines the tokens every design must use:
+  - a 1.25 type scale (display 96 to caption 12) with mobile values;
+  - 8-point spacing (4 to 120) with usage rules;
+  - radius 8/16/24/full and control, icon-button and avatar sizes;
+  - visual hierarchy rules.
+  The agent audits every font size, gap, padding and radius before rendering.
+- **Interface module** (`knowledge/interface.md`, also module `interface`, always loaded). It covers:
+  - a state table (default, hover, pressed, focus, selected, disabled, unavailable, loading) and a required states board;
+  - Phosphor icon sizes and weights;
+  - imagery ratios and treatment;
+  - ergonomics (44 pt / 48 dp targets, 12 px minimum text, WCAG AA contrast);
+  - Web, iOS and Material 3 platform values.
+- **Craft rule 9, "Explore from the subject"**: derive the signature from the product itself, show product UI with real states, and check photos for third-party logos.
+- **Padel assets**: CC0 photos from Wikimedia Commons for padel briefs.
+
 ## 2026-12-01
 
 ### Added

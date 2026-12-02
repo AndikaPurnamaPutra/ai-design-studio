@@ -12,7 +12,7 @@ Workflow: Brief → References → Knowledge → Direction → Assets → Compos
 | Step | Read |
 | --- | --- |
 | References (once per task) | Call `get_design_references` `{brief}`; without MCP, run `node scripts/design-library.mjs search "<brief>"` instead, never both. Skip when the user fixed the style, fonts and colours. |
-| Brief and direction (always) | [brief](knowledge/brief.md), [direction](knowledge/direction.md), [antipatterns](knowledge/antipatterns.md), [house style](knowledge/house-style.md), one style file |
+| Brief and direction (always) | [brief](knowledge/brief.md), [direction](knowledge/direction.md), [antipatterns](knowledge/antipatterns.md), [house style](knowledge/house-style.md), [foundations](knowledge/foundations.md), [interface](knowledge/interface.md), one style file |
 | Style by brief signal | architecture, culture → [editorial](knowledge/styles/editorial.md) · institutions, precision → [swiss](knowledge/styles/swiss.md) · fashion, hospitality → [luxury](knowledge/styles/luxury.md) · music, art → [brutalist](knowledge/styles/brutalist.md) · film, games, events → [cinematic](knowledge/styles/cinematic.md) · food, wellness, outdoor → [organic](knowledge/styles/organic.md) · developer, B2B → [technical](knowledge/styles/technical.md) · consumer, kids, community → [playful](knowledge/styles/playful.md) · sport, fitness, product → [sport](knowledge/styles/sport.md) |
 | Design system (only open decisions) | [typography](knowledge/typography.md), [color](knowledge/color.md), [rhythm](knowledge/rhythm.md) |
 | Assets (photography only) | [imagery](knowledge/imagery.md); `search_assets` once after the direction card |
@@ -25,7 +25,7 @@ User-supplied fonts, colours or copy override the knowledge files. A brief may b
 ## Steps
 
 1. Interpret the brief. Assume sensible defaults; ask only when the brand or purpose is unknown.
-2. Retrieve references once (see router). Borrow principles, never layouts, branding, copy or imagery. Respect `coverage`: on `weak`, design from the brief alone; use the taste `mode` only when it fits the brand, audience and goal. Show a direction card of at most 120 words: concept, personality, audience, type, composition, colour, imagery, and one line naming borrowed principles with their reference IDs. Continue without waiting for confirmation.
+2. Retrieve references once (see router). Borrow principles, never layouts, branding, copy or imagery. On `weak` coverage, design from the brief alone. Show a direction card of at most 120 words: concept, personality, audience, type, composition, colour, imagery, and one line naming borrowed principles with their reference IDs. Continue without waiting for confirmation.
 3. Call `get_connection_status` when approval or page is uncertain; give the pairing code only to the person connecting.
 4. If the direction needs photography, follow [imagery](knowledge/imagery.md): search once, use returned IDs as `image.asset`, credit `attribution`, else keep the placeholder and say why. Never source images from design references.
 5. Check only fonts you use with `get_available_fonts` `checks:[{family,style}]`. Reuse results in the session.

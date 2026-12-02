@@ -19,4 +19,6 @@ Load when: composing any section; dose by brand density (sport and product full,
 
 **8. Typographic details.** Units and secondary numbers are smaller and grey ("/8", "Cal"); dates use an em dash ("EST — 1997"); labels sit next to a 10 px dot; small upper case labels at 14–20 px are not tracked wide.
 
+**9. Explore from the subject.** Derive the signature from the product itself, not from a reference: padel's glass walls became real background-blur glass the wordmark passes behind, and drawn court diagrams. Show product UI with real states (free, busy, selected; a booking slot grid), not only marketing copy. Check photos for third-party logos and crop them out or swap the photo.
+
 Check before rendering: Does each section have one overlap, corner anchors, a card with 4+ parts and an inline object? If not, it is still plain.
