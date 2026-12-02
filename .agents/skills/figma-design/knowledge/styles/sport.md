@@ -1,28 +1,28 @@
 # Style: sport (kinetic product)
-Load when: sport, fitness, wellness apps, consumer products, energetic or youthful brands. Learned from the Granger study (docs/17); adapt the system, never copy its layouts or copy.
+Load when: sport, fitness, wellness apps, consumer products, energetic brands. Learned from the Granger study (docs/17); adapt the system, never copy layouts or copy.
 
-**Page system.** Default: seamless full-width sections that differ only by ground (photo → white → black peak → light grey → white), all on ONE grid (desktop wide 12/20/40). Rounded panels (1400 wide, radius 40, 20 px gaps) only for very dense pages; boxing calm sections reads as a stack of cards. Radius belongs to photos and cards, not sections. The footer ends on an oversized wordmark.
+**Page.** Seamless full-width sections that differ only by ground (photo → white → black peak → light grey → white), all on one grid (12/20/40). Rounded section panels only for very dense pages. The footer ends on an oversized wordmark.
 
-**Type.** One neo-grotesque, Regular for almost everything, Medium only for rare emphasis. Scale with big jumps: wordmark about 27 % of the frame width (−4 %), counters 100, headings 60/68, card titles 40/32, body 20/28 in a grey (#525A63), meta 14–16, labels 20 upper case. Headings are two lines of 6–10 words in sentence case.
+**Hero.** One full-bleed subject photo (hard light, one saturated field) carries it. On it: header (logo, nav from column 3, one accent pill), a 40 % white hairline, a sub-bar with two corner labels, a small two-line headline (40–48) with one support line, and the wordmark margin to margin at the bottom. Pin one product annotation to the subject in the photo (a booking app: "Aldo · B+ · needs a 4th"). No split colour panel, no widget or stats, no display headline competing with the wordmark.
 
-**Signature motif: picture-in-headline.** Every section heading holds one inline image pill (about 90–120 × 50, radius 60) showing a photo crop, with a cut-out object (ball, leaf, sneaker) breaking out of its top edge, or one 60 px icon. Words are placed around it. Use it once per heading, in every section, so it reads as a system.
+**Type.** One neo-grotesque, mostly Regular. Big jumps: wordmark ≈27 % of frame width (−4 %), counters 100, headings 60/68, card titles 40, body 20/28 grey, meta 14–16. Headings: two lines, 6–10 words, sentence case.
 
-**Eyebrows.** Each section starts with the same label: a 10 px coloured dot + 20 px upper-case text (THE BENEFIT, THE PROGRAM). Put it top left, or top right when the heading is left.
+**Picture-in-headline.** Every section heading holds one inline image pill (≈90–120 × 50, radius 60) with a cut-out object breaking its top edge, or one 60 px icon. Once per heading, every section.
 
-**Radius scale.** 60 pills and chips · 40 panels and big cards · 30 stat cards · 24 highlight rows · 20 small cards. Never mix arbitrary radii.
+**Eyebrows.** A 10 px dot + upper-case label, top left (or top right when the heading is left).
 
-**Chips.** Pills with padding 10/16, a 20 px icon + 20 px text, gap 8: white on grey grounds, #F4F6FB on white, outlined (white 50 %) on colour.
+**Radius.** 60 pills · 40 panels and big cards · 30 stat cards · 24 highlight rows · 20 small cards.
 
-**Actions.** Circular arrow buttons are the CTA language: 56–140 px, accent fill with a white arrow, or white/outlined. Pair a large one with a right-aligned upper-case link ("EXPLORE MORE").
+**Chips.** Pills, padding 10/16, 20 px icon + text, gap 8: white on grey, #F4F6FB on white, outlined white 50 % on colour.
 
-**Colour.** Neutral ground, white panels, one black panel, one hot accent (#FF4C00 family) for CTAs, the highlighted row and badges. Small secondary hues only as dots and stars (blue #3EA9D0, yellow #FF9900).
+**Actions.** Circular arrow buttons, 56–140 px, accent fill or white/outlined, paired with a right-aligned upper-case link.
 
-**Density.** Dense is right here: counters ("01 /8"), stats with units, avatars stacks, live badges, glass chips over photos (white 25 %, blur 9–10). Every detail is real data, never decoration.
+**Colour.** Neutral ground, white panels, one black panel, one hot accent for CTAs, the highlighted row and badges; other hues only as dots.
 
-**Overlap.** One per section: an object over the wordmark, a rotated photo (about −5°) over a list, a pager circle overlapping a card edge, a cut-out breaking a pill.
+**Density.** Counters ("01 /8"), stats with units, avatar stacks, live badges, glass chips (white 25 %, blur 9–10). Real data only.
 
-**Splits.** About 5/7: text and chips on the left (≈500), a large panel or photo on the right (≈808). A short grey paragraph sits right-aligned at the bottom of the opposite column.
+**Overlap.** One per section: object over the wordmark, a rotated photo over a list, a pager over a card edge.
 
-Layout guide: the same `grid: {columns: 12, gutter: 20, margin: 40}` on every section; a 5/7 split is 555 + 20 + 785.
+**Splits.** ≈5/7 (555 + 20 + 785): text and chips left, a large panel or photo right; a short grey paragraph right-aligned at the bottom of the other column.
 
-Avoid: equal three-card rows, centred hero stacks, gradients except photo scrims, more than one hot accent.
+Avoid: equal three-card rows, centred hero stacks, gradients except scrims, more than one hot accent.

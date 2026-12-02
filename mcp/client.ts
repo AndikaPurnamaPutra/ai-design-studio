@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { closeSync, mkdirSync, openSync, readFileSync, statSync } from 'node:fs';
 import { request } from 'node:http';
 import { fileURLToPath } from 'node:url';
-import type { BridgeCommand } from '../src/bridge.ts';
+import { MAX_RESULT_BYTES, type BridgeCommand } from '../src/bridge.ts';
 import { PROTOCOL, SERVICE, proof, type BridgeConfig } from './config.ts';
 import type { BridgePort } from './session.ts';
 
@@ -53,7 +53,7 @@ export function createBridgeClient(config: BridgeConfig, options: { name: string
         let length = 0;
         res.on('data', (chunk: Buffer) => {
           length += chunk.length;
-          if (length > 2_200_000) req.destroy(new Error('Bridge reply is too large.'));
+          if (length > MAX_RESULT_BYTES) req.destroy(new Error('Bridge reply is too large.'));
           else chunks.push(chunk);
         });
         res.on('end', () => {

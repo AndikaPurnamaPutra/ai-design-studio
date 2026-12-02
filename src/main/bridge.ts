@@ -4,7 +4,7 @@ import {
 } from '../bridge';
 import { lookupFonts } from '../schema/fonts';
 import { formaAssets } from '../fixtures/assets';
-import { inspectImage } from '../schema/image';
+import { MAX_IMPORT_BYTES, inspectImage } from '../schema/image';
 import { adoptPageContainer, isPageContainer, renderDesign } from './render';
 import { applyEdits, inspectCanvas } from './canvas';
 
@@ -248,6 +248,22 @@ export function createBridgeController() {
         });
         await remember(); // Renames and removals change what can be restored later.
         return { type: command.type, output };
+      }
+      case 'import_canvas_image': {
+        // Only the user's own selection on the approved page: no node IDs from the agent.
+        const selection = current.page.selection;
+        if (selection.length !== 1) throw new Error('Select exactly one image layer on the approved page, then ask again.');
+        const node = selection[0];
+        const fills = 'fills' in node && Array.isArray(node.fills) ? node.fills as readonly Paint[] : [];
+        const fill = [...fills].reverse().find((p): p is ImagePaint => p.type === 'IMAGE' && p.visible !== false && !!p.imageHash);
+        if (!fill) throw new Error('The selected layer has no image fill. Select the image itself (for example, one placed by the Lummi plugin).');
+        const image = figma.getImageByHash(fill.imageHash!);
+        if (!image) throw new Error('Figma could not read that image.');
+        const bytes = await image.getBytesAsync();
+        check(current, deadline);
+        if (bytes.length > MAX_IMPORT_BYTES) throw new Error(`The image is larger than ${MAX_IMPORT_BYTES / 1_000_000} MB.`);
+        inspectImage(bytes, false); // PNG, JPEG or GIF only
+        return { type: command.type, output: { name: node.name.slice(0, 200), data: figma.base64Encode(bytes) } };
       }
       case 'export_design_preview': {
         // Session roots, and any frame inside them (such as one section of a page container).

@@ -76,6 +76,7 @@ Detailed steps, screenshots to expect and troubleshooting are in the [tutorial](
 | `inspect_design` | Yes | Read the approved page: a list of top-level frames, or a compact layer tree (type, size, Auto Layout, fills, text, fonts). `owned` marks layers created in this session. |
 | `edit_design` | Yes | Typed edits to session layers: `text`, `fill`, `opacity`, `fontSize`, `move` (absolute or top-level), `resize`, `rename`, `remove`, `grid` (layout guide). Validated, all-or-nothing, removals last. Frames the agent created stay editable after reconnecting. The plugin remembers them per document, and a frame is restored only if it still exists with the same name. Your own frames stay read-only. |
 | `export_design_preview` | Yes | PNG preview of a frame created in this session |
+| `import_canvas_image` | Yes | Saves the image layer the user has selected on the approved page (for example, one placed with the Lummi Figma plugin) into `asset-library/`, with a title, source, licence and subjects. It takes no node ID, and the file stays local. |
 
 ## Libraries
 

@@ -1,7 +1,7 @@
 import { fontQuery, fontResult } from './schema/fonts.ts';
 import { editList, editResult, inspectQuery, inspectResult } from './schema/canvas.ts';
 import { ICON_KEY, MAX_DESIGN_ICONS, MAX_ICON_SVG } from './schema/icons.ts';
-import { ASSET_ID, MAX_DESIGN_ASSETS, MAX_DESIGN_ASSET_BYTES, MAX_ENCODED_ASSET } from './schema/image.ts';
+import { ASSET_ID, MAX_DESIGN_ASSETS, MAX_DESIGN_ASSET_BYTES, MAX_ENCODED_ASSET, MAX_ENCODED_IMPORT } from './schema/image.ts';
 import { z } from './schema/validation.ts';
 
 export const BRIDGE_URL = 'http://localhost:3848';
@@ -9,6 +9,8 @@ export const COMMAND_TIMEOUT_MS = 20_000;
 export const MAX_PREVIEW_BYTES = 1_500_000;
 /** Largest /agent/execute body: a design plus its attached library images in base64. */
 export const MAX_EXECUTE_BYTES = Math.ceil(MAX_DESIGN_ASSET_BYTES / 3) * 4 + 2_100_000;
+/** Largest plugin /result body: an imported canvas image in base64 plus its envelope. */
+export const MAX_RESULT_BYTES = MAX_ENCODED_IMPORT + 100_000;
 export const DEFAULT_PREVIEW_EDGE = 720;
 export const previewEdge = z.number().int().min(320).max(1440);
 
@@ -42,6 +44,8 @@ export const commandInput = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('export_design_preview'), nodeId, maxEdge: previewEdge.optional() }),
   z.strictObject({ type: z.literal('inspect_design'), query: inspectQuery }),
   z.strictObject({ type: z.literal('edit_design'), edits: editList }),
+  // Takes no node ID: the plugin reads only the image the user has selected on the approved page.
+  z.strictObject({ type: z.literal('import_canvas_image') }),
 ]);
 export const commandEnvelope = z.strictObject({
   requestId: id, deadline: z.number().int(), command: commandInput,
@@ -56,6 +60,10 @@ const outputs = {
     nodeId,
     png: z.string().min(1).max(MAX_PREVIEW_BYTES * 4 / 3).regex(/^[A-Za-z0-9+/]+={0,2}$/),
   }),
+  import_canvas_image: z.strictObject({
+    name: z.string().max(200),
+    data: z.string().min(4).max(MAX_ENCODED_IMPORT).regex(/^[A-Za-z0-9+/]+={0,2}$/),
+  }),
 };
 export const commandResult = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('get_available_fonts'), output: outputs.get_available_fonts }),
@@ -63,6 +71,7 @@ export const commandResult = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('export_design_preview'), output: outputs.export_design_preview }),
   z.strictObject({ type: z.literal('inspect_design'), output: outputs.inspect_design }),
   z.strictObject({ type: z.literal('edit_design'), output: outputs.edit_design }),
+  z.strictObject({ type: z.literal('import_canvas_image'), output: outputs.import_canvas_image }),
   z.strictObject({ type: z.literal('error'), message: z.string().min(1).max(500) }),
 ]);
 export const receipt = credentials.extend({ requestId: id });

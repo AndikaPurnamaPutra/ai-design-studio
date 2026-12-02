@@ -18,7 +18,7 @@ Workflow: Brief → References → Knowledge → Direction → Assets → Compos
 | Assets (photography only) | [imagery](knowledge/imagery.md); `search_assets` once after the direction card |
 | Composition | [grid](knowledge/grid.md), [craft](knowledge/craft.md); [story](knowledge/story.md) for multi-section pages, [imagery](knowledge/imagery.md) for images |
 | Blueprint | [syntax](references/blueprint.md) |
-| Critique (always) | [critique](knowledge/critique.md); add [rubric](knowledge/rubric.md) for benchmarks or borderline scores, [a11y](knowledge/a11y.md) for dark, low-contrast or dense palettes |
+| Critique (always) | [critique](knowledge/critique.md); add [rubric](knowledge/rubric.md) for benchmarks or borderline scores, [a11y](knowledge/a11y.md) for text on photos (measure it) or dark palettes |
 
 User-supplied fonts, colours or copy override the knowledge files. A brief may blend two styles; read at most two style files.
 

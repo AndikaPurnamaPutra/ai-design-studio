@@ -10,7 +10,7 @@ import blueprint from './fixtures/forma-blueprint.json' with { type: 'json' };
 const fixture = JSON.parse(readFileSync(new URL('../src/fixtures/forma.json', import.meta.url)));
 const input = { document: 'Test file', page: 'Test page' };
 const output = { type: 'create_design', output: { nodeId: '1:23', warnings: ['Used Inter Regular for a missing face.'] } };
-const names = ['create_design', 'edit_design', 'export_design_preview', 'get_asset_preview', 'get_available_fonts', 'get_connection_status', 'get_design_guidelines', 'get_design_references', 'inspect_design', 'search_assets'];
+const names = ['create_design', 'edit_design', 'export_design_preview', 'get_asset_preview', 'get_available_fonts', 'get_connection_status', 'get_design_guidelines', 'get_design_references', 'import_canvas_image', 'inspect_design', 'search_assets'];
 const call = (client, name, args = {}) => client.callTool({ name, arguments: args });
 const result = (reply) => JSON.parse(reply.content[0].text);
 
@@ -176,4 +176,51 @@ test('MCP SDK discovers all tools and validates create_design before dispatch', 
   const image = await preview;
   assert.deepEqual(image.structuredContent, { width: 760, height: 555, bytes: png.length });
   assert.deepEqual(image.content, [{ type: 'image', mimeType: 'image/png', data: png.toString('base64') }]);
+});
+
+test('import_canvas_image saves only the selected image, with server-named files, metadata and an index entry', async () => {
+  const { mkdtempSync, readdirSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { pathToFileURL } = await import('node:url');
+  const { encodePng } = await import('../scripts/synthetic-png.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'ads-import-'));
+  try {
+    const broker = createSessionBroker();
+    const local = attachLocal(broker, 'import-test');
+    const identity = broker.approve({ ...input, code: broker.status(local.identity).approvalCode });
+    const server = createMcp(local, { assets: pathToFileURL(dir + '/') });
+    const client = new Client({ name: 'test', version: '1.0.0' });
+    const [a, b] = InMemoryTransport.createLinkedPair();
+    await Promise.all([server.connect(a), client.connect(b)]);
+    const meta = { title: 'Padel ball on blue court', source: 'Lummi (Figma plugin)', license: 'Lummi License (free, no attribution required)', subjects: ['padel', 'ball'] };
+    assert.equal((await call(client, 'import_canvas_image', { ...meta, subjects: [] })).isError, true, 'subjects are required');
+    const png = encodePng(64, 40, (x, y) => [x * 4, y * 6, 200, 255]);
+    const pending = call(client, 'import_canvas_image', meta);
+    await new Promise((resolve) => setImmediate(resolve));
+    const job = broker.poll(identity);
+    assert.deepEqual(job.command, { type: 'import_canvas_image' }, 'the command carries no node ID or path');
+    broker.complete({ ...identity, requestId: job.requestId, result: { type: 'import_canvas_image', output: { name: 'Lummi image', data: png.toString('base64') } } });
+    const reply = await pending;
+    assert.equal(reply.isError, undefined, reply.content?.[0]?.text);
+    const saved = reply.structuredContent;
+    assert.match(saved.id, /^asset-[0-9a-f]{12}$/);
+    assert.equal(saved.status, 'ready');
+    assert.equal(saved.size, '64x40');
+    assert.match(saved.file, /^padel-ball-on-blue-court-[0-9a-f]{8}\.png$/);
+    assert.deepEqual(readdirSync(join(dir, 'inbox')), [saved.file]);
+    const stored = JSON.parse(readFileSync(join(dir, 'metadata', `${saved.id}.json`), 'utf8'));
+    assert.equal(stored.source.license, meta.license);
+    const again = call(client, 'import_canvas_image', { ...meta, title: 'Padel ball, corrected title' });
+    await new Promise((resolve) => setImmediate(resolve));
+    const job2 = broker.poll(identity);
+    broker.complete({ ...identity, requestId: job2.requestId, result: { type: 'import_canvas_image', output: { name: 'Lummi image', data: png.toString('base64') } } });
+    const second = (await again).structuredContent;
+    assert.equal(second.id, saved.id);
+    assert.equal(second.file, saved.file, 'a re-import reuses the stored file');
+    assert.deepEqual(readdirSync(join(dir, 'inbox')), [saved.file]);
+    assert.equal(JSON.parse(readFileSync(join(dir, 'metadata', `${saved.id}.json`), 'utf8')).title, 'Padel ball, corrected title');
+    const search = result(await call(client, 'search_assets', { query: 'padel ball' }));
+    assert.equal(search.assets[0].id, saved.id);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

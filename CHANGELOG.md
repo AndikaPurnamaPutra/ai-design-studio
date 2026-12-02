@@ -5,6 +5,11 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 ## 2026-12-02
 
 ### Added
+- **Padel assets from Unsplash** (imported with `import_canvas_image`): three photos under the Unsplash License: a blue court from above with balls and rackets, a ball by a court line, and outdoor glass courts. Three Unsplash+ images were rejected: they are paid and carry faint watermarks that are visible only at full resolution. The imagery module now requires a full-resolution watermark check. The VOLLÉ hero uses the court photo. Its text sits in the photo's calm blue field (headline 11.7:1, worst 10 % 8.5:1, no scrim), and the product tag covers a racket's brand print.
+- **Import images from the canvas** (`import_canvas_image` MCP tool): saves the image layer the user has selected on the approved page into the local asset library, for example an image placed with the official Lummi Figma plugin, whose terms forbid automated downloads.
+  - **Safety:** the command carries no node ID or path. The plugin reads only the user's single selection, and the server checks the PNG, JPEG or GIF signature and a 10 MB limit, then names the file itself.
+  - **Processing:** the image goes through the same prepare and index steps as the CLI, with the title, source, licence and subjects the agent supplies.
+  - **Update:** bridge protocol 10. Rebuild and reopen the plugin, and reload the AI client.
 - **Foundations module** (`knowledge/foundations.md`, also `get_design_guidelines` module `foundations`, always loaded). It defines the tokens every design must use:
   - a 1.25 type scale (display 96 to caption 12) with mobile values;
   - 8-point spacing (4 to 120) with usage rules;
@@ -18,6 +23,13 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
   - ergonomics (44 pt / 48 dp targets, 12 px minimum text, WCAG AA contrast);
   - Web, iOS and Material 3 platform values.
 - **Craft rule 9, "Explore from the subject"**: derive the signature from the product itself, show product UI with real states, and check photos for third-party logos.
+- **Photo and content as one** (`imagery` module): the photo is chosen for the layout. It needs a calm field where the text sits, its colours match the brand palette, it has one big subject in hard light, and the hero carries at most one UI element. Assets from sites that forbid automated downloads (such as Lummi) are downloaded by the user into `asset-library/inbox/`.
+- **Text on photos is measured** (`a11y` module): the agent samples the photo behind each text box and reports the median and the worst 10 %. Targets: worst 10 % ≥ 4.5:1 for small text and ≥ 3:1 for large text, and a median ≥ 7:1. Fixes, in order: the photo's calm field, another crop or photo, Medium weight, glass pill. A mid-frame band scrim is a last resort, because it greys the photo.
+- **Sport hero recipe** (style module `sport`): one full-bleed subject photo, a header with a hairline and corner sub-bar, a small two-line headline and a margin-to-margin wordmark, plus one product annotation pinned to the subject. No split panels or widgets in the hero.
+- **Spacing follows proximity** (foundations module): tiers 4–8, 12–16, 32–48 and 96–120. Dependent links, legends and captions stay within 32 of their group, and side-by-side blocks share top and bottom edges. A style module may declare its own type scale.
+- **Asset**: a high-angle green padel court photo (Conor Lawless, Wikimedia Commons, CC BY 2.0).
+- **Asset**: a yellow ball close-up on a dark blue court (Wikimedia Commons, CC0). It was tried for the VOLLÉ hero and rejected as generic.
+- **Interaction states frame** (interface module): the agent delivers a "<Brand> — Interaction states" frame beside the page. It shows the key flow as the same card in each state, and each repeated element as default, hover, focus, selected and unavailable. Focus rings must reach 3 : 1 against their ground. The first example is VOLLÉ booking.
 - **Foundations audit table**: the foundations module lists the off-scale values found in the VOLLÉ audit with the token each one maps to.
 - **Padel assets**: CC0 photos from Wikimedia Commons for padel briefs.
 

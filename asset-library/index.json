@@ -778,6 +778,57 @@
    }
   },
   {
+   "id": "asset-27f3e9b1faa4",
+   "file": "ball-closeup-blue-court-golden-light.jpg",
+   "sha256": "27f3e9b1faa4477587d8b7f7bd5ff1ebf7f44927a96f5104ea164f6992ddc94f",
+   "bytes": 2355760,
+   "format": "jpeg",
+   "width": 3008,
+   "height": 2000,
+   "aspect": 1.504,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-27f3e9b1faa4",
+    "title": "Yellow ball close-up on a dark blue court, golden light",
+    "category": "sport",
+    "subjects": [
+     "ball",
+     "tennis-ball",
+     "padel",
+     "court"
+    ],
+    "mood": [
+     "cinematic",
+     "warm",
+     "bold"
+    ],
+    "art": [
+     "close-up",
+     "low-angle",
+     "hard-light",
+     "shallow-depth",
+     "dark-negative-space"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "cool",
+     "dominant": [
+      "#10130D",
+      "#263844",
+      "#344951"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/wiki/File:Closeup_of_a_tennis_ball_(2).jpg",
+     "author": "Miscellaneous contributor (Wikimedia Commons)",
+     "license": "CC0 1.0",
+     "attribution": "Wikimedia Commons, CC0 (lower-left of the ball carries a partial brand print; crop it out)"
+    }
+   }
+  },
+  {
    "id": "asset-1c9839c0e2c4",
    "file": "basketball-asphalt-shadow.jpg",
    "sha256": "1c9839c0e2c427a9a1d3e3cd9b5c280f09ee5cad2524d487acf6b2557c257466",
@@ -1938,6 +1989,58 @@
    }
   },
   {
+   "id": "asset-4b776b974962",
+   "file": "padel-green-court-high-angle.jpg",
+   "sha256": "4b776b9749626dd5cd7eb348a1814a943ca547fabe98473776a1177328b77bfc",
+   "bytes": 1658913,
+   "format": "jpeg",
+   "width": 1920,
+   "height": 2868,
+   "aspect": 0.669,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-4b776b974962",
+    "title": "Green padel court from above, player in red with a long shadow",
+    "category": "sport",
+    "subjects": [
+     "padel",
+     "court",
+     "players",
+     "racket",
+     "shadow",
+     "net"
+    ],
+    "mood": [
+     "energetic",
+     "sunny",
+     "bold"
+    ],
+    "art": [
+     "high-angle",
+     "hard-light",
+     "long-shadow",
+     "saturated"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#548913",
+      "#67982F",
+      "#02120F"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/wiki/File:Padel_(1573107558).jpg",
+     "author": "Conor Lawless",
+     "license": "CC BY 2.0",
+     "attribution": "Conor Lawless, Wikimedia Commons, CC BY 2.0"
+    }
+   }
+  },
+  {
    "id": "asset-53fca12f4d94",
    "file": "padel-indoor-court-wikimedia.jpg",
    "sha256": "53fca12f4d942d3dbd24064d21bde6f75d5024a3fc66420a0148287c10e7f673",
@@ -1983,6 +2086,158 @@
      "author": "Samson Ssemakadde",
      "license": "CC0 1.0 (Openverse, source: Wikimedia Commons)",
      "attribution": "Samson Ssemakadde, Wikimedia Commons, CC0"
+    }
+   }
+  },
+  {
+   "id": "asset-d5ede7d8d280",
+   "file": "padel-photo-from-unsplash-d5ede7d8.jpg",
+   "sha256": "d5ede7d8d280180555b28b7d72eae9a1271cd36098db67f97840e13b0572837f",
+   "bytes": 657082,
+   "format": "jpeg",
+   "width": 1875,
+   "height": 2500,
+   "aspect": 0.75,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-d5ede7d8d280",
+    "title": "Ball on a blue court by a white line, hard shadow",
+    "category": "sport",
+    "subjects": [
+     "ball",
+     "court",
+     "court-lines",
+     "shadow"
+    ],
+    "mood": [
+     "calm",
+     "minimal",
+     "bold"
+    ],
+    "art": [
+     "high-angle",
+     "hard-light",
+     "diagonal-shadow",
+     "negative-space",
+     "portrait",
+     "graphic"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "cool",
+     "dominant": [
+      "#014B6D",
+      "#0F2A37"
+     ]
+    },
+    "source": {
+     "url": "https://unsplash.com/photos/8xaMOOkKNsw",
+     "author": null,
+     "license": "Unsplash License",
+     "attribution": "Unsplash (Figma plugin)"
+    }
+   }
+  },
+  {
+   "id": "asset-dc3bf2f360eb",
+   "file": "padel-photo-from-unsplash-dc3bf2f3.jpg",
+   "sha256": "dc3bf2f360ebbe986e60bab58456e151b8953e60bb8a441b55da1a4e59061ced",
+   "bytes": 1624875,
+   "format": "jpeg",
+   "width": 2499,
+   "height": 1666,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-dc3bf2f360eb",
+    "title": "Blue padel court from above, balls and two rackets, long shadows",
+    "category": "sport",
+    "subjects": [
+     "padel",
+     "court",
+     "ball",
+     "racket",
+     "court-lines",
+     "shadow"
+    ],
+    "mood": [
+     "calm",
+     "bold",
+     "sunny"
+    ],
+    "art": [
+     "top-down",
+     "hard-light",
+     "long-shadow",
+     "negative-space",
+     "graphic",
+     "saturated"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "cool",
+     "dominant": [
+      "#11386E",
+      "#184F8B",
+      "#184379"
+     ]
+    },
+    "source": {
+     "url": "https://unsplash.com/photos/Cj35lHL4atY",
+     "author": null,
+     "license": "Unsplash License",
+     "attribution": "Unsplash (Figma plugin)"
+    }
+   }
+  },
+  {
+   "id": "asset-e6c534aecf30",
+   "file": "padel-photo-from-unsplash-e6c534ae.jpg",
+   "sha256": "e6c534aecf307d4893854e1603dfe39d548d56ba20d766648423e90ef2518486",
+   "bytes": 763862,
+   "format": "jpeg",
+   "width": 2499,
+   "height": 1406,
+   "aspect": 1.777,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-e6c534aecf30",
+    "title": "Outdoor glass padel courts, daylight (signage on glass, crop it out)",
+    "category": "sport",
+    "subjects": [
+     "padel",
+     "court",
+     "glass",
+     "architecture"
+    ],
+    "mood": [
+     "bright",
+     "calm"
+    ],
+    "art": [
+     "eye-level",
+     "wide",
+     "daylight",
+     "has-signage"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#D7E6F7"
+     ]
+    },
+    "source": {
+     "url": "https://unsplash.com/photos/a4SslXtr1TE",
+     "author": null,
+     "license": "Unsplash License",
+     "attribution": "Unsplash (Figma plugin)"
     }
    }
   },
@@ -2235,9 +2490,9 @@
  ],
  "rejected": [],
  "totals": {
-  "files": 47,
-  "unique": 47,
-  "ready": 47,
+  "files": 52,
+  "unique": 52,
+  "ready": 52,
   "rejected": 0
  }
 }

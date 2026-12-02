@@ -3,7 +3,7 @@ Load when: composing any section; dose by brand density (sport and product full,
 
 **1. Layer, do not line up.** At least one card per section overlaps another surface: a stat card crossing the bottom edge of a photo card by 40–60 px, a white card floating over a blurred photo, a pager circle over a card corner. Flat side-by-side cards read as a template. A floating card must never hide the photo's subject; shift the crop so the subject sits beside it.
 
-**2. Anchor to corners.** Spread a section's small elements to its corners instead of one column: chips top left, eyebrow top right, a short grey paragraph right-aligned under the heading, pager or CTA bottom left. Leave one large quiet area between them.
+**2. Anchor to corners.** Spread a section's small elements to its corners instead of one column: chips top left, eyebrow top right, a short grey paragraph right-aligned under the heading, pager or CTA bottom left. Leave one large quiet area between them. Only independent elements go to corners; a link, legend or caption that belongs to a group stays next to it.
 
 **3. Card anatomy (4–6 parts).** A good card holds: a label row (icon + name, plus a badge on the right), one big value with a unit in grey, a one-line caption, and a footer (progress bar, sub-stats with coloured dots, chips or avatars). Two-line cards look unfinished.
 
@@ -13,7 +13,7 @@ Load when: composing any section; dose by brand density (sport and product full,
 
 **6. Colour comes from photography.** Choose photos with one saturated field (court, sky, clay, grass) and let the UI stay neutral. Use a blurred photo as a ground behind a crisp card. Grey, low-contrast photos need a saturated card or accent beside them.
 
-**People.** Avatars must match the brand (runners for a running club, not office portraits). Without fitting portraits, use initial circles in palette colours. Overlap them so the initials stay readable: a step of about 0.8 × the diameter.
+**People.** Avatars match the brand (runners for a running club); otherwise use initial circles in palette colours, overlapping at a step of about 0.8 × the diameter so initials stay readable.
 
 **7. Real data everywhere.** Every number has a unit and context (86 % Member, 2.780 Cal, 1.20k Membership, 01 /8 Upcoming Event).
 

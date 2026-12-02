@@ -215,7 +215,13 @@ Setiap desain wajib memakai token yang sama, dan AI mengecek semua ukuran sebelu
 - **Radius:** 8 (input, slot), 16 (chip), 24 (kartu), penuh (pill, avatar).
 - **Ukuran kontrol:** 40, 48 (default) atau 56; ikon 16, 20, 24, 32 (Phosphor, versi fill hanya untuk keadaan aktif).
 - **State interaktif:** default, hover, pressed, focus, selected, disabled dan unavailable dirancang untuk tombol, chip, slot dan kartu. AI menyiapkan **board foundations dan states** di samping UI produk.
+- **Jarak mengikuti kedekatan (proximity):** 4–8 di dalam satu elemen, 12–16 di dalam satu grup, 32–48 antar grup, dan 96–120 antar section. Link, legenda dan caption tetap dekat dengan grupnya (maksimal 32), tidak ditempel ke sudut yang jauh.
+- **Foto dan konten menyatu:** foto dipilih berdasarkan layout. Foto harus punya area tenang (bayangan, langit, dinding atau warna polos) tempat teks diletakkan, warnanya selaras dengan palet brand, subjeknya satu, besar dan bercahaya tegas, dan di atas foto hero maksimal ada satu elemen UI.
+- **Aset dari Lummi (lummi.ai):** gratis untuk komersial dan tanpa atribusi, tetapi syarat Lummi melarang pengunduhan otomatis. Masukkan gambarnya ke canvas lewat plugin Figma Lummi, lalu minta AI mengimpornya (lihat "Impor gambar dari canvas"), atau unduh sendiri ke `asset-library/inbox/`. File gambar tetap lokal dan tidak masuk git.
+- **Teks di atas foto diukur, bukan ditebak:** AI mengukur kontras teks terhadap piksel foto di belakangnya (median dan 10% terburuk). Kalau kurang, AI berturut-turut memindahkan teks ke area foto yang tenang, mengganti crop atau foto, memakai weight Medium, atau menaruh teks di pill kaca. Pita gelap di tengah foto hanya dipakai sebagai upaya terakhir.
+- **Hero gaya sport:** satu foto subjek full-bleed, header dengan garis tipis, headline kecil, wordmark dari tepi ke tepi, dan satu anotasi produk yang ditempel pada subjek di foto. Hero tidak dibagi menjadi panel warna dan foto.
 - **Daftar koreksi:** skill menyimpan nilai yang sering meleset beserta token penggantinya (misalnya teks 72 → 64, gap 10 → 8, tombol 42 → 48), hasil audit desain VOLLÉ.
+- **Frame interaction states:** di samping halaman, AI membuat frame "<Brand> — Interaction states". Isinya alur utama langkah demi langkah (misalnya booking: hover dan focus, loading, berhasil), serta setiap elemen berulang dalam state default, hover, focus, selected dan unavailable. Ring focus harus kontras minimal 3:1 terhadap latarnya.
 - **Ergonomi:** target sentuh minimal 44 pt (iOS) / 48 dp (Android), teks minimal 12 px dengan body 16 px, dan kontras teks WCAG AA 4.5:1. AI juga mengikuti pedoman Web, iOS HIG dan Material 3.
 
 ### House style
@@ -236,6 +242,15 @@ Untuk brief olahraga, fitness, aplikasi konsumen atau produk, AI otomatis memaka
 - detail yang padat tapi bermakna.
 
 Kalau mau gaya lain, sebutkan di brief, misalnya *"gaya swiss"* atau *"pakai font dan warna brand kami"*.
+
+### Impor gambar dari canvas (misalnya dari plugin Lummi)
+
+1. Di Figma, buka plugin **Lummi** (Plugins → Lummi), cari gambar, lalu masukkan ke halaman yang sudah terhubung.
+2. Klik gambar itu sampai terseleksi. Pilih satu layer saja: gambarnya sendiri, bukan frame di luarnya.
+3. Di Claude/Codex, ketik misalnya: *"impor gambar yang aku pilih, ini dari Lummi"*.
+4. AI menyimpannya ke `asset-library/` lengkap dengan judul, sumber, lisensi dan subjek, lalu langsung bisa memakainya di desain. Gambar besar dikecilkan otomatis (≤ 4 MB, ≤ 4096 px).
+
+AI tidak bisa membaca gambar lain di file Anda: tool ini hanya mengambil layer yang sedang Anda pilih di halaman yang di-approve. File gambar tetap di komputer Anda dan tidak masuk git. Fitur ini butuh plugin versi terbaru: tutup dan buka ulang plugin, lalu jalankan Reload Window di VS Code.
 
 ## 8. Menambahkan referensi desain
 

@@ -12,6 +12,11 @@ Load when: always for product or app UI; for marketing pages that show controls.
 | disabled | 40 % opacity, no hover; keep the label readable |
 | unavailable | muted fill, strikethrough or "Full" label, not clickable |
 | loading | spinner or skeleton in place of the label; width unchanged |
+The focus ring needs 3 : 1 against its ground: an accent blue on navy fails (about 2.4 : 1), so on dark grounds use a light tint of the accent (for example #8FA8FF on #0A1633, about 6 : 1).
+**Interaction states frame.** Beside the page, deliver one frame titled "<Brand> — Interaction states" with:
+- the key product flow, step by step, as the same card in each state (for example booking: hover and focus, loading, confirmed);
+- one row per repeated element (tile, list row), showing default, hover, focus, selected and unavailable side by side with a caption and a one-line rule.
+Show hover with a pointer icon (hand-pointing, fill, 32) on the hovered item. A loading button keeps its width.
 Show at least the selected and unavailable states in a page where choice exists, and deliver a states board (button, chip, input, slot, card) beside product UI.
 
 **Iconography.** One family (Phosphor). Regular weight for UI, fill only for active or selected. Sizes 16 (inline in small text), 20 (body, buttons), 24 (navigation, cards), 32 (feature). An icon in a button sits 8 from its label. Icon-only buttons are 40 / 48 targets. Never mix outline and filled icons in one row without a state reason.

@@ -9,7 +9,7 @@ import { KNOWLEDGE_MODULES, knowledge, knowledgeIndex } from './knowledge.ts';
 import { getDesignReferences, loadLibrary, MAX_K } from './references.ts';
 import { resolveDesignIcons } from './icons.ts';
 import { editList, inspectQuery, MAX_EDITS } from '../src/schema/canvas.ts';
-import { assetPreview, assetQuery, loadAssets, MAX_ASSET_K, resolveDesignAssets, searchAssets } from './assets.ts';
+import { assetPreview, assetQuery, DEFAULT_ASSETS, importImage, importMetadata, loadAssets, MAX_ASSET_K, resolveDesignAssets, searchAssets } from './assets.ts';
 import type { BridgePort } from './session.ts';
 
 const text = (value: object) => ({ content: [{ type: 'text' as const, text: JSON.stringify(value) }] });
@@ -103,6 +103,23 @@ export function createMcp(broker: BridgePort, options: { library?: URL; assets?:
   }, async ({ edits }, { signal }) => {
     const checked = editList.parse(edits.map((edit) => Object.fromEntries(Object.entries(edit).filter(([, v]) => v !== undefined))));
     return text((await broker.execute({ type: 'edit_design', edits: checked }, signal)).output);
+  });
+
+  server.registerTool('import_canvas_image', {
+    description: 'Save the image layer the user has selected on the approved page (for example, one placed by the Lummi plugin) into the local asset library. Give an honest title, source, licence and subjects; returns the asset ID and a preview.',
+    inputSchema: importMetadata.shape,
+    annotations: { destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  }, async (args, { signal }) => {
+    const meta = importMetadata.parse(args);
+    const result = await broker.execute({ type: 'import_canvas_image' }, signal);
+    if (result.type !== 'import_canvas_image') throw new Error('Unexpected import response.');
+    const root = options.assets ?? DEFAULT_ASSETS;
+    const saved = importImage(root, Buffer.from(result.output.data, 'base64'), meta);
+    const { mimeType, data } = assetPreview(saved.id, loadAssets(root));
+    return {
+      content: [{ type: 'text', text: JSON.stringify({ ...saved, layer: result.output.name }) }, { type: 'image', mimeType, data }],
+      structuredContent: { ...saved, layer: result.output.name },
+    };
   });
 
   server.registerTool('export_design_preview', {

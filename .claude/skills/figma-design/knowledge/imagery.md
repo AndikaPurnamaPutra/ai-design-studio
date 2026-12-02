@@ -1,25 +1,24 @@
 # Photography and imagery direction
 Load when: the design includes images.
 
-Images come from the user's local asset library (`search_assets`) or the bundled placeholder.
+Images come from the local asset library (`search_assets`) or the placeholder. Respect rights: use only returned assets and add any required `attribution`. Never download from sites whose terms forbid automated access (Lummi, Unsplash pages). Ask the user to place images on the canvas (for example with the Lummi Figma plugin) and select one, then call `import_canvas_image` with an honest title, source, licence and subjects.
 
-Selecting an asset (after the direction card, only when the design needs photography):
-- Search once with the image role, subject and mood from the direction (for example "warm clinician portrait, window light"). Add `orientation` and `aspect` from the frame you plan, and `tone`/`temperature` when the palette depends on it. Refine at most once.
-- Judge each result against the direction: subject and role, light and mood, orientation versus the planned frame, negative space where text or an overlap will sit, and coherence with the palette. Call `get_asset_preview` only when metadata cannot settle crop or mood, for at most two candidates.
-- Size the frame to the asset's aspect when its composition matters; otherwise crop with `fill` and keep the subject inside the frame. Use `fit` only for cut-outs or diagrams.
-- Respect rights: use only returned assets (they carry a licence). When a result has `attribution`, add that credit as a caption or tell the user where it must appear.
-- When nothing fits, use the placeholder with an art-directed name and say in the report why no asset was suitable. Never stretch a mismatched image to fill a slot.
+**Choose the photo for the layout, not the layout for the photo.** Before searching, sketch where the text and wordmark go. The photo must have a calm field there: shadow, sky, wall, out-of-focus ground or one flat colour, at least as large as the text block. Reject photos that are busy everywhere (nets, crowds, lines, signage) even if the subject is right.
 
-Image name pattern: Image — subject, framing, light, palette, crop. Example: "Image — concrete stair, low angle, raking 4pm light, warm grey, 4:5".
+**Text lives in the calm field.** The photo's own shadow or flat colour gives the contrast, as in the Granger hero (white text in the court's shadow, the ball on the other side). Never fix a busy photo with a mid-frame band or heavy scrim; that greys the image and reads as a filter. Allowed: an almost invisible edge vignette (≤ 30 %) behind a header row. If the text is still unreadable, the photo is wrong: crop differently or choose another.
 
-One strong photo carries a premium hero: object, shadow and setting in a single shot, full bleed, text placed on it. Never assemble a hero from flat shapes when a photo is the point. To put the photo's object in front of a wordmark, repeat the same image inside a circular clipped frame aligned exactly over the object, layered after the text.
+**Colour comes from the photo.** The ground of the photo should be the brand's ground, and the accent should echo one object in it (a yellow ball, an orange line). A green photo above a blue UI breaks the page; pick the photo to match the palette, or derive the palette from the photo.
 
-Text on photos: add a rect scrim with a gradient (transparent to ink at 20–40 %) under the text. Labels and stat cards over photos use glass: white fill at fillOpacity 0.25 with blur 8–12.
+**One subject, big and close.** The subject fills 40–60 % of the frame, in hard directional light with a real shadow. Flat, distant or overcast shots read as stock. The wordmark interacts with the subject: the subject passes in front of it (a clipped repeat of the photo over the letters) or the letters align with a line in the photo.
 
-Choose the image role: hero object, atmosphere, evidence (work, product, UI), or human. One dominant image per viewport; others support it.
+**Restraint on the photo.** At most one UI element on a hero photo (a chip or one annotation), placed in the calm field. Widgets, stats and cards belong to the next section.
 
-Proportions carry tone: tall 4:5 or 3:4 is intimate and editorial; 16:9 and wider is cinematic; square is product and catalogue. Set height explicitly from width × ratio.
+**Change only what was criticised.** When the user says a design is good except one thing, keep the photo, layout and concept and fix that one thing. Swapping the concept (for example, the court scene for a generic ball close-up) was rated much worse.
 
-Personality cues: quiet → still, sparse, natural light; loud → close crops, saturated, motion; luxury → material detail, shadow, negative space; technical → real interface or diagram, not stock abstractions; ecommerce → consistent product backgrounds and angles.
+Selecting: search once with role, subject, light and the calm-field side ("padel ball and racket on blue court, hard light, long shadow, empty left"), with `orientation` and `aspect`. Call `get_asset_preview` for at most two candidates. Crop with `fill`; `fit` only for cut-outs.
 
-Avoid: stock handshakes, generic laptops, abstract 3D blobs, people looking at screens. Prefer crop fill for photography; fit only for product cut-outs or diagrams.
+Image name pattern: "Image — subject, framing, light, palette, crop".
+
+Roles: hero object, atmosphere, evidence (product, UI) or human. One dominant image per viewport. Proportion sets tone: 4:5 intimate, 16:9 cinematic, square catalogue.
+
+Avoid: stock handshakes, laptops, 3D blobs, people looking at screens, third-party logos. Check full-resolution crops for faint watermarks (Unsplash+ is paid); reject them.
