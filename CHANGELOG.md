@@ -10,6 +10,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
   - **Safety:** the command carries no node ID or path. The plugin reads only the user's single selection, and the server checks the PNG, JPEG or GIF signature and a 10 MB limit, then names the file itself.
   - **Processing:** the image goes through the same prepare and index steps as the CLI, with the title, source, licence and subjects the agent supplies.
   - **Update:** bridge protocol 10. Rebuild and reopen the plugin, and reload the AI client.
+  - **Large originals:** a layer whose original image is larger than 10 MB (for example an 8K PNG from Lummi) is exported as a JPEG of up to 4096 px instead. The plugin must be reopened after updating.
 - **Foundations module** (`knowledge/foundations.md`, also `get_design_guidelines` module `foundations`, always loaded). It defines the tokens every design must use:
   - a 1.25 type scale (display 96 to caption 12) with mobile values;
   - 8-point spacing (4 to 120) with usage rules;

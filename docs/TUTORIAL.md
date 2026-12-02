@@ -248,7 +248,7 @@ Kalau mau gaya lain, sebutkan di brief, misalnya *"gaya swiss"* atau *"pakai fon
 1. Di Figma, buka plugin **Lummi** (Plugins → Lummi), cari gambar, lalu masukkan ke halaman yang sudah terhubung.
 2. Klik gambar itu sampai terseleksi. Pilih satu layer saja: gambarnya sendiri, bukan frame di luarnya.
 3. Di Claude/Codex, ketik misalnya: *"impor gambar yang aku pilih, ini dari Lummi"*.
-4. AI menyimpannya ke `asset-library/` lengkap dengan judul, sumber, lisensi dan subjek, lalu langsung bisa memakainya di desain. Gambar besar dikecilkan otomatis (≤ 4 MB, ≤ 4096 px).
+4. AI menyimpannya ke `asset-library/` lengkap dengan judul, sumber, lisensi dan subjek, lalu langsung bisa memakainya di desain. Gambar besar dikecilkan otomatis (≤ 4 MB, ≤ 4096 px). Kalau file aslinya lebih dari 10 MB (misalnya PNG 8K dari Lummi), plugin mengekspor layer itu sebagai JPEG berukuran maksimal 4096 px.
 
 AI tidak bisa membaca gambar lain di file Anda: tool ini hanya mengambil layer yang sedang Anda pilih di halaman yang di-approve. File gambar tetap di komputer Anda dan tidak masuk git. Fitur ini butuh plugin versi terbaru: tutup dan buka ulang plugin, lalu jalankan Reload Window di VS Code.
 

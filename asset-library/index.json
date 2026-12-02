@@ -322,6 +322,58 @@
    "folder": "prepared"
   },
   {
+   "id": "asset-310d8a06592b",
+   "file": "player-hitting-a-forehand-on-a-rooftop-court-city-skyline-6076405e.jpg",
+   "sha256": "310d8a06592b0a07d907dd617b5d06b548806986ef44dd586596c622b69069ad",
+   "bytes": 1444219,
+   "format": "jpeg",
+   "width": 4096,
+   "height": 2560,
+   "aspect": 1.6,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-310d8a06592b",
+    "title": "Player hitting a forehand on a rooftop court, city skyline",
+    "category": "sport",
+    "subjects": [
+     "player",
+     "racket",
+     "ball",
+     "court",
+     "sky",
+     "skyline"
+    ],
+    "mood": [
+     "energetic",
+     "sunny",
+     "bold"
+    ],
+    "art": [
+     "low-angle",
+     "close",
+     "action",
+     "sky-negative-space",
+     "ai-generated"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#D0D2D1"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": "Lummi",
+     "license": "Lummi License (free commercial use, no attribution required)",
+     "attribution": "Lummi, Lummi"
+    }
+   },
+   "folder": "prepared"
+  },
+  {
    "id": "asset-fb3fe955d44b",
    "file": "run-woman-road-rawpixel.jpg",
    "sha256": "fb3fe955d44bc422c1bae7efd63803450b8e1096389a54aa35a53fa31880138a",
@@ -2490,9 +2542,9 @@
  ],
  "rejected": [],
  "totals": {
-  "files": 52,
-  "unique": 52,
-  "ready": 52,
+  "files": 53,
+  "unique": 53,
+  "ready": 53,
   "rejected": 0
  }
 }

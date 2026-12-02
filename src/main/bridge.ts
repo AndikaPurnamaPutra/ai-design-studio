@@ -259,8 +259,14 @@ export function createBridgeController() {
         if (!fill) throw new Error('The selected layer has no image fill. Select the image itself (for example, one placed by the Lummi plugin).');
         const image = figma.getImageByHash(fill.imageHash!);
         if (!image) throw new Error('Figma could not read that image.');
-        const bytes = await image.getBytesAsync();
+        let bytes = await image.getBytesAsync();
         check(current, deadline);
+        if (bytes.length > MAX_IMPORT_BYTES && 'exportAsync' in node) {
+          // Very large originals (for example 8K PNGs): export the selected layer as a JPEG up to 4096 px instead.
+          const edge = Math.max(node.width, node.height, 1);
+          bytes = await node.exportAsync({ format: 'JPG', constraint: { type: 'SCALE', value: Math.min(3, 4096 / edge) } });
+          check(current, deadline);
+        }
         if (bytes.length > MAX_IMPORT_BYTES) throw new Error(`The image is larger than ${MAX_IMPORT_BYTES / 1_000_000} MB.`);
         inspectImage(bytes, false); // PNG, JPEG or GIF only
         return { type: command.type, output: { name: node.name.slice(0, 200), data: figma.base64Encode(bytes) } };

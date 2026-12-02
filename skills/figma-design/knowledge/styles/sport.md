@@ -5,6 +5,8 @@ Load when: sport, fitness, wellness apps, consumer products, energetic brands. L
 
 **Hero.** One full-bleed subject photo (hard light, one saturated field) carries it. On it: header (logo, nav from column 3, one accent pill), a 40 % white hairline, a sub-bar with two corner labels, a small two-line headline (40–48) with one support line, and the wordmark margin to margin at the bottom. Pin one product annotation to the subject in the photo (a booking app: "Aldo · B+ · needs a 4th"). No split colour panel, no widget or stats, no display headline competing with the wordmark.
 
+**Hero lessons (VOLLÉ, confirmed by a UI designer).** The photo decides the hero: a person in action, large (≈ 60 % of the frame height), close and from a low angle, with motion (a ball in flight, a swing toward the camera) and open sky as the calm field for the headline. Objects alone, distant players or busy courts read as weak. A large subject may pass behind the wordmark (depth); a small object clipped in front reads as a sticker. Change one variable per test and keep an approved structure.
+
 **Type.** One neo-grotesque, mostly Regular. Big jumps: wordmark ≈27 % of frame width (−4 %), counters 100, headings 60/68, card titles 40, body 20/28 grey, meta 14–16. Headings: two lines, 6–10 words, sentence case.
 
 **Picture-in-headline.** Every section heading holds one inline image pill (≈90–120 × 50, radius 60) with a cut-out object breaking its top edge, or one 60 px icon. Once per heading, every section.
