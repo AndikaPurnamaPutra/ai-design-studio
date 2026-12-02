@@ -4,7 +4,25 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 
 ## 2026-12-02
 
+### Added (plugin)
+- **Hand selection to the AI:** a new plugin button lets you make existing frames editable. Select a top-level frame, or a page frame (a vertical Auto Layout frame of sections, which brings its sections too), and click it. The agent can then edit the frame and replace a section in place. Only the user can trigger this, only on the connected page, for at most 40 frames. It also recovers agent pages the plugin had forgotten.
+
+### Changed
+- **Later sections and no default cards** (`rhythm` and `antipatterns` modules): learned from the VOLLÉ Leagues section, where nine variants were rejected.
+  - **No default cards:** cards and panels everywhere looked assembled, so the agent now groups with space, alignment, hairlines and type, and uses a card only for a real affordance.
+  - **Later sections are not heroes:** a 112 px headline over a full-width photo read as a second hero. Later sections use an H2 (about 64 px) and let the content lead.
+  - **No twin sections:** a section that copied its neighbour's table-left, photo-right layout looked duplicated, so the composition now mirrors the previous section.
+  - **Photo treatment:** one photo treatment per page (all inset and rounded, or all bleeding).
+  - **Gap beside photos:** about 80 px between a photo and its text column. A single 20 px gutter felt cramped, and a whole empty 135 px column felt disconnected.
+  - **Result:** the chosen Leagues section (G7) is now in the VOLLÉ page.
+- **Textures match the photos' value** (`imagery` module): a texture as light as a stock court beside the dark VOLLÉ action photo read as cheap. Colour matching applies to photos: a small UI drawing (the Court 03 plan) keeps one deep real surface. A blue court on a photo-matched green surround (flat or textured) was rejected in favour of the original single blue surface.
+- **Photos share the hero photo's colours** (`imagery` module): every later photo, including small crops in headlines, must repeat 2–3 dominant hues of the hero photo (VOLLÉ: sky blue, court green, ball yellow). A crop with none of them (the flat cobalt court in the VOLLÉ Courts headline) made the sections look random. The agent compares hues before placing a photo. Learned from a UI designer's image swap.
+
+### Fixed
+- **Pages no longer become read-only after many variants:** the plugin remembers at most 200 agent-created frames per document and used to drop the oldest first, so a page built early (for example the VOLLÉ landing page) was forgotten after about 190 later variants and could no longer be edited or appended to. Page containers and the sections inside them are now kept before loose variants. A page that was already forgotten stays read-only; move new sections into it by hand.
+
 ### Added
+- **Leagues photos** (StockSnap via Openverse, CC0, metadata only): a padel player sprinting on a green court in a blue shirt (Oliver Sjöström, `asset-847afc12b32e`), the same player resting from above with yellow balls (`asset-e57ef4778b92`, kit carries brand prints, so crop or avoid it) and a court fence against a blue sky and pines (Emma Leigh Parker, `asset-ce7cd3836458`). All three repeat the VOLLÉ hero hues: sky blue, court green and ball yellow. Only 960 px copies are openly downloadable, so use them at up to about 700 px wide, or replace them with the full-size files from stocksnap.io. They are used by the VOLLÉ Leagues studies G and H.
 - **Product list recipe** (style module `sport`, replaces the product map tiles): learned from two UI designers' edits of the VOLLÉ Courts section. Courts, rooms or seats are a plain table on the page ground (headers, hairlines, large numbers, dot + status, busy rows in slate) with no panels or tiles. The chosen row opens into one navy block with a clean drawn plan on the real surface, the seats in place, time pills and one wide Join button. One close action photo sits beside it with only a status chip.
 - **Learn from designer edits** (`critique` module): when a UI designer edits a frame, the agent studies what they removed before making the next variant.
 - **Tennis Action Shot 1** (Lummi, imported from the user's canvas): a player from above with the racket up and the ball flying at the camera (2400 × 1800, `asset-8e17c051da46`, Lummi License). Used as the action photo of the VOLLÉ Courts section.

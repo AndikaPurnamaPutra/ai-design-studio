@@ -1084,6 +1084,55 @@
    }
   },
   {
+   "id": "asset-ce7cd3836458",
+   "file": "court-fence-blue-sky-pines.jpg",
+   "sha256": "ce7cd38364581aca099612c97d9ca3684c2645c0852f98f226c965298aa17a93",
+   "bytes": 721400,
+   "format": "jpeg",
+   "width": 960,
+   "height": 640,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-ce7cd3836458",
+    "title": "Court fence against a blue sky with clouds and pines",
+    "category": "sport",
+    "subjects": [
+     "court",
+     "fence",
+     "sky",
+     "trees",
+     "mountain"
+    ],
+    "mood": [
+     "calm",
+     "sunny"
+    ],
+    "art": [
+     "negative-space-top",
+     "soft-light",
+     "atmosphere"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "cool",
+     "dominant": [
+      "#8FC3DA",
+      "#F3F6F7",
+      "#3F5A3A"
+     ]
+    },
+    "source": {
+     "url": "https://stocksnap.io/photo/tennis-fence-UEEBVCNOLL",
+     "author": "Emma Leigh Parker",
+     "license": "CC0 1.0",
+     "attribution": "Emma Leigh Parker (StockSnap), CC0"
+    }
+   }
+  },
+  {
    "id": "asset-bae1d0be044c",
    "file": "dark-circle-study.png",
    "sha256": "bae1d0be044c5d1d8588c432c0f659b557ec324a9e4c981117eb688a1f6c4f9a",
@@ -2399,6 +2448,56 @@
    }
   },
   {
+   "id": "asset-e57ef4778b92",
+   "file": "padel-player-resting-top-down-yellow-balls.jpg",
+   "sha256": "e57ef4778b9290acb20e8405f5bb4527e3c8a9a833d8ffabbccbd62ed682d85e",
+   "bytes": 779992,
+   "format": "jpeg",
+   "width": 960,
+   "height": 640,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-e57ef4778b92",
+    "title": "Padel player resting on green court from above, yellow balls, brand marks",
+    "category": "sport",
+    "subjects": [
+     "padel",
+     "tennis",
+     "player",
+     "ball",
+     "racket",
+     "court"
+    ],
+    "mood": [
+     "calm",
+     "bold"
+    ],
+    "art": [
+     "top-down",
+     "flat-lay",
+     "saturated"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "cool",
+     "dominant": [
+      "#3C5E49",
+      "#1F5FC8",
+      "#E4F04A"
+     ]
+    },
+    "source": {
+     "url": "https://stocksnap.io/photo/tennis-player-GGQVLCTSWI",
+     "author": "Oliver Sjöström",
+     "license": "CC0 1.0",
+     "attribution": "Oliver Sjöström (StockSnap), CC0"
+    }
+   }
+  },
+  {
    "id": "asset-784ed31833db",
    "file": "padel-players-blue-court-wikimedia.jpg",
    "sha256": "784ed31833db6ca4cb3ad8cb4d7f8ff5a0431f19d85809bc336402294bd3b690",
@@ -2443,6 +2542,59 @@
      "author": "Ordercrazy",
      "license": "CC0 1.0 (Openverse, source: Wikimedia Commons)",
      "attribution": "Ordercrazy, Wikimedia Commons, CC0"
+    }
+   }
+  },
+  {
+   "id": "asset-847afc12b32e",
+   "file": "padel-sprint-blue-shirt-green-court.jpg",
+   "sha256": "847afc12b32e118aa09c3babd70e0fc84fccd50b40965c41e792bedda64ec0b2",
+   "bytes": 1153497,
+   "format": "jpeg",
+   "width": 960,
+   "height": 1440,
+   "aspect": 0.667,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-847afc12b32e",
+    "title": "Padel player sprinting on a green court, blue shirt, no face",
+    "category": "sport",
+    "subjects": [
+     "padel",
+     "tennis",
+     "player",
+     "legs",
+     "court",
+     "net",
+     "action"
+    ],
+    "mood": [
+     "energetic",
+     "bold"
+    ],
+    "art": [
+     "low-angle",
+     "action",
+     "motion",
+     "negative-space-bottom",
+     "portrait-orientation"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "cool",
+     "dominant": [
+      "#2E5E4A",
+      "#1F5FC8",
+      "#E8ECEA"
+     ]
+    },
+    "source": {
+     "url": "https://stocksnap.io/photo/tennis-player-QYIGLB4JE9",
+     "author": "Oliver Sjöström",
+     "license": "CC0 1.0",
+     "attribution": "Oliver Sjöström (StockSnap), CC0"
     }
    }
   },
@@ -2803,9 +2955,9 @@
  ],
  "rejected": [],
  "totals": {
-  "files": 58,
-  "unique": 58,
-  "ready": 58,
+  "files": 61,
+  "unique": 61,
+  "ready": 61,
   "rejected": 0
  }
 }

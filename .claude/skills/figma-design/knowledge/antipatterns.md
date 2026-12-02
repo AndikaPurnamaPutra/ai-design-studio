@@ -16,4 +16,6 @@ Load when: always before composition, and during critique.
 | Decorative pills, badges and emoji icons | Typographic labels and rules |
 | Every area filled with widgets (filters, ledgers, chips, stat cards) | Match density to the brand: sport and product brands can be dense; architecture, luxury and editorial need restraint — at most one chip cluster per section and two accent placements per viewport |
 | Cards in a perfect aligned grid of equal sizes | A lead card plus a smaller one set 80–120 px lower; captions below images, not on them |
+| A later section built like a hero (100+ px headline, full-width photo) or as a twin of its neighbour | H2 and content first; mirror the previous section's layout (see rhythm) |
+| Every group in a rounded card or panel | Group with space, alignment, hairlines and type; a card only for a real affordance (a clickable item, a surface over a photo) |
 | Floating, overlapping elements everywhere | Auto Layout flow with one deliberate overlap |
