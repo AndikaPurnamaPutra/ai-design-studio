@@ -12,6 +12,8 @@ Revise or stop
 
 When variants keep failing: stop generating and ask what fails (asset, register, layout, fit with the hero); change the asset first. Treat the answer as a diagnosis, not a new brief: a user who called a map "too app-like" still chose map + card over a photo-and-stats section. Refine the liked structure, one variable per variant, two variants at most.
 
+When a UI designer edits a frame, study the edit before the next variant: what they removed matters most. Designers cut boxes (panels, tiles, card bodies), set content on the page ground, and let one close, dramatic photo carry the emotion.
+
 Squint test: blur the preview mentally. One dominant shape, a clear second, and a calm rest. If three things compete, reduce two.
 
 Report format: root ID, direction concept, weighted score with axis scores, deterministic results, fixes applied or suggested, warnings.

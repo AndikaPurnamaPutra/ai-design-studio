@@ -1,11 +1,11 @@
 # Style: sport (kinetic product)
-Load when: sport, fitness, wellness apps, consumer products, energetic brands. Learned from the Granger study (docs/17); adapt the system, never copy it.
+Load when: sport, fitness, wellness apps, consumer products, energetic brands. From the Granger study (docs/17); adapt, never copy.
 
 **Page.** Seamless full-width sections that differ only by ground (photo → white → black peak → light grey → white), all on one grid (12/20/40). Rounded panels only for very dense pages. The footer ends on an oversized wordmark.
 
 **Hero.** One full-bleed subject photo (hard light, one saturated field) carries it. On it: a navbar chosen to fit the photo (see foundations), a sub-bar with two corner labels, a small two-line headline (40–48) with one support line, and the wordmark margin to margin at the bottom. Pin one product annotation to the subject. No split panel, widgets, stats or competing display headline.
 
-**Hero lessons (VOLLÉ, confirmed by a UI designer).** The photo decides the hero: a person in action, large (≈ 60 % of the frame height), close and from a low angle, with motion and open sky as the calm field for the headline. Objects alone, distant players or busy courts read as weak. A large subject may pass behind the wordmark; a small clipped object in front reads as a sticker. Change one variable per test and keep an approved structure.
+**Hero lessons (VOLLÉ, confirmed by a UI designer).** The photo decides the hero: a person in action, large (≈ 60 % of the frame height), close and from a low angle, with motion and open sky as the calm field for the headline. Objects alone, distant players or busy courts read as weak. A large subject may pass behind the wordmark; a small clipped object in front reads as a sticker. Test one variable; keep approved structure.
 
 **Type.** One neo-grotesque, mostly Regular. Big jumps: wordmark ≈27 % of frame width (−4 %), counters 100, headings 60/68, card titles 40, body 20/28 grey, meta 14–16. Headings: two lines, 6–10 words, sentence case.
 
@@ -23,7 +23,7 @@ Load when: sport, fitness, wellness apps, consumer products, energetic brands. L
 
 **Density.** Counters ("01 /8"), stats with units, avatar stacks, live badges, glass chips (white 25 %, blur 9–10). Real data only.
 
-**Product map** (courts, rooms, seats) beside a detail card: rounded tiles (20–24) with filter-style chips, never a sharp diagram. Free: the real surface from the card's photo. Busy: dimmed, live player dots and a ball, "01 · till 21:30" in the chip. Selected: the card's avatars. Large tiles (≈160 × 300 in 785), one chip each, no extra labels.
+**Product list** (courts, rooms, seats; two UI designers): no panels or tiles. A plain table on the page ground: headers, hairlines, numbers 24, dot + status, busy rows slate. The chosen row opens into one navy block (radius 24): a clean drawn plan on the real surface with seats in place, time pills, one wide Join. Beside it one close action photo with only a status chip.
 
 **Overlap.** One per section: object over the wordmark, a rotated photo over a list, a pager over a card edge.
 
