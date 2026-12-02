@@ -2,6 +2,11 @@
 
 User-facing changes to the plugin, MCP tools, skill and libraries. Newest first. Every change that affects setup, tools or behaviour must add an entry here and update [README.md](README.md) and [docs/TUTORIAL.md](docs/TUTORIAL.md) where relevant.
 
+## 2026-12-03
+
+### Changed
+- **Plans and pricing recipe** (style module `sport`, `antipatterns`): learned from the VOLLÉ Membership section, where a SaaS-style three-column table, a large mock member card on a sky-blue ground, and a centred photo triptych were rejected. The chosen version (M3) states the per-hour fact in the H2 with a photo pill, gives each plan its own action photo in the hero hues with the lead plan's photo 120 px taller, and aligns label, price, one line and action under the photos; only the lead plan gets a button. The `sport` module was shortened to stay within the 3 KB module limit.
+
 ## 2026-12-02
 
 ### Added (plugin)

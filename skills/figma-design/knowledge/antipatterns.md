@@ -18,4 +18,5 @@ Load when: always before composition, and during critique.
 | Cards in a perfect aligned grid of equal sizes | A lead card plus a smaller one set 80–120 px lower; captions below images, not on them |
 | A later section built like a hero (100+ px headline, full-width photo) or as a twin of its neighbour | H2 and content first; mirror the previous section's layout (see rhythm) |
 | Every group in a rounded card or panel | Group with space, alignment, hairlines and type; a card only for a real affordance (a clickable item, a surface over a photo) |
+| Pricing as equal cards with checklists, or a mocked product card as the visual | A statement with the per-unit fact, one photo per plan, the lead photo taller (see sport) |
 | Floating, overlapping elements everywhere | Auto Layout flow with one deliberate overlap |
