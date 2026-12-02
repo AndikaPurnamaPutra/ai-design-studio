@@ -32,6 +32,9 @@ const T = {
     doneTitle: 'Selesai! Cek canvas-mu',
     doneLede: 'Desainnya sudah ada di canvas. Minta revisi atau section berikutnya di Claude/Codex.',
     tryTitle: 'Contoh permintaan',
+    adoptTitle: 'Edit frame yang sudah ada',
+    adoptHint: 'Pilih frame atau halaman di kanvas, lalu klik. AI boleh mengedit frame itu dan section di dalamnya.',
+    adoptButton: 'Serahkan pilihan ke AI',
     tryHint: 'Klik untuk menyalin, lalu tempel di chat Claude/Codex',
     copied: 'Disalin! Tempel di chat Claude/Codex.',
     flow: ['Tulis di Claude/Codex', 'AI bekerja', 'Hasil di canvas'],
@@ -85,6 +88,9 @@ const T = {
     doneTitle: 'Done! Check your canvas',
     doneLede: 'The design is on the canvas. Ask for changes or the next section in Claude/Codex.',
     tryTitle: 'Example requests',
+    adoptTitle: 'Edit existing frames',
+    adoptHint: 'Select a frame or page on the canvas, then click. The AI may then edit it and the sections inside.',
+    adoptButton: 'Hand selection to the AI',
     tryHint: 'Click to copy, then paste in the Claude/Codex chat',
     copied: 'Copied! Paste it in the Claude/Codex chat.',
     flow: ['Type in Claude/Codex', 'AI works', 'Result on canvas'],
@@ -314,6 +320,12 @@ function Connected({ bridge, log, notify }: { bridge: BridgeState; log: Entry[];
             <button key={text} type="button" className="chip" title={T.tryHint} onClick={() => { copy(text); notify(T.copied); }}>{text}</button>
           ))}
         </div>
+      </div>
+      <div className="card">
+        <p className="card-title">{T.adoptTitle}</p>
+        <p className="soft">{T.adoptHint}</p>
+        <button type="button" className="link-button" onClick={() => send({ type: 'bridge-adopt' })}>{T.adoptButton}</button>
+        {bridge.activity?.startsWith('Handed ') && <p className="soft">{bridge.activity}</p>}
       </div>
       {log.length > 0 && (
         <div className="card">

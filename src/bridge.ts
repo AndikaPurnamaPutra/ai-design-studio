@@ -80,6 +80,7 @@ export const bridgeAction = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('bridge-connect'), code: token }),
   z.strictObject({ type: z.literal('bridge-disconnect') }),
   z.strictObject({ type: z.literal('bridge-status') }),
+  z.strictObject({ type: z.literal('bridge-adopt') }),
 ]);
 export const bridgeState = z.strictObject({
   type: z.literal('bridge-state'),

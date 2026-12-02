@@ -7,6 +7,8 @@ import { formaAssets } from '../fixtures/assets';
 import { MAX_IMPORT_BYTES, inspectImage } from '../schema/image';
 import { adoptPageContainer, isPageContainer, renderDesign } from './render';
 import { applyEdits, inspectCanvas } from './canvas';
+import { MAX_REMEMBERED, keepRemembered, type Remembered } from './remembered';
+import { adoption, type AdoptNode } from './adopt';
 
 type Session = {
   identity: BridgeCredentials;
@@ -30,9 +32,7 @@ class Rejected extends Error {}
 
 const RESUME_RETRY_MS = 2_000;
 const RESUME_WINDOW_MS = 10 * 60 * 1000;
-const MAX_REMEMBERED = 200;
 type Resume = { token: string; document: string; pageId: string; page: string };
-type Remembered = { id: string; name: string; container?: boolean };
 
 /** clientStorage is best effort: development plugins without a manifest ID may not support it. */
 async function stored<T>(key: string): Promise<T | undefined> {
@@ -86,8 +86,12 @@ export function createBridgeController() {
 
   async function remember() {
     const items: Remembered[] = [];
-    for (const [id, frame] of owned) if (!frame.removed) items.push({ id, name: frame.name, ...(isPageContainer(id) ? { container: true } : {}) });
-    await store(ownedKey(), items.slice(-MAX_REMEMBERED));
+    for (const [id, frame] of owned) {
+      if (frame.removed) continue;
+      const inPage = frame.parent?.type === 'FRAME' && isPageContainer(frame.parent.id);
+      items.push({ id, name: frame.name, ...(isPageContainer(id) ? { container: true } : {}), ...(inPage ? { inPage: true } : {}) });
+    }
+    await store(ownedKey(), keepRemembered(items));
   }
 
   /** Restores remembered frames that still exist with the same name; anything else stays read-only. */
@@ -333,6 +337,22 @@ export function createBridgeController() {
       }
       if (action.type === 'bridge-disconnect') {
         userDisconnect();
+        return;
+      }
+      if (action.type === 'bridge-adopt') {
+        // The user, not the agent, hands selected frames over: only from the plugin UI, only on the approved page.
+        const current = session;
+        try {
+          if (!current) throw new Error('Connect first, then select the frame to hand over.');
+          if (figma.currentPage.id !== current.page.id) throw new Error('Open the connected page first.');
+          const { frames, containers } = adoption(figma.currentPage.selection as unknown as AdoptNode[], current.page.id);
+          for (const frame of frames) current.frames.set(frame.id, frame as unknown as FrameNode);
+          for (const id of containers) adoptPageContainer(id);
+          await remember();
+          update({ ...state, error: undefined, activity: `Handed ${frames.length} frame${frames.length === 1 ? '' : 's'} to the AI.` });
+        } catch (error) {
+          update({ ...state, error: error instanceof Error ? error.message : 'Could not hand over the selection.' });
+        }
         return;
       }
       if (state.status !== 'disconnected') return;
