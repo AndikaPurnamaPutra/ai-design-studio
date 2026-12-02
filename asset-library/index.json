@@ -2547,6 +2547,107 @@
    }
   },
   {
+   "id": "asset-0d0193586220",
+   "file": "tennis-eight-courts-aerial-seeley.jpg",
+   "sha256": "0d0193586220e1982b07ca449a2bd09c756ac07e52b01e37220af0699a86b212",
+   "bytes": 3735743,
+   "format": "jpeg",
+   "width": 2428,
+   "height": 2428,
+   "aspect": 1,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-0d0193586220",
+    "title": "Eight blue tennis courts from above (2 x 4)",
+    "category": "sport",
+    "subjects": [
+     "tennis",
+     "court",
+     "courts",
+     "aerial",
+     "facility"
+    ],
+    "mood": [
+     "calm",
+     "bold",
+     "graphic"
+    ],
+    "art": [
+     "top-down",
+     "aerial",
+     "symmetry",
+     "has-signature-top-right"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#65756F",
+      "#0975B6",
+      "#5C6E6A"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/wiki/File:Tennis,_anyone%3F_(35491038106).jpg",
+     "author": "Michael Seeley",
+     "license": "CC BY 2.0",
+     "attribution": "Michael Seeley, Wikimedia Commons, CC BY 2.0"
+    }
+   }
+  },
+  {
+   "id": "asset-ee7c80be750e",
+   "file": "tennis-swing-blue-court-burns.jpg",
+   "sha256": "ee7c80be750e2387501760552c57f458c9fc25748597de720de10b32baa1f840",
+   "bytes": 2975097,
+   "format": "jpeg",
+   "width": 3840,
+   "height": 2669,
+   "aspect": 1.439,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-ee7c80be750e",
+    "title": "Tennis player from above on a blue court, long shadow",
+    "category": "sport",
+    "subjects": [
+     "tennis",
+     "player",
+     "racket",
+     "court",
+     "shadow"
+    ],
+    "mood": [
+     "energetic",
+     "sunny",
+     "bold"
+    ],
+    "art": [
+     "top-down",
+     "hard-light",
+     "long-shadow",
+     "saturated",
+     "action"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "cool",
+     "dominant": [
+      "#014B8F"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/wiki/File:Swing_(Unsplash).jpg",
+     "author": "Christopher Burns",
+     "license": "CC0 1.0",
+     "attribution": "Christopher Burns (Unsplash), CC0"
+    }
+   }
+  },
+  {
    "id": "asset-bea55338e5cf",
    "file": "warm-window-arch.png",
    "sha256": "bea55338e5cf1cb50f2e5a5a380b01fd3b40a54bc1ad69fefe29b07439413371",
@@ -2596,9 +2697,9 @@
  ],
  "rejected": [],
  "totals": {
-  "files": 54,
-  "unique": 54,
-  "ready": 54,
+  "files": 56,
+  "unique": 56,
+  "ready": 56,
   "rejected": 0
  }
 }

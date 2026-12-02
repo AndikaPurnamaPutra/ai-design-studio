@@ -5,6 +5,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 ## 2026-12-02
 
 ### Added
+- **Tennis assets** (Wikimedia Commons): eight blue courts from above (Michael Seeley, CC BY 2.0, cropped to exclude his signature) and a player on a blue court (Christopher Burns via Unsplash, CC0). The VOLLÉ page is re-themed to tennis: the court map is now this real aerial photo, with busy, selected and free states drawn over each court.
 - **Padel assets from Unsplash** (imported with `import_canvas_image`): three photos under the Unsplash License: a blue court from above with balls and rackets, a ball by a court line, and outdoor glass courts. Three Unsplash+ images were rejected: they are paid and carry faint watermarks that are visible only at full resolution. The imagery module now requires a full-resolution watermark check. The VOLLÉ hero uses the court photo. Its text sits in the photo's calm blue field (headline 11.7:1, worst 10 % 8.5:1, no scrim), and the product tag covers a racket's brand print.
 - **Import images from the canvas** (`import_canvas_image` MCP tool): saves the image layer the user has selected on the approved page into the local asset library, for example an image placed with the official Lummi Figma plugin, whose terms forbid automated downloads.
   - **Safety:** the command carries no node ID or path. The plugin reads only the user's single selection, and the server checks the PNG, JPEG or GIF signature and a 10 MB limit, then names the file itself.
