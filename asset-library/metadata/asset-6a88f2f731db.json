@@ -1,0 +1,40 @@
+{
+ "id": "asset-6a88f2f731db",
+ "title": "Two players in a doubles rally, ball in flight, blue sky",
+ "category": "sport",
+ "subjects": [
+  "players",
+  "racket",
+  "ball",
+  "court",
+  "sky",
+  "doubles"
+ ],
+ "mood": [
+  "energetic",
+  "sunny",
+  "bold"
+ ],
+ "art": [
+  "low-angle",
+  "action",
+  "ball-in-flight",
+  "sky-negative-space",
+  "ai-generated",
+  "has-ai-text-banner"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "cool",
+  "dominant": [
+   "#0D120F",
+   "#2C6997"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": "Lummi",
+  "license": "Lummi License (free commercial use, no attribution required)",
+  "attribution": "Lummi, Lummi"
+ }
+}

@@ -25,6 +25,10 @@ Wordmarks are the only exception. Mobile: display 48, h1 36, h2 28, h3 24, body 
 
 **Visual hierarchy.** One focal element per viewport; each level differs by at least two of size, weight, colour, space. Three text levels per card at most. Primary = filled accent (one per viewport), secondary = outline, tertiary = text link with arrow. Read order follows size order.
 
+**Balance.** Neither busy nor empty: one focal subject, one calm field for the text, details spread so no dead zone exceeds a quarter of the frame. Keep type scale, spacing and hierarchy while composing.
+
+**Navbar fits the content.** Pick per photo and page, never one default: floating glass capsule wrapping logo, centred menu and actions (busy or bright photo); transparent links (calm photo); solid bar (light ground); a tab hanging from the top. No borders on glass.
+
 **Common slips** (VOLLÉ audit): text 92→96, 72→64, 40→32 or 48, 22/26/28→24 or 32, 18→20 or 16, 17/15→16, 13→12 caps or 14, 11→12; gap 2→4, 6/10→8, 18→16, 22/26→24, 28/30→32; slot radius 12→8; controls 42→48, 60→56; inner circles 32 in 48, 40 in 56; chips 40 high.
 
 Audit before rendering: every fontSize, gap, padding and radius must be in these scales.

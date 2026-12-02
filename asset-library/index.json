@@ -632,6 +632,60 @@
    "folder": "prepared"
   },
   {
+   "id": "asset-6a88f2f731db",
+   "file": "two-players-in-a-doubles-rally-ball-in-flight-blue-sky-e9897b0a.jpg",
+   "sha256": "6a88f2f731db6c8faf2519e181f2d51f830a43df81955fb52784b95c8fd36d58",
+   "bytes": 1219194,
+   "format": "jpeg",
+   "width": 4096,
+   "height": 2560,
+   "aspect": 1.6,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-6a88f2f731db",
+    "title": "Two players in a doubles rally, ball in flight, blue sky",
+    "category": "sport",
+    "subjects": [
+     "players",
+     "racket",
+     "ball",
+     "court",
+     "sky",
+     "doubles"
+    ],
+    "mood": [
+     "energetic",
+     "sunny",
+     "bold"
+    ],
+    "art": [
+     "low-angle",
+     "action",
+     "ball-in-flight",
+     "sky-negative-space",
+     "ai-generated",
+     "has-ai-text-banner"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#0D120F",
+      "#2C6997"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": "Lummi",
+     "license": "Lummi License (free commercial use, no attribution required)",
+     "attribution": "Lummi, Lummi"
+    }
+   },
+   "folder": "prepared"
+  },
+  {
    "id": "asset-e794b8e5ba15",
    "file": "Harrison Lin.png",
    "sha256": "e794b8e5ba1539e3947aa4c5e3a5dd34cf33a4295356d22065e41220a4a77b88",
@@ -2542,9 +2596,9 @@
  ],
  "rejected": [],
  "totals": {
-  "files": 53,
-  "unique": 53,
-  "ready": 53,
+  "files": 54,
+  "unique": 54,
+  "ready": 54,
   "rejected": 0
  }
 }
