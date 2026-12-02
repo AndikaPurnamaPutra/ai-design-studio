@@ -10,6 +10,8 @@ Revise or stop
 - Revise once when any axis ≤ 2, a deterministic check fails, or a weighted score is below 3.5. Create a new root beside the previous one; never delete the user's work.
 - Stop after one revision unless the user asks for more. Report remaining issues honestly.
 
+When variants keep failing: stop generating and ask what fails (asset, register, layout, fit with the hero); change the asset first. Treat the answer as a diagnosis, not a new brief: a user who called a map "too app-like" still chose map + card over a photo-and-stats section. Refine the liked structure, one variable per variant, two variants at most.
+
 Squint test: blur the preview mentally. One dominant shape, a clear second, and a calm rest. If three things compete, reduce two.
 
 Report format: root ID, direction concept, weighted score with axis scores, deterministic results, fixes applied or suggested, warnings.

@@ -1,0 +1,42 @@
+{
+ "id": "asset-342f088bd545",
+ "title": "Blue tennis courts with green bands and white benches, high angle",
+ "category": "sport",
+ "subjects": [
+  "tennis",
+  "court",
+  "courts",
+  "bench",
+  "net",
+  "facility"
+ ],
+ "mood": [
+  "calm",
+  "bold",
+  "graphic",
+  "sunny"
+ ],
+ "art": [
+  "high-angle",
+  "hard-light",
+  "saturated",
+  "geometric",
+  "no-people",
+  "calm-field"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "cool",
+  "dominant": [
+   "#0285C5",
+   "#0079BB",
+   "#007DC1"
+  ]
+ },
+ "source": {
+  "url": "https://commons.wikimedia.org/wiki/File:Courts_(Unsplash).jpg",
+  "author": "Wil Seaman",
+  "license": "CC0 1.0",
+  "attribution": "Wil Seaman (Unsplash), CC0"
+ }
+}

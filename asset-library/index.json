@@ -2547,6 +2547,61 @@
    }
   },
   {
+   "id": "asset-342f088bd545",
+   "file": "tennis-courts-benches-blue-seaman.jpg",
+   "sha256": "342f088bd545873766389438d640494e4d9893c4da235f5c43d3f61ed0852b3a",
+   "bytes": 566536,
+   "format": "jpeg",
+   "width": 3637,
+   "height": 2592,
+   "aspect": 1.403,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-342f088bd545",
+    "title": "Blue tennis courts with green bands and white benches, high angle",
+    "category": "sport",
+    "subjects": [
+     "tennis",
+     "court",
+     "courts",
+     "bench",
+     "net",
+     "facility"
+    ],
+    "mood": [
+     "calm",
+     "bold",
+     "graphic",
+     "sunny"
+    ],
+    "art": [
+     "high-angle",
+     "hard-light",
+     "saturated",
+     "geometric",
+     "no-people",
+     "calm-field"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#0285C5",
+      "#0079BB",
+      "#007DC1"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/wiki/File:Courts_(Unsplash).jpg",
+     "author": "Wil Seaman",
+     "license": "CC0 1.0",
+     "attribution": "Wil Seaman (Unsplash), CC0"
+    }
+   }
+  },
+  {
    "id": "asset-0d0193586220",
    "file": "tennis-eight-courts-aerial-seeley.jpg",
    "sha256": "0d0193586220e1982b07ca449a2bd09c756ac07e52b01e37220af0699a86b212",
@@ -2697,9 +2752,9 @@
  ],
  "rejected": [],
  "totals": {
-  "files": 56,
-  "unique": 56,
-  "ready": 56,
+  "files": 57,
+  "unique": 57,
+  "ready": 57,
   "rejected": 0
  }
 }
