@@ -18,6 +18,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
   - ergonomics (44 pt / 48 dp targets, 12 px minimum text, WCAG AA contrast);
   - Web, iOS and Material 3 platform values.
 - **Craft rule 9, "Explore from the subject"**: derive the signature from the product itself, show product UI with real states, and check photos for third-party logos.
+- **Foundations audit table**: the foundations module lists the off-scale values found in the VOLLÉ audit with the token each one maps to.
 - **Padel assets**: CC0 photos from Wikimedia Commons for padel briefs.
 
 ## 2026-12-01

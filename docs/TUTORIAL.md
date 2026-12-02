@@ -215,6 +215,7 @@ Setiap desain wajib memakai token yang sama, dan AI mengecek semua ukuran sebelu
 - **Radius:** 8 (input, slot), 16 (chip), 24 (kartu), penuh (pill, avatar).
 - **Ukuran kontrol:** 40, 48 (default) atau 56; ikon 16, 20, 24, 32 (Phosphor, versi fill hanya untuk keadaan aktif).
 - **State interaktif:** default, hover, pressed, focus, selected, disabled dan unavailable dirancang untuk tombol, chip, slot dan kartu. AI menyiapkan **board foundations dan states** di samping UI produk.
+- **Daftar koreksi:** skill menyimpan nilai yang sering meleset beserta token penggantinya (misalnya teks 72 → 64, gap 10 → 8, tombol 42 → 48), hasil audit desain VOLLÉ.
 - **Ergonomi:** target sentuh minimal 44 pt (iOS) / 48 dp (Android), teks minimal 12 px dengan body 16 px, dan kontras teks WCAG AA 4.5:1. AI juga mengikuti pedoman Web, iOS HIG dan Material 3.
 
 ### House style

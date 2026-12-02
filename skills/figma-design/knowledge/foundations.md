@@ -31,4 +31,6 @@ Wordmarks above display are the only exception. Tablet steps each role down one 
 - Actions: primary = filled accent (one per viewport), secondary = outline or neutral fill, tertiary = text link with an arrow.
 - Read order follows size order: the largest thing is the first thing to read.
 
+**Common slips and their token** (from the VOLLÉ audit): text 92→96, 72→64, 40→32 (stats) or 48 (big numbers), 22/26/28→24 or 32, 18→20 (lead) or 16, 17/15→16, 13→12 caps or 14, 11→12; gap 2→4, 6/10→8, 18→16, 22/26→24, 28/30→32; slot radius 12→8; controls 42→48, 60→56; inner circles 36→32 inside 48, 40 inside 56; chips 44→40 (8 / 16); one display size per page, so a footer heading uses h1.
+
 Audit before rendering: list every fontSize, gap, padding and radius in the Blueprint; anything not in these scales is a bug.
