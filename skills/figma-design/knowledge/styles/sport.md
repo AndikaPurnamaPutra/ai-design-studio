@@ -1,7 +1,7 @@
 # Style: sport (kinetic product)
 Load when: sport, fitness, wellness, consumer products. From the Granger study (docs/17); adapt, never copy.
 
-**Page.** Full-width sections that differ by ground (photo → white → black peak → light grey → white), one grid (12/20/40). Footer ends on an oversized wordmark.
+**Page.** Full-width sections that differ by ground (photo → white → black peak → light grey → white), one grid (12/20/40). Footer: see story.
 
 **Hero.** One full-bleed subject photo (hard light, one saturated field) carries it. On it: a navbar chosen to fit the photo (see foundations), a sub-bar with two corner labels, a small two-line headline (40–48) with one support line, and the wordmark margin to margin at the bottom. Pin one product annotation to the subject. No split panel, widgets or stats.
 

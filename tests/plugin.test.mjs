@@ -773,6 +773,19 @@ test('replace swaps a middle section in place and a top-level frame at its posit
   assert.match(outputs[7].message, /not a whole page container/);
 });
 
+test('appendTo a middle section inserts directly below it; appendTo the page adds at the end', async () => {
+  const { plugin, outputs } = await runSequence([
+    () => ({ type: 'create_design', design: section('Hero') }),
+    (out) => ({ type: 'create_design', design: section('Leagues'), appendTo: out[0].output.nodeId }),
+    (out) => ({ type: 'create_design', design: section('Footer'), appendTo: out[1].output.pageId }),
+    (out) => ({ type: 'create_design', design: section('Membership'), appendTo: out[1].output.nodeId }),
+    (out) => ({ type: 'create_design', design: section('Legal'), appendTo: out[1].output.pageId }),
+  ]);
+  for (const out of outputs) assert.equal(out.type, 'create_design', out.message);
+  const page = plugin.page.children.find((n) => n.name === 'Hero — page');
+  assert.deepEqual(page.children.map((n) => n.name), ['Hero', 'Leagues', 'Membership', 'Footer', 'Legal']);
+});
+
 // Layout guides: Blueprint grid renders Figma layout grids; edit_design can add, change or remove them.
 test('grid renders a column layout guide (and baseline) and the grid edit changes or removes it', async () => {
   const blueprint = { version: 1, name: 'Grid', palette: { ink: '#000000' }, root: { kind: 'stack', width: 1440, fill: 'ink', grid: { columns: 12, gutter: 20, margin: 40, baseline: 8 }, children: [] } };

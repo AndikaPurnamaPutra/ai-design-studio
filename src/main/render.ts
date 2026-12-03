@@ -475,6 +475,10 @@ export async function renderDesign(
       replaceParent.insertChild(replaceParent.children.indexOf(replace), root);
       if (replaceParent.type === 'PAGE') { root.x = replace.x; root.y = replace.y; }
     } else if (!wrapper) placeOnPage(root, page);
+    else if (appendTo && appendTo !== wrapper && appendTo.parent === wrapper) {
+      // Appending to a section puts the new one directly below it (before a footer), not at the end of the page.
+      wrapper.insertChild(wrapper.children.indexOf(appendTo) + 1, root);
+    }
     if (library && newLibrary) {
       const anchor = wrapper ?? root;
       library.x = anchor.x + anchor.width + 120;

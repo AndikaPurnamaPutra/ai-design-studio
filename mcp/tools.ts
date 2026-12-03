@@ -64,7 +64,7 @@ export function createMcp(broker: BridgePort, options: { library?: URL; assets?:
   }, async (args, { signal }) => text((await broker.execute({ type: 'get_available_fonts', query: fontQuery.parse(args) }, signal)).output));
 
   server.registerTool('create_design', {
-    description: 'Render native editable layers on the approved page. Supply either a v1 blueprint or a legacy v0.1 design. Set appendTo to a root or page ID from this session to add the design below it as the next section, or replace to a section or root ID from this session to swap it in place (same position; the old one is removed only after the new one renders).',
+    description: 'Render native editable layers on the approved page. Supply either a v1 blueprint or a legacy v0.1 design. Set appendTo to a section or root ID from this session to insert the design directly below it, or to a pageId to add it at the end of the page, or replace to a section or root ID from this session to swap it in place (same position; the old one is removed only after the new one renders).',
     inputSchema: {
       appendTo: z.string().min(1).max(80).optional(),
       replace: z.string().min(1).max(80).optional(),

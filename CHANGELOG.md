@@ -4,7 +4,11 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 
 ## 2026-12-03
 
+### Fixed
+- **`appendTo` inserts below the named section:** appending to a section in the middle of a page used to add the new section at the end of the page, after the footer. It now goes directly below the named section. Appending to the `pageId` still adds at the end. Reload the plugin after `npm run build`.
+
 ### Changed
+- **Footer recipe** (`story` module, referenced from `sport`): learned from the VOLLÉ footer after about fifteen variants and a re-read of the Granger, Momento and Daamai footers. Photos in the footer, live booking slots, a mega statement and a small wordmark were rejected. Tapes laid over the wordmark were rejected because they covered the type. The chosen footer (J1) has no photo. It opens with a navy marquee band, places the closing CTA left and two link columns right, sets a three-column info row and a three-point legal row in quiet 14 px upper case, and ends on the wordmark cropped by the bottom edge with two small tags in its gaps. It is now in the VOLLÉ page.
 - **Plans and pricing recipe** (style module `sport`, `antipatterns`): learned from the VOLLÉ Membership section, where a SaaS-style three-column table, a large mock member card on a sky-blue ground, and a centred photo triptych were rejected. The chosen version (M3) states the per-hour fact in the H2 with a photo pill, gives each plan its own action photo in the hero hues with the lead plan's photo 120 px taller, and aligns label, price, one line and action under the photos; only the lead plan gets a button. The `sport` module was shortened to stay within the 3 KB module limit.
 
 ## 2026-12-02

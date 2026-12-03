@@ -29,6 +29,6 @@ User-supplied fonts, colours or copy override the knowledge files. A brief may b
 3. Call `get_connection_status` when approval or page is uncertain; give the pairing code only to the person connecting.
 4. If the direction needs photography, follow [imagery](knowledge/imagery.md): search once, use returned IDs as `image.asset`, credit `attribution`, else keep the placeholder and say why. Never source images from design references.
 5. Check only fonts you use with `get_available_fonts` `checks:[{family,style}]`. Reuse results in the session.
-6. Call `create_design` once with `{blueprint:{version:1,name,palette,styles,root}}`. Aliases and keys: lowercase, digits, hyphens. Name major groups and images. Add sections with `appendTo` (root or `pageId`); redo one in place with `replace` (its ID).
+6. Call `create_design` once with `{blueprint:{version:1,name,palette,styles,root}}`. Aliases and keys: lowercase, digits, hyphens. Name major groups and images. `appendTo` a section ID adds below it, `pageId` at the end; `replace` (its ID) redoes one in place.
 7. Export one preview of the returned root. Use a larger `maxEdge` only for detail.
 8. Critique against the rubric. Fix small issues in place (`inspect_design`, then `edit_design`); revise structure once, as a new root. Report the root ID, assets used with their licences (or why the placeholder stayed), scores labelled as self-assessment, deterministic results, and warnings. If creation times out, inspect the canvas before retrying.
