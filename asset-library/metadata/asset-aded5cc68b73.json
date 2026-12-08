@@ -1,0 +1,35 @@
+{
+ "id": "asset-aded5cc68b73",
+ "title": "Mermaid side stretch on a mat, white wall, wooden floor",
+ "category": "fitness",
+ "subjects": [
+  "pilates",
+  "mat",
+  "woman",
+  "stretch"
+ ],
+ "mood": [
+  "calm",
+  "bright"
+ ],
+ "art": [
+  "eye-level",
+  "full-body",
+  "negative-space"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "warm",
+  "dominant": [
+   "#D4D0CD",
+   "#CBC3BA",
+   "#E9E7E8"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "To confirm with the user",
+  "attribution": "Figma canvas (user selection)"
+ }
+}

@@ -9,7 +9,8 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { chmodSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
-export const RESUME_MS = 12 * 60 * 60 * 1000;
+import { RESUME_MS } from '../src/bridge.ts';
+export { RESUME_MS };
 const MAX_GRANTS = 8;
 
 export type Grant = { hash: string; label: string; document: string; page: string; expiresAt: number };

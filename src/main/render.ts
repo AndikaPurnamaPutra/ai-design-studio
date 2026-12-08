@@ -86,8 +86,13 @@ function fillsFor(spec: PaintSpec, paint: (id: string) => SolidPaint): Paint[] {
   if (!spec.fill) return [];
   return [spec.fillOpacity !== undefined ? translucent(paint(spec.fill), spec.fillOpacity) : paint(spec.fill)];
 }
-function applyEffects(node: FrameNode | RectangleNode, spec: PaintSpec) {
-  if (spec.backgroundBlur) node.effects = [{ type: 'BACKGROUND_BLUR', blurType: 'NORMAL', radius: spec.backgroundBlur, visible: true }];
+function applyEffects(node: FrameNode | RectangleNode, spec: PaintSpec, paint: (id: string) => SolidPaint) {
+  const effects: Effect[] = (spec.shadows ?? []).map((s) => ({
+    type: 'DROP_SHADOW', color: { ...paint(s.color).color, a: s.opacity }, offset: { x: s.x, y: s.y },
+    radius: s.blur, spread: s.spread, visible: true, blendMode: 'NORMAL',
+  }));
+  if (spec.backgroundBlur) effects.push({ type: 'BACKGROUND_BLUR', blurType: 'NORMAL', radius: spec.backgroundBlur, visible: true });
+  if (effects.length) node.effects = effects;
 }
 
 function placeOnPage(root: FrameNode, page: PageNode) {
@@ -201,7 +206,7 @@ export async function renderDesign(
         const frame = main ? track(main.createInstance()) as unknown as FrameNode : track(figma.createFrame());
         configureFrame(frame, spec);
         frame.fills = fillsFor(spec, resources.paint);
-        applyEffects(frame, spec);
+        applyEffects(frame, spec, resources.paint);
         frame.clipsContent = spec.clip ?? false;
         if (spec.grid) {
           frame.layoutGrids = layoutGrids(spec.grid) as LayoutGrid[];
@@ -229,7 +234,7 @@ export async function renderDesign(
       case 'rectangle':
         node = track(figma.createRectangle());
         node.fills = fillsFor(spec, resources.paint);
-        applyEffects(node, spec);
+        applyEffects(node, spec, resources.paint);
         break;
       case 'icon': {
         // Native vectors from checked SVG markup, scaled from the 256 px Phosphor grid and recoloured from the palette.

@@ -2,7 +2,66 @@
 
 User-facing changes to the plugin, MCP tools, skill and libraries. Newest first. Every change that affects setup, tools or behaviour must add an entry here and update [README.md](README.md) and [docs/TUTORIAL.md](docs/TUTORIAL.md) where relevant.
 
+## 2026-12-08
+
+### Fixed (later the same day)
+- **The plugin no longer drops the session so often.** Two causes:
+  - The plugin was built without a Figma plugin ID, so Figma did not keep `clientStorage`. Every time the plugin closed, it forgot the resume token and the AI-owned frames; the next run needed a new pairing code, and old frames read as `not owned`.
+  - After a lost session, the plugin stopped trying to reconnect after a few minutes.
+
+  Now:
+  - `npm run plugin-id -- <id>` stores the ID once in the git-ignored `.figma-plugin-id`, and every build uses it (`FIGMA_PLUGIN_ID` still overrides it). The build warns when no ID is set.
+  - The plugin checks whether its storage persists and shows a warning in the panel when it does not.
+  - Reconnect keeps trying, with back-off up to 15 s, until the 12-hour resume token expires, and shows *Waiting for the AI client…*. The token's expiry is saved with it.
+
+  Setup: see "Pasang ID plugin" in docs/TUTORIAL.md, then re-import `dist/manifest.json`. Frames made before the ID was set must be handed to the AI again with the plugin's **Hand selection to the AI** button (Indonesian UI: **Serahkan pilihan ke AI**).
+
+### Added (later the same day)
+- **`copy` knowledge module** (`get_design_guidelines`, `SKILL.md`, `critique`): copywriting principles from the Lunas hero copy exercise. The module asks for:
+  - the reader's moment and words;
+  - one promise per headline, with a two-part headline that completes one sentence;
+  - a lede that first removes the pain;
+  - specific nouns and numbers instead of stock claims;
+  - a button that names the first step, with one line that answers the main doubt in local terms;
+  - names, totals and counts that agree across the frame;
+  - line widths estimated before rendering;
+  - three headline angles, with two rejected for a stated reason.
+
+  The module also covers exact, honest claims, one term per concept (two buttons that start the same action share one label) and second meanings. These three ideas were adapted, in our own words, after reviewing the MIT-licensed boraoztunc/skills copywriting skills; no text was copied. The skill loads the module always; the critique now reads the copy aloud as the reader. `get_design_guidelines` serves six modules. Run `node scripts/sync-skill.mjs` and restart the MCP server.
+
+### Changed (later the same day)
+- **Lessons from the first skill v2 training brief** (`SKILL.md`, `composition`, `foundations`): the Lunas SaaS hero was revised five times. Before a version was accepted, the user had flagged blurred components, uneven padding, random colour, decorative icon tiles and an over-built folder. The skill now says:
+  - When the user hands over a reference section and asks for one like it, match its structure, scale, placement and restraint, and change only content and brand.
+  - A surface must separate from its ground.
+  - Every instance of a component uses one padding and gap set, with labels left and values right.
+  - Use at most three accent colours, each repeated across elements and each meaning one thing.
+  - Product fragments around a hero show realistic data that proves the job.
+  - A physical object such as a folder keeps its real silhouette in one material.
+
+  - A reference's object (folder, checkbox, tile) is borrowed only if it means something for this product: in the Lunas hero, an empty glass folder with a checkbox was replaced by an "unpaid customers" card with a WhatsApp reminder that answers the sticky note. That card then collided with the note (paper against dense UI, equal weight), so it became a small 3D bell tile with a "2" badge. The skill now says that touching objects share one visual language and one is clearly smaller.
+
+  Run `node scripts/sync-skill.mjs` to update installed copies.
+
+### Added
+- **Drop shadows** (Blueprint `shadow`, renderer, `schema` guidance): stacks and rects accept `shadow: {color, opacity?, x?, y?, blur?, spread?}` (defaults 0.12, 0, 8, 24, 0) or an array of two, for a soft ambient shadow plus a tight contact shadow. They render as native Figma Drop shadow effects next to any background blur. Lifted app tiles, folders and notes in light SaaS heroes needed them. Restart the MCP server after updating.
+
+### Changed
+- **Skill rebuilt from first principles** (`SKILL.md`, all knowledge modules, `get_design_guidelines`): the skill had grown to about 50 KB in 25 files, mostly patches from single projects, and it taught layouts instead of judgement (the LENTUR test reused the VOLLÉ skeleton). It now has a short process (brief, the matching reference section, two or three different skeletons, critique before showing anything) and five modules: `foundations`, `composition`, `imagery`, `critique` and `rubric`, about 13 KB in all. The style modules (`style-editorial` … `style-sport`) and `brief`, `direction`, `typography`, `grid`, `color`, `rhythm`, `story`, `a11y`, `antipatterns`, `house-style`, `craft` and `interface` are removed from the MCP server; `composition` is now a real module instead of an alias of `grid`. Corrections enter the skill only when they hold for any brand; project-specific lessons stay in project notes. The old skill is kept in `archive/skill-v1/` and is not loaded. Run `node scripts/sync-skill.mjs` to update installed copies, and restart the MCP server.
+
 ## 2026-12-03
+
+### Changed (later the same day)
+- **Layout grid is a deterministic check, chosen per page** (`critique`, `grid`, `house-style`, blueprint reference): a LENTUR Classes version shipped without a layout guide, with blocks at x 480 and 800 that matched no column, and the user asked where the guide was. The critique checks now fail a root without a layout grid or with blocks that do not start on a column. The grid's columns, gutter and margin are chosen for each landing page from its brand and hero. The presets (such as 12 / 20 / 40) are starting points, and different projects need not share one. All sections of one page still use that page's grid.
+- **Revisions update the page in place** (`critique`, `SKILL.md`): a structural revision now replaces the section in the page (`create_design` with `replace`) instead of adding a new root beside it. Separate frames are made only when the user asks for variants, and a designer's frame is never replaced.
+- **Section grounds sampled from the hero photo** (`color`): a navy ground for the LENTUR Classes section did not appear anywhere in the hero photo and was rejected as out of tune. The agent now samples the hero photo (sky, ground, clothing, skin) and builds later section grounds and text colours from those samples, for example a pale tint of the subject's lime top as ground and the grass olive for muted text, and lists the hex values in the direction card.
+- **Section gate before every render** (`critique`): the first LENTUR Classes section copied only the list from Momento's Categories and lost what made it rich (a large shaped photo, an overlapping action, a vertical label, a round accent), so the user rejected it. Before each section the agent now opens the matching reference section and lists those elements. It shows the user only renders that pass the deterministic checks.
+- **Visible grid revised after LENTUR V9** (`grid`, `a11y`, `story`): numbered cell labels and crosshairs made the hero read as a wireframe, and a grid row crossing the subject looked like it cut her face. The grid rule now draws the lines under the cut-out, drops cell numbers and markers, uses a footer strip (address left, hours right) with content ending 24 px above it, and allows a row of facts only where the photo behind it is calm. `a11y` asks the agent to re-measure every text after each move and to keep overlays light (side ≤ 20 %, top vignette ≤ 30 %, bottom ≤ 15 %), putting opaque objects over busy areas and text over calm ones. `story` gains the hero principles shared by Momento, Daamai and Granger: one small item per corner, only the display and subject big plus one secondary object, 14 px body on the margin, and a compact action.
+- **Recipes are principles, not templates** (`story`, `sport`, `antipatterns`): a from-scratch test page for a pilates studio (LENTUR) came out as the VOLLÉ page with new colours, fonts and copy (same navbar, hero, schedule table, dark ledger, three-photo pricing and marquee footer), and was rejected. The product-list, plans and footer recipes are now written as principles with VOLLÉ as one example. A new rule says every brand gets its own skeleton: before rendering, no section may share its layout with the previous project's page.
+- **Picking the hero photo from a set** (`imagery`): the LENTUR heroes failed twice, first on a gym photo and then on a busy reformer-room photo cropped into a narrow column to copy Momento's split headline. The module now ranks a user's photos for the hero: the gesture says the brand, the whole gesture fits the crop, there is a calm field of at least a third of the frame, and the photo is at least 1440 px wide (otherwise ask for the original). It also forbids porting a reference trick the asset can't support (Momento's split needs a cut-out) and cropping a horizontal gesture into a column. Other paragraphs were tightened to stay under the module size limit.
+- **Type audit before render** (`typography`): after the LENTUR hero, the user asked for more care with fonts, sizes and scale. The module now asks the agent to list every size before rendering, merge neighbouring sizes into about three text sizes plus display (12 caps / 16 body / 136 display), carry all small text in one family, and, for calm or premium brands, prefer a Regular display serif with one italic word. It also asks for an eyebrow as the middle level and at least one column of clearance between the display and the subject.
+- **Visible grid that carries content** (`grid`): the user liked hairline grid lines on the LENTUR hero, but only after the content snapped to them. Each 1 px line at 20 % needs content placed 24 px inside it and a cell label (01, 02). Over a portrait the columns are left cell | subject | right cell, and the rows are nav, display, content and footer strip. Lines are drawn under the cut-out so they pass behind the subject. In the nav each cell holds one item.
+- **Larger small type and a display behind the subject** (`typography`): measured against the Daamai and Momento heroes, 12 px labels read sparse at 1440. The type audit example is now 14 caps / 18 body / 252 display, and labels are 12–14 px. Over a cut-out, the display may run behind the head, with words packed together and sized so the glyphs span margin to margin.
+- **Emotion before the literal gesture** (`imagery`): a UI designer improved the LENTUR N2 hero by swapping the exercise photo for a close Lummi portrait on a sunny hill with an open sky. The hero ranking now puts a close, saturated subject with eye contact ahead of a literal exercise shot. It also asks the agent to check the image file's edges for colour borders (this photo had about 165 px strips on both sides).
 
 ### Fixed
 - **`appendTo` inserts below the named section:** appending to a section in the middle of a page used to add the new section at the end of the page, after the footer. It now goes directly below the named section. Appending to the `pageId` still adds at the end. Reload the plugin after `npm run build`.
@@ -34,6 +93,7 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 - **Leagues photos** (StockSnap via Openverse, CC0, metadata only): a padel player sprinting on a green court in a blue shirt (Oliver Sjöström, `asset-847afc12b32e`), the same player resting from above with yellow balls (`asset-e57ef4778b92`, kit carries brand prints, so crop or avoid it) and a court fence against a blue sky and pines (Emma Leigh Parker, `asset-ce7cd3836458`). All three repeat the VOLLÉ hero hues: sky blue, court green and ball yellow. Only 960 px copies are openly downloadable, so use them at up to about 700 px wide, or replace them with the full-size files from stocksnap.io. They are used by the VOLLÉ Leagues studies G and H.
 - **Product list recipe** (style module `sport`, replaces the product map tiles): learned from two UI designers' edits of the VOLLÉ Courts section. Courts, rooms or seats are a plain table on the page ground (headers, hairlines, large numbers, dot + status, busy rows in slate) with no panels or tiles. The chosen row opens into one navy block with a clean drawn plan on the real surface, the seats in place, time pills and one wide Join button. One close action photo sits beside it with only a status chip.
 - **Learn from designer edits** (`critique` module): when a UI designer edits a frame, the agent studies what they removed before making the next variant.
+- **Hill portrait cut-out** (from the UI designer's LENTUR N4 frame): the same Lummi portrait with the background removed, same 2400 × 1600 framing as `asset-b3a11de0a693`, so it can sit over a headline and put the type behind the subject (`asset-dfcffe13ea81`, Lummi License inferred from the source layer, to confirm).
 - **Tennis Action Shot 1** (Lummi, imported from the user's canvas): a player from above with the racket up and the ball flying at the camera (2400 × 1800, `asset-8e17c051da46`, Lummi License). Used as the action photo of the VOLLÉ Courts section.
 - **When variants keep failing** (`critique` module): the agent stops generating, asks what fails (asset, register, layout, fit with the hero) and changes the asset first. It treats the answer as a diagnosis, not a new brief, and refines the structure the user liked with one variable per variant.
 - **Open photo sources** (`imagery` module): the agent downloads directly only from open APIs (Openverse, Wikimedia Commons). Commons holds pre-2017 CC0 Unsplash photos at full size ("… (Unsplash).jpg"). It never bypasses a bot check.

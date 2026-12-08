@@ -18,7 +18,7 @@ const [{ text: bundle }] = buildSync({
   write: false,
 }).outputFiles;
 
-function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom = false, deliver = () => {}, fetch } = {}) {
+function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom = false, deliver = () => {}, fetch, pluginId, storage } = {}) {
   const messages = [];
   const loaded = new Set();
   let nextId = 0;
@@ -171,6 +171,12 @@ function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom
         return { ...paint, boundVariables: { color: { type: 'VARIABLE_ALIAS', id: variable.id } } };
       },
     },
+    pluginId,
+    ...(storage ? { clientStorage: {
+      async getAsync(key) { return storage.get(key); },
+      async setAsync(key, value) { storage.set(key, structuredClone(value)); },
+      async deleteAsync(key) { storage.delete(key); },
+    } } : {}),
     showUI() {},
     ui: { postMessage(message) { messages.push(message); deliver(message); } },
   };
@@ -351,6 +357,38 @@ test('a lost session reconnects with the resume token; Disconnect forgets it', a
   await plugin.request({ type: 'bridge-disconnect' });
   assert.equal(plugin.messages.at(-1).status, 'disconnected');
   assert.ok(calls.some(([path, data]) => path === '/disconnect' && data.token === '4'.repeat(32)));
+});
+
+test('the plugin reports whether it can remember the session between runs', async () => {
+  const noId = startPlugin();
+  await noId.request({ type: 'bridge-status' });
+  assert.equal(noId.messages.at(-1).persistent, false);
+  const withId = startPlugin({ pluginId: '1234567890', storage: new Map() });
+  await withId.request({ type: 'bridge-status' });
+  assert.equal(withId.messages.at(-1).persistent, true);
+});
+
+test('the saved resume token carries its 12-hour expiry', async () => {
+  const storage = new Map();
+  const respond = (payload, ok = true) => ({ ok, json: async () => payload });
+  const plugin = startPlugin({
+    pluginId: '1234567890', storage,
+    async fetch(url) {
+      const path = new URL(url).pathname;
+      if (path === '/connect') return respond({ sessionId: randomUUID(), token: '1'.repeat(32), resume: '3'.repeat(32) });
+      if (path === '/poll') return respond({ command: null });
+      return respond({});
+    },
+  });
+  const before = Date.now();
+  await plugin.request({ type: 'bridge-connect', code: '2'.repeat(32) });
+  try {
+    const saved = [...storage.values()].find((v) => v && typeof v === 'object' && v.token === '3'.repeat(32));
+    assert.ok(saved, 'resume token saved');
+    assert.ok(saved.expiresAt >= before + 12 * 60 * 60 * 1000 - 1000 && saved.expiresAt <= Date.now() + 12 * 60 * 60 * 1000);
+  } finally {
+    await plugin.request({ type: 'bridge-disconnect' });
+  }
 });
 
 test('changing page before the pre-mutation check prevents a bridge render', async () => {
@@ -613,6 +651,24 @@ test('fill opacity, gradients and background blur map to native Figma paints and
   const [[a, b, c], [d, e, f]] = scrim.fills[0].gradientTransform;
   assert.deepEqual([a, b, c, d, e, f].map((v) => Math.round(v * 1000) / 1000 + 0), [0, 1, 0, -1, 0, 1]);
   assert.equal(find(root, 'Chip label').opacity, undefined);
+});
+
+// Drop shadows: one or two native DROP_SHADOW effects coloured from the palette, before any background blur.
+test('shadow maps to native drop-shadow effects', async () => {
+  const blueprint = { version: 1, name: 'Shadow', palette: { ink: '#102030', white: '#FFFFFF' }, root: { kind: 'stack', width: 600, fill: 'white', children: [
+    { kind: 'stack', name: 'Tile', fill: 'white', width: 88, height: 88, blur: 4, shadow: [{ color: 'ink', opacity: 0.08, y: 16, blur: 32 }, { color: 'ink', opacity: 0.1, y: 1, blur: 2, spread: -1 }], children: [] },
+    { kind: 'rect', name: 'Sheet', fill: 'white', height: 40, shadow: { color: 'ink' } },
+  ] } };
+  const { plugin, result } = await renderThroughBridge(compileBlueprint(blueprint));
+  assert.equal(result.type, 'create_design', result.message);
+  const root = plugin.page.children.at(-1);
+  const tile = find(root, 'Tile');
+  assert.equal(JSON.stringify(tile.effects.map((e) => e.type)), '["DROP_SHADOW","DROP_SHADOW","BACKGROUND_BLUR"]');
+  assert.equal(JSON.stringify([tile.effects[0].offset, tile.effects[0].radius, tile.effects[0].color.a]), '[{"x":0,"y":16},32,0.08]');
+  assert.equal(Math.round(tile.effects[0].color.b * 255), 0x30);
+  assert.equal(JSON.stringify([find(root, 'Sheet').effects[0].offset, find(root, 'Sheet').effects[0].radius]), '[{"x":0,"y":8},24]');
+  assert.throws(() => compileBlueprint({ ...blueprint, root: { ...blueprint.root, children: [{ kind: 'rect', fill: 'white', shadow: { color: 'nope' } }] } }), /unknown color token "nope"/);
+  assert.throws(() => compileBlueprint({ ...blueprint, root: { ...blueprint.root, children: [{ kind: 'rect', fill: 'white', shadow: [{ color: 'ink' }, { color: 'ink' }, { color: 'ink' }] }] } }), /shadow/);
 });
 
 // Priority 3: rotation around the centre and translucent strokes.

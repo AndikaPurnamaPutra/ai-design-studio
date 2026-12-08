@@ -25,13 +25,12 @@ export function createMcp(broker: BridgePort, options: { library?: URL; assets?:
 
   server.registerTool('get_design_guidelines', {
     description: 'Get the Blueprint quick reference, or one module. Use index to list design-knowledge modules and when to load them.',
-    inputSchema: { module: z.enum(['quick', 'layout', 'schema', 'examples', 'index', 'composition', ...KNOWLEDGE_MODULES]).optional() },
+    inputSchema: { module: z.enum(['quick', 'layout', 'schema', 'examples', 'index', ...KNOWLEDGE_MODULES]).optional() },
   }, ({ module = 'quick' }) => {
     if (module === 'examples') return text({ blueprint: blueprintExample });
     if (module === 'index') return text({ modules: knowledgeIndex });
     if (module === 'quick' || module === 'layout' || module === 'schema') return text({ guidance: guidance[module] });
-    const name = module === 'composition' ? 'grid' : module;
-    return text({ module: name, text: knowledge.get(name)!.text });
+    return text({ module, text: knowledge.get(module)!.text });
   });
 
   // Read-only and local: never touches the bridge, so it needs no Figma approval. Callers pass only a brief.

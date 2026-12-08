@@ -1,5 +1,5 @@
 import {
-  BRIDGE_URL, DEFAULT_PREVIEW_EDGE, MAX_PREVIEW_BYTES, approval, commandResult, credentials, pollReply,
+  BRIDGE_URL, DEFAULT_PREVIEW_EDGE, MAX_PREVIEW_BYTES, RESUME_MS, approval, commandResult, credentials, pollReply,
   type BridgeAction, type BridgeCredentials, type BridgeState, type CommandEnvelope, type ResultInput,
 } from '../bridge';
 import { lookupFonts } from '../schema/fonts';
@@ -31,8 +31,9 @@ function within<T>(operation: Promise<T>, milliseconds: number, message: string)
 class Rejected extends Error {}
 
 const RESUME_RETRY_MS = 2_000;
-const RESUME_WINDOW_MS = 10 * 60 * 1000;
-type Resume = { token: string; document: string; pageId: string; page: string };
+const RESUME_RETRY_MAX_MS = 15_000;
+// expiresAt mirrors the bridge grant; tokens saved by older builds lack it and get a full window.
+type Resume = { token: string; document: string; pageId: string; page: string; expiresAt?: number };
 
 /** clientStorage is best effort: development plugins without a manifest ID may not support it. */
 async function stored<T>(key: string): Promise<T | undefined> {
@@ -40,6 +41,14 @@ async function stored<T>(key: string): Promise<T | undefined> {
 }
 async function store(key: string, value: unknown) {
   try { if (value === undefined) await figma.clientStorage.deleteAsync(key); else await figma.clientStorage.setAsync(key, value); } catch { /* unavailable */ }
+}
+/** Without a manifest ID, Figma cannot keep clientStorage across runs, so the token and frame list die with the plugin. */
+async function canPersist() {
+  if (!figma.pluginId) return false;
+  try {
+    await figma.clientStorage.setAsync('persist-check', 1);
+    return (await figma.clientStorage.getAsync('persist-check')) === 1;
+  } catch { return false; }
 }
 
 async function post(route: string, body: object): Promise<unknown> {
@@ -81,6 +90,7 @@ export function createBridgeController() {
   // Frames the agent created, kept across sessions while the plugin runs and remembered per document.
   const owned = new Map<string, FrameNode>();
   let resume: Resume | undefined;
+  let persistent: boolean | undefined;
   const docName = () => figma.root.name.slice(0, 200) || 'Figma Design';
   const ownedKey = () => `owned:${docName()}`;
 
@@ -106,6 +116,7 @@ export function createBridgeController() {
     }
     const saved = await stored<Resume>('resume');
     if (saved && typeof saved.token === 'string' && /^[0-9a-f]{32}$/.test(saved.token)) resume = saved;
+    persistent = await canPersist();
   })();
 
   function setResume(next: Resume | undefined) {
@@ -114,7 +125,7 @@ export function createBridgeController() {
   }
 
   function update(next: Omit<BridgeState, 'type'>) {
-    state = { type: 'bridge-state', ...next };
+    state = { type: 'bridge-state', ...next, ...(persistent === undefined ? {} : { persistent }) };
     figma.ui.postMessage(state);
   }
 
@@ -154,10 +165,12 @@ export function createBridgeController() {
     await poll(current);
   }
 
+  /** Keeps trying for as long as the grant lives: the AI client may be closed for a while. Backs off to 15 s. */
   async function reconnect() {
     const attempt = ++connectionAttempt;
-    const until = Date.now() + RESUME_WINDOW_MS;
+    const until = resume?.expiresAt ?? Date.now() + RESUME_MS;
     const page = figma.currentPage;
+    let wait = RESUME_RETRY_MS;
     update({ status: 'connecting', page: page.name.slice(0, 200) || 'Page', activity: 'Reconnecting…' });
     while (attempt === connectionAttempt && resume && Date.now() < until) {
       if (figma.currentPage.id !== resume.pageId) break;
@@ -172,7 +185,9 @@ export function createBridgeController() {
           return;
         }
       }
-      await new Promise((resolve) => setTimeout(resolve, RESUME_RETRY_MS));
+      await new Promise((resolve) => setTimeout(resolve, wait));
+      wait = Math.min(wait * 2, RESUME_RETRY_MAX_MS);
+      if (attempt === connectionAttempt) update({ status: 'connecting', page: page.name.slice(0, 200) || 'Page', activity: 'Waiting for the AI client…' });
     }
     if (attempt === connectionAttempt) disconnect('Could not reconnect. Pair again with a new code.');
   }
@@ -332,7 +347,8 @@ export function createBridgeController() {
   return {
     async handle(action: BridgeAction) {
       if (action.type === 'bridge-status') {
-        figma.ui.postMessage(state);
+        await restored; // The UI asks once on open; answer with the persistence check included.
+        figma.ui.postMessage({ ...state, ...(persistent === undefined ? {} : { persistent }) });
         return;
       }
       if (action.type === 'bridge-disconnect') {
@@ -364,7 +380,7 @@ export function createBridgeController() {
       try {
         const names = { document: document.name.slice(0, 200) || 'Figma Design', page: page.name.slice(0, 200) || 'Page' };
         const { resume: token, ...identity } = approval.parse(await post('/connect', { code: action.code, ...names }));
-        setResume({ token, document: names.document, page: names.page, pageId: page.id });
+        setResume({ token, document: names.document, page: names.page, pageId: page.id, expiresAt: Date.now() + RESUME_MS });
         if (attempt !== connectionAttempt || figma.currentPage.id !== page.id || figma.root.id !== document.id) {
           void post('/disconnect', identity).catch(() => {});
           if (attempt === connectionAttempt) disconnect('The active page changed. Connect again on the intended page.');

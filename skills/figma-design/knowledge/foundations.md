@@ -1,34 +1,18 @@
-# Foundations: tokens every design must use
-Load when: always. Declare tokens in the direction card, define them as Blueprint styles, use no other values. A style module may replace the type scale with its own (sport: one family, headlines 40–60); declare it and use nothing else.
+# Foundations
+Load when: always. These are judged first; a distinctive idea does not excuse a broken foundation.
 
-**Type scale (1.25, desktop).** One role, one size, everywhere.
-| Role | Size / line | Tracking | Use |
-| --- | --- | --- | --- |
-| display | 96 / 96 | −2 % | one per page |
-| h1 | 64 / 68 | −1.5 % | section headings |
-| h2 | 48 / 52 | −1 % | sub-sections, big numbers |
-| h3 | 32 / 38 | −0.5 % | card titles, stats |
-| h4 | 24 / 30 | 0 | small titles, rows |
-| body-l | 20 / 30 | 0 | lead |
-| body | 16 / 24 | 0 | default, buttons |
-| small | 14 / 20 | 0 | meta, chips |
-| caption | 12 / 16 | +6 % caps | labels (minimum) |
-Wordmarks are the only exception. Mobile: display 48, h1 36, h2 28, h3 24, body 16.
+**Type scale.** Pick one ratio for the brand (1.2 calm, 1.25 balanced, 1.333+ loud) and derive every size from it. Declare each size as a Blueprint style and use nothing else. A frame needs about three text sizes plus one display; neighbouring sizes (14 / 15 / 16) are one size. Body 16–20 px, line height 1.4–1.6×, measure 45–75 characters. Nothing below 12 px. Display tightens (−1 to −4 %), body stays at 0, small capitals track wider.
 
-**Spacing (8-point).** 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 120, nothing else. Icon to label 8; chip padding 8/16; button 12/24; card padding 24 or 32; gap between cards = gutter; section padding 120 (96 tablet, 64 mobile).
+**Faces.** Two families at most; one family with weight contrast is often stronger. Choose for the brand's personality, not by habit. Big type in Regular reads designed; everything in Medium reads machine-made.
 
-**Spacing follows proximity.** Each tier is clearly larger than the one inside it: 4–8 inside an element · 12–16 inside a group (eyebrow to heading 16) · 32–48 between groups (heading to content 48) · 96–120 between sections. A dependent link, legend or caption stays within 32 of its group, never pinned to a far corner. Side-by-side blocks share top and bottom edges.
+**Spacing.** An 8-point scale (4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 120); no other values. Proximity decides grouping: each tier clearly larger than the one inside it — inside an element 4–8, inside a group 12–16, between groups 32–48, between sections 96–120. A caption or link stays next to what it belongs to. Inside a component, one padding and gap set (e.g. 20 / 16 / 8) for every instance; labels align left, values right.
 
-**Radius.** 8 inputs, slots · 16 chips, small cards · 24 cards, panels · full pills, avatars. Nested radius = outer − padding.
+**Hierarchy.** One focal element per viewport, then a clear second, then a calm rest. Each level differs from the next by at least two of size, weight, colour and space. Reading order follows size order. One primary action per viewport.
 
-**Sizes.** Controls 40 / 48 / 56. Round icon buttons 40 / 48 / 64 / 96. Avatars 24 / 32 / 40 / 56.
+**Colour.** Roles, not hues: ground, surface, ink, muted, line, accent. The accent marks the action or the signature, once or twice per viewport. Neutrals lean toward the brand's hue unless the brand is technical. A surface must separate from its ground (lighter or darker plus a shadow); a card in the ground's colour blurs into it. At most three accents, each repeated across elements and each meaning one thing (a status, a method).
 
-**Visual hierarchy.** One focal element per viewport; each level differs by at least two of size, weight, colour, space. Three text levels per card at most. Primary = filled accent (one per viewport), secondary = outline, tertiary = text link with arrow. Read order follows size order.
+**Accessibility.** Text contrast ≥ 4.5:1 (≥ 3:1 at 24 px+ or 18.66 px bold) against what is really behind it. Targets ≥ 44 px high. Layer order equals reading order.
 
-**Balance.** Neither busy nor empty: one focal subject, one calm field for the text, details spread so no dead zone exceeds a quarter of the frame. Keep type scale, spacing and hierarchy while composing.
+**States and icons** (product UI). Interactive elements show default, hover, focus, selected and unavailable from the same tokens. One icon family, one weight; filled only for an active state.
 
-**Navbar fits the content.** Pick per photo and page, never one default: floating glass capsule wrapping logo, centred menu and actions (busy or bright photo); transparent links (calm photo); solid bar (light ground); a tab hanging from the top. No borders on glass.
-
-**Common slips** (VOLLÉ audit): text 92→96, 72→64, 40→32 or 48, 22/26/28→24 or 32, 18→20 or 16, 17/15→16, 13→12 caps or 14, 11→12; gap 2→4, 6/10→8, 18→16, 22/26→24, 28/30→32; slot radius 12→8; controls 42→48, 60→56; inner circles 32 in 48, 40 in 56; chips 40 high.
-
-Audit before rendering: every fontSize, gap, padding and radius must be in these scales.
+Audit before rendering: every font size, gap, padding and radius comes from the declared scales.

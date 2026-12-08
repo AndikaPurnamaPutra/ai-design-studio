@@ -1,0 +1,38 @@
+{
+ "id": "asset-bd9935ed053f",
+ "title": "Reformer plank in a cream studio with arches, warm light",
+ "category": "fitness",
+ "subjects": [
+  "pilates",
+  "reformer",
+  "woman",
+  "studio",
+  "plank"
+ ],
+ "mood": [
+  "calm",
+  "warm",
+  "premium"
+ ],
+ "art": [
+  "eye-level",
+  "full-body",
+  "cream-palette",
+  "soft-light"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "warm",
+  "dominant": [
+   "#AD8F74",
+   "#8E6D50",
+   "#714F35"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "To confirm with the user",
+  "attribution": "Figma canvas (user selection)"
+ }
+}

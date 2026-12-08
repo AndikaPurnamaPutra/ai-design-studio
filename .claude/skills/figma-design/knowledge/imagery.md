@@ -1,24 +1,18 @@
-# Photography and imagery direction
-Load when: the design includes images.
+# Imagery
+Load when: the design uses photographs.
 
-Images come from `search_assets` or the placeholder; add any required `attribution`. Download directly only from open APIs: Openverse and Wikimedia Commons, which holds pre-2017 CC0 Unsplash photos at full size ("… (Unsplash).jpg"). Never bypass a bot check or download where terms forbid it (Lummi, Unsplash pages); ask the user to place images on the canvas (for example with the Lummi Figma plugin) and select one, then call `import_canvas_image` with an honest title, source, licence and subjects.
+**Sourcing.** Images come from `search_assets` (use returned IDs, credit `attribution`) or from photos the user places on the canvas and imports with `import_canvas_image`, giving an honest title, source, licence and subjects. Never scrape sites behind bot checks or terms, never take images from design references, never keep watermarks or third-party logos. If no good asset exists, keep the placeholder and say what is needed; never settle for a weak photo.
 
-**Choose the photo for the layout, not the layout for the photo.** Sketch where the text goes first; the photo needs a calm field there (shadow, sky, wall, soft ground, flat colour) at least as large as the text block. Reject photos that are busy everywhere (nets, crowds, lines, signage) even if the subject is right.
+**The photo and the layout are one decision.** Decide where the text goes first; the photo needs a calm field there (sky, shadow, wall, flat colour) at least as large as the text. A photo that is busy everywhere is rejected, even with the right subject.
 
-**Text lives in the calm field.** The photo's own shadow or flat colour gives the contrast (Granger: white text in the court's shadow). Never fix a busy photo with a mid-frame band, heavy scrim or a blur box over a flaw; that greys the image and reads as a filter. Allowed: an almost invisible edge vignette (≤ 30 %) behind a header row. If the text is still unreadable, the photo is wrong: crop differently or choose another.
+**Text lives in the calm field.** The photo's own shadow or flat colour gives the contrast. Do not fix a busy photo with a band, heavy scrim or blur box; recrop or change the photo. A light edge vignette (≤ 30 %) is the most an overlay may do.
 
-**Colour comes from the photo, and every photo shares it.** The photo's ground is the brand's ground; the accent echoes one object in it (a yellow ball). Every later photo, including small crops in headlines, repeats 2–3 dominant hues of the hero photo (VOLLÉ: sky blue, court green, ball yellow). A photo sharing none (a flat cobalt crop) makes sections look random. Match value too: a texture as light as a stock court beside a dark photo reads cheap. Colour matching is for photos; a small UI drawing keeps one deep real surface, not new photo-matched bands.
+**Measure, never eyeball.** For every text on a photo, sample the pixels behind it and report the median and worst 10 % contrast: worst ≥ 4.5:1 under 24 px, ≥ 3:1 above; median ≥ 7:1. Re-measure after every move — moved text lands on new texture.
 
-**One subject, big and close.** The subject fills 40–60 % of the frame, in hard directional light with a real shadow. Flat or distant shots read as stock. The wordmark interacts with the subject: the subject passes in front of it (a clipped repeat of the photo over the letters) or the letters align with a line in the photo.
+**Colour comes from the photo.** Sample the hero photo for the page's grounds, inks and accent. Every later photo repeats its dominant hues and darkness, so the page reads as one shoot.
 
-**Restraint on the photo.** At most one UI element on a hero photo (a chip or one annotation), placed in the calm field. Widgets, stats and cards belong to the next section.
+**Emotion over literal.** A close subject in strong light, with a gesture that says the brand, beats a literal or distant shot. The subject fills a large share of the frame and is never covered by UI. At most one UI element sits on a hero photo.
 
-**Change only what was criticised.** Keep the photo, layout and concept and fix that one thing; swapping the concept was rated much worse.
+**One treatment per page.** Same crop logic, radius family and grade on every image. Source at ≥ 1.5× display size. Name images "Image — subject, framing, light, crop".
 
-Selecting: never settle for a weak asset. Search the library; if nothing fits, propose 3–5 exact candidates (Lummi, Unsplash, Openverse) and import the user's picks. Preview at most two; crop with `fill`.
-
-Name images "Image — subject, framing, light, palette, crop".
-
-Roles: hero object, atmosphere, evidence or human; one dominant image per viewport.
-
-Avoid: stock handshakes, laptops, 3D blobs, people at screens, third-party logos. Check full-resolution crops for faint watermarks (Unsplash+ is paid); reject them.
+**Respect the asset.** A trick that needs a cut-out or plain ground does not work on a normal photo; choose the move the photo supports.

@@ -1,0 +1,40 @@
+{
+ "id": "asset-a9ebe1135777",
+ "title": "Woman in a standing balance on a beach mat, sea and cloudy blue sky",
+ "category": "fitness",
+ "subjects": [
+  "yoga",
+  "pilates",
+  "woman",
+  "balance",
+  "flow",
+  "outdoor",
+  "sea",
+  "beach"
+ ],
+ "mood": [
+  "calm",
+  "light",
+  "fresh"
+ ],
+ "art": [
+  "eye-level",
+  "full-body",
+  "natural-light"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "neutral",
+  "dominant": [
+   "#91908D",
+   "#91A9B7",
+   "#AEB2AF"
+  ]
+ },
+ "source": {
+  "url": "https://stocksnap.io/photo/yoga-relax-39G066MP05",
+  "author": "Mali Maeder",
+  "license": "CC0 1.0 (StockSnap, via Openverse; 960 px copy)",
+  "attribution": null
+ }
+}

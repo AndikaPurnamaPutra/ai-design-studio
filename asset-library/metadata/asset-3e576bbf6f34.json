@@ -1,0 +1,35 @@
+{
+ "id": "asset-3e576bbf6f34",
+ "title": "Woman lying with knees to chest on a mat, concrete wall, windows",
+ "category": "fitness",
+ "subjects": [
+  "pilates",
+  "mat",
+  "woman",
+  "stretch"
+ ],
+ "mood": [
+  "calm",
+  "moody"
+ ],
+ "art": [
+  "side-view",
+  "full-body",
+  "negative-space"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "warm",
+  "dominant": [
+   "#8E7050",
+   "#AA8F70",
+   "#CFCFD6"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "To confirm with the user",
+  "attribution": "Figma canvas (user selection)"
+ }
+}

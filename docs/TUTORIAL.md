@@ -44,14 +44,27 @@ Kalau semua tes lulus, lanjutkan ke langkah berikutnya.
 
 ## 3. Pasang plugin di Figma
 
-1. **Buat ID plugin** (sekali saja). Di Figma, buka file desain apa pun, lalu pilih **Plugins → Development → New plugin… → Figma design → Custom UI**. Simpan, lalu buka `manifest.json` yang dibuat Figma dan salin nilai `id`.
-2. **Build plugin** dengan ID tersebut:
-   ```sh
-   FIGMA_PLUGIN_ID='123456789' npm run build
-   ```
-   Perintah ini menghasilkan `dist/main.js`, `dist/ui.html` dan `dist/manifest.json`.
+1. **Pasang ID plugin** (sekali saja, lihat [di bawah](#pasang-id-plugin)). Tanpa ID, plugin lupa sambungan dan daftar frame setiap kali ditutup.
+2. **Build plugin:** `npm run build` (sudah otomatis dijalankan oleh `npm run plugin-id`). Perintah ini menghasilkan `dist/main.js`, `dist/ui.html` dan `dist/manifest.json`.
 3. **Impor plugin:** pilih **Plugins → Development → Import plugin from manifest…**, lalu pilih `dist/manifest.json`.
 4. **Jalankan plugin:** pilih **Plugins → Development → AI Design Studio — MCP Bridge**. Panel kecil dengan kolom kode pairing akan muncul.
+
+### Pasang ID plugin
+
+Figma hanya mau menyimpan data plugin (token sambung ulang dan daftar frame milik AI) kalau plugin punya ID. Tanpa ID, setiap kali plugin ditutup semuanya hilang: Anda harus pairing ulang, dan frame lama tidak bisa diedit AI lagi. Panel plugin menampilkan peringatan kuning kalau ID belum terpasang.
+
+1. Di Figma Desktop, buka file desain apa pun, lalu pilih **Plugins → Development → New plugin…**.
+2. Pilih **Figma design**, beri nama bebas (misalnya `id-only`), lalu simpan ke folder mana saja.
+3. Buka `manifest.json` di folder itu dan salin angka di `"id"` (misalnya `"1234567890123456789"`).
+4. Di terminal, dari folder proyek ini:
+   ```sh
+   npm run plugin-id -- 1234567890123456789
+   ```
+   Perintah ini menyimpan ID ke file `.figma-plugin-id` (tidak ikut di-commit) dan langsung build ulang. Build berikutnya memakai ID itu otomatis.
+5. Di Figma, buka **Plugins → Development → Manage plugins in development**, hapus plugin `id-only` (supaya ID-nya tidak bentrok), lalu impor ulang `dist/manifest.json` milik AI Design Studio.
+6. Jalankan plugin. Peringatan kuning hilang, artinya plugin sudah bisa mengingat sesi.
+
+Frame yang dibuat **sebelum** ID terpasang tidak lagi dikenali sebagai milik AI. Pilih frame itu di canvas, lalu klik **Serahkan pilihan ke AI** di panel plugin.
 
 ## 4. Hubungkan AI client
 
@@ -98,7 +111,8 @@ Penting:
 - Sesi terkunci ke **satu halaman**. Kalau pindah halaman, sambungkan ulang.
 - Setiap AI client punya kodenya sendiri.
 - **Tidak perlu pairing ulang setelah restart:** setelah pairing pertama, plugin menyimpan token sambung ulang yang berlaku **12 jam**, hanya untuk dokumen dan halaman yang sama. Kalau AI client di-restart (misalnya **Reload Window**) atau bridge berganti versi, plugin menampilkan *Reconnecting…* lalu tersambung sendiri. Ini juga berlaku kalau plugin dibuka lagi di halaman yang sama.
-- Agar plugin tetap ingat token dan frame setelah **ditutup lalu dibuka lagi**, plugin perlu dibuild dengan ID plugin dari Figma (`FIGMA_PLUGIN_ID`). Tanpa ID, sambung ulang otomatis hanya berjalan selama plugin tetap terbuka.
+- Agar plugin tetap ingat token dan frame setelah **ditutup lalu dibuka lagi**, plugin perlu ID dari Figma (lihat [Pasang ID plugin](#pasang-id-plugin)). Tanpa ID, sambung ulang otomatis hanya berjalan selama plugin tetap terbuka.
+- Kalau AI client mati atau sedang restart, plugin tetap terbuka dan menampilkan *Waiting for the AI client…*. Plugin terus mencoba (jedanya bertambah sampai 15 detik) selama token 12 jam masih berlaku, lalu tersambung sendiri begitu AI client hidup lagi.
 - Klik **Disconnect** di plugin untuk menghapus token itu. Setelahnya, Anda perlu kode baru lagi.
 
 ## 6. Membuat desain pertama
@@ -170,6 +184,8 @@ AI bisa memakai **1.512 ikon Phosphor** (gratis, lisensi MIT) dalam 6 ketebalan:
 
 Desain bisa memakai **efek kaca** (latar buram transparan, seperti chip di atas foto) dan **gradien** (misalnya bayangan gelap di bagian bawah foto, supaya teks putih terbaca). Keduanya menjadi efek dan fill asli Figma yang bisa diedit di panel Fill dan Effects. AI memakainya hanya di atas foto. Desain biasa tetap flat.
 
+**Bayangan (shadow):** tile ikon, kartu, dan catatan tempel bisa diberi satu atau dua bayangan jatuh (drop shadow): satu bayangan lembut yang lebar dan satu bayangan tipis yang rapat. Hasilnya muncul sebagai efek Drop shadow asli di panel Effects Figma, jadi bisa kamu ubah atau hapus sendiri.
+
 ### Komponen asli Figma
 
 Minta AI memakai komponen Figma, misalnya: *"buat daftar acara pakai komponen Figma"*. Hasilnya:
@@ -183,15 +199,7 @@ Minta AI memakai komponen Figma, misalnya: *"buat daftar acara pakai komponen Fi
 
 Setiap desain baru mendapat **layout grid** Figma, yaitu kolom merah transparan yang menunjukkan grid desain, misalnya 12 kolom dengan margin 40 px. Tekan **Ctrl+G** di Figma untuk menyalakan atau mematikannya.
 
-Satu halaman memakai **satu grid yang sama di semua section**, supaya tepi isi sejajar dari hero sampai footer. AI memakai preset yang umum dipakai designer, dengan lebar kolom bilangan bulat, dan menjadikannya acuan posisi setiap elemen:
-
-| Preset | Kolom / gutter / margin | Lebar kolom |
-| --- | --- | --- |
-| Desktop container 1200 (default) | 12 / 24 / 120 | 78 px |
-| Desktop lebar (house style, sport) | 12 / 20 / 40 | 95 px |
-| Desktop full bleed (UI tepi ke tepi) | 12 / 16 / 20 | 102 px |
-| Tablet 768 | 8 / 16 / 32 | 74 px |
-| Mobile 390 | 4 / 10 / 20 | 80 px |
+Satu halaman memakai **satu grid yang sama di semua section**, supaya tepi isi sejajar dari hero sampai footer. Jumlah kolom, gutter dan margin dipilih untuk setiap halaman sesuai konten dan hero-nya, dengan lebar kolom bilangan bulat. Tidak ada preset bawaan. Setiap blok harus mulai di awal kolom.
 
 Untuk desain yang sudah ada, minta misalnya *"tambahkan layout guide 12 kolom ke ATELIER"*, dan AI akan menambahkannya tanpa render ulang.
 
@@ -208,52 +216,45 @@ Minta AI memakai variabel, misalnya: *"pakai variables dengan nama koleksi ATELI
 - **Garis tipis transparan:** warna garis (stroke) bisa diberi opasitas sendiri, misalnya garis tepi kartu hitam 12%. Hasilnya garis halus yang tetap mengikuti warna palet.
 - **Komponen berulang dengan teks berbeda:** daftar seperti jadwal acara atau kartu produk dibuat dari satu komponen, dan setiap baris bisa punya teks sendiri (tanggal, judul, harga). Sebelumnya semua baris berisi teks yang sama.
 
-### Fondasi desain (token)
+### Cara AI mendesain (skill v2)
 
-Setiap desain wajib memakai token yang sama, dan AI mengecek semua ukuran sebelum render. Nilai di luar skala dianggap bug.
-- **Skala tipografi (1.25):** display 96, h1 64, h2 48, h3 32, h4 24, body-l 20, body 16, small 14, caption 12 (huruf kapital, minimum). Satu peran berarti satu ukuran di seluruh halaman.
-- **Skala spacing (8-point):** 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 120. Tidak ada 6, 10, 14, 18 dan seterusnya. Padding kartu 24 atau 32, judul ke isi 48, section 120.
-- **Radius:** 8 (input, slot), 16 (chip), 24 (kartu), penuh (pill, avatar).
-- **Ukuran kontrol:** 40, 48 (default) atau 56; ikon 16, 20, 24, 32 (Phosphor, versi fill hanya untuk keadaan aktif).
-- **State interaktif:** default, hover, pressed, focus, selected, disabled dan unavailable dirancang untuk tombol, chip, slot dan kartu. AI menyiapkan **board foundations dan states** di samping UI produk.
-- **Jarak mengikuti kedekatan (proximity):** 4–8 di dalam satu elemen, 12–16 di dalam satu grup, 32–48 antar grup, dan 96–120 antar section. Link, legenda dan caption tetap dekat dengan grupnya (maksimal 32), tidak ditempel ke sudut yang jauh.
-- **Foto dan konten menyatu:** foto dipilih berdasarkan layout. Foto harus punya area tenang (bayangan, langit, dinding atau warna polos) tempat teks diletakkan, warnanya selaras dengan palet brand, subjeknya satu, besar dan bercahaya tegas, dan di atas foto hero maksimal ada satu elemen UI.
+Pada 8 Desember 2026 skill `figma-design` disusun ulang dari awal. Skill lama tumbuh dari tambalan koreksi satu proyek (VOLLÉ, LENTUR, ATELIER) dan mulai mengajarkan layout, bukan cara berpikir. Skill lama disimpan di folder `archive/skill-v1/` untuk perbandingan, tetapi tidak dimuat lagi.
+
+Skill baru hanya berisi prinsip yang berlaku untuk brand apa pun:
+- **Proses:** brief → membuka section referensi yang sesuai → 2–3 kerangka yang benar-benar berbeda → memilih satu dan menjelaskan alasannya → render → critique. Kamu hanya melihat hasil yang lolos critique.
+- **`foundations`:** skala tipe dari satu rasio, sekitar tiga ukuran teks plus display, spacing 8-point dan kedekatan (proximity), hierarki, peran warna, aksesibilitas, serta state dan ikon untuk UI produk.
+- **`composition`:** grid dipilih per halaman, urutan section dari pertanyaan pengunjung, tidak membungkus semuanya dengan kartu, asimetri yang punya alasan, ritme, keseimbangan, satu signature per halaman, dan setiap brand mendapat kerangka sendiri.
+- **`copy`:** copy ditulis sebelum layout, dengan bahasa pembaca.
+  - Mulai dari momen pembaca, misalnya saat tutup toko.
+  - Headline berisi satu janji, bukan daftar fitur.
+  - Lede menghapus rasa sakit dulu, baru menjelaskan.
+  - Pakai kata yang spesifik.
+  - Tombol menyebut langkah pertama, dan di sebelahnya ada satu baris yang menjawab keraguan utama.
+  - Nama dan angka harus cocok di seluruh desain.
+  - Tulis tiga sudut headline dan pilih satu.
+  - Klaim harus persis dan jujur.
+  - Satu istilah untuk satu konsep: dua tombol dengan aksi yang sama memakai label yang sama.
+  - Periksa makna kedua sebuah kata.
+  - Tiga ide terakhir diambil dari skill copywriting boraoztunc/skills, lalu ditulis ulang dengan kata-kata sendiri, bukan disalin.
+- **`imagery`:** sumber foto yang sah, foto dan layout diputuskan bersama, teks di area tenang (kontras diukur), warna diambil dari foto hero, emosi lebih dulu daripada foto yang literal.
+- **`critique`** dan **`rubric`:** pengecekan otomatis, skor (ditandai sebagai penilaian AI sendiri), revisi di tempat, dan aturan bahwa versi desainer dikunci.
+
+Tidak ada lagi file gaya (sport, editorial, luxury, …) maupun house style. Gaya sekarang diturunkan dari brief dan referensi. Koreksi darimu baru masuk ke skill kalau berlaku untuk brand lain. Koreksi yang khusus satu proyek dicatat di catatan proyek itu.
+
+Pelajaran pertama dari latihan hero SaaS (Lunas):
+- Kalau kamu memberi contoh section dan meminta yang serupa, AI mengikuti struktur, skala, penempatan dan kesederhanaannya dengan dekat. Yang diganti hanya isi dan brand.
+- Kartu dan komponen harus jelas terpisah dari latarnya, dengan warna lebih terang atau lebih gelap ditambah bayangan.
+- Di dalam komponen, padding dan jarak memakai satu set yang sama. Label rata kiri, nilai rata kanan.
+- Maksimal tiga warna aksen. Masing-masing diulang di beberapa elemen dan punya satu arti, misalnya satu metode pembayaran.
+- Potongan produk di sekitar hero berisi data realistis (nama, nominal, jam, status, total yang cocok), bukan ikon hiasan.
+- Benda nyata seperti map atau catatan digambar dengan bentuk aslinya dalam satu warna, tanpa lapisan tambahan.
+- Benda dari referensi hanya dipinjam kalau punya arti untuk produk ini. Map kosong dan checkbox diganti kartu "Belum bayar" dengan tombol pengingat WhatsApp, yang menjawab isi catatan tempel. Kartu itu ternyata bertabrakan dengan catatan, karena kertas berdampingan dengan UI padat dan bobot keduanya sama. Akhirnya kartu diganti tile lonceng 3D kecil dengan badge "2". Benda yang bersentuhan harus memakai bahasa visual yang sama, dan salah satunya jelas lebih kecil.
+
+### Sumber foto
+
 - **Aset dari Lummi (lummi.ai):** gratis untuk komersial dan tanpa atribusi, tetapi syarat Lummi melarang pengunduhan otomatis. Masukkan gambarnya ke canvas lewat plugin Figma Lummi, lalu minta AI mengimpornya (lihat "Impor gambar dari canvas"), atau unduh sendiri ke `asset-library/inbox/`. File gambar tetap lokal dan tidak masuk git.
-- **Teks di atas foto diukur, bukan ditebak:** AI mengukur kontras teks terhadap piksel foto di belakangnya (median dan 10% terburuk). Kalau kurang, AI berturut-turut memindahkan teks ke area foto yang tenang, mengganti crop atau foto, memakai weight Medium, atau menaruh teks di pill kaca. Pita gelap di tengah foto hanya dipakai sebagai upaya terakhir.
-- **Navbar mengikuti konten:** tidak ada satu gaya navbar baku. AI memilih sesuai foto dan halaman: kapsul kaca mengambang yang membungkus logo, menu dan tombol (tanpa border), link transparan, bar solid, atau tab yang menggantung dari atas. Komposisi dijaga agar tidak terlalu ramai dan tidak terlalu sepi.
-- **Gelap-terang tekstur ikut foto:** tekstur yang terang di samping foto aksi yang gelap terlihat murahan. Penyamaan warna berlaku untuk foto; gambar UI kecil (denah Court 03) tetap memakai satu permukaan asli yang gelap. Lapangan biru dengan pinggiran hijau (solid maupun bertekstur) ditolak, dan permukaan biru tunggal yang asli tetap dipakai.
-- **Warna antar-foto harus nyambung:** setiap foto berikutnya, termasuk crop kecil di judul, mengulang 2–3 warna dominan foto hero (VOLLÉ: biru langit, hijau lapangan, kuning bola). Foto yang tidak punya satu pun warna itu (misalnya crop biru kobalt polos) membuat section terlihat acak, jadi AI membandingkan warnanya dulu sebelum memasang.
-- **Daftar produk (lapangan, ruangan, kursi):** dipelajari dari hasil edit dua UI designer. Tanpa panel atau tile: tabel polos langsung di atas background (header, garis tipis, nomor besar, titik + status, baris sibuk berwarna slate). Baris yang dipilih terbuka menjadi satu blok navy berisi denah lapangan yang bersih di atas permukaan asli, kursi pemain di tempatnya, pill jam dan satu tombol Join lebar. Di sampingnya satu foto aksi close-up dengan satu chip status saja.
-- **Tidak semua harus kotak:** AI mengelompokkan isi dengan jarak, perataan, garis tipis dan ukuran huruf, bukan membungkus semuanya dengan kartu bersudut membulat. Kartu hanya dipakai bila punya fungsi nyata (item yang bisa diklik, permukaan di atas foto).
-- **Section paket harga (membership):** jangan memakai tiga kartu harga dengan checklist ala SaaS atau kartu anggota tiruan. Judulnya menyebut fakta harga per jam ("Members play for Rp 106k an hour"), tiap paket punya foto aksinya sendiri dengan warna hero, foto paket utama 120 px lebih tinggi, lalu nama, harga, satu baris dan aksi sejajar di bawah foto. Hanya paket utama yang memakai tombol.
-- **Footer:** tanpa foto dan tenang. Dibuka dengan satu perangkat transisi (misalnya band marquee navy selebar halaman), lalu ajakan penutup (judul H2 dengan pil gambar, satu tombol penuh dan satu bergaris) di kiri dan dua kolom link di kolom 9–12. Di bawah garis tipis: baris info tiga kolom (kiri, tengah, kanan) dan baris legal tiga titik, semuanya 14 px huruf kapital. Ditutup dengan wordmark besar (sekitar 28 % lebar frame) yang terpotong tepi bawah, dengan dua label kecil di celahnya. Hiasan tidak boleh menutupi teks. Resepnya ada di modul `story`.
-- **Section lanjutan bukan hero:** section setelah hero memakai judul seukuran H2 (sekitar 64 px) dan konten sebagai fokus, tanpa foto selebar halaman. Komposisinya bergantian dengan section sebelumnya (foto di kanan, lalu foto di kiri), perlakuan foto sama dalam satu halaman, dan jarak antara foto dan teks di sampingnya sekitar 80 px (satu gutter 20 px terlalu sempit, satu kolom kosong 135 px terlalu lebar).
-- **Belajar dari edit desainer:** kalau UI designer mengedit frame, agen mempelajari dulu apa yang mereka buang sebelum membuat varian berikutnya.
-- **Kalau variasi terus ditolak:** AI berhenti membuat variasi, menanyakan apa yang salah (aset, register, layout, keselarasan dengan hero) dan mengganti aset lebih dulu. Jawabanmu dibaca sebagai diagnosis, bukan brief baru: struktur yang kamu sukai dipertahankan dan dipoles satu variabel per variasi.
+- **Foto cut-out untuk judul di belakang subjek:** library sekarang punya versi cut-out (latar dihapus oleh UI designer) dari potret bukit LENTUR, `asset-dfcffe13ea81`, dengan framing yang sama persis dengan foto aslinya. Taruh foto asli, lalu judul, lalu cut-out di posisi yang sama, sehingga judul tampak berada di belakang kepala. Lisensinya mengikuti Lummi dan masih perlu dikonfirmasi.
 - **Sumber foto terbuka:** AI hanya mengunduh langsung dari API terbuka (Openverse dan Wikimedia Commons). Commons menyimpan foto Unsplash lama berlisensi CC0 dalam resolusi penuh (nama file "… (Unsplash).jpg"). AI tidak pernah mengakali proteksi bot sebuah situs.
-- **Hero gaya sport:** satu foto subjek full-bleed, header dengan garis tipis, headline kecil, wordmark dari tepi ke tepi, dan satu anotasi produk yang ditempel pada subjek di foto. Hero tidak dibagi menjadi panel warna dan foto.
-- **Daftar koreksi:** skill menyimpan nilai yang sering meleset beserta token penggantinya (misalnya teks 72 → 64, gap 10 → 8, tombol 42 → 48), hasil audit desain VOLLÉ.
-- **Frame interaction states:** di samping halaman, AI membuat frame "<Brand> — Interaction states". Isinya alur utama langkah demi langkah (misalnya booking: hover dan focus, loading, berhasil), serta setiap elemen berulang dalam state default, hover, focus, selected dan unavailable. Ring focus harus kontras minimal 3:1 terhadap latarnya.
-- **Ergonomi:** target sentuh minimal 44 pt (iOS) / 48 dp (Android), teks minimal 12 px dengan body 16 px, dan kontras teks WCAG AA 4.5:1. AI juga mengikuti pedoman Web, iOS HIG dan Material 3.
-
-### House style
-
-Kalau Anda tidak menentukan gaya, AI memakai **house style** miliknya sendiri, yang lahir dari ATELIER v5:
-- satu kata serif italic di setiap headline;
-- tipografi Regular besar dengan tracking rapat;
-- kolom indeks bernomor (01, 02, …);
-- foto sebagai plate dengan caption di bawahnya;
-- garis tipis sebagai pengganti kartu;
-- satu band gelap dan wordmark raksasa di akhir halaman;
-- warna aksen yang sangat hemat.
-
-Untuk brief olahraga, fitness, aplikasi konsumen atau produk, AI otomatis memakai gaya **sport**, yaitu sistem yang dipelajari dari referensi Granger:
-- section berupa panel membulat dengan satu panel hitam sebagai puncak;
-- headline dengan gambar kecil di dalamnya;
-- tombol panah bulat;
-- detail yang padat tapi bermakna.
-
-Kalau mau gaya lain, sebutkan di brief, misalnya *"gaya swiss"* atau *"pakai font dan warna brand kami"*.
 
 ### Impor gambar dari canvas (misalnya dari plugin Lummi)
 
@@ -302,6 +303,8 @@ Server MCP yang masih berjalan memakai kode lama sampai di-restart. Kalau tool b
 
 | Gejala | Penyebab | Solusi |
 | --- | --- | --- |
+| Plugin minta kode baru setiap dibuka, atau AI bilang frame lama `not owned` | Plugin belum punya ID, jadi Figma tidak menyimpan datanya | [Pasang ID plugin](#pasang-id-plugin), lalu serahkan frame lama ke AI lewat **Serahkan pilihan ke AI** |
+| Plugin menampilkan *Waiting for the AI client…* | AI client tertutup atau sedang restart | Buka atau reload AI client; plugin tersambung sendiri |
 | Tool baru tidak muncul | Server MCP masih memakai kode lama | Reload Window (langkah 10) |
 | `This MCP client is not approved` | Belum pairing, atau sesi lama terputus | Minta kode baru, lalu pairing |
 | Kode pairing ditolak | Kode sudah lewat 5 menit | Minta kode baru |

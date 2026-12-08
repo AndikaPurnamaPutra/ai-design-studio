@@ -1,0 +1,33 @@
+{
+ "id": "asset-64f6ded0b3b6",
+ "title": "Fine dot texture on warm light grey, 20 px pitch (2x)",
+ "category": "texture",
+ "subjects": [
+  "texture",
+  "dots",
+  "pattern",
+  "background"
+ ],
+ "mood": [
+  "quiet",
+  "neutral"
+ ],
+ "art": [
+  "flat",
+  "seamless",
+  "subtle"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "neutral",
+  "dominant": [
+   "#F3F3F1"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": "ai-design-studio (generated with ffmpeg)",
+  "license": "Original, generated in this project; free to use",
+  "attribution": "Generated texture"
+ }
+}

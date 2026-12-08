@@ -7,7 +7,8 @@
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.ui.json && tsc -p tsconfig.backend.json",
     "test": "node --test",
     "backend": "node --env-file-if-exists=.env backend/index.ts",
-    "mcp": "node mcp/index.ts"
+    "mcp": "node mcp/index.ts",
+    "plugin-id": "node scripts/set-plugin-id.mjs"
   },
   "type": "module",
   "dependencies": {

@@ -6,6 +6,8 @@ import { z } from './schema/validation.ts';
 
 export const BRIDGE_URL = 'http://localhost:3848';
 export const COMMAND_TIMEOUT_MS = 20_000;
+/** How long one approval lets the plugin reconnect without a new code. */
+export const RESUME_MS = 12 * 60 * 60 * 1000;
 export const MAX_PREVIEW_BYTES = 1_500_000;
 /** Largest /agent/execute body: a design plus its attached library images in base64. */
 export const MAX_EXECUTE_BYTES = Math.ceil(MAX_DESIGN_ASSET_BYTES / 3) * 4 + 2_100_000;
@@ -89,6 +91,8 @@ export const bridgeState = z.strictObject({
   page: name.optional(),
   activity: z.string().max(500).optional(),
   error: z.string().max(500).optional(),
+  // false: the plugin runs without a manifest ID, so Figma cannot keep its token or frame list after it closes.
+  persistent: z.boolean().optional(),
 });
 
 export type BridgeAction = z.infer<typeof bridgeAction>;

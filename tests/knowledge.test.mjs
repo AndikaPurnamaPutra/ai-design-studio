@@ -23,10 +23,8 @@ async function connect() {
 }
 
 test('every knowledge file is bounded, routed by the skill, and loaded by the server', () => {
-  const files = [
-    ...readdirSync(new URL('knowledge/', skill)).filter((f) => f.endsWith('.md')).map((f) => `knowledge/${f}`),
-    ...readdirSync(new URL('knowledge/styles/', skill)).map((f) => `knowledge/styles/${f}`),
-  ];
+  const files = readdirSync(new URL('knowledge/', skill), { withFileTypes: true })
+    .map((e) => { assert.ok(e.isFile() && e.name.endsWith('.md'), `knowledge/${e.name} is a flat module file`); return `knowledge/${e.name}`; });
   assert.equal(files.length, KNOWLEDGE_MODULES.length, 'every file has an allowlisted module and vice versa');
   for (const file of files) {
     const text = read(file);
@@ -65,12 +63,11 @@ test('MCP guidelines serve the same files through a fixed allowlist', async () =
     const index = JSON.parse((await get('index')).content[0].text).modules;
     assert.deepEqual(Object.keys(index).sort(), [...KNOWLEDGE_MODULES].sort());
     for (const name of KNOWLEDGE_MODULES) {
-      const file = name.startsWith('style-') ? `knowledge/styles/${name.slice(6)}.md` : `knowledge/${name}.md`;
-      assert.equal(JSON.parse((await get(name)).content[0].text).text, read(file).trim());
+      assert.equal(JSON.parse((await get(name)).content[0].text).text, read(`knowledge/${name}.md`).trim());
     }
-    assert.equal(JSON.parse((await get('composition')).content[0].text).module, 'grid');
+    assert.equal(JSON.parse((await get('composition')).content[0].text).module, 'composition');
     assert.ok(JSON.parse((await get('quick')).content[0].text).guidance[0].includes('index'));
-    for (const bad of ['../../package', 'knowledge/brief', 'style-unknown']) assert.equal((await get(bad)).isError, true);
+    for (const bad of ['../../package', 'knowledge/foundations', 'grid', 'style-sport']) assert.equal((await get(bad)).isError, true);
   } finally {
     await close();
   }

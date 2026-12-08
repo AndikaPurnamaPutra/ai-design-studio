@@ -64,6 +64,7 @@ const T = {
       page: 'Kamu pindah halaman. Buka halaman yang tadi, lalu sambungkan lagi.',
       resume: 'Sambungan lama sudah berakhir. Minta kode baru ke AI-mu, ya.',
     },
+    noId: 'Plugin ini belum punya ID Figma, jadi sambungan dan daftar frame hilang setiap plugin ditutup. Perbaiki sekali: lihat Tutorial, bagian "Pasang ID plugin".',
     dev: 'Untuk pengembang', devBody: 'Demo FORMA lewat backend lokal (port 3847).', devRun: 'Jalankan demo FORMA',
   },
   en: {
@@ -120,6 +121,7 @@ const T = {
       page: 'You switched pages. Go back to that page and connect again.',
       resume: 'The saved connection ended. Ask your AI for a new code.',
     },
+    noId: 'This plugin has no Figma ID, so the connection and frame list are lost each time it closes. Fix it once: see the tutorial, "Set the plugin ID".',
     dev: 'For developers', devBody: 'FORMA demo through the local backend (port 3847).', devRun: 'Run FORMA demo',
   },
 }[lang];
@@ -448,6 +450,7 @@ function App() {
       </section>
 
       <section className="content">
+        {bridge.persistent === false && <p className="alert" role="status">{T.noId}</p>}
         {status === 'disconnected' && <Pairing error={friendly(bridge.error)} notify={notify} />}
         {status === 'connected' && <Connected bridge={bridge} log={log} notify={notify} />}
       </section>
