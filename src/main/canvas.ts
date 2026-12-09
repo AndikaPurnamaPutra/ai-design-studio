@@ -133,6 +133,16 @@ function shapes(node: SceneNode): Shape[] {
   return found;
 }
 
+/**
+ * Puts a child at final position `index` among its siblings. Figma's insertChild counts the
+ * index with the child still in place, so a move further down needs one more.
+ */
+function moveTo(parent: BaseNode & ChildrenMixin, node: SceneNode, index: number) {
+  const current = parent.children.indexOf(node);
+  if (current === index) return;
+  parent.insertChild(current >= 0 && current < index ? index + 1 : index, node);
+}
+
 type Segment = { start: number; end: number; fills: readonly Paint[]; fontName: FontName; fontSize: number };
 
 function isMixed(t: TextNode) {
@@ -270,8 +280,8 @@ export async function applyEdits(
         case 'order': {
           const parent = node.parent as BaseNode & ChildrenMixin;
           const prev = parent.children.indexOf(node);
-          parent.insertChild(op.index, node);
-          undo.push(() => parent.insertChild(prev, node));
+          moveTo(parent, node, op.index);
+          undo.push(() => moveTo(parent, node, prev));
           break;
         }
         case 'radius': {

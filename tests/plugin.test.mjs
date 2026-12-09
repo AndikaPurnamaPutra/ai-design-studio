@@ -29,6 +29,14 @@ function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom
     return {
       id: String(nextId++), type, children: [],
       insertChild(index, node) {
+        // Like Figma: a child already here is inserted before the sibling now at index, then leaves its old place.
+        if (node.parent === this && !node.removed) {
+          const before = this.children[index];
+          if (before === node) return;
+          this.children.splice(this.children.indexOf(node), 1);
+          this.children.splice(before === undefined ? this.children.length : this.children.indexOf(before), 0, node);
+          return;
+        }
         node.remove();
         node.removed = false;
         node.parent = this;
@@ -1054,6 +1062,8 @@ test('edit_design changes layout, order, radius, stroke and icon colour, and a f
       return { type: 'edit_design', edits: [
         { op: 'layout', id: ids.root, gap: 24, pad: [8, 16, 8, 16], align: 'center', justify: 'space-between' },
         { op: 'order', id: ids.Second, index: 0 },
+        { op: 'order', id: ids.Mark, index: 0 },
+        { op: 'order', id: ids.Mark, index: 2 },
         { op: 'radius', id: ids.First, radius: 12 },
         { op: 'stroke', id: ids.First, color: '#C2522B', weight: 2, align: 'outside' },
         { op: 'recolor', id: ids.Mark, color: '#00804B' },
@@ -1067,7 +1077,7 @@ test('edit_design changes layout, order, radius, stroke and icon colour, and a f
     ] }),
     () => ({ type: 'edit_design', edits: [{ op: 'recolor', id: ids.root, color: '#000000' }] }),
   ]);
-  assert.equal(outputs[1].output?.applied, 5, outputs[1].message);
+  assert.equal(outputs[1].output?.applied, 7, outputs[1].message);
   const root = plugin.page.children.find((n) => n.id === ids.root);
   assert.deepEqual([root.itemSpacing, root.paddingTop, root.paddingRight, root.counterAxisAlignItems, root.primaryAxisAlignItems], [24, 8, 16, 'CENTER', 'SPACE_BETWEEN']);
   assert.deepEqual(root.children.map((n) => n.name), ['Second', 'First', 'Mark']);
