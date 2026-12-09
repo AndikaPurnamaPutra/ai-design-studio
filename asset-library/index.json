@@ -169,6 +169,54 @@
    "folder": "prepared"
   },
   {
+   "id": "asset-bebfe91e7734",
+   "file": "bee-may-bakery-counter.jpg",
+   "sha256": "bebfe91e77347fab8ec65b18e17616595c92715beb187e2f8cde47187f7654cb",
+   "bytes": 3205190,
+   "format": "jpeg",
+   "width": 3084,
+   "height": 4096,
+   "aspect": 0.753,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-bebfe91e7734",
+    "title": "Bakery counter from above, trays of pastries, warm wood, bright daylight",
+    "category": "retail",
+    "subjects": [
+     "bakery",
+     "pastry",
+     "counter",
+     "shop",
+     "small-business",
+     "food"
+    ],
+    "mood": [
+     "bright",
+     "warm",
+     "inviting"
+    ],
+    "art": [
+     "high-angle",
+     "dense-detail",
+     "daylight"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "neutral",
+     "dominant": []
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/wiki/File:Food_for_sale_on_the_counter_of_Bee_May_Bakery_2026-09-29.jpg",
+     "author": "Andy Li",
+     "license": "CC0 1.0 (public domain dedication)",
+     "attribution": "\"Food for sale on the counter of Bee May Bakery\" by Andy Li, Wikimedia Commons, CC0 (credit optional)"
+    }
+   },
+   "folder": "prepared"
+  },
+  {
    "id": "asset-26b35914942e",
    "file": "kirana-nasi-rattan.jpg",
    "sha256": "26b35914942e3816e3fb685fe0c3d02703ef24c9bf31404e874f7e5478efcd38",
@@ -2790,6 +2838,57 @@
    }
   },
   {
+   "id": "asset-100e46c8edc1",
+   "file": "krakow-bakery.jpg",
+   "sha256": "100e46c8edc114184970081da4e4a15d9f9b24e08894ee7ee7b453faa07812fa",
+   "bytes": 3733191,
+   "format": "jpeg",
+   "width": 4032,
+   "height": 3024,
+   "aspect": 1.333,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-100e46c8edc1",
+    "title": "Bright bakery interior, terrazzo counter, bread shelves, warm pendant bulbs",
+    "category": "retail",
+    "subjects": [
+     "bakery",
+     "shop",
+     "small-business",
+     "interior",
+     "counter",
+     "bread"
+    ],
+    "mood": [
+     "bright",
+     "calm",
+     "inviting"
+    ],
+    "art": [
+     "eye-level",
+     "clean-lines",
+     "negative-space-bottom",
+     "daylight"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "neutral",
+     "dominant": [
+      "#B1AFB0",
+      "#CECCCD"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/wiki/File:Interior_of_bakery_in_Krak%C3%B3w,_2023.jpg",
+     "author": "Kgbo",
+     "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)",
+     "attribution": "\"Interior of bakery in Kraków, 2023\" by Kgbo, Wikimedia Commons, CC BY-SA 4.0"
+    }
+   }
+  },
+  {
    "id": "asset-490f570ed165",
    "file": "ledger-receipts-calculator.jpg",
    "sha256": "490f570ed16549aa320ffad20e7b90fe428cfaa0b3b5e6ea66506d20a4e9bc69",
@@ -4566,13 +4665,64 @@
      "attribution": null
     }
    }
+  },
+  {
+   "id": "asset-74aeb48128c2",
+   "file": "warung-in-garut.jpg",
+   "sha256": "74aeb48128c2179a3cdc511fa847c2bfde8a1650ba4cae8a591ea8879dd847a1",
+   "bytes": 2605548,
+   "format": "jpeg",
+   "width": 1871,
+   "height": 1398,
+   "aspect": 1.338,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-74aeb48128c2",
+    "title": "Village warung in Garut, bamboo kiosk, locals buying, green trees, bright midday",
+    "category": "retail",
+    "subjects": [
+     "warung",
+     "shop",
+     "small-business",
+     "kiosk",
+     "indonesia",
+     "people",
+     "village"
+    ],
+    "mood": [
+     "warm",
+     "friendly",
+     "everyday"
+    ],
+    "art": [
+     "documentary",
+     "daylight",
+     "eye-level"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": [
+      "#B09276",
+      "#13110F"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/wiki/File:Warung_in_Garut.JPG",
+     "author": "Gunawan Kartapranata",
+     "license": "CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)",
+     "attribution": "\"Warung in Garut\" by Gunawan Kartapranata, Wikimedia Commons, CC BY-SA 3.0"
+    }
+   }
   }
  ],
  "rejected": [],
  "totals": {
-  "files": 94,
-  "unique": 94,
-  "ready": 94,
+  "files": 97,
+  "unique": 97,
+  "ready": 97,
   "rejected": 0
  }
 }
