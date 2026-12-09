@@ -375,6 +375,56 @@
    "folder": "prepared"
   },
   {
+   "id": "asset-f579ff4d5e77",
+   "file": "lummi-indoor-community-market.jpg",
+   "sha256": "f579ff4d5e77e981591002ddf5ab26cb3f6822ea23eeba47ad32d84486ee9181",
+   "bytes": 1282415,
+   "format": "jpeg",
+   "width": 2381,
+   "height": 1619,
+   "aspect": 1.471,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-f579ff4d5e77",
+    "title": "Indoor market under a green steel roof, produce stalls, warm lights",
+    "category": "photo",
+    "subjects": [
+     "market",
+     "produce",
+     "vegetables",
+     "stall",
+     "small-business",
+     "indoor"
+    ],
+    "mood": [
+     "busy",
+     "warm",
+     "lively"
+    ],
+    "art": [
+     "wide",
+     "perspective",
+     "available-light"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "warm",
+     "dominant": [
+      "#070704"
+     ]
+    },
+    "source": {
+     "url": "https://www.lummi.ai",
+     "author": "Lummi (\"The Vivid Indoor Community Market 1\")",
+     "license": "Lummi License (free commercial use, no attribution required); placed by the user from Lummi, to confirm",
+     "attribution": "Lummi \"The Vivid Indoor Community Market 1\", placed by the user in Figma"
+    }
+   },
+   "folder": "prepared"
+  },
+  {
    "id": "asset-fb89ba959ef3",
    "file": "lummi-vibrant-market.jpg",
    "sha256": "fb89ba959ef3c41bfd8917bdd6f6cd1c3343f17e3861533dfe5959e5fa2c61ae",
@@ -2543,6 +2593,253 @@
    }
   },
   {
+   "id": "asset-e1c9efed8383",
+   "file": "icon-fluent-bell-3d.png",
+   "sha256": "e1c9efed838326cb746462b824456ef382742237017871f4d0fe54c407a9d5bf",
+   "bytes": 25849,
+   "format": "png",
+   "width": 256,
+   "height": 256,
+   "aspect": 1,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-e1c9efed8383",
+    "title": "Bell, 3D (Fluent Emoji)",
+    "category": "icon",
+    "subjects": [
+     "icon",
+     "bell",
+     "notification",
+     "reminder",
+     "3d"
+    ],
+    "mood": [
+     "friendly",
+     "soft"
+    ],
+    "art": [
+     "3d",
+     "rendered",
+     "transparent"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "warm",
+     "dominant": [
+      "#FFE86A",
+      "#F3AB38",
+      "#FECF51"
+     ]
+    },
+    "source": {
+     "url": "https://github.com/microsoft/fluentui-emoji",
+     "author": "Microsoft (Fluent Emoji)",
+     "license": "MIT",
+     "attribution": "Fluent Emoji by Microsoft, MIT License"
+    }
+   }
+  },
+  {
+   "id": "asset-55c56bf9db28",
+   "file": "icon-fluent-color-bell.png",
+   "sha256": "55c56bf9db2881bfb18f51fd8197ea2f4a6d74e711823a3821266068d1a2a98f",
+   "bytes": 99843,
+   "format": "png",
+   "width": 512,
+   "height": 512,
+   "aspect": 1,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-55c56bf9db28",
+    "title": "Bell, colour gradient (Fluent UI Color)",
+    "category": "icon",
+    "subjects": [
+     "icon",
+     "bell",
+     "notification",
+     "reminder",
+     "alert"
+    ],
+    "mood": [
+     "friendly",
+     "warm"
+    ],
+    "art": [
+     "flat",
+     "gradient",
+     "vector",
+     "transparent"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "warm",
+     "dominant": [
+      "#FF9136",
+      "#FFAB28",
+      "#FF7644"
+     ]
+    },
+    "source": {
+     "url": "https://github.com/microsoft/fluentui-system-icons (fluent-color:alert-48)",
+     "author": "Microsoft (Fluent UI System Color Icons, via Iconify)",
+     "license": "MIT",
+     "attribution": "Fluent UI System Color Icons by Microsoft, MIT License"
+    }
+   }
+  },
+  {
+   "id": "asset-d4effcbf75ed",
+   "file": "icon-fluent-color-receipt.png",
+   "sha256": "d4effcbf75ed3fc3b31ca998e59d8f0971bdd00b75a134c014f755da77a61beb",
+   "bytes": 127962,
+   "format": "png",
+   "width": 512,
+   "height": 512,
+   "aspect": 1,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-d4effcbf75ed",
+    "title": "Receipt, colour gradient (Fluent UI Color)",
+    "category": "icon",
+    "subjects": [
+     "icon",
+     "receipt",
+     "invoice",
+     "bill"
+    ],
+    "mood": [
+     "friendly",
+     "warm"
+    ],
+    "art": [
+     "flat",
+     "gradient",
+     "vector",
+     "transparent"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "warm",
+     "dominant": [
+      "#FFB252",
+      "#FFD265",
+      "#FE992D"
+     ]
+    },
+    "source": {
+     "url": "https://github.com/microsoft/fluentui-system-icons (fluent-color:receipt-32)",
+     "author": "Microsoft (Fluent UI System Color Icons, via Iconify)",
+     "license": "MIT",
+     "attribution": "Fluent UI System Color Icons by Microsoft, MIT License"
+    }
+   }
+  },
+  {
+   "id": "asset-3a0d1b4ab48e",
+   "file": "icon-fluent-receipt-3d.png",
+   "sha256": "3a0d1b4ab48e5f181211f55d954de2e915db0a9749258c75cae8cff92f1983ba",
+   "bytes": 28844,
+   "format": "png",
+   "width": 256,
+   "height": 256,
+   "aspect": 1,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-3a0d1b4ab48e",
+    "title": "Receipt, 3D (Fluent Emoji)",
+    "category": "icon",
+    "subjects": [
+     "icon",
+     "receipt",
+     "invoice",
+     "bill",
+     "3d"
+    ],
+    "mood": [
+     "friendly",
+     "soft"
+    ],
+    "art": [
+     "3d",
+     "rendered",
+     "transparent"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "neutral",
+     "dominant": [
+      "#E1DBEB",
+      "#DCD5E7",
+      "#EEE8F7"
+     ]
+    },
+    "source": {
+     "url": "https://github.com/microsoft/fluentui-emoji",
+     "author": "Microsoft (Fluent Emoji)",
+     "license": "MIT",
+     "attribution": "Fluent Emoji by Microsoft, MIT License"
+    }
+   }
+  },
+  {
+   "id": "asset-490f570ed165",
+   "file": "ledger-receipts-calculator.jpg",
+   "sha256": "490f570ed16549aa320ffad20e7b90fe428cfaa0b3b5e6ea66506d20a4e9bc69",
+   "bytes": 117074,
+   "format": "jpeg",
+   "width": 1024,
+   "height": 683,
+   "aspect": 1.499,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-490f570ed165",
+    "title": "Hand with pencil over receipts, spiral notebook and calculator",
+    "category": "photo",
+    "subjects": [
+     "bookkeeping",
+     "receipts",
+     "notebook",
+     "calculator",
+     "hand",
+     "paperwork"
+    ],
+    "mood": [
+     "busy",
+     "tedious",
+     "everyday"
+    ],
+    "art": [
+     "close-up",
+     "shallow-depth",
+     "high-angle"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "neutral",
+     "dominant": [
+      "#B1B2B3",
+      "#C7C8CA"
+     ]
+    },
+    "source": {
+     "url": "https://www.rawpixel.com/image/5913662/accountant-free-public-domain-cc0-photo",
+     "author": "rawpixel (\"Accountant. Free public domain CC0\"), via Openverse",
+     "license": "CC0 1.0",
+     "attribution": "\"Accountant. Free public domain CC0\" via rawpixel, CC0 1.0 (no attribution required)"
+    }
+   }
+  },
+  {
    "id": "asset-dfcffe13ea81",
    "file": "lentur-hill-portrait-cutout.png",
    "sha256": "dfcffe13ea818d2b48f7dc0f8a9787860abbd8a0ae2e3c20c434a4817b9bbfcc",
@@ -2585,6 +2882,53 @@
      "author": "Lummi (cut-out made by the UI designer)",
      "license": "Lummi License (free commercial use, no attribution required); inferred from the source layer name, to confirm",
      "attribution": "Lummi \"Outdoor Portrait Scene 1\", background removed by the UI designer in Figma"
+    }
+   }
+  },
+  {
+   "id": "asset-1a1ad5ce4e4b",
+   "file": "logo-whatsapp-500.png",
+   "sha256": "1a1ad5ce4e4b4d73f716e40b23d84a544db5428e21ca74dfc87253b3ac660fe7",
+   "bytes": 64822,
+   "format": "png",
+   "width": 500,
+   "height": 501,
+   "aspect": 0.998,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-1a1ad5ce4e4b",
+    "title": "WhatsApp logo",
+    "category": "logo",
+    "subjects": [
+     "logo",
+     "whatsapp",
+     "chat",
+     "messaging"
+    ],
+    "mood": [
+     "familiar"
+    ],
+    "art": [
+     "flat",
+     "brand",
+     "transparent"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "neutral",
+     "dominant": [
+      "#FEFEFE",
+      "#49C958",
+      "#32BB46"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/wiki/File:WhatsApp.svg",
+     "author": "WhatsApp (Meta)",
+     "license": "Public domain (trademarked; use only to show the WhatsApp integration)",
+     "attribution": "WhatsApp logo, Wikimedia Commons"
     }
    }
   },
@@ -4226,9 +4570,9 @@
  ],
  "rejected": [],
  "totals": {
-  "files": 87,
-  "unique": 87,
-  "ready": 87,
+  "files": 94,
+  "unique": 94,
+  "ready": 94,
   "rejected": 0
  }
 }

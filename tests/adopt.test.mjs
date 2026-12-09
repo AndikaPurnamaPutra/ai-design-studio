@@ -19,6 +19,19 @@ test('a plain top-level frame is handed over alone', () => {
   assert.deepEqual(adoption([frame], '0:1'), { frames: [frame], containers: [] });
 });
 
+test('a filled or padded frame with frame children is one design, not a page', () => {
+  const kids = (id) => [section(`${id}:2`, `${id}:1`), section(`${id}:3`, `${id}:1`)];
+  const hero = { id: '5:1', type: 'FRAME', layoutMode: 'VERTICAL', parent: page, fills: [{ type: 'SOLID' }], paddingLeft: 16 };
+  hero.children = kids(5);
+  assert.deepEqual(adoption([hero], '0:1'), { frames: [hero], containers: [] });
+  const padded = { id: '6:1', type: 'FRAME', layoutMode: 'VERTICAL', parent: page, fills: [], paddingTop: 24 };
+  padded.children = kids(6);
+  assert.deepEqual(adoption([padded], '0:1').containers, []);
+  const hiddenFill = { id: '7:1', type: 'FRAME', layoutMode: 'VERTICAL', parent: page, fills: [{ type: 'SOLID', visible: false }] };
+  hiddenFill.children = kids(7);
+  assert.deepEqual(adoption([hiddenFill], '0:1').containers, ['7:1']);
+});
+
 test('empty, nested, non-frame and oversized selections are refused', () => {
   assert.throws(() => adoption([], '0:1'), /Select a frame/);
   assert.throws(() => adoption([section('1:2', '1:1')], '0:1'), /top-level/);

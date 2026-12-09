@@ -8,6 +8,11 @@ export type AdoptNode = {
   type: string;
   removed?: boolean;
   layoutMode?: string;
+  fills?: readonly { visible?: boolean }[] | symbol;
+  paddingTop?: number;
+  paddingRight?: number;
+  paddingBottom?: number;
+  paddingLeft?: number;
   parent: { id: string; type: string } | null;
   children?: readonly AdoptNode[];
 };
@@ -16,9 +21,18 @@ export type Adoption = { frames: AdoptNode[]; containers: string[] };
 
 /**
  * Selected top-level frames become editable. A top-level vertical Auto Layout frame whose children are
- * all frames is a page: its sections are adopted too, so the agent can replace one in place.
+ * all frames, with no visible fill and no padding (like the page containers the plugin creates), is a page:
+ * its sections are adopted too, so the agent can replace one in place. A filled or padded frame, such as a
+ * hero with a navbar and a panel, is one design and can itself be replaced.
  * Anything else (nested layers, other pages, more than MAX_ADOPT frames) is refused.
  */
+/** No visible fill and no padding: the shape of a page container rather than a designed frame. */
+function bare(node: AdoptNode) {
+  const fills = Array.isArray(node.fills) ? node.fills : [];
+  const padding = [node.paddingTop, node.paddingRight, node.paddingBottom, node.paddingLeft];
+  return fills.every((fill) => fill.visible === false) && padding.every((value) => !value);
+}
+
 export function adoption(selection: readonly AdoptNode[], pageId: string): Adoption {
   if (selection.length === 0) throw new Error('Select a frame on the canvas first.');
   const frames: AdoptNode[] = [];
@@ -28,7 +42,7 @@ export function adoption(selection: readonly AdoptNode[], pageId: string): Adopt
     if (node.parent?.id !== pageId) throw new Error('Select a top-level frame on the connected page.');
     frames.push(node);
     const sections = node.children ?? [];
-    if (node.layoutMode === 'VERTICAL' && sections.length > 0 && sections.every((child) => child.type === 'FRAME')) {
+    if (node.layoutMode === 'VERTICAL' && sections.length > 0 && sections.every((child) => child.type === 'FRAME') && bare(node)) {
       containers.push(node.id);
       frames.push(...sections);
     }

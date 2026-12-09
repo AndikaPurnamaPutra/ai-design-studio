@@ -1000,3 +1000,29 @@ test('edit_design applies typed edits to session layers and refuses others witho
   assert.equal(outputs[4].output.applied, 1);
   assert.equal(findName(root, 'Floating'), undefined);
 });
+
+test('a text edit keeps each line of a two-colour headline in its own colour', async () => {
+  const ink = [{ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }];
+  const grey = [{ type: 'SOLID', color: { r: 0.5, g: 0.5, b: 0.5 } }];
+  let id;
+  const { plugin, outputs } = await runSequence([
+    () => ({ type: 'create_design', design: editable }),
+    ([made], mock) => {
+      const headline = findName(mock.page.children.find((n) => n.id === made.output.nodeId), 'Headline');
+      id = headline.id;
+      headline.content = 'Know\nlater.';
+      headline.fills = mock.figma.mixed;
+      headline.getStyledTextSegments = () => [
+        { start: 0, end: 5, fills: ink, fontName: headline.fontName, fontSize: 64 },
+        { start: 5, end: 11, fills: grey, fontName: headline.fontName, fontSize: 64 },
+      ];
+      headline.ranges = [];
+      return { type: 'edit_design', edits: [{ op: 'text', id, text: 'See profit\nbefore closing.' }] };
+    },
+  ]);
+  assert.equal(outputs[1].output?.applied, 1, outputs[1].message);
+  const headline = findName(plugin.page.children.find((n) => n.name === 'Editable'), 'Headline');
+  assert.equal(headline.content, 'See profit\nbefore closing.');
+  const fills = headline.ranges.filter(([kind]) => kind === 'Fills').map(([, start, end, value]) => [start, end, value[0].color.r]);
+  assert.deepEqual(fills, [[0, 11, 0], [11, 26, 0.5]]);
+});

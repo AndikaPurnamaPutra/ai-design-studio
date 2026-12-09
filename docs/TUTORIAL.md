@@ -159,8 +159,8 @@ Foto asli tidak pernah diubah atau diunggah. Folder `inbox/` dan `prepared/` tid
 ### Membaca dan merevisi desain
 
 - **Membaca canvas:** AI bisa melihat struktur frame di halaman yang disetujui (nama layer, ukuran, Auto Layout, warna, teks dan font). Ini termasuk desain yang Anda buat sendiri, supaya AI paham konteksnya. Membaca tidak mengubah apa pun.
-- **Revisi kecil di tempat:** untuk desain yang dibuat AI **di sesi yang sama**, AI bisa mengganti teks, warna, opasitas, ukuran font, posisi, ukuran, nama layer, atau menghapus layer, tanpa membuat ulang seluruh frame. Contoh permintaan: *"ganti judulnya jadi …"*, *"buat tombolnya hitam"*.
-- **Batasan:** layer buatan Anda sendiri hanya bisa dibaca, sampai Anda menyerahkannya: pilih frame paling atas (atau frame halaman, beserta section di dalamnya) lalu klik **Serahkan pilihan ke AI** di plugin. AI tidak bisa melakukan ini sendiri. Cara ini juga memulihkan halaman buatan AI yang sudah terlupa. Frame buatan AI tetap bisa diedit setelah restart atau sambung ulang, karena plugin mengingatnya per dokumen (maksimal 200 frame; halaman dan section di dalamnya selalu diingat lebih dulu daripada varian lepas, jadi halaman yang dibuat paling awal tidak terlupa walau sesudahnya ada ratusan varian). Kalau nama frame itu Anda ganti manual atau frame-nya dihapus, AI tidak lagi menganggapnya miliknya. Kalau satu perubahan gagal, semua perubahan dalam permintaan itu dibatalkan.
+- **Revisi kecil di tempat:** untuk desain yang dibuat AI **di sesi yang sama**, AI bisa mengganti teks, warna, opasitas, ukuran font, posisi, ukuran, nama layer, atau menghapus layer, tanpa membuat ulang seluruh frame. Contoh permintaan: *"ganti judulnya jadi …"*, *"buat tombolnya hitam"*. Kalau satu teks punya gaya campuran, misalnya judul dua baris dengan baris kedua abu-abu, gaya itu tetap per baris: baris pertama teks baru memakai gaya baris pertama lama, baris kedua memakai gaya baris kedua lama, dan seterusnya.
+- **Batasan:** layer buatan Anda sendiri hanya bisa dibaca, sampai Anda menyerahkannya: pilih frame paling atas (atau frame halaman, beserta section di dalamnya; frame halaman adalah frame Auto Layout vertikal yang transparan, tanpa padding, dan semua isinya frame, sedangkan frame berwarna atau berpadding seperti hero dianggap satu desain dan bisa diganti utuh) lalu klik **Serahkan pilihan ke AI** di plugin. AI tidak bisa melakukan ini sendiri. Cara ini juga memulihkan halaman buatan AI yang sudah terlupa. Frame buatan AI tetap bisa diedit setelah restart atau sambung ulang, karena plugin mengingatnya per dokumen (maksimal 200 frame; halaman dan section di dalamnya selalu diingat lebih dulu daripada varian lepas, jadi halaman yang dibuat paling awal tidak terlupa walau sesudahnya ada ratusan varian). Kalau nama frame itu Anda ganti manual atau frame-nya dihapus, AI tidak lagi menganggapnya miliknya. Kalau satu perubahan gagal, semua perubahan dalam permintaan itu dibatalkan.
 
 ### Halaman dengan beberapa section
 
@@ -179,6 +179,26 @@ AI bisa memakai **1.512 ikon Phosphor** (gratis, lisensi MIT) dalam 6 ketebalan:
 
 - Cari nama ikon di phosphoricons.com, misalnya `crown-simple`, `arrow-right`, `gift` atau `t-shirt`. Anda bisa menyebut nama ikon di brief, atau membiarkan AI memilih.
 - Kalau nama ikon salah, AI akan menerima saran nama yang mirip lalu memperbaikinya sendiri.
+
+**Logo merek.** Selain Phosphor, tersedia **3.477 logo merek Simple Icons** (CC0) dengan ketebalan `brand`, misalnya `whatsapp`, `instagram` atau `shopee` (cari nama di simpleicons.org). Logo dibuat sebagai vektor asli satu warna, jadi warnanya bisa diatur dari palet. Ikonnya bebas dipakai, tetapi logonya tetap merek dagang: pakai hanya untuk menunjukkan integrasi yang nyata, dan ikuti panduan merek tersebut. Setelah memperbarui ke versi ini (protokol bridge 11), jalankan `npm install` dan `npm run build`, lalu **Developer: Reload Window**. Klien AI akan mengganti bridge lama dengan sendirinya. Setelah itu buka ulang plugin.
+
+**Server ikon tambahan (opsional).** Tiga server MCP pihak ketiga membantu AI mencari ikon di luar Phosphor. Ketiganya butuh internet dan bukan bagian dari repo ini. AI memakainya sesuai kebutuhan:
+
+| Server | Dipakai saat |
+| --- | --- |
+| **better-icons** (Iconify, sekitar 200 ribu ikon) | Butuh ikon berwarna atau ilustratif (Fluent Emoji, Noto, Streamline) atau logo merek resmi (koleksi `logos`) untuk hero atau fitur. |
+| **universal-icons** (Material, Lucide, Heroicons, Phosphor, Tabler) | Ingin membandingkan satu ide ikon di beberapa set sekaligus. |
+| **lucide-icons** | Kode produk memakai Lucide, jadi nama ikonnya harus sama persis. |
+
+SVG dari server ini tidak pernah dimasukkan langsung ke desain. Ikon yang dipilih disimpan sebagai PNG di `asset-library/inbox`, lengkap dengan lisensi koleksinya (cek per koleksi, karena ada yang CC BY atau non-komersial). Setelah itu ikon dipakai sebagai aset gambar. Cara memasangnya di Claude Code (sekali per proyek):
+
+```sh
+claude mcp add better-icons -- npx -y better-icons@1.0.4
+claude mcp add universal-icons -- npx -y mcp-universal-icons@1.1.0
+claude mcp add lucide-icons -- npx -y lucide-icons-mcp@0.1.67 --stdio
+```
+
+Buka ulang Claude Code, lalu cek dengan `/mcp`. Ketiganya harus berstatus *Connected*.
 
 ### Efek kaca dan gradien
 
@@ -224,7 +244,15 @@ Skill baru hanya berisi prinsip yang berlaku untuk brand apa pun:
 - **Proses:** brief → membuka section referensi yang sesuai → 2–3 kerangka yang benar-benar berbeda → memilih satu dan menjelaskan alasannya → render → critique. Kamu hanya melihat hasil yang lolos critique.
 - **`foundations`:** skala tipe dari satu rasio, sekitar tiga ukuran teks plus display, spacing 8-point dan kedekatan (proximity), hierarki, peran warna, aksesibilitas, serta state dan ikon untuk UI produk.
 - **`composition`:** grid dipilih per halaman, urutan section dari pertanyaan pengunjung, tidak membungkus semuanya dengan kartu, asimetri yang punya alasan, ritme, keseimbangan, satu signature per halaman, dan setiap brand mendapat kerangka sendiri.
-- **`copy`:** copy ditulis sebelum layout, dengan bahasa pembaca.
+- **`composition`** (tambahan): ikon pustaka yang generik di dalam tile hero terasa "AI". Pakai set ikon yang digarap rapi, satu gaya (misalnya 3D), dan lisensinya jelas, ditambah logo merek resmi. Chip kecil di UI tidak perlu ikon. *Diperbarui:* ikon tidak harus realistis. Gaya ikon dipilih sesuai kebutuhan: ikon garis atau ikon vektor solid (Phosphor, logo merek Simple Icons) cocok untuk UI yang bersih; set ikon 3D atau berwarna cocok untuk hero yang ceria atau ilustratif. Tidak semua ikon harus sama: pilih per desain dan per tempat. Ikon yang berdampingan sebaiknya sebahasa, tetapi satu halaman boleh mencampur, misalnya logo merek solid di chip dan ikon garis di tile.
+- **`foundations`** (tambahan, warna): warna merek dipilih untuk kategori, audiens dan budaya pasarnya. Kenali warna yang lazim di kategori itu, lalu ikuti atau langgar dengan sengaja. Kecerahan dan saturasi ikut menentukan kesan. Warna tidak boleh jadi satu-satunya penanda: status selalu disertai kata atau ikon.
+- **`foundations`** (tambahan): chip, badge dan tombol selebar labelnya. Chip tidak boleh melebar mengisi satu baris, dan setiap label berganti, wadahnya diukur ulang. Logo dan grup tombol juga *hug contents*. Tidak ada frame yang lebih lebar dari isinya. Untuk menaruh menu tepat di tengah, navbar memakai *space-between* dan menu diletakkan di tengah dengan constraint *center*, bukan dengan lebar tetap atau slot *fill* yang kosong.
+- **`critique` dan `composition`** (tambahan, makna): tunjuk setiap elemen dan katakan artinya bagi orang asing. Kalau butuh penjelasan dari AI (jam tanpa keterangan, nomor indeks, panel yang tidak jelas hubungannya dengan teks), beri label atau buang. Setelah hero, halaman menjawab dulu "kenapa saya butuh ini" (situasi pembaca) sebelum "cara kerjanya".
+- **`critique`** (tambahan, perataan): perataan teks mengikuti layout. Teks rata tengah hanya untuk satu kolom yang di tengah. Di layout kiri–kanan, setiap kolom rata ke tepi luarnya, supaya teks, garis tipis dan gambar berbagi satu garis. Detail menggantung di bawah judul, bukan di bawah nomor indeks.
+- **`foundations`** (tambahan, skala heading): satu peran, satu ukuran di seluruh halaman. Semua heading section memakai style yang sama; hanya h1 di hero yang lebih besar, dan isi di dalam section (daftar langkah, judul kartu) tetap lebih kecil dari heading-nya.
+- **`critique`** (tambahan, objek metafora): objek metafora seperti struk atau tiket memakai bahasa visual halaman: lurus, memakai huruf dan garis tipis halaman (bukan kartu terpisah), tanpa stempel, kemiringan atau tepi sobek, dan tidak pernah menjadi satu-satunya bukti di section-nya.
+- **`critique`** (tambahan, kolom sama rata): kolom-kolom sama rata berisi ikon, judul dan teks terasa biasa seperti grid fitur generik. Variasikan skala dan beri setiap klaim satu potongan bukti konkret (angka besar, pesan, notifikasi).
+- **`copy`:** copy ditulis sebelum layout, dengan bahasa pembaca. *Tambahan:* konsisten bukan berarti mengulang. Setiap section membawa informasi baru; angka yang sama tidak diulang dari section ke section.
   - Mulai dari momen pembaca, misalnya saat tutup toko.
   - Headline berisi satu janji, bukan daftar fitur.
   - Lede menghapus rasa sakit dulu, baru menjelaskan.
@@ -236,8 +264,13 @@ Skill baru hanya berisi prinsip yang berlaku untuk brand apa pun:
   - Satu istilah untuk satu konsep: dua tombol dengan aksi yang sama memakai label yang sama.
   - Periksa makna kedua sebuah kata.
   - Tiga ide terakhir diambil dari skill copywriting boraoztunc/skills, lalu ditulis ulang dengan kata-kata sendiri, bukan disalin.
+  - Klaim harus ada buktinya (angka, nama atau kutipan asli dari klien). Kalau belum ada, AI memberi placeholder yang ditandai lalu bertanya, dan tidak pernah mengarang pengguna, rating atau testimoni.
+  - Pakai kata yang jelas, bukan idiom atau permainan kata, terutama untuk pembaca yang bahasanya bukan bahasa ibu.
+  - Pangkas: satu blok satu pesan, tanpa kata pengisi, tanpa tanda seru kecuali dalam suara tokoh. Kalau teks harus menjelaskan antarmuka ("lihat panah"), yang diperbaiki layout-nya.
+  - Uang, tanggal dan jam memakai satu format di semua tempat.
+  - Saat menerjemahkan, tulis ulang untuk pembaca baru, bukan kata per kata. Sesuaikan format angka dan jam, sapaan (misalnya "Mbak"), dan apostrof tipografis (’). Ukur lagi lebar teksnya, karena label bisa memanjang dan tombol perlu dilebarkan.
 - **`imagery`:** sumber foto yang sah, foto dan layout diputuskan bersama, teks di area tenang (kontras diukur), warna diambil dari foto hero, emosi lebih dulu daripada foto yang literal.
-- **`critique`** dan **`rubric`:** pengecekan otomatis, skor (ditandai sebagai penilaian AI sendiri), revisi di tempat, dan aturan bahwa versi desainer dikunci.
+- **`critique`** dan **`rubric`:** pengecekan otomatis, skor (ditandai sebagai penilaian AI sendiri), revisi di tempat, aturan bahwa versi desainer dikunci, dan elemen yang tetap tidak cocok setelah satu kali ganti aset dihapus (sisanya diseimbangkan ulang), bukan diganti lagi.
 
 Tidak ada lagi file gaya (sport, editorial, luxury, …) maupun house style. Gaya sekarang diturunkan dari brief dan referensi. Koreksi darimu baru masuk ke skill kalau berlaku untuk brand lain. Koreksi yang khusus satu proyek dicatat di catatan proyek itu.
 

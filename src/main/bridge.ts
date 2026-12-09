@@ -5,7 +5,7 @@ import {
 import { lookupFonts } from '../schema/fonts';
 import { formaAssets } from '../fixtures/assets';
 import { MAX_IMPORT_BYTES, inspectImage } from '../schema/image';
-import { adoptPageContainer, isPageContainer, renderDesign } from './render';
+import { adoptPageContainer, isPageContainer, releasePageContainer, renderDesign } from './render';
 import { applyEdits, inspectCanvas } from './canvas';
 import { MAX_REMEMBERED, keepRemembered, type Remembered } from './remembered';
 import { adoption, type AdoptNode } from './adopt';
@@ -364,6 +364,7 @@ export function createBridgeController() {
           const { frames, containers } = adoption(figma.currentPage.selection as unknown as AdoptNode[], current.page.id);
           for (const frame of frames) current.frames.set(frame.id, frame as unknown as FrameNode);
           for (const id of containers) adoptPageContainer(id);
+          for (const frame of frames) if (frame.parent?.id === current.page.id && !containers.includes(frame.id)) releasePageContainer(frame.id);
           await remember();
           update({ ...state, error: undefined, activity: `Handed ${frames.length} frame${frames.length === 1 ? '' : 's'} to the AI.` });
         } catch (error) {

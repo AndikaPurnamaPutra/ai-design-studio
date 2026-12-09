@@ -4,6 +4,55 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 
 ## 2026-12-08
 
+### Added (later the same day)
+- **`critique`: equal columns read ordinary.** Equal columns of icon, title and text read as a generic feature grid; vary the scale and give each claim a concrete fragment (a big number, a message, a notice). Learned when the Lunas "Our promise" section in three equal hairline columns was "too ordinary"; it is now three tiles of different widths: a price list ending in a large Rp 0, a market photo with a backup notice, and a green WhatsApp support chat.
+- **`critique`: calm metaphor objects.** A metaphor object such as a receipt or a ticket speaks the page's visual language: straight, in its type and hairlines rather than a separate card, with no stamps, tilts or torn edges, and never the only proof on its section. Learned from the Lunas "Our promise" section, where a tilted monospace receipt with a stamp on a dark green ground felt odd and thin; after a second miss (a white card with dashes and a wide gap), the receipt is now a typographic list with hairlines on a light ground, one gutter from four service guarantees.
+- **`foundations`: one role, one size per page.** Every section heading shares one style; only the hero's h1 is larger, and items inside a section (a step list, card titles) stay below it. Learned when the Lunas "How it works" heading was 28 px next to a 48 px "Before Lunas" heading. To stay within the module size, a few redundant phrases were cut.
+- **`critique`: alignment follows the layout.** Text is centred only in a centred single column. In a split layout, each column aligns to its outer edge, so text, hairlines and the image share one line, and details hang under the title, not under the index. Learned from the Lunas "How it works" section, where a centred list sat beside a photo.
+- **`copy`: agreeing is not repeating.** Each section adds new information; the same figures are never restated section after section. Learned when the Lunas hero, "Before Lunas" and "How it works" all showed Rp 606,000, 15 items and 2 debtors, and the page felt like one section three times.
+- **Asset library: bookkeeping by hand** (`asset-490f570ed165`, "Accountant. Free public domain CC0" from rawpixel via Openverse, CC0 1.0, 1024 px): a hand with a pencil over receipts, a spiral notebook and a calculator. Used in the Lunas "Before Lunas" section.
+- **`critique` and `composition`: meaning before polish.** The critique now points at each element and asks what it means to a stranger. An unlabelled time, an index or a panel whose link to the text is unstated is labelled or cut. Section order adds "why do I need it" after the hero, before "how does it work". Learned from the Lunas "How it works" section, where the step times and the step panel needed explaining.
+- **`composition`: icon style follows the need.** Icons do not have to be realistic. Line or solid vectors (Phosphor, Simple Icons brand logos) suit a clean UI or product voice; a crafted 3D or colour set suits a playful or illustrative hero. The choice is made per design and per spot: icons side by side share a language, but a page may mix styles (a solid brand logo in a chip, line icons in tiles). This replaces the earlier rule that hero tiles always need a crafted set.
+- **Brand logos as native vectors.** Icons take a new weight, `brand`, that resolves a [Simple Icons](https://simpleicons.org) slug (3,477 logos, CC0, bundled as `simple-icons`) to a one-colour vector recoloured from the palette, for example `whatsapp`. Unknown slugs fail with suggestions. The logos stay trademarks: use them only for a real integration. In the Lunas heroes, the WhatsApp PNG is replaced by this vector. Bridge protocol 11, because icon commands changed: run `npm install` and `npm run build`, reload the AI client (it replaces the older bridge by itself), then reopen the plugin and pair again if it asks.
+- **Optional icon search servers.** Better Icons (Iconify), universal-icons and lucide-icons can be registered as extra MCP servers in Claude Code, with pinned versions (all three servers are MIT). The skill uses them only when needed:
+  - Phosphor stays the default for UI glyphs;
+  - Better Icons for coloured sets and brand logos;
+  - universal-icons to compare sets;
+  - lucide-icons when the product's code uses Lucide.
+
+  Their SVG never enters a Blueprint: a chosen icon becomes a licensed PNG asset. They need the internet and are not part of the repository. Setup is in the README and tutorial.
+- **`foundations`: logos hug, menus are pinned to the centre.** A logo or action group hugs its content, and no frame is wider than what it holds. To centre a menu between them, the navbar uses space-between and the menu is placed in the centre with a centre constraint, never fixed widths or empty fill slots. In the Lunas hero, the brand group was a fixed 280 px; it now hugs (109 px).
+- **`critique`: remove what does not fit.** If a criticised element still does not fit after one change of asset, remove it and rebalance the rest instead of trying more replacements. In the Lunas hero, the green app-icon tile above the headline was removed and the text block moved up 56 px to stay centred in the panel.
+- **Asset library: indoor market photo** (`asset-f579ff4d5e77`, Lummi "The Vivid Indoor Community Market 1", placed by the user; licence to confirm), fetched from the canvas with the Figma MCP `download_assets` tool and used in the Lunas hero B photo row.
+- **Asset library: two Fluent UI Color icons** (Microsoft, MIT, found with Better Icons): receipt `asset-d4effcbf75ed` and bell `asset-55c56bf9db28`, as transparent 512 px PNGs. They are being tried in the Lunas hero tiles in place of the Fluent Emoji 3D pair, which stays in the library.
+
+### Fixed (later the same day)
+- **A handed-over hero can be replaced whole.** "Hand selection to the AI" treated every vertical Auto Layout frame whose children were all frames as a page container. A hero with a navbar and a panel therefore counted as a page, and `create_design` `replace` refused it. Now only a transparent frame with no padding counts as a page. Handing a frame over again clears an old page mark. Rebuild, reload the plugin and hand the frame over once more.
+- **Text edits keep a two-colour headline intact** (`edit_design` `text`). Replacing the text of a layer with mixed styles used to give the whole layer the first character's style, so a grey second line turned black. Now each line keeps the colour, font and size that started the same line before; extra lines repeat the last line's style. Reload the plugin after `npm run build`.
+- **`composition`: crafted icon assets.** Generic library glyphs read as AI in hero tiles. Use a crafted, licensed icon set in one style and official brand logos; small UI chips need no icon. In the Lunas hero, the tiles stay, but the Phosphor glyphs were replaced:
+  - receipt and bell: Microsoft Fluent Emoji 3D (MIT);
+  - WhatsApp: the official logo (Wikimedia Commons, public domain, trademarked);
+  - the "Paid" chip: text only;
+  - the logo mark: an "L" monogram.
+
+  A stamp-based version was tried first and rejected.
+- **`foundations`: choosing colour.** These rules were adapted, in our own words, from the MIT-licensed mike-coulbourn/claude-vibes `brand-color-psychology` skill:
+  - the brand hue is chosen for the category, audience and market: know the category's usual colour, then follow it or break it on purpose, and check its meaning in the target culture;
+  - lightness and saturation set the mood as much as hue;
+  - colour is never the only signal, so a status also has a word or icon.
+
+  Not adopted: its statistics, the archetype and industry colour tables (stereotypes that push towards generic palettes), colour-wheel schemes, the 60-30-10 rule (our accent rule is stricter) and print specifications.
+- **`foundations`: chips hug their label.** Chips, badges and buttons hug their label, a chip never stretches to fill a row, and a changed label means re-measuring its container. In the Lunas hero, the "Paid" chip had stretched to 107 px with an empty green tail after the label changed; it is now 56 px and sits on the right. The buttons now read "Send an invoice" (176 px) instead of the longer "Send your first invoice".
+- **`copy` module: proof, plain words, cutting, formats.** After reviewing the boraoztunc/skills `copywriting` and `copy-editing` skills (MIT; ideas rewritten in our own words, no text copied):
+  - every claim needs real proof from the client; otherwise use a marked placeholder and ask, and never invent users, ratings or testimonials;
+  - prefer plain words to idioms, above all for second-language readers;
+  - each block says one thing, without filler or exclamation marks outside a character's voice;
+  - copy that has to explain the interface means the layout needs fixing;
+  - money, dates and times use one format.
+
+  The module was tightened to stay under the 3 KB limit. Not adopted: headline formulas (they push towards template copy), the seven-pass editing loop, humour and rhetorical-question styles, and SEO. The Lunas headline now reads "before closing time." instead of "before you close up.", because "close up" also reads as "close-up".
+- **`copy` module: translating.** Rewrite for the new reader instead of translating word for word; localise number and time formats, honorifics and typographic apostrophes; measure again, since labels grow. This comes from switching the Lunas hero to English.
+
 ### Fixed (later the same day)
 - **The plugin no longer drops the session so often.** Two causes:
   - The plugin was built without a Figma plugin ID, so Figma did not keep `clientStorage`. Every time the plugin closed, it forgot the resume token and the AI-owned frames; the next run needed a new pairing code, and old frames read as `not owned`.

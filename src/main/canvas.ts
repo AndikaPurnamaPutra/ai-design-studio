@@ -90,6 +90,38 @@ export async function inspectCanvas(page: PageNode, owned: Owned, query: { nodeI
   return { page: page.name.slice(0, 200), node: tree, ...(truncated ? { truncated: true } : {}) };
 }
 
+type Segment = { start: number; end: number; fills: readonly Paint[]; fontName: FontName; fontSize: number };
+
+function isMixed(t: TextNode) {
+  return t.fills === figma.mixed || t.fontName === figma.mixed || t.fontSize === figma.mixed;
+}
+
+function applySegments(t: TextNode, segments: readonly Segment[]) {
+  for (const s of segments) {
+    t.setRangeFontName(s.start, s.end, s.fontName);
+    t.setRangeFontSize(s.start, s.end, s.fontSize);
+    t.setRangeFills(s.start, s.end, s.fills as Paint[]);
+  }
+}
+
+/** Line n of the new text takes the style that began line n of the old text (the last line's style repeats). */
+function restyleLines(t: TextNode, prev: string, segments: readonly Segment[]) {
+  const starts: number[] = [];
+  let at = 0;
+  for (const line of prev.split('\n')) { starts.push(at); at += line.length + 1; }
+  const styleAt = (i: number) => segments.find((s) => i >= s.start && i < s.end) ?? segments[segments.length - 1];
+  const lineStyles = starts.map((i) => styleAt(Math.min(i, Math.max(prev.length - 1, 0))));
+  const next: Segment[] = [];
+  at = 0;
+  t.characters.split('\n').forEach((line, n) => {
+    const style = lineStyles[Math.min(n, lineStyles.length - 1)];
+    const end = Math.min(at + line.length + 1, t.characters.length);
+    if (end > at) next.push({ ...style, start: at, end });
+    at += line.length + 1;
+  });
+  applySegments(t, next);
+}
+
 /**
  * Validates every operation, loads fonts, then applies them in order with an undo log.
  * Any failure reverts earlier operations; removals run last so they never need undoing.
@@ -124,7 +156,15 @@ export async function applyEdits(page: PageNode, owned: Owned, edits: EditOp[], 
   try {
     for (const { op, node } of resolved) {
       switch (op.op) {
-        case 'text': { const t = node as TextNode; const prev = t.characters; t.characters = op.text; undo.push(() => { t.characters = prev; }); break; }
+        case 'text': {
+          const t = node as TextNode;
+          const prev = t.characters;
+          const segments = isMixed(t) ? t.getStyledTextSegments(['fills', 'fontName', 'fontSize']) : undefined;
+          t.characters = op.text;
+          if (segments) restyleLines(t, prev, segments);
+          undo.push(() => { t.characters = prev; if (segments) applySegments(t, segments); });
+          break;
+        }
         case 'fill': {
           const n = node as SceneNode & MinimalFillsMixin; const prev = n.fills;
           n.fills = [{ type: 'SOLID', color: hexToRgb(op.color), ...(op.opacity !== undefined ? { opacity: op.opacity } : {}) }];

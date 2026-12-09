@@ -119,6 +119,8 @@ const pageContainers = new Set<string>();
 export const isPageContainer = (id: string) => pageContainers.has(id);
 /** Restores a page container remembered from an earlier plugin run (verified by the caller). */
 export const adoptPageContainer = (id: string) => { pageContainers.add(id); };
+/** Clears a page-container mark that an earlier hand-over set on a frame that is really one design. */
+export const releasePageContainer = (id: string) => { pageContainers.delete(id); };
 
 /**
  * Finds or creates the vertical page container for a session frame. The first append moves the frame
@@ -237,7 +239,7 @@ export async function renderDesign(
         applyEffects(node, spec, resources.paint);
         break;
       case 'icon': {
-        // Native vectors from checked SVG markup, scaled from the 256 px Phosphor grid and recoloured from the palette.
+        // Native vectors from checked SVG markup, scaled from the icon's own grid (256 px Phosphor, 24 px brand) and recoloured from the palette.
         const icon = track(figma.createNodeFromSvg(resources.icon(spec.icon, spec.weight)));
         icon.fills = [];
         const edge = spec.width.mode === 'fixed' ? spec.width.value : 24;
