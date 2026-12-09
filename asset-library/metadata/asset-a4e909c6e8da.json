@@ -1,0 +1,30 @@
+{
+ "id": "asset-a4e909c6e8da",
+ "title": "Woman in warrior pose on a wooden deck, green hills, blue sky",
+ "category": null,
+ "subjects": [
+  "yoga",
+  "woman",
+  "outdoor",
+  "hills",
+  "deck",
+  "stretch"
+ ],
+ "mood": [],
+ "art": [],
+ "color": {
+  "tone": "mid",
+  "temperature": "neutral",
+  "dominant": [
+   "#31302E",
+   "#5290A7",
+   "#544734"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "Lummi License (free commercial use, no attribution required); inferred from the source layer name, to confirm",
+  "attribution": "Lummi \"Yoga on Scenic Deck 1\", placed by the user in Figma"
+ }
+}

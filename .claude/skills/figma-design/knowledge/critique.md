@@ -1,17 +1,11 @@
-# Design critique
-Load when: after every preview.
+# Critique
+Load when: after every preview, and before showing the user anything.
 
-1. Run deterministic checks first and record pass or fail: text contrast ≥ 4.5:1 (≥ 3:1 at 24 px+), paragraphs ≥ 16 px with line height ≥ 1.4× and a fixed-width measure of 35–90 estimated characters (width ÷ (fontSize × 0.5)); 45–75 is the typography target, scored under typography, not a pass/fail check; actions ≥ 44 px high, ≤ 2 families, no font fallback warning, named groups, no empty spacer stacks, ≤ 200 nodes.
-2. Score each axis 1–5 (1 generic or broken, 3 competent but familiar, 5 distinctive and deliberate). Weights: art direction 15, typography 15, composition 15, hierarchy 10, spacing 10, brand coherence 10, originality 10, accessibility 5, implementation readiness 5, Figma structure 5. Score what is visible in the preview, not what was intended. Load the rubric module for level-by-level criteria when benchmarking or unsure.
-3. Originality (semantic, not pixel-level): no single reference's layout, wordmark treatment or colour scheme reproduced as a whole; no composition repeated from the previous design in this session; taste mode adapted to this brand rather than applied by default; every effect (overlap, oversized type, dark band) earns its place; something specific to this brand is visible.
-4. Name at most three fixes, ordered by impact, each tied to an axis.
+1. **Deterministic checks** (pass or fail): text contrast ≥ 4.5:1 (≥ 3:1 at 24 px+); paragraphs ≥ 16 px, line height ≥ 1.4×, fixed-width measure of 35–90 estimated characters (width ÷ (fontSize × 0.5)), 45–75 being the typography target; actions ≥ 44 px high; ≤ 2 families; no font fallback warning; named groups; no spacer stacks; ≤ 200 nodes; a root layout grid with every block on a column; every size and gap from the declared scales.
+2. **Look at the preview like a designer.** Squint: one dominant shape, a clear second, a calm rest. Would this pass next to the references? Is anything there only because it was easy (a card)? Does it repeat a past project's skeleton? Is the photo and text one composition? Read the copy aloud as the reader: one promise, the first step on the button, and names and numbers that agree across the frame? Point at each element and say what it means to a stranger; if it needs your explanation (an unlabelled time, an index, a panel whose link to the text is unstated), label it or cut it. Glance test: in five seconds a stranger can say what the section offers and what to do; a static frame shows outcomes, not controls to operate (no toggle hiding a price). A callout touches what it explains, or becomes the component's own key. Alignment follows the layout: centre only in a centred single column; in a split, align each column to its outer edge so text, hairlines and the image share one line, and hang details under the title, not the index. A metaphor object (receipt, ticket) speaks the page's language: straight, in its type and hairlines, no stamps or tilts, never the only proof. Equal columns of icon, title and text read ordinary: vary the scale and give each claim a concrete fragment (a big number, a message, a notice).
+3. **Score** each axis 1–5 (1 generic or broken, 3 competent but familiar, 5 distinctive and deliberate). Weights: art direction 15, typography 15, composition 15, hierarchy 10, spacing 10, brand coherence 10, originality 10, accessibility 5, implementation readiness 5, Figma structure 5. Score what is visible; label AI scores as self-assessment.
+4. **Fix** at most three things, ordered by impact.
 
-Revise or stop
-- Revise once when any axis ≤ 2, a deterministic check fails, or a weighted score is below 3.5. Create a new root beside the previous one; never delete the user's work.
-- Stop after one revision unless the user asks for more. Report remaining issues honestly.
+**Revise or stop.** Revise once, in place, when a check fails, any axis ≤ 2, or the weighted score is below 3.5. Then stop and report honestly.
 
-Squint test: blur the preview mentally. One dominant shape, a clear second, and a calm rest. If three things compete, reduce two.
-
-Report format: root ID, direction concept, weighted score with axis scores, deterministic results, fixes applied or suggested, warnings.
-
-Scores from an AI critic are self-assessment, not evidence of quality. Label them as such.
+**When the user or a designer corrects you.** Change only what was criticised; keep the approved photo, structure and concept. If a criticised element still does not fit after one change of asset, remove it and rebalance what remains, rather than trying more replacements. When a designer edits a frame, study what they removed first, and treat their version as locked: later exploration is small variations of it. When the user prefers the calmer option, refine it by clarifying or removing: added data, gradients, second actions, frames and icons spoil a favourite. When variants keep failing, stop and ask what fails before retrying.

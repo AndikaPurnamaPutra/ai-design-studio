@@ -1,0 +1,36 @@
+{
+ "id": "asset-3a0d1b4ab48e",
+ "title": "Receipt, 3D (Fluent Emoji)",
+ "category": "icon",
+ "subjects": [
+  "icon",
+  "receipt",
+  "invoice",
+  "bill",
+  "3d"
+ ],
+ "mood": [
+  "friendly",
+  "soft"
+ ],
+ "art": [
+  "3d",
+  "rendered",
+  "transparent"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "neutral",
+  "dominant": [
+   "#E1DBEB",
+   "#DCD5E7",
+   "#EEE8F7"
+  ]
+ },
+ "source": {
+  "url": "https://github.com/microsoft/fluentui-emoji",
+  "author": "Microsoft (Fluent Emoji)",
+  "license": "MIT",
+  "attribution": "Fluent Emoji by Microsoft, MIT License"
+ }
+}

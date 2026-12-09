@@ -18,7 +18,7 @@ const [{ text: bundle }] = buildSync({
   write: false,
 }).outputFiles;
 
-function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom = false, deliver = () => {}, fetch } = {}) {
+function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom = false, deliver = () => {}, fetch, pluginId, storage } = {}) {
   const messages = [];
   const loaded = new Set();
   let nextId = 0;
@@ -29,6 +29,14 @@ function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom
     return {
       id: String(nextId++), type, children: [],
       insertChild(index, node) {
+        // Like Figma: a child already here is inserted before the sibling now at index, then leaves its old place.
+        if (node.parent === this && !node.removed) {
+          const before = this.children[index];
+          if (before === node) return;
+          this.children.splice(this.children.indexOf(node), 1);
+          this.children.splice(before === undefined ? this.children.length : this.children.indexOf(before), 0, node);
+          return;
+        }
         node.remove();
         node.removed = false;
         node.parent = this;
@@ -72,8 +80,16 @@ function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom
       },
       ranges: [],
       // Development plugins without a manifest ID cannot use plugin data; the mock enforces that.
-      setPluginData() { throw new Error('in setPluginData: Cannot set private plugin data in a plugin without an ID.'); },
-      getPluginData() { throw new Error('in getPluginData: Cannot get private plugin data in a plugin without an ID.'); },
+      data: new Map(),
+      setPluginData(key, value) {
+        if (!pluginId) throw new Error('in setPluginData: Cannot set private plugin data in a plugin without an ID.');
+        assert.equal(typeof value, 'string');
+        this.data.set(key, value);
+      },
+      getPluginData(key) {
+        if (!pluginId) throw new Error('in getPluginData: Cannot get private plugin data in a plugin without an ID.');
+        return this.data.get(key) ?? '';
+      },
       ...Object.fromEntries(['FontName', 'FontSize', 'LineHeight', 'Fills', 'LetterSpacing', 'TextCase', 'TextDecoration'].map((kind) => [`setRange${kind}`, function (start, end, value) {
         assert.ok(start >= 0 && end <= this.content.length && start < end, 'range within characters');
         if (kind === 'FontName') assert.ok(loaded.has(JSON.stringify(value)), 'range font loaded');
@@ -171,6 +187,12 @@ function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom
         return { ...paint, boundVariables: { color: { type: 'VARIABLE_ALIAS', id: variable.id } } };
       },
     },
+    pluginId,
+    ...(storage ? { clientStorage: {
+      async getAsync(key) { return storage.get(key); },
+      async setAsync(key, value) { storage.set(key, structuredClone(value)); },
+      async deleteAsync(key) { storage.delete(key); },
+    } } : {}),
     showUI() {},
     ui: { postMessage(message) { messages.push(message); deliver(message); } },
   };
@@ -351,6 +373,38 @@ test('a lost session reconnects with the resume token; Disconnect forgets it', a
   await plugin.request({ type: 'bridge-disconnect' });
   assert.equal(plugin.messages.at(-1).status, 'disconnected');
   assert.ok(calls.some(([path, data]) => path === '/disconnect' && data.token === '4'.repeat(32)));
+});
+
+test('the plugin reports whether it can remember the session between runs', async () => {
+  const noId = startPlugin();
+  await noId.request({ type: 'bridge-status' });
+  assert.equal(noId.messages.at(-1).persistent, false);
+  const withId = startPlugin({ pluginId: '1234567890', storage: new Map() });
+  await withId.request({ type: 'bridge-status' });
+  assert.equal(withId.messages.at(-1).persistent, true);
+});
+
+test('the saved resume token carries its 12-hour expiry', async () => {
+  const storage = new Map();
+  const respond = (payload, ok = true) => ({ ok, json: async () => payload });
+  const plugin = startPlugin({
+    pluginId: '1234567890', storage,
+    async fetch(url) {
+      const path = new URL(url).pathname;
+      if (path === '/connect') return respond({ sessionId: randomUUID(), token: '1'.repeat(32), resume: '3'.repeat(32) });
+      if (path === '/poll') return respond({ command: null });
+      return respond({});
+    },
+  });
+  const before = Date.now();
+  await plugin.request({ type: 'bridge-connect', code: '2'.repeat(32) });
+  try {
+    const saved = [...storage.values()].find((v) => v && typeof v === 'object' && v.token === '3'.repeat(32));
+    assert.ok(saved, 'resume token saved');
+    assert.ok(saved.expiresAt >= before + 12 * 60 * 60 * 1000 - 1000 && saved.expiresAt <= Date.now() + 12 * 60 * 60 * 1000);
+  } finally {
+    await plugin.request({ type: 'bridge-disconnect' });
+  }
 });
 
 test('changing page before the pre-mutation check prevents a bridge render', async () => {
@@ -615,6 +669,24 @@ test('fill opacity, gradients and background blur map to native Figma paints and
   assert.equal(find(root, 'Chip label').opacity, undefined);
 });
 
+// Drop shadows: one or two native DROP_SHADOW effects coloured from the palette, before any background blur.
+test('shadow maps to native drop-shadow effects', async () => {
+  const blueprint = { version: 1, name: 'Shadow', palette: { ink: '#102030', white: '#FFFFFF' }, root: { kind: 'stack', width: 600, fill: 'white', children: [
+    { kind: 'stack', name: 'Tile', fill: 'white', width: 88, height: 88, blur: 4, shadow: [{ color: 'ink', opacity: 0.08, y: 16, blur: 32 }, { color: 'ink', opacity: 0.1, y: 1, blur: 2, spread: -1 }], children: [] },
+    { kind: 'rect', name: 'Sheet', fill: 'white', height: 40, shadow: { color: 'ink' } },
+  ] } };
+  const { plugin, result } = await renderThroughBridge(compileBlueprint(blueprint));
+  assert.equal(result.type, 'create_design', result.message);
+  const root = plugin.page.children.at(-1);
+  const tile = find(root, 'Tile');
+  assert.equal(JSON.stringify(tile.effects.map((e) => e.type)), '["DROP_SHADOW","DROP_SHADOW","BACKGROUND_BLUR"]');
+  assert.equal(JSON.stringify([tile.effects[0].offset, tile.effects[0].radius, tile.effects[0].color.a]), '[{"x":0,"y":16},32,0.08]');
+  assert.equal(Math.round(tile.effects[0].color.b * 255), 0x30);
+  assert.equal(JSON.stringify([find(root, 'Sheet').effects[0].offset, find(root, 'Sheet').effects[0].radius]), '[{"x":0,"y":8},24]');
+  assert.throws(() => compileBlueprint({ ...blueprint, root: { ...blueprint.root, children: [{ kind: 'rect', fill: 'white', shadow: { color: 'nope' } }] } }), /unknown color token "nope"/);
+  assert.throws(() => compileBlueprint({ ...blueprint, root: { ...blueprint.root, children: [{ kind: 'rect', fill: 'white', shadow: [{ color: 'ink' }, { color: 'ink' }, { color: 'ink' }] }] } }), /shadow/);
+});
+
 // Priority 3: rotation around the centre and translucent strokes.
 test('rotate and strokeOpacity map to Figma rotation and stroke paint opacity', async () => {
   const blueprint = { version: 1, name: 'Rotate', palette: { ink: '#000000', white: '#FFFFFF' }, root: { kind: 'stack', width: 600, height: 400, fill: 'white', children: [
@@ -771,6 +843,19 @@ test('replace swaps a middle section in place and a top-level frame at its posit
   assert.ok(plugin.page.children.some((n) => n.name === 'Solo2'));
   assert.equal(plugin.page.children.some((n) => n.name === 'Boom'), false);
   assert.match(outputs[7].message, /not a whole page container/);
+});
+
+test('appendTo a middle section inserts directly below it; appendTo the page adds at the end', async () => {
+  const { plugin, outputs } = await runSequence([
+    () => ({ type: 'create_design', design: section('Hero') }),
+    (out) => ({ type: 'create_design', design: section('Leagues'), appendTo: out[0].output.nodeId }),
+    (out) => ({ type: 'create_design', design: section('Footer'), appendTo: out[1].output.pageId }),
+    (out) => ({ type: 'create_design', design: section('Membership'), appendTo: out[1].output.nodeId }),
+    (out) => ({ type: 'create_design', design: section('Legal'), appendTo: out[1].output.pageId }),
+  ]);
+  for (const out of outputs) assert.equal(out.type, 'create_design', out.message);
+  const page = plugin.page.children.find((n) => n.name === 'Hero — page');
+  assert.deepEqual(page.children.map((n) => n.name), ['Hero', 'Leagues', 'Membership', 'Footer', 'Legal']);
 });
 
 // Layout guides: Blueprint grid renders Figma layout grids; edit_design can add, change or remove them.
@@ -930,4 +1015,144 @@ test('edit_design applies typed edits to session layers and refuses others witho
   assert.notEqual(plugin.existing.name, 'Hijack');
   assert.equal(outputs[4].output.applied, 1);
   assert.equal(findName(root, 'Floating'), undefined);
+});
+
+test('a text edit keeps each line of a two-colour headline in its own colour', async () => {
+  const ink = [{ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }];
+  const grey = [{ type: 'SOLID', color: { r: 0.5, g: 0.5, b: 0.5 } }];
+  let id;
+  const { plugin, outputs } = await runSequence([
+    () => ({ type: 'create_design', design: editable }),
+    ([made], mock) => {
+      const headline = findName(mock.page.children.find((n) => n.id === made.output.nodeId), 'Headline');
+      id = headline.id;
+      headline.content = 'Know\nlater.';
+      headline.fills = mock.figma.mixed;
+      headline.getStyledTextSegments = () => [
+        { start: 0, end: 5, fills: ink, fontName: headline.fontName, fontSize: 64 },
+        { start: 5, end: 11, fills: grey, fontName: headline.fontName, fontSize: 64 },
+      ];
+      headline.ranges = [];
+      return { type: 'edit_design', edits: [{ op: 'text', id, text: 'See profit\nbefore closing.' }] };
+    },
+  ]);
+  assert.equal(outputs[1].output?.applied, 1, outputs[1].message);
+  const headline = findName(plugin.page.children.find((n) => n.name === 'Editable'), 'Headline');
+  assert.equal(headline.content, 'See profit\nbefore closing.');
+  const fills = headline.ranges.filter(([kind]) => kind === 'Fills').map(([, start, end, value]) => [start, end, value[0].color.r]);
+  assert.deepEqual(fills, [[0, 11, 0], [11, 26, 0.5]]);
+});
+
+// Layout, order, radius, stroke and icon-colour edits (protocol 12).
+const tuned = compileBlueprint({ version: 1, name: 'Tuned', palette: { paper: '#EEEAE3', ink: '#151412' },
+  root: { kind: 'stack', name: 'Tuned', width: 800, fill: 'paper', pad: 20, gap: 10, children: [
+    { kind: 'rect', name: 'First', fill: 'ink', width: 40, height: 40, radius: 4, stroke: 'ink', strokeWidth: 1 },
+    { kind: 'rect', name: 'Second', fill: 'ink', width: 40, height: 40 },
+    { kind: 'icon', name: 'Mark', icon: 'crown-simple', size: 24, color: 'ink' },
+  ] } });
+
+test('edit_design changes layout, order, radius, stroke and icon colour, and a failing batch undoes them', async () => {
+  const ids = {};
+  const { plugin, outputs } = await runSequence([
+    () => ({ type: 'create_design', design: tuned, icons: { 'crown-simple:regular': crown } }),
+    ([made], mock) => {
+      const root = mock.page.children.find((n) => n.id === made.output.nodeId);
+      ids.root = root.id;
+      for (const name of ['First', 'Second', 'Mark']) ids[name] = find(root, name).id;
+      return { type: 'edit_design', edits: [
+        { op: 'layout', id: ids.root, gap: 24, pad: [8, 16, 8, 16], align: 'center', justify: 'space-between' },
+        { op: 'order', id: ids.Second, index: 0 },
+        { op: 'order', id: ids.Mark, index: 0 },
+        { op: 'order', id: ids.Mark, index: 2 },
+        { op: 'radius', id: ids.First, radius: 12 },
+        { op: 'stroke', id: ids.First, color: '#C2522B', weight: 2, align: 'outside' },
+        { op: 'recolor', id: ids.Mark, color: '#00804B' },
+      ] };
+    },
+    () => ({ type: 'inspect_design', query: { nodeId: ids.root, depth: 1 } }),
+    () => ({ type: 'edit_design', edits: [
+      { op: 'layout', id: ids.root, gap: 99 },
+      { op: 'stroke', id: ids.First, weight: 0 },
+      { op: 'order', id: ids.First, index: 9 },
+    ] }),
+    () => ({ type: 'edit_design', edits: [{ op: 'recolor', id: ids.root, color: '#000000' }] }),
+  ]);
+  assert.equal(outputs[1].output?.applied, 7, outputs[1].message);
+  const root = plugin.page.children.find((n) => n.id === ids.root);
+  assert.deepEqual([root.itemSpacing, root.paddingTop, root.paddingRight, root.counterAxisAlignItems, root.primaryAxisAlignItems], [24, 8, 16, 'CENTER', 'SPACE_BETWEEN']);
+  assert.deepEqual(root.children.map((n) => n.name), ['Second', 'First', 'Mark']);
+  const first = find(root, 'First');
+  assert.equal(first.cornerRadius, 12);
+  const plain = (value) => JSON.parse(JSON.stringify(value)); // values from the plugin's sandbox realm
+  assert.deepEqual(plain([first.strokes[0].color, first.strokeWeight, first.strokeAlign]), [{ r: 194 / 255, g: 82 / 255, b: 43 / 255 }, 2, 'OUTSIDE']);
+  assert.deepEqual(plain(find(root, 'Mark').vector.fills[0].color), { r: 0, g: 128 / 255, b: 75 / 255 });
+  const tree = outputs[2].output.node;
+  assert.deepEqual([tree.layout.align, tree.layout.justify], ['center', 'space-between']);
+  assert.equal(tree.children.find((c) => c.name === 'First').stroke, '#C2522B 2 outside');
+  assert.match(outputs[3].message, /index 9 is past the last of 3/);
+  assert.equal(root.itemSpacing, 24, 'a refused batch changes nothing');
+  assert.equal(first.strokes.length, 1);
+  assert.match(outputs[4].message, /no vector shapes to recolour/);
+});
+
+test('a failure part-way through a batch undoes layout, order and stroke edits', async () => {
+  const ids = {};
+  const { plugin, outputs } = await runSequence([
+    () => ({ type: 'create_design', design: tuned, icons: { 'crown-simple:regular': crown } }),
+    ([made], mock) => {
+      const root = mock.page.children.find((n) => n.id === made.output.nodeId);
+      ids.root = root.id;
+      for (const name of ['First', 'Second']) ids[name] = find(root, name).id;
+      // The stroke is a gradient, so an opacity-only change fails after the earlier edits ran.
+      find(root, 'Second').strokes = [{ type: 'GRADIENT_LINEAR', gradientStops: [] }];
+      return { type: 'edit_design', edits: [
+        { op: 'layout', id: ids.root, gap: 40, align: 'end' },
+        { op: 'order', id: ids.Second, index: 0 },
+        { op: 'stroke', id: ids.First, weight: 0 },
+        { op: 'stroke', id: ids.Second, opacity: 0.5 },
+      ] };
+    },
+  ]);
+  assert.match(outputs[1].message, /not a solid colour/);
+  const root = plugin.page.children.find((n) => n.id === ids.root);
+  assert.equal(root.itemSpacing, 10);
+  assert.notEqual(root.counterAxisAlignItems, 'MAX');
+  assert.deepEqual(root.children.map((n) => n.name), ['First', 'Second', 'Mark']);
+  assert.equal(find(root, 'First').strokes.length, 1);
+});
+
+test('create_design keeps the blueprint on the root and get_blueprint returns it with later edits', async () => {
+  const ids = {};
+  const source = { kind: 'blueprint', json: JSON.stringify({ version: 1, name: 'Tuned' }) };
+  const { outputs } = await runSequence([
+    () => ({ type: 'create_design', design: tuned, icons: { 'crown-simple:regular': crown }, source }),
+    ([made], mock) => {
+      const root = mock.page.children.find((n) => n.id === made.output.nodeId);
+      ids.root = root.id;
+      ids.First = find(root, 'First').id;
+      ids.Second = find(root, 'Second').id;
+      return { type: 'edit_design', edits: [{ op: 'radius', id: ids.First, radius: 8 }, { op: 'remove', id: ids.Second }] };
+    },
+    () => ({ type: 'get_blueprint', query: { nodeId: ids.First } }),
+    (_, mock) => ({ type: 'get_blueprint', query: { nodeId: mock.existing.id } }),
+  ], { pluginId: '1234567890' });
+  assert.equal(outputs[0].output.warnings, undefined, JSON.stringify(outputs[0]));
+  assert.equal(outputs[1].output?.applied, 2, outputs[1].message);
+  const record = outputs[2].output;
+  assert.equal(record.nodeId, ids.root, 'a child resolves to its section');
+  assert.equal(record.kind, 'blueprint');
+  assert.equal(record.source, source.json);
+  assert.deepEqual(record.edits.map((e) => [e.path, e.op.op]), [['First', 'radius'], ['Second', 'remove']]);
+  assert.match(outputs[3].message, /limited to layers created in this session/);
+});
+
+test('without plugin storage the design still renders, with a warning, and get_blueprint explains', async () => {
+  let rootId;
+  const { outputs } = await runSequence([
+    () => ({ type: 'create_design', design: section('Plain'), source: { kind: 'blueprint', json: '{}' } }),
+    ([made]) => { rootId = made.output.nodeId; return { type: 'get_blueprint', query: { nodeId: rootId } }; },
+  ]);
+  assert.equal(outputs[0].type, 'create_design');
+  assert.match(outputs[0].output.warnings.join(' '), /did not allow the blueprint/);
+  assert.match(outputs[1].message, /No blueprint is stored/);
 });

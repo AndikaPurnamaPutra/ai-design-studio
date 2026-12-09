@@ -1,0 +1,36 @@
+{
+ "id": "asset-53fca12f4d94",
+ "title": "Indoor blue padel court under a white tent roof, glass walls and players",
+ "category": "sport",
+ "subjects": [
+  "padel",
+  "court",
+  "glass",
+  "indoor",
+  "players"
+ ],
+ "mood": [
+  "bright",
+  "calm",
+  "energetic"
+ ],
+ "art": [
+  "wide",
+  "eye-level",
+  "architectural"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "neutral",
+  "dominant": [
+   "#716F71",
+   "#908C8E"
+  ]
+ },
+ "source": {
+  "url": "https://commons.wikimedia.org/w/index.php?curid=171993046",
+  "author": "Samson Ssemakadde",
+  "license": "CC0 1.0 (Openverse, source: Wikimedia Commons)",
+  "attribution": "Samson Ssemakadde, Wikimedia Commons, CC0"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "asset-74aeb48128c2",
+ "title": "Village warung in Garut, bamboo kiosk, locals buying, green trees, bright midday",
+ "category": "retail",
+ "subjects": [
+  "warung",
+  "shop",
+  "small-business",
+  "kiosk",
+  "indonesia",
+  "people",
+  "village"
+ ],
+ "mood": [
+  "warm",
+  "friendly",
+  "everyday"
+ ],
+ "art": [
+  "documentary",
+  "daylight",
+  "eye-level"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "warm",
+  "dominant": [
+   "#B09276",
+   "#13110F"
+  ]
+ },
+ "source": {
+  "url": "https://commons.wikimedia.org/wiki/File:Warung_in_Garut.JPG",
+  "author": "Gunawan Kartapranata",
+  "license": "CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)",
+  "attribution": "\"Warung in Garut\" by Gunawan Kartapranata, Wikimedia Commons, CC BY-SA 3.0"
+ }
+}

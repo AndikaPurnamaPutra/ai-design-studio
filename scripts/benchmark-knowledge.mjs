@@ -8,15 +8,14 @@ import { createMcp } from '../mcp/tools.ts';
 const skill = new URL('../skills/figma-design/', import.meta.url);
 const bytes = (v) => Buffer.byteLength(typeof v === 'string' ? v : JSON.stringify(v));
 const file = (path) => bytes(readFileSync(new URL(path, skill), 'utf8'));
-const k = (name) => name.startsWith('style-') ? `knowledge/styles/${name.slice(6)}.md` : `knowledge/${name}.md`;
+const k = (name) => `knowledge/${name}.md`;
 
-const always = ['brief', 'direction', 'antipatterns', 'critique'];
+const always = ['foundations', 'colour', 'composition', 'copy', 'critique'];
 const workflows = {
   'Baseline skill (POC 03)': null,
-  'Single hero, editorial': [...always, 'style-editorial', 'grid'],
-  'Single hero, all design-system modules': [...always, 'a11y', 'style-luxury', 'typography', 'color', 'rhythm', 'grid', 'imagery'],
-  'Landing page, technical': [...always, 'rubric', 'style-technical', 'typography', 'color', 'rhythm', 'grid', 'story', 'imagery'],
-  'Two-style blend': [...always, 'style-organic', 'style-editorial', 'grid', 'imagery'],
+  'Single section, no photos': always,
+  'Landing page with photos': [...always, 'imagery'],
+  'Benchmark with rubric': [...always, 'imagery', 'rubric'],
 };
 const BASELINE_SKILL_BYTES = 1805; // SKILL.md before POC 04A (measured from the previous file).
 

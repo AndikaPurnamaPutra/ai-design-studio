@@ -1,7 +1,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { z } from '../src/schema/validation.ts';
-import { MAX_EXECUTE_BYTES, commandInput, connectInput, credentials, receipt, resultInput, resumeInput } from '../src/bridge.ts';
+import { MAX_EXECUTE_BYTES, MAX_RESULT_BYTES, commandInput, connectInput, credentials, receipt, resultInput, resumeInput } from '../src/bridge.ts';
 import { PROTOCOL, SERVICE, proof } from './config.ts';
 import { BridgeError, type SessionBroker } from './session.ts';
 
@@ -78,7 +78,7 @@ export function createBridgeHttp(broker: SessionBroker, options: { port: number;
       return;
     }
     try {
-      const data = await readJson(request, url === '/agent/execute' ? MAX_EXECUTE_BYTES : 2_100_000);
+      const data = await readJson(request, url === '/agent/execute' ? MAX_EXECUTE_BYTES : url === '/result' ? MAX_RESULT_BYTES : 2_100_000);
       switch (url) {
         case '/connect':
           reply(response, 200, broker.approve(connectInput.parse(data)));

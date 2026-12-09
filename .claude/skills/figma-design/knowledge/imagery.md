@@ -1,25 +1,20 @@
-# Photography and imagery direction
-Load when: the design includes images.
+# Imagery
+Load when: the design uses photographs.
 
-Images come from the user's local asset library (`search_assets`) or the bundled placeholder.
+**Sourcing.** Images come from `search_assets` (use returned IDs, credit `attribution`) or from photos the user places on the canvas and imports with `import_canvas_image`, giving an honest title, source, licence and subjects. Never scrape sites behind bot checks or terms, never take images from design references, never keep watermarks or third-party logos. If no good asset exists, keep the placeholder and say what is needed; never settle for a weak photo.
 
-Selecting an asset (after the direction card, only when the design needs photography):
-- Search once with the image role, subject and mood from the direction (for example "warm clinician portrait, window light"). Add `orientation` and `aspect` from the frame you plan, and `tone`/`temperature` when the palette depends on it. Refine at most once.
-- Judge each result against the direction: subject and role, light and mood, orientation versus the planned frame, negative space where text or an overlap will sit, and coherence with the palette. Call `get_asset_preview` only when metadata cannot settle crop or mood, for at most two candidates.
-- Size the frame to the asset's aspect when its composition matters; otherwise crop with `fill` and keep the subject inside the frame. Use `fit` only for cut-outs or diagrams.
-- Respect rights: use only returned assets (they carry a licence). When a result has `attribution`, add that credit as a caption or tell the user where it must appear.
-- When nothing fits, use the placeholder with an art-directed name and say in the report why no asset was suitable. Never stretch a mismatched image to fill a slot.
+**The photo and the layout are one decision.** Decide where the text goes first; the photo needs a calm field there (sky, shadow, wall, flat colour) at least as large as the text. A photo that is busy everywhere is rejected, even with the right subject.
 
-Image name pattern: Image — subject, framing, light, palette, crop. Example: "Image — concrete stair, low angle, raking 4pm light, warm grey, 4:5".
+**Text lives in the calm field.** The photo's own shadow or flat colour gives the contrast. Do not fix a busy photo with a band, heavy scrim or blur box; recrop or change the photo. A light edge vignette (≤ 30 %) is the most an overlay may do.
 
-One strong photo carries a premium hero: object, shadow and setting in a single shot, full bleed, text placed on it. Never assemble a hero from flat shapes when a photo is the point. To put the photo's object in front of a wordmark, repeat the same image inside a circular clipped frame aligned exactly over the object, layered after the text.
+**Measure, never eyeball.** For every text on a photo, sample the pixels behind it and report the median and worst 10 % contrast: worst ≥ 4.5:1 under 24 px, ≥ 3:1 above; median ≥ 7:1. Re-measure after every move — moved text lands on new texture.
 
-Text on photos: add a rect scrim with a gradient (transparent to ink at 20–40 %) under the text. Labels and stat cards over photos use glass: white fill at fillOpacity 0.25 with blur 8–12.
+**Colour comes from the photo.** Sample the hero photo for the page's grounds, inks and accent. Every later photo repeats its dominant hues and darkness, so the page reads as one shoot.
 
-Choose the image role: hero object, atmosphere, evidence (work, product, UI), or human. One dominant image per viewport; others support it.
+**Emotion over literal.** A close subject in strong light, with a gesture that says the brand, beats a literal or distant shot. The subject fills a large share of the frame and is never covered by UI. At most one UI element sits on a hero photo.
 
-Proportions carry tone: tall 4:5 or 3:4 is intimate and editorial; 16:9 and wider is cinematic; square is product and catalogue. Set height explicitly from width × ratio.
+**One treatment per page.** Same crop logic, radius family and grade on every image. Source at ≥ 1.5× display size. Name images "Image — subject, framing, light, crop".
 
-Personality cues: quiet → still, sparse, natural light; loud → close crops, saturated, motion; luxury → material detail, shadow, negative space; technical → real interface or diagram, not stock abstractions; ecommerce → consistent product backgrounds and angles.
+**Respect the asset.** A trick that needs a cut-out or plain ground does not work on a normal photo; choose the move the photo supports.
 
-Avoid: stock handshakes, generic laptops, abstract 3D blobs, people looking at screens. Prefer crop fill for photography; fit only for product cut-outs or diagrams.
+**A photo must read at its size.** A photo too small to show its subject, such as a pill inside a heading, is cut and the line set in type. If one stays, it sits by the word it shows and is cap height, never the full line, so descenders above keep clear.

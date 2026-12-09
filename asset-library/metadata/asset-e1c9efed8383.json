@@ -1,0 +1,36 @@
+{
+ "id": "asset-e1c9efed8383",
+ "title": "Bell, 3D (Fluent Emoji)",
+ "category": "icon",
+ "subjects": [
+  "icon",
+  "bell",
+  "notification",
+  "reminder",
+  "3d"
+ ],
+ "mood": [
+  "friendly",
+  "soft"
+ ],
+ "art": [
+  "3d",
+  "rendered",
+  "transparent"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "warm",
+  "dominant": [
+   "#FFE86A",
+   "#F3AB38",
+   "#FECF51"
+  ]
+ },
+ "source": {
+  "url": "https://github.com/microsoft/fluentui-emoji",
+  "author": "Microsoft (Fluent Emoji)",
+  "license": "MIT",
+  "attribution": "Fluent Emoji by Microsoft, MIT License"
+ }
+}

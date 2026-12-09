@@ -86,8 +86,13 @@ function fillsFor(spec: PaintSpec, paint: (id: string) => SolidPaint): Paint[] {
   if (!spec.fill) return [];
   return [spec.fillOpacity !== undefined ? translucent(paint(spec.fill), spec.fillOpacity) : paint(spec.fill)];
 }
-function applyEffects(node: FrameNode | RectangleNode, spec: PaintSpec) {
-  if (spec.backgroundBlur) node.effects = [{ type: 'BACKGROUND_BLUR', blurType: 'NORMAL', radius: spec.backgroundBlur, visible: true }];
+function applyEffects(node: FrameNode | RectangleNode, spec: PaintSpec, paint: (id: string) => SolidPaint) {
+  const effects: Effect[] = (spec.shadows ?? []).map((s) => ({
+    type: 'DROP_SHADOW', color: { ...paint(s.color).color, a: s.opacity }, offset: { x: s.x, y: s.y },
+    radius: s.blur, spread: s.spread, visible: true, blendMode: 'NORMAL',
+  }));
+  if (spec.backgroundBlur) effects.push({ type: 'BACKGROUND_BLUR', blurType: 'NORMAL', radius: spec.backgroundBlur, visible: true });
+  if (effects.length) node.effects = effects;
 }
 
 function placeOnPage(root: FrameNode, page: PageNode) {
@@ -114,6 +119,8 @@ const pageContainers = new Set<string>();
 export const isPageContainer = (id: string) => pageContainers.has(id);
 /** Restores a page container remembered from an earlier plugin run (verified by the caller). */
 export const adoptPageContainer = (id: string) => { pageContainers.add(id); };
+/** Clears a page-container mark that an earlier hand-over set on a frame that is really one design. */
+export const releasePageContainer = (id: string) => { pageContainers.delete(id); };
 
 /**
  * Finds or creates the vertical page container for a session frame. The first append moves the frame
@@ -201,7 +208,7 @@ export async function renderDesign(
         const frame = main ? track(main.createInstance()) as unknown as FrameNode : track(figma.createFrame());
         configureFrame(frame, spec);
         frame.fills = fillsFor(spec, resources.paint);
-        applyEffects(frame, spec);
+        applyEffects(frame, spec, resources.paint);
         frame.clipsContent = spec.clip ?? false;
         if (spec.grid) {
           frame.layoutGrids = layoutGrids(spec.grid) as LayoutGrid[];
@@ -229,10 +236,10 @@ export async function renderDesign(
       case 'rectangle':
         node = track(figma.createRectangle());
         node.fills = fillsFor(spec, resources.paint);
-        applyEffects(node, spec);
+        applyEffects(node, spec, resources.paint);
         break;
       case 'icon': {
-        // Native vectors from checked SVG markup, scaled from the 256 px Phosphor grid and recoloured from the palette.
+        // Native vectors from checked SVG markup, scaled from the icon's own grid (256 px Phosphor, 24 px brand) and recoloured from the palette.
         const icon = track(figma.createNodeFromSvg(resources.icon(spec.icon, spec.weight)));
         icon.fills = [];
         const edge = spec.width.mode === 'fixed' ? spec.width.value : 24;
@@ -475,6 +482,10 @@ export async function renderDesign(
       replaceParent.insertChild(replaceParent.children.indexOf(replace), root);
       if (replaceParent.type === 'PAGE') { root.x = replace.x; root.y = replace.y; }
     } else if (!wrapper) placeOnPage(root, page);
+    else if (appendTo && appendTo !== wrapper && appendTo.parent === wrapper) {
+      // Appending to a section puts the new one directly below it (before a footer), not at the end of the page.
+      wrapper.insertChild(wrapper.children.indexOf(appendTo) + 1, root);
+    }
     if (library && newLibrary) {
       const anchor = wrapper ?? root;
       library.x = anchor.x + anchor.width + 120;

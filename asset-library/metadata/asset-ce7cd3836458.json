@@ -1,0 +1,36 @@
+{
+ "id": "asset-ce7cd3836458",
+ "title": "Court fence against a blue sky with clouds and pines",
+ "category": "sport",
+ "subjects": [
+  "court",
+  "fence",
+  "sky",
+  "trees",
+  "mountain"
+ ],
+ "mood": [
+  "calm",
+  "sunny"
+ ],
+ "art": [
+  "negative-space-top",
+  "soft-light",
+  "atmosphere"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "cool",
+  "dominant": [
+   "#8FC3DA",
+   "#F3F6F7",
+   "#3F5A3A"
+  ]
+ },
+ "source": {
+  "url": "https://stocksnap.io/photo/tennis-fence-UEEBVCNOLL",
+  "author": "Emma Leigh Parker",
+  "license": "CC0 1.0",
+  "attribution": "Emma Leigh Parker (StockSnap), CC0"
+ }
+}

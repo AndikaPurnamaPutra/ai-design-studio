@@ -1,0 +1,35 @@
+{
+ "id": "asset-2ced6c81830d",
+ "title": "Couple lifting pilates rings overhead, seen from behind, white brick wall",
+ "category": "fitness",
+ "subjects": [
+  "pilates",
+  "couple",
+  "ring",
+  "back",
+  "studio"
+ ],
+ "mood": [
+  "strong",
+  "together"
+ ],
+ "art": [
+  "back-view",
+  "close"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "neutral",
+  "dominant": [
+   "#ACAFAF",
+   "#CDD1D1",
+   "#8F9191"
+  ]
+ },
+ "source": {
+  "url": "https://www.flickr.com/photos/150388148@N02/35987029232",
+  "author": "runwaypilates",
+  "license": "CC BY 2.0 (Openverse, source: Flickr)",
+  "attribution": "“Reformer Pilates Photography - Couple Arm Exercise” by runwaypilates, CC BY 2.0"
+ }
+}

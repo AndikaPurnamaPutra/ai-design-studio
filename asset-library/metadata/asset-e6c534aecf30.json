@@ -1,0 +1,34 @@
+{
+ "id": "asset-e6c534aecf30",
+ "title": "Outdoor glass padel courts, daylight (signage on glass, crop it out)",
+ "category": "sport",
+ "subjects": [
+  "padel",
+  "court",
+  "glass",
+  "architecture"
+ ],
+ "mood": [
+  "bright",
+  "calm"
+ ],
+ "art": [
+  "eye-level",
+  "wide",
+  "daylight",
+  "has-signage"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "cool",
+  "dominant": [
+   "#D7E6F7"
+  ]
+ },
+ "source": {
+  "url": "https://unsplash.com/photos/a4SslXtr1TE",
+  "author": null,
+  "license": "Unsplash License",
+  "attribution": "Unsplash (Figma plugin)"
+ }
+}

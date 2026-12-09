@@ -8,6 +8,9 @@ export const MAX_ASSET_PIXELS = 4096 * 4096; // decoded pixel budget
 export const MAX_DESIGN_ASSETS = 6; // distinct library images per design
 export const MAX_DESIGN_ASSET_BYTES = 10_000_000; // raw bytes per design, before base64
 export const MAX_ENCODED_ASSET = Math.ceil(MAX_ASSET_BYTES / 3) * 4;
+/** Largest original a user can import from the canvas; the prepare step shrinks it to MAX_ASSET_BYTES. */
+export const MAX_IMPORT_BYTES = 10_000_000;
+export const MAX_ENCODED_IMPORT = Math.ceil(MAX_IMPORT_BYTES / 3) * 4;
 
 export type ImageFormat = 'png' | 'jpeg' | 'gif';
 export type ImageInfo = { format: ImageFormat; width: number; height: number };

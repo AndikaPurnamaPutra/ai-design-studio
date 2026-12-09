@@ -1,0 +1,37 @@
+{
+ "id": "asset-e57ef4778b92",
+ "title": "Padel player resting on green court from above, yellow balls, brand marks",
+ "category": "sport",
+ "subjects": [
+  "padel",
+  "tennis",
+  "player",
+  "ball",
+  "racket",
+  "court"
+ ],
+ "mood": [
+  "calm",
+  "bold"
+ ],
+ "art": [
+  "top-down",
+  "flat-lay",
+  "saturated"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "cool",
+  "dominant": [
+   "#3C5E49",
+   "#1F5FC8",
+   "#E4F04A"
+  ]
+ },
+ "source": {
+  "url": "https://stocksnap.io/photo/tennis-player-GGQVLCTSWI",
+  "author": "Oliver Sjöström",
+  "license": "CC0 1.0",
+  "attribution": "Oliver Sjöström (StockSnap), CC0"
+ }
+}

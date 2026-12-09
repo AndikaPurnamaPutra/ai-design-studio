@@ -169,6 +169,54 @@
    "folder": "prepared"
   },
   {
+   "id": "asset-bebfe91e7734",
+   "file": "bee-may-bakery-counter.jpg",
+   "sha256": "bebfe91e77347fab8ec65b18e17616595c92715beb187e2f8cde47187f7654cb",
+   "bytes": 3205190,
+   "format": "jpeg",
+   "width": 3084,
+   "height": 4096,
+   "aspect": 0.753,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-bebfe91e7734",
+    "title": "Bakery counter from above, trays of pastries, warm wood, bright daylight",
+    "category": "retail",
+    "subjects": [
+     "bakery",
+     "pastry",
+     "counter",
+     "shop",
+     "small-business",
+     "food"
+    ],
+    "mood": [
+     "bright",
+     "warm",
+     "inviting"
+    ],
+    "art": [
+     "high-angle",
+     "dense-detail",
+     "daylight"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "neutral",
+     "dominant": []
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/wiki/File:Food_for_sale_on_the_counter_of_Bee_May_Bakery_2026-09-29.jpg",
+     "author": "Andy Li",
+     "license": "CC0 1.0 (public domain dedication)",
+     "attribution": "\"Food for sale on the counter of Bee May Bakery\" by Andy Li, Wikimedia Commons, CC0 (credit optional)"
+    }
+   },
+   "folder": "prepared"
+  },
+  {
    "id": "asset-26b35914942e",
    "file": "kirana-nasi-rattan.jpg",
    "sha256": "26b35914942e3816e3fb685fe0c3d02703ef24c9bf31404e874f7e5478efcd38",
@@ -322,6 +370,313 @@
    "folder": "prepared"
   },
   {
+   "id": "asset-35aa3e482130",
+   "file": "lummi-green-shopfront.jpg",
+   "sha256": "35aa3e4821308ea39618f3c2db56a25cf28ae5c6dc6cbff8dbd0add12ba42f93",
+   "bytes": 403885,
+   "format": "jpeg",
+   "width": 2400,
+   "height": 2400,
+   "aspect": 1,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-35aa3e482130",
+    "title": "Green painted shopfront, dark brick above, three tall windows, hard sun",
+    "category": "retail",
+    "subjects": [
+     "shopfront",
+     "shop",
+     "storefront",
+     "small-business",
+     "architecture",
+     "window"
+    ],
+    "mood": [
+     "calm",
+     "quiet",
+     "confident"
+    ],
+    "art": [
+     "frontal",
+     "symmetric",
+     "flat-fields",
+     "hard-light"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "neutral",
+     "dominant": [
+      "#090F10",
+      "#282F30",
+      "#1C3129"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": "Lummi",
+     "license": "Lummi License (free commercial use, no attribution required); placed by the user from Lummi, to confirm",
+     "attribution": "Lummi \"The Modern Readers Nook 1\", placed by the user in Figma"
+    }
+   },
+   "folder": "prepared"
+  },
+  {
+   "id": "asset-f579ff4d5e77",
+   "file": "lummi-indoor-community-market.jpg",
+   "sha256": "f579ff4d5e77e981591002ddf5ab26cb3f6822ea23eeba47ad32d84486ee9181",
+   "bytes": 1282415,
+   "format": "jpeg",
+   "width": 2381,
+   "height": 1619,
+   "aspect": 1.471,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-f579ff4d5e77",
+    "title": "Indoor market under a green steel roof, produce stalls, warm lights",
+    "category": "photo",
+    "subjects": [
+     "market",
+     "produce",
+     "vegetables",
+     "stall",
+     "small-business",
+     "indoor"
+    ],
+    "mood": [
+     "busy",
+     "warm",
+     "lively"
+    ],
+    "art": [
+     "wide",
+     "perspective",
+     "available-light"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "warm",
+     "dominant": [
+      "#070704"
+     ]
+    },
+    "source": {
+     "url": "https://www.lummi.ai",
+     "author": "Lummi (\"The Vivid Indoor Community Market 1\")",
+     "license": "Lummi License (free commercial use, no attribution required); placed by the user from Lummi, to confirm",
+     "attribution": "Lummi \"The Vivid Indoor Community Market 1\", placed by the user in Figma"
+    }
+   },
+   "folder": "prepared"
+  },
+  {
+   "id": "asset-fb89ba959ef3",
+   "file": "lummi-vibrant-market.jpg",
+   "sha256": "fb89ba959ef3c41bfd8917bdd6f6cd1c3343f17e3861533dfe5959e5fa2c61ae",
+   "bytes": 1211092,
+   "format": "jpeg",
+   "width": 2400,
+   "height": 2400,
+   "aspect": 1,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-fb89ba959ef3",
+    "title": "Market stall piled with tomatoes, peppers and greens, couple blurred at left",
+    "category": "retail",
+    "subjects": [
+     "market",
+     "produce",
+     "vegetables",
+     "shopping",
+     "people",
+     "small-business"
+    ],
+    "mood": [
+     "abundant",
+     "warm",
+     "lively"
+    ],
+    "art": [
+     "shallow-depth",
+     "eye-level",
+     "saturated",
+     "bokeh"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": []
+    },
+    "source": {
+     "url": null,
+     "author": "Lummi",
+     "license": "Lummi License (free commercial use, no attribution required); placed by the user from Lummi, to confirm",
+     "attribution": "Lummi \"Vibrant Market Scene 1\", placed by the user in Figma"
+    }
+   },
+   "folder": "prepared"
+  },
+  {
+   "id": "asset-b3a11de0a693",
+   "file": "outdoor-portrait-scene-1-woman-grass-hill-blue-sky.jpg",
+   "sha256": "b3a11de0a693d770236e4d9a8e9a0b2b2ccffccf22ac328d4f87b0be77dfc864",
+   "bytes": 856300,
+   "format": "jpeg",
+   "width": 2400,
+   "height": 1600,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-b3a11de0a693",
+    "title": "Woman with curly hair on a grassy hill, blue sky, pines, warm sun",
+    "category": "fitness",
+    "subjects": [
+     "woman",
+     "portrait",
+     "outdoor",
+     "grass",
+     "sky"
+    ],
+    "mood": [
+     "confident",
+     "warm",
+     "sunny"
+    ],
+    "art": [
+     "eye-level",
+     "close",
+     "saturated",
+     "sky-calm-field"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "neutral",
+     "dominant": [
+      "#A6C3D2",
+      "#2E3016"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": "Lummi",
+     "license": "Lummi License (free commercial use, no attribution required); inferred from the layer name, to confirm",
+     "attribution": "Lummi \"Outdoor Portrait Scene 1\", placed by the UI designer in Figma"
+    }
+   },
+   "folder": "prepared"
+  },
+  {
+   "id": "asset-02675a15ae2f",
+   "file": "pilates-reformer-dumbbells-bazzocco-cc0.jpg",
+   "sha256": "02675a15ae2fc4daf437153bf9ebfeef29393cd80ae7a32aea8ea6098198cdca",
+   "bytes": 2607334,
+   "format": "jpeg",
+   "width": 4096,
+   "height": 2730,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-02675a15ae2f",
+    "title": "Woman lunging on a reformer with dumbbells, bright studio, fig plant",
+    "category": "fitness",
+    "subjects": [
+     "pilates",
+     "reformer",
+     "woman",
+     "studio",
+     "dumbbells",
+     "plant",
+     "window"
+    ],
+    "mood": [
+     "calm",
+     "bright",
+     "focused"
+    ],
+    "art": [
+     "wide",
+     "natural-light",
+     "full-body"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "neutral",
+     "dominant": [
+      "#F3F3F1",
+      "#D2D2D2"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/w/index.php?curid=77785256",
+     "author": "Maddi Bazzocco",
+     "license": "CC0 1.0 (Wikimedia Commons, via Unsplash)",
+     "attribution": null
+    }
+   },
+   "folder": "prepared"
+  },
+  {
+   "id": "asset-310d8a06592b",
+   "file": "player-hitting-a-forehand-on-a-rooftop-court-city-skyline-6076405e.jpg",
+   "sha256": "310d8a06592b0a07d907dd617b5d06b548806986ef44dd586596c622b69069ad",
+   "bytes": 1444219,
+   "format": "jpeg",
+   "width": 4096,
+   "height": 2560,
+   "aspect": 1.6,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-310d8a06592b",
+    "title": "Player hitting a forehand on a rooftop court, city skyline",
+    "category": "sport",
+    "subjects": [
+     "player",
+     "racket",
+     "ball",
+     "court",
+     "sky",
+     "skyline"
+    ],
+    "mood": [
+     "energetic",
+     "sunny",
+     "bold"
+    ],
+    "art": [
+     "low-angle",
+     "close",
+     "action",
+     "sky-negative-space",
+     "ai-generated"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#D0D2D1"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": "Lummi",
+     "license": "Lummi License (free commercial use, no attribution required)",
+     "attribution": "Lummi, Lummi"
+    }
+   },
+   "folder": "prepared"
+  },
+  {
    "id": "asset-fb3fe955d44b",
    "file": "run-woman-road-rawpixel.jpg",
    "sha256": "fb3fe955d44bc422c1bae7efd63803450b8e1096389a54aa35a53fa31880138a",
@@ -371,6 +726,57 @@
      "author": null,
      "license": "CC0 1.0 (Openverse, source: rawpixel)",
      "attribution": null
+    }
+   },
+   "folder": "prepared"
+  },
+  {
+   "id": "asset-8e17c051da46",
+   "file": "tennis-action-shot-1-player-from-above-racket-up-ball-flying-94bc4043.jpg",
+   "sha256": "8e17c051da468b991e3bfe30a24c01c2830a215c8b11e52ce7586d40a61356bb",
+   "bytes": 576139,
+   "format": "jpeg",
+   "width": 2400,
+   "height": 1800,
+   "aspect": 1.333,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-8e17c051da46",
+    "title": "Tennis Action Shot 1: player from above, racket up, ball flying at the camera",
+    "category": "sport",
+    "subjects": [
+     "tennis",
+     "player",
+     "racket",
+     "ball",
+     "court"
+    ],
+    "mood": [
+     "energetic",
+     "bold",
+     "dramatic"
+    ],
+    "art": [
+     "high-angle",
+     "close-up",
+     "action",
+     "motion-blur"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "cool",
+     "dominant": [
+      "#010205",
+      "#01496C"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "Lummi License (free commercial use, no attribution required)",
+     "attribution": "Lummi (placed by the user in Figma)"
     }
    },
    "folder": "prepared"
@@ -580,6 +986,104 @@
    "folder": "prepared"
   },
   {
+   "id": "asset-6a88f2f731db",
+   "file": "two-players-in-a-doubles-rally-ball-in-flight-blue-sky-e9897b0a.jpg",
+   "sha256": "6a88f2f731db6c8faf2519e181f2d51f830a43df81955fb52784b95c8fd36d58",
+   "bytes": 1219194,
+   "format": "jpeg",
+   "width": 4096,
+   "height": 2560,
+   "aspect": 1.6,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-6a88f2f731db",
+    "title": "Two players in a doubles rally, ball in flight, blue sky",
+    "category": "sport",
+    "subjects": [
+     "players",
+     "racket",
+     "ball",
+     "court",
+     "sky",
+     "doubles"
+    ],
+    "mood": [
+     "energetic",
+     "sunny",
+     "bold"
+    ],
+    "art": [
+     "low-angle",
+     "action",
+     "ball-in-flight",
+     "sky-negative-space",
+     "ai-generated",
+     "has-ai-text-banner"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#0D120F",
+      "#2C6997"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": "Lummi",
+     "license": "Lummi License (free commercial use, no attribution required)",
+     "attribution": "Lummi, Lummi"
+    }
+   },
+   "folder": "prepared"
+  },
+  {
+   "id": "asset-a4e909c6e8da",
+   "file": "woman-in-warrior-pose-on-a-wooden-deck-green-hills-blue-sky-da24b3e4.jpg",
+   "sha256": "a4e909c6e8daf16b3d90a12bb7d4c4d5d132e8cd876f6b5f94e558c11650a1e3",
+   "bytes": 1166981,
+   "format": "jpeg",
+   "width": 1984,
+   "height": 2400,
+   "aspect": 0.827,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-a4e909c6e8da",
+    "title": "Woman in warrior pose on a wooden deck, green hills, blue sky",
+    "category": null,
+    "subjects": [
+     "yoga",
+     "woman",
+     "outdoor",
+     "hills",
+     "deck",
+     "stretch"
+    ],
+    "mood": [],
+    "art": [],
+    "color": {
+     "tone": "mid",
+     "temperature": "neutral",
+     "dominant": [
+      "#31302E",
+      "#5290A7",
+      "#544734"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "Lummi License (free commercial use, no attribution required); inferred from the source layer name, to confirm",
+     "attribution": "Lummi \"Yoga on Scenic Deck 1\", placed by the user in Figma"
+    }
+   },
+   "folder": "prepared"
+  },
+  {
    "id": "asset-e794b8e5ba15",
    "file": "Harrison Lin.png",
    "sha256": "e794b8e5ba1539e3947aa4c5e3a5dd34cf33a4295356d22065e41220a4a77b88",
@@ -630,6 +1134,109 @@
      "url": null,
      "author": null,
      "license": "UNVERIFIED - user-approved for internal mockups only (2026-12-01)",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-b94424870792",
+   "file": "arm-balance-beach-sea-blue.jpg",
+   "sha256": "b94424870792879843e43f8ff10c6db3ab73b3f61c27426eab274e68f797312a",
+   "bytes": 55850,
+   "format": "jpeg",
+   "width": 960,
+   "height": 640,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-b94424870792",
+    "title": "Woman in an arm balance on a beach mat, calm blue sea, green shore",
+    "category": "fitness",
+    "subjects": [
+     "yoga",
+     "pilates",
+     "woman",
+     "balance",
+     "control",
+     "outdoor",
+     "sea",
+     "beach"
+    ],
+    "mood": [
+     "strong",
+     "calm",
+     "fresh"
+    ],
+    "art": [
+     "eye-level",
+     "full-body",
+     "negative-space"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#B0CDD3"
+     ]
+    },
+    "source": {
+     "url": "https://stocksnap.io/photo/yoga-fitness-P4K7E7G61E",
+     "author": "Matthew Kane",
+     "license": "CC0 1.0 (StockSnap, via Openverse; 960 px copy)",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-1f22b578c1d9",
+   "file": "arm-balance-rock-blue-sky.jpg",
+   "sha256": "1f22b578c1d9bf7d55a074e1535453901a72ace8a2b3a28ad7b1befe690d62d6",
+   "bytes": 39929,
+   "format": "jpeg",
+   "width": 960,
+   "height": 600,
+   "aspect": 1.6,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-1f22b578c1d9",
+    "title": "Woman in an arm balance on a rock, deep blue sky, sea horizon",
+    "category": "fitness",
+    "subjects": [
+     "yoga",
+     "pilates",
+     "woman",
+     "balance",
+     "core",
+     "outdoor",
+     "sky",
+     "sea"
+    ],
+    "mood": [
+     "strong",
+     "calm",
+     "sunny"
+    ],
+    "art": [
+     "low-angle",
+     "full-body",
+     "negative-space"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#B1CFEE",
+      "#71B0E9"
+     ]
+    },
+    "source": {
+     "url": "https://stocksnap.io/photo/people-woman-64KGQ6OSBV",
+     "author": "Chevanon",
+     "license": "CC0 1.0 (StockSnap, via Openverse; 960 px copy)",
      "attribution": null
     }
    }
@@ -778,6 +1385,57 @@
    }
   },
   {
+   "id": "asset-27f3e9b1faa4",
+   "file": "ball-closeup-blue-court-golden-light.jpg",
+   "sha256": "27f3e9b1faa4477587d8b7f7bd5ff1ebf7f44927a96f5104ea164f6992ddc94f",
+   "bytes": 2355760,
+   "format": "jpeg",
+   "width": 3008,
+   "height": 2000,
+   "aspect": 1.504,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-27f3e9b1faa4",
+    "title": "Yellow ball close-up on a dark blue court, golden light",
+    "category": "sport",
+    "subjects": [
+     "ball",
+     "tennis-ball",
+     "padel",
+     "court"
+    ],
+    "mood": [
+     "cinematic",
+     "warm",
+     "bold"
+    ],
+    "art": [
+     "close-up",
+     "low-angle",
+     "hard-light",
+     "shallow-depth",
+     "dark-negative-space"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "cool",
+     "dominant": [
+      "#10130D",
+      "#263844",
+      "#344951"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/wiki/File:Closeup_of_a_tennis_ball_(2).jpg",
+     "author": "Miscellaneous contributor (Wikimedia Commons)",
+     "license": "CC0 1.0",
+     "attribution": "Wikimedia Commons, CC0 (lower-left of the ball carries a partial brand print; crop it out)"
+    }
+   }
+  },
+  {
    "id": "asset-1c9839c0e2c4",
    "file": "basketball-asphalt-shadow.jpg",
    "sha256": "1c9839c0e2c427a9a1d3e3cd9b5c280f09ee5cad2524d487acf6b2557c257466",
@@ -876,6 +1534,55 @@
    }
   },
   {
+   "id": "asset-ce7cd3836458",
+   "file": "court-fence-blue-sky-pines.jpg",
+   "sha256": "ce7cd38364581aca099612c97d9ca3684c2645c0852f98f226c965298aa17a93",
+   "bytes": 721400,
+   "format": "jpeg",
+   "width": 960,
+   "height": 640,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-ce7cd3836458",
+    "title": "Court fence against a blue sky with clouds and pines",
+    "category": "sport",
+    "subjects": [
+     "court",
+     "fence",
+     "sky",
+     "trees",
+     "mountain"
+    ],
+    "mood": [
+     "calm",
+     "sunny"
+    ],
+    "art": [
+     "negative-space-top",
+     "soft-light",
+     "atmosphere"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "cool",
+     "dominant": [
+      "#8FC3DA",
+      "#F3F6F7",
+      "#3F5A3A"
+     ]
+    },
+    "source": {
+     "url": "https://stocksnap.io/photo/tennis-fence-UEEBVCNOLL",
+     "author": "Emma Leigh Parker",
+     "license": "CC0 1.0",
+     "attribution": "Emma Leigh Parker (StockSnap), CC0"
+    }
+   }
+  },
+  {
    "id": "asset-bae1d0be044c",
    "file": "dark-circle-study.png",
    "sha256": "bae1d0be044c5d1d8588c432c0f659b557ec324a9e4c981117eb688a1f6c4f9a",
@@ -916,6 +1623,52 @@
      "author": "AI Design Studio (synthetic)",
      "license": "Original synthetic test image, free to use",
      "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-64f6ded0b3b6",
+   "file": "generated-dot-texture-light.png",
+   "sha256": "64f6ded0b3b688e28c06e199a52d3aba0314eee26e7083d36834cbb991b60433",
+   "bytes": 28453,
+   "format": "png",
+   "width": 2816,
+   "height": 1712,
+   "aspect": 1.645,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-64f6ded0b3b6",
+    "title": "Fine dot texture on warm light grey, 20 px pitch (2x)",
+    "category": "texture",
+    "subjects": [
+     "texture",
+     "dots",
+     "pattern",
+     "background"
+    ],
+    "mood": [
+     "quiet",
+     "neutral"
+    ],
+    "art": [
+     "flat",
+     "seamless",
+     "subtle"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "neutral",
+     "dominant": [
+      "#F3F3F1"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": "ai-design-studio (generated with ffmpeg)",
+     "license": "Original, generated in this project; free to use",
+     "attribution": "Generated texture"
     }
    }
   },
@@ -1888,6 +2641,1470 @@
    }
   },
   {
+   "id": "asset-e1c9efed8383",
+   "file": "icon-fluent-bell-3d.png",
+   "sha256": "e1c9efed838326cb746462b824456ef382742237017871f4d0fe54c407a9d5bf",
+   "bytes": 25849,
+   "format": "png",
+   "width": 256,
+   "height": 256,
+   "aspect": 1,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-e1c9efed8383",
+    "title": "Bell, 3D (Fluent Emoji)",
+    "category": "icon",
+    "subjects": [
+     "icon",
+     "bell",
+     "notification",
+     "reminder",
+     "3d"
+    ],
+    "mood": [
+     "friendly",
+     "soft"
+    ],
+    "art": [
+     "3d",
+     "rendered",
+     "transparent"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "warm",
+     "dominant": [
+      "#FFE86A",
+      "#F3AB38",
+      "#FECF51"
+     ]
+    },
+    "source": {
+     "url": "https://github.com/microsoft/fluentui-emoji",
+     "author": "Microsoft (Fluent Emoji)",
+     "license": "MIT",
+     "attribution": "Fluent Emoji by Microsoft, MIT License"
+    }
+   }
+  },
+  {
+   "id": "asset-55c56bf9db28",
+   "file": "icon-fluent-color-bell.png",
+   "sha256": "55c56bf9db2881bfb18f51fd8197ea2f4a6d74e711823a3821266068d1a2a98f",
+   "bytes": 99843,
+   "format": "png",
+   "width": 512,
+   "height": 512,
+   "aspect": 1,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-55c56bf9db28",
+    "title": "Bell, colour gradient (Fluent UI Color)",
+    "category": "icon",
+    "subjects": [
+     "icon",
+     "bell",
+     "notification",
+     "reminder",
+     "alert"
+    ],
+    "mood": [
+     "friendly",
+     "warm"
+    ],
+    "art": [
+     "flat",
+     "gradient",
+     "vector",
+     "transparent"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "warm",
+     "dominant": [
+      "#FF9136",
+      "#FFAB28",
+      "#FF7644"
+     ]
+    },
+    "source": {
+     "url": "https://github.com/microsoft/fluentui-system-icons (fluent-color:alert-48)",
+     "author": "Microsoft (Fluent UI System Color Icons, via Iconify)",
+     "license": "MIT",
+     "attribution": "Fluent UI System Color Icons by Microsoft, MIT License"
+    }
+   }
+  },
+  {
+   "id": "asset-d4effcbf75ed",
+   "file": "icon-fluent-color-receipt.png",
+   "sha256": "d4effcbf75ed3fc3b31ca998e59d8f0971bdd00b75a134c014f755da77a61beb",
+   "bytes": 127962,
+   "format": "png",
+   "width": 512,
+   "height": 512,
+   "aspect": 1,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-d4effcbf75ed",
+    "title": "Receipt, colour gradient (Fluent UI Color)",
+    "category": "icon",
+    "subjects": [
+     "icon",
+     "receipt",
+     "invoice",
+     "bill"
+    ],
+    "mood": [
+     "friendly",
+     "warm"
+    ],
+    "art": [
+     "flat",
+     "gradient",
+     "vector",
+     "transparent"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "warm",
+     "dominant": [
+      "#FFB252",
+      "#FFD265",
+      "#FE992D"
+     ]
+    },
+    "source": {
+     "url": "https://github.com/microsoft/fluentui-system-icons (fluent-color:receipt-32)",
+     "author": "Microsoft (Fluent UI System Color Icons, via Iconify)",
+     "license": "MIT",
+     "attribution": "Fluent UI System Color Icons by Microsoft, MIT License"
+    }
+   }
+  },
+  {
+   "id": "asset-3a0d1b4ab48e",
+   "file": "icon-fluent-receipt-3d.png",
+   "sha256": "3a0d1b4ab48e5f181211f55d954de2e915db0a9749258c75cae8cff92f1983ba",
+   "bytes": 28844,
+   "format": "png",
+   "width": 256,
+   "height": 256,
+   "aspect": 1,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-3a0d1b4ab48e",
+    "title": "Receipt, 3D (Fluent Emoji)",
+    "category": "icon",
+    "subjects": [
+     "icon",
+     "receipt",
+     "invoice",
+     "bill",
+     "3d"
+    ],
+    "mood": [
+     "friendly",
+     "soft"
+    ],
+    "art": [
+     "3d",
+     "rendered",
+     "transparent"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "neutral",
+     "dominant": [
+      "#E1DBEB",
+      "#DCD5E7",
+      "#EEE8F7"
+     ]
+    },
+    "source": {
+     "url": "https://github.com/microsoft/fluentui-emoji",
+     "author": "Microsoft (Fluent Emoji)",
+     "license": "MIT",
+     "attribution": "Fluent Emoji by Microsoft, MIT License"
+    }
+   }
+  },
+  {
+   "id": "asset-100e46c8edc1",
+   "file": "krakow-bakery.jpg",
+   "sha256": "100e46c8edc114184970081da4e4a15d9f9b24e08894ee7ee7b453faa07812fa",
+   "bytes": 3733191,
+   "format": "jpeg",
+   "width": 4032,
+   "height": 3024,
+   "aspect": 1.333,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-100e46c8edc1",
+    "title": "Bright bakery interior, terrazzo counter, bread shelves, warm pendant bulbs",
+    "category": "retail",
+    "subjects": [
+     "bakery",
+     "shop",
+     "small-business",
+     "interior",
+     "counter",
+     "bread"
+    ],
+    "mood": [
+     "bright",
+     "calm",
+     "inviting"
+    ],
+    "art": [
+     "eye-level",
+     "clean-lines",
+     "negative-space-bottom",
+     "daylight"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "neutral",
+     "dominant": [
+      "#B1AFB0",
+      "#CECCCD"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/wiki/File:Interior_of_bakery_in_Krak%C3%B3w,_2023.jpg",
+     "author": "Kgbo",
+     "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)",
+     "attribution": "\"Interior of bakery in Kraków, 2023\" by Kgbo, Wikimedia Commons, CC BY-SA 4.0"
+    }
+   }
+  },
+  {
+   "id": "asset-490f570ed165",
+   "file": "ledger-receipts-calculator.jpg",
+   "sha256": "490f570ed16549aa320ffad20e7b90fe428cfaa0b3b5e6ea66506d20a4e9bc69",
+   "bytes": 117074,
+   "format": "jpeg",
+   "width": 1024,
+   "height": 683,
+   "aspect": 1.499,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-490f570ed165",
+    "title": "Hand with pencil over receipts, spiral notebook and calculator",
+    "category": "photo",
+    "subjects": [
+     "bookkeeping",
+     "receipts",
+     "notebook",
+     "calculator",
+     "hand",
+     "paperwork"
+    ],
+    "mood": [
+     "busy",
+     "tedious",
+     "everyday"
+    ],
+    "art": [
+     "close-up",
+     "shallow-depth",
+     "high-angle"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "neutral",
+     "dominant": [
+      "#B1B2B3",
+      "#C7C8CA"
+     ]
+    },
+    "source": {
+     "url": "https://www.rawpixel.com/image/5913662/accountant-free-public-domain-cc0-photo",
+     "author": "rawpixel (\"Accountant. Free public domain CC0\"), via Openverse",
+     "license": "CC0 1.0",
+     "attribution": "\"Accountant. Free public domain CC0\" via rawpixel, CC0 1.0 (no attribution required)"
+    }
+   }
+  },
+  {
+   "id": "asset-dfcffe13ea81",
+   "file": "lentur-hill-portrait-cutout.png",
+   "sha256": "dfcffe13ea818d2b48f7dc0f8a9787860abbd8a0ae2e3c20c434a4817b9bbfcc",
+   "bytes": 1847415,
+   "format": "png",
+   "width": 2400,
+   "height": 1600,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-dfcffe13ea81",
+    "title": "Cut-out of the hill portrait, transparent background",
+    "category": "fitness",
+    "subjects": [
+     "woman",
+     "portrait",
+     "cutout",
+     "transparent"
+    ],
+    "mood": [
+     "confident",
+     "warm"
+    ],
+    "art": [
+     "cutout",
+     "layer-over-type",
+     "same-frame-as-b3a11de0a693"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": [
+      "#0A0F09"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": "Lummi (cut-out made by the UI designer)",
+     "license": "Lummi License (free commercial use, no attribution required); inferred from the source layer name, to confirm",
+     "attribution": "Lummi \"Outdoor Portrait Scene 1\", background removed by the UI designer in Figma"
+    }
+   }
+  },
+  {
+   "id": "asset-1a1ad5ce4e4b",
+   "file": "logo-whatsapp-500.png",
+   "sha256": "1a1ad5ce4e4b4d73f716e40b23d84a544db5428e21ca74dfc87253b3ac660fe7",
+   "bytes": 64822,
+   "format": "png",
+   "width": 500,
+   "height": 501,
+   "aspect": 0.998,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-1a1ad5ce4e4b",
+    "title": "WhatsApp logo",
+    "category": "logo",
+    "subjects": [
+     "logo",
+     "whatsapp",
+     "chat",
+     "messaging"
+    ],
+    "mood": [
+     "familiar"
+    ],
+    "art": [
+     "flat",
+     "brand",
+     "transparent"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "neutral",
+     "dominant": [
+      "#FEFEFE",
+      "#49C958",
+      "#32BB46"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/wiki/File:WhatsApp.svg",
+     "author": "WhatsApp (Meta)",
+     "license": "Public domain (trademarked; use only to show the WhatsApp integration)",
+     "attribution": "WhatsApp logo, Wikimedia Commons"
+    }
+   }
+  },
+  {
+   "id": "asset-67ac36751172",
+   "file": "padel-courts-aerial-wikimedia.jpg",
+   "sha256": "67ac367511720b93a637fa45761bd2a358bb2061cf030d6716708de3c32d41be",
+   "bytes": 1178354,
+   "format": "jpeg",
+   "width": 1920,
+   "height": 1440,
+   "aspect": 1.333,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-67ac36751172",
+    "title": "Four blue padel courts with glass walls from above, beside old stone buildings",
+    "category": "sport",
+    "subjects": [
+     "padel",
+     "court",
+     "glass",
+     "aerial",
+     "town"
+    ],
+    "mood": [
+     "bold",
+     "energetic"
+    ],
+    "art": [
+     "high-angle",
+     "graphic",
+     "saturated",
+     "geometric"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#70716B",
+      "#515451",
+      "#90918A"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/w/index.php?curid=169862568",
+     "author": "OathOn",
+     "license": "CC0 1.0 (Openverse, source: Wikimedia Commons)",
+     "attribution": "OathOn, Wikimedia Commons, CC0"
+    }
+   }
+  },
+  {
+   "id": "asset-4b776b974962",
+   "file": "padel-green-court-high-angle.jpg",
+   "sha256": "4b776b9749626dd5cd7eb348a1814a943ca547fabe98473776a1177328b77bfc",
+   "bytes": 1658913,
+   "format": "jpeg",
+   "width": 1920,
+   "height": 2868,
+   "aspect": 0.669,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-4b776b974962",
+    "title": "Green padel court from above, player in red with a long shadow",
+    "category": "sport",
+    "subjects": [
+     "padel",
+     "court",
+     "players",
+     "racket",
+     "shadow",
+     "net"
+    ],
+    "mood": [
+     "energetic",
+     "sunny",
+     "bold"
+    ],
+    "art": [
+     "high-angle",
+     "hard-light",
+     "long-shadow",
+     "saturated"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#548913",
+      "#67982F",
+      "#02120F"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/wiki/File:Padel_(1573107558).jpg",
+     "author": "Conor Lawless",
+     "license": "CC BY 2.0",
+     "attribution": "Conor Lawless, Wikimedia Commons, CC BY 2.0"
+    }
+   }
+  },
+  {
+   "id": "asset-53fca12f4d94",
+   "file": "padel-indoor-court-wikimedia.jpg",
+   "sha256": "53fca12f4d942d3dbd24064d21bde6f75d5024a3fc66420a0148287c10e7f673",
+   "bytes": 694689,
+   "format": "jpeg",
+   "width": 1920,
+   "height": 1272,
+   "aspect": 1.509,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-53fca12f4d94",
+    "title": "Indoor blue padel court under a white tent roof, glass walls and players",
+    "category": "sport",
+    "subjects": [
+     "padel",
+     "court",
+     "glass",
+     "indoor",
+     "players"
+    ],
+    "mood": [
+     "bright",
+     "calm",
+     "energetic"
+    ],
+    "art": [
+     "wide",
+     "eye-level",
+     "architectural"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "neutral",
+     "dominant": [
+      "#716F71",
+      "#908C8E"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/w/index.php?curid=171993046",
+     "author": "Samson Ssemakadde",
+     "license": "CC0 1.0 (Openverse, source: Wikimedia Commons)",
+     "attribution": "Samson Ssemakadde, Wikimedia Commons, CC0"
+    }
+   }
+  },
+  {
+   "id": "asset-d5ede7d8d280",
+   "file": "padel-photo-from-unsplash-d5ede7d8.jpg",
+   "sha256": "d5ede7d8d280180555b28b7d72eae9a1271cd36098db67f97840e13b0572837f",
+   "bytes": 657082,
+   "format": "jpeg",
+   "width": 1875,
+   "height": 2500,
+   "aspect": 0.75,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-d5ede7d8d280",
+    "title": "Ball on a blue court by a white line, hard shadow",
+    "category": "sport",
+    "subjects": [
+     "ball",
+     "court",
+     "court-lines",
+     "shadow"
+    ],
+    "mood": [
+     "calm",
+     "minimal",
+     "bold"
+    ],
+    "art": [
+     "high-angle",
+     "hard-light",
+     "diagonal-shadow",
+     "negative-space",
+     "portrait",
+     "graphic"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "cool",
+     "dominant": [
+      "#014B6D",
+      "#0F2A37"
+     ]
+    },
+    "source": {
+     "url": "https://unsplash.com/photos/8xaMOOkKNsw",
+     "author": null,
+     "license": "Unsplash License",
+     "attribution": "Unsplash (Figma plugin)"
+    }
+   }
+  },
+  {
+   "id": "asset-dc3bf2f360eb",
+   "file": "padel-photo-from-unsplash-dc3bf2f3.jpg",
+   "sha256": "dc3bf2f360ebbe986e60bab58456e151b8953e60bb8a441b55da1a4e59061ced",
+   "bytes": 1624875,
+   "format": "jpeg",
+   "width": 2499,
+   "height": 1666,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-dc3bf2f360eb",
+    "title": "Blue padel court from above, balls and two rackets, long shadows",
+    "category": "sport",
+    "subjects": [
+     "padel",
+     "court",
+     "ball",
+     "racket",
+     "court-lines",
+     "shadow"
+    ],
+    "mood": [
+     "calm",
+     "bold",
+     "sunny"
+    ],
+    "art": [
+     "top-down",
+     "hard-light",
+     "long-shadow",
+     "negative-space",
+     "graphic",
+     "saturated"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "cool",
+     "dominant": [
+      "#11386E",
+      "#184F8B",
+      "#184379"
+     ]
+    },
+    "source": {
+     "url": "https://unsplash.com/photos/Cj35lHL4atY",
+     "author": null,
+     "license": "Unsplash License",
+     "attribution": "Unsplash (Figma plugin)"
+    }
+   }
+  },
+  {
+   "id": "asset-e6c534aecf30",
+   "file": "padel-photo-from-unsplash-e6c534ae.jpg",
+   "sha256": "e6c534aecf307d4893854e1603dfe39d548d56ba20d766648423e90ef2518486",
+   "bytes": 763862,
+   "format": "jpeg",
+   "width": 2499,
+   "height": 1406,
+   "aspect": 1.777,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-e6c534aecf30",
+    "title": "Outdoor glass padel courts, daylight (signage on glass, crop it out)",
+    "category": "sport",
+    "subjects": [
+     "padel",
+     "court",
+     "glass",
+     "architecture"
+    ],
+    "mood": [
+     "bright",
+     "calm"
+    ],
+    "art": [
+     "eye-level",
+     "wide",
+     "daylight",
+     "has-signage"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#D7E6F7"
+     ]
+    },
+    "source": {
+     "url": "https://unsplash.com/photos/a4SslXtr1TE",
+     "author": null,
+     "license": "Unsplash License",
+     "attribution": "Unsplash (Figma plugin)"
+    }
+   }
+  },
+  {
+   "id": "asset-e57ef4778b92",
+   "file": "padel-player-resting-top-down-yellow-balls.jpg",
+   "sha256": "e57ef4778b9290acb20e8405f5bb4527e3c8a9a833d8ffabbccbd62ed682d85e",
+   "bytes": 779992,
+   "format": "jpeg",
+   "width": 960,
+   "height": 640,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-e57ef4778b92",
+    "title": "Padel player resting on green court from above, yellow balls, brand marks",
+    "category": "sport",
+    "subjects": [
+     "padel",
+     "tennis",
+     "player",
+     "ball",
+     "racket",
+     "court"
+    ],
+    "mood": [
+     "calm",
+     "bold"
+    ],
+    "art": [
+     "top-down",
+     "flat-lay",
+     "saturated"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "cool",
+     "dominant": [
+      "#3C5E49",
+      "#1F5FC8",
+      "#E4F04A"
+     ]
+    },
+    "source": {
+     "url": "https://stocksnap.io/photo/tennis-player-GGQVLCTSWI",
+     "author": "Oliver Sjöström",
+     "license": "CC0 1.0",
+     "attribution": "Oliver Sjöström (StockSnap), CC0"
+    }
+   }
+  },
+  {
+   "id": "asset-784ed31833db",
+   "file": "padel-players-blue-court-wikimedia.jpg",
+   "sha256": "784ed31833db6ca4cb3ad8cb4d7f8ff5a0431f19d85809bc336402294bd3b690",
+   "bytes": 552703,
+   "format": "jpeg",
+   "width": 1920,
+   "height": 1357,
+   "aspect": 1.415,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-784ed31833db",
+    "title": "Two padel players mid-rally on a blue court (expo hall; crop out banners)",
+    "category": "sport",
+    "subjects": [
+     "padel",
+     "players",
+     "racket",
+     "court",
+     "action"
+    ],
+    "mood": [
+     "energetic",
+     "bold"
+    ],
+    "art": [
+     "eye-level",
+     "action",
+     "saturated"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#4EACF1",
+      "#3095EB"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/w/index.php?curid=31134565",
+     "author": "Ordercrazy",
+     "license": "CC0 1.0 (Openverse, source: Wikimedia Commons)",
+     "attribution": "Ordercrazy, Wikimedia Commons, CC0"
+    }
+   }
+  },
+  {
+   "id": "asset-847afc12b32e",
+   "file": "padel-sprint-blue-shirt-green-court.jpg",
+   "sha256": "847afc12b32e118aa09c3babd70e0fc84fccd50b40965c41e792bedda64ec0b2",
+   "bytes": 1153497,
+   "format": "jpeg",
+   "width": 960,
+   "height": 1440,
+   "aspect": 0.667,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-847afc12b32e",
+    "title": "Padel player sprinting on a green court, blue shirt, no face",
+    "category": "sport",
+    "subjects": [
+     "padel",
+     "tennis",
+     "player",
+     "legs",
+     "court",
+     "net",
+     "action"
+    ],
+    "mood": [
+     "energetic",
+     "bold"
+    ],
+    "art": [
+     "low-angle",
+     "action",
+     "motion",
+     "negative-space-bottom",
+     "portrait-orientation"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "cool",
+     "dominant": [
+      "#2E5E4A",
+      "#1F5FC8",
+      "#E8ECEA"
+     ]
+    },
+    "source": {
+     "url": "https://stocksnap.io/photo/tennis-player-QYIGLB4JE9",
+     "author": "Oliver Sjöström",
+     "license": "CC0 1.0",
+     "attribution": "Oliver Sjöström (StockSnap), CC0"
+    }
+   }
+  },
+  {
+   "id": "asset-5fef0984c4ce",
+   "file": "pilates-box-kneel-runwaypilates-ccby.jpg",
+   "sha256": "5fef0984c4ce32b0af40ae92a0bd7c0b475a73f2eb96a00bb7a2da587acce1ee",
+   "bytes": 77476,
+   "format": "jpeg",
+   "width": 1024,
+   "height": 683,
+   "aspect": 1.499,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-5fef0984c4ce",
+    "title": "Kneeling leg press on a reformer box with straps, white ground",
+    "category": "fitness",
+    "subjects": [
+     "pilates",
+     "reformer",
+     "woman",
+     "box",
+     "straps"
+    ],
+    "mood": [
+     "focused",
+     "bright"
+    ],
+    "art": [
+     "side-view",
+     "close",
+     "minimal"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "neutral",
+     "dominant": [
+      "#F3EEEE",
+      "#0C0710"
+     ]
+    },
+    "source": {
+     "url": "https://www.flickr.com/photos/150388148@N02/36022987091",
+     "author": "runwaypilates",
+     "license": "CC BY 2.0 (Openverse, source: Flickr)",
+     "attribution": "“Reformer Pilates Photography - Reformer Box Exercise” by runwaypilates, CC BY 2.0"
+    }
+   }
+  },
+  {
+   "id": "asset-2ced6c81830d",
+   "file": "pilates-couple-arm-runwaypilates-ccby.jpg",
+   "sha256": "2ced6c81830d4152c7e04f01ba5e9cfe5be2d8a8a3fc04d0089a877dbf3c9f5b",
+   "bytes": 90256,
+   "format": "jpeg",
+   "width": 960,
+   "height": 640,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-2ced6c81830d",
+    "title": "Couple lifting pilates rings overhead, seen from behind, white brick wall",
+    "category": "fitness",
+    "subjects": [
+     "pilates",
+     "couple",
+     "ring",
+     "back",
+     "studio"
+    ],
+    "mood": [
+     "strong",
+     "together"
+    ],
+    "art": [
+     "back-view",
+     "close"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "neutral",
+     "dominant": [
+      "#ACAFAF",
+      "#CDD1D1",
+      "#8F9191"
+     ]
+    },
+    "source": {
+     "url": "https://www.flickr.com/photos/150388148@N02/35987029232",
+     "author": "runwaypilates",
+     "license": "CC BY 2.0 (Openverse, source: Flickr)",
+     "attribution": "“Reformer Pilates Photography - Couple Arm Exercise” by runwaypilates, CC BY 2.0"
+    }
+   }
+  },
+  {
+   "id": "asset-478500da7e1d",
+   "file": "pilates-couple-plank-runwaypilates-ccby.jpg",
+   "sha256": "478500da7e1d24a23888ac88701005ebae8f09ab0cb3f14ff14d27afe6756b80",
+   "bytes": 129518,
+   "format": "jpeg",
+   "width": 960,
+   "height": 640,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-478500da7e1d",
+    "title": "Couple planking on reformers, brick wall, plants, wooden floor",
+    "category": "fitness",
+    "subjects": [
+     "pilates",
+     "reformer",
+     "couple",
+     "plank",
+     "plants",
+     "studio"
+    ],
+    "mood": [
+     "strong",
+     "warm",
+     "together"
+    ],
+    "art": [
+     "wide",
+     "natural-light",
+     "full-body"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "neutral",
+     "dominant": [
+      "#F0F4F3",
+      "#0A050E"
+     ]
+    },
+    "source": {
+     "url": "https://www.flickr.com/photos/150388148@N02/35987028712",
+     "author": "runwaypilates",
+     "license": "CC BY 2.0 (Openverse, source: Flickr)",
+     "attribution": "“Reformer Pilates Photography - Couple Plank Exercise” by runwaypilates, CC BY 2.0"
+    }
+   }
+  },
+  {
+   "id": "asset-702c4e7c6515",
+   "file": "pilates-elephant-runwaypilates-ccby.jpg",
+   "sha256": "702c4e7c6515063b3cd7543efaf1e060ea65d5b621732ca7fefda7744adc56c0",
+   "bytes": 122118,
+   "format": "jpeg",
+   "width": 1023,
+   "height": 682,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-702c4e7c6515",
+    "title": "Elephant pike on a reformer, grey panelled studio, window light",
+    "category": "fitness",
+    "subjects": [
+     "pilates",
+     "reformer",
+     "woman",
+     "pike",
+     "studio"
+    ],
+    "mood": [
+     "focused",
+     "calm"
+    ],
+    "art": [
+     "side-view",
+     "natural-light",
+     "full-body"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "neutral",
+     "dominant": [
+      "#B3B4B0",
+      "#F5F7F5",
+      "#0C0B0C"
+     ]
+    },
+    "source": {
+     "url": "https://www.flickr.com/photos/150388148@N02/35315153304",
+     "author": "runwaypilates",
+     "license": "CC BY 2.0 (Openverse, source: Flickr)",
+     "attribution": "“Reformer Pilates Photography - Elephant Exercise” by runwaypilates, CC BY 2.0"
+    }
+   }
+  },
+  {
+   "id": "asset-79ee68989ced",
+   "file": "pilates-hand-holding-foot-linen-curtain.png",
+   "sha256": "79ee68989ced630ad34f00edfe3a4bd5f4946aa0b64985a6fedf4b722ec3daad",
+   "bytes": 211017,
+   "format": "png",
+   "width": 500,
+   "height": 750,
+   "aspect": 0.667,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-79ee68989ced",
+    "title": "Hand holding a raised foot, linen curtain, soft light",
+    "category": "fitness",
+    "subjects": [
+     "pilates",
+     "stretch",
+     "foot",
+     "hand",
+     "detail"
+    ],
+    "mood": [
+     "calm",
+     "soft"
+    ],
+    "art": [
+     "close-up",
+     "detail",
+     "neutral-palette"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "neutral",
+     "dominant": [
+      "#92938E",
+      "#77736C"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "To confirm with the user",
+     "attribution": "Figma canvas (user selection)"
+    }
+   }
+  },
+  {
+   "id": "asset-97caf1d1b98f",
+   "file": "pilates-hip-rolls-runwaypilates-ccby.jpg",
+   "sha256": "97caf1d1b98fac8cb5cc12b8af87ff4cc1a257de53e1b3d0453d8cad2d72e269",
+   "bytes": 56383,
+   "format": "jpeg",
+   "width": 1023,
+   "height": 682,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-97caf1d1b98f",
+    "title": "Hip rolls, one leg to the ceiling on a reformer, white wall",
+    "category": "fitness",
+    "subjects": [
+     "pilates",
+     "reformer",
+     "woman",
+     "legs",
+     "white-wall"
+    ],
+    "mood": [
+     "calm",
+     "airy",
+     "graceful"
+    ],
+    "art": [
+     "side-view",
+     "minimal",
+     "negative-space"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "neutral",
+     "dominant": [
+      "#F1EFEB"
+     ]
+    },
+    "source": {
+     "url": "https://www.flickr.com/photos/150388148@N02/35986603642",
+     "author": "runwaypilates",
+     "license": "CC BY 2.0 (Openverse, source: Flickr)",
+     "attribution": "“Reformer Pilates Photography - Hip Rolls Exercise” by runwaypilates, CC BY 2.0"
+    }
+   }
+  },
+  {
+   "id": "asset-3e576bbf6f34",
+   "file": "pilates-knees-to-chest-concrete-wall.png",
+   "sha256": "3e576bbf6f34060240f1e727a04df1b77458a8a7d5842383ccfba579ab86ffbe",
+   "bytes": 764027,
+   "format": "png",
+   "width": 1125,
+   "height": 750,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-3e576bbf6f34",
+    "title": "Woman lying with knees to chest on a mat, concrete wall, windows",
+    "category": "fitness",
+    "subjects": [
+     "pilates",
+     "mat",
+     "woman",
+     "stretch"
+    ],
+    "mood": [
+     "calm",
+     "moody"
+    ],
+    "art": [
+     "side-view",
+     "full-body",
+     "negative-space"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": [
+      "#8E7050",
+      "#AA8F70",
+      "#CFCFD6"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "To confirm with the user",
+     "attribution": "Figma canvas (user selection)"
+    }
+   }
+  },
+  {
+   "id": "asset-aded5cc68b73",
+   "file": "pilates-mermaid-stretch-white-room.png",
+   "sha256": "aded5cc68b73c0e76fc9eb1ae525c5cc91fbba8c5aeedc67cf4f1b1d907a67a4",
+   "bytes": 494579,
+   "format": "png",
+   "width": 1125,
+   "height": 750,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-aded5cc68b73",
+    "title": "Mermaid side stretch on a mat, white wall, wooden floor",
+    "category": "fitness",
+    "subjects": [
+     "pilates",
+     "mat",
+     "woman",
+     "stretch"
+    ],
+    "mood": [
+     "calm",
+     "bright"
+    ],
+    "art": [
+     "eye-level",
+     "full-body",
+     "negative-space"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "warm",
+     "dominant": [
+      "#D4D0CD",
+      "#CBC3BA",
+      "#E9E7E8"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "To confirm with the user",
+     "attribution": "Figma canvas (user selection)"
+    }
+   }
+  },
+  {
+   "id": "asset-46aa4a1f4996",
+   "file": "pilates-photo-selected-by-the-user-to-review-46aa4a1f.png",
+   "sha256": "46aa4a1f4996e384cfab225995ade7e6c95c9f6f8fdb708037ef2198979a3a3e",
+   "bytes": 1473917,
+   "format": "png",
+   "width": 1342,
+   "height": 1764,
+   "aspect": 0.761,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-46aa4a1f4996",
+    "title": "Pilates photo selected by the user (to review)",
+    "category": "fitness",
+    "subjects": [
+     "pilates"
+    ],
+    "mood": [],
+    "art": [],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": [
+      "#B1B1AD",
+      "#080C17",
+      "#999991"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "To confirm with the user",
+     "attribution": "Figma canvas (user selection)"
+    }
+   }
+  },
+  {
+   "id": "asset-26519dba22b5",
+   "file": "pilates-reformer-class-rings-overhead.png",
+   "sha256": "26519dba22b5fb15ae907cd69d992bc3ba819d6914b494891f9f52093d943ad9",
+   "bytes": 971399,
+   "format": "png",
+   "width": 1123,
+   "height": 750,
+   "aspect": 1.497,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-26519dba22b5",
+    "title": "Three women on reformers lifting rings overhead, glass studio",
+    "category": "fitness",
+    "subjects": [
+     "pilates",
+     "reformer",
+     "class",
+     "women",
+     "ring"
+    ],
+    "mood": [
+     "energetic",
+     "bright"
+    ],
+    "art": [
+     "eye-level",
+     "group",
+     "studio"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": [
+      "#B0A698",
+      "#B8B0A6"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "To confirm with the user",
+     "attribution": "Figma canvas (user selection)"
+    }
+   }
+  },
+  {
+   "id": "asset-682dd381c454",
+   "file": "pilates-swan-dive-runwaypilates-ccby.jpg",
+   "sha256": "682dd381c4542b1ea7cf274be886744e3e11070a7ed62b4ebe60689b7efdcce1",
+   "bytes": 127894,
+   "format": "jpeg",
+   "width": 1023,
+   "height": 682,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-682dd381c454",
+    "title": "Swan dive on a reformer box, bright studio windows",
+    "category": "fitness",
+    "subjects": [
+     "pilates",
+     "reformer",
+     "woman",
+     "box",
+     "studio"
+    ],
+    "mood": [
+     "strong",
+     "bright"
+    ],
+    "art": [
+     "side-view",
+     "natural-light"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "neutral",
+     "dominant": [
+      "#06070B",
+      "#F9FAF7"
+     ]
+    },
+    "source": {
+     "url": "https://www.flickr.com/photos/150388148@N02/36022885121",
+     "author": "runwaypilates",
+     "license": "CC BY 2.0 (Openverse, source: Flickr)",
+     "attribution": "“Reformer Pilates Photography - Swan Dive Exercise” by runwaypilates, CC BY 2.0"
+    }
+   }
+  },
+  {
+   "id": "asset-5123d76a4b07",
+   "file": "pilates-tabletop-leg-kick-plain-wall.png",
+   "sha256": "5123d76a4b074c29476d8c72ac056e203eb8c2b844cdcca94e91d6aea71670b4",
+   "bytes": 527488,
+   "format": "png",
+   "width": 1125,
+   "height": 750,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-5123d76a4b07",
+    "title": "Tabletop leg kick on a mat, plain grey wall, full body profile",
+    "category": "fitness",
+    "subjects": [
+     "pilates",
+     "mat",
+     "woman",
+     "stretch",
+     "balance"
+    ],
+    "mood": [
+     "calm",
+     "bright"
+    ],
+    "art": [
+     "eye-level",
+     "full-body",
+     "negative-space",
+     "side-view"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "warm",
+     "dominant": [
+      "#D6D2CE"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "To confirm with the user",
+     "attribution": "Figma canvas (user selection)"
+    }
+   }
+  },
+  {
+   "id": "asset-bd9935ed053f",
+   "file": "reformer-plank-in-a-cream-studio-with-arches-warm-light-bd9935ed.png",
+   "sha256": "bd9935ed053fccd4ebfdc4d625d248261054cede99ad51cb0ed3eef43137d23c",
+   "bytes": 2842492,
+   "format": "png",
+   "width": 2621,
+   "height": 1853,
+   "aspect": 1.414,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-bd9935ed053f",
+    "title": "Reformer plank in a cream studio with arches, warm light",
+    "category": "fitness",
+    "subjects": [
+     "pilates",
+     "reformer",
+     "woman",
+     "studio",
+     "plank"
+    ],
+    "mood": [
+     "calm",
+     "warm",
+     "premium"
+    ],
+    "art": [
+     "eye-level",
+     "full-body",
+     "cream-palette",
+     "soft-light"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": [
+      "#AD8F74",
+      "#8E6D50",
+      "#714F35"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": null,
+     "license": "To confirm with the user",
+     "attribution": "Figma canvas (user selection)"
+    }
+   }
+  },
+  {
    "id": "asset-88639c11270c",
    "file": "run-curved-road-flickr.jpg",
    "sha256": "88639c11270c5299b5bd9d253de017ee85b3fe747114ef511000da7d08e8a3be",
@@ -1989,6 +4206,163 @@
    }
   },
   {
+   "id": "asset-993780874cb7",
+   "file": "seated-backbend-mat-deep-blue-sea.jpg",
+   "sha256": "993780874cb774ac2ad4529acc6f7fbdb83f3566a98b6f63ca839ea4ceb3718b",
+   "bytes": 38955,
+   "format": "jpeg",
+   "width": 960,
+   "height": 640,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-993780874cb7",
+    "title": "Woman in a seated backbend on a mat, deep blue sky and sea",
+    "category": "fitness",
+    "subjects": [
+     "yoga",
+     "pilates",
+     "woman",
+     "stretch",
+     "breath",
+     "outdoor",
+     "sea",
+     "sky"
+    ],
+    "mood": [
+     "calm",
+     "open",
+     "sunny"
+    ],
+    "art": [
+     "low-angle",
+     "full-body",
+     "negative-space"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#01578D",
+      "#0870AA",
+      "#0C4874"
+     ]
+    },
+    "source": {
+     "url": "https://stocksnap.io/photo/yoga-fitness-TQTOTOJOMV",
+     "author": "Matthew Kane",
+     "license": "CC0 1.0 (StockSnap, via Openverse; 960 px copy)",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-a9ebe1135777",
+   "file": "standing-balance-beach-cloudy-sky.jpg",
+   "sha256": "a9ebe11357774b917441d5b706aca42fdfb2760a08cb157f0c817748ad505ff4",
+   "bytes": 171670,
+   "format": "jpeg",
+   "width": 960,
+   "height": 1449,
+   "aspect": 0.663,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-a9ebe1135777",
+    "title": "Woman in a standing balance on a beach mat, sea and cloudy blue sky",
+    "category": "fitness",
+    "subjects": [
+     "yoga",
+     "pilates",
+     "woman",
+     "balance",
+     "flow",
+     "outdoor",
+     "sea",
+     "beach"
+    ],
+    "mood": [
+     "calm",
+     "light",
+     "fresh"
+    ],
+    "art": [
+     "eye-level",
+     "full-body",
+     "natural-light"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "neutral",
+     "dominant": [
+      "#91908D",
+      "#91A9B7",
+      "#AEB2AF"
+     ]
+    },
+    "source": {
+     "url": "https://stocksnap.io/photo/yoga-relax-39G066MP05",
+     "author": "Mali Maeder",
+     "license": "CC0 1.0 (StockSnap, via Openverse; 960 px copy)",
+     "attribution": null
+    }
+   }
+  },
+  {
+   "id": "asset-9904cc1ccc39",
+   "file": "stretch-dancer-pose-tall-grass-clouds.jpg",
+   "sha256": "9904cc1ccc396c7ff3bb21e1d340bed4e6c95750618bd612987315131bd6f240",
+   "bytes": 57881,
+   "format": "jpeg",
+   "width": 960,
+   "height": 640,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-9904cc1ccc39",
+    "title": "Woman in a dancer pose in tall green grass, white clouds",
+    "category": "fitness",
+    "subjects": [
+     "yoga",
+     "stretch",
+     "woman",
+     "grass",
+     "outdoor",
+     "sky",
+     "clouds"
+    ],
+    "mood": [
+     "fresh",
+     "light",
+     "playful"
+    ],
+    "art": [
+     "low-angle",
+     "full-body",
+     "natural-light"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "neutral",
+     "dominant": [
+      "#E8E9EF",
+      "#DDE3EE"
+     ]
+    },
+    "source": {
+     "url": "https://stocksnap.io/photo/yoga-fitness-4S23GF9HGW",
+     "author": "Dominik Wycisło",
+     "license": "CC0 1.0 (StockSnap, via Openverse; 960 px copy)",
+     "attribution": null
+    }
+   }
+  },
+  {
    "id": "asset-0c9499bc66a1",
    "file": "tennis-court-lines-top.jpg",
    "sha256": "0c9499bc66a1b9fbe4274dc12a25fe4fd73ec2717c65a7b1b838096037726345",
@@ -2039,6 +4413,213 @@
    }
   },
   {
+   "id": "asset-342f088bd545",
+   "file": "tennis-courts-benches-blue-seaman.jpg",
+   "sha256": "342f088bd545873766389438d640494e4d9893c4da235f5c43d3f61ed0852b3a",
+   "bytes": 566536,
+   "format": "jpeg",
+   "width": 3637,
+   "height": 2592,
+   "aspect": 1.403,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-342f088bd545",
+    "title": "Blue tennis courts with green bands and white benches, high angle",
+    "category": "sport",
+    "subjects": [
+     "tennis",
+     "court",
+     "courts",
+     "bench",
+     "net",
+     "facility"
+    ],
+    "mood": [
+     "calm",
+     "bold",
+     "graphic",
+     "sunny"
+    ],
+    "art": [
+     "high-angle",
+     "hard-light",
+     "saturated",
+     "geometric",
+     "no-people",
+     "calm-field"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#0285C5",
+      "#0079BB",
+      "#007DC1"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/wiki/File:Courts_(Unsplash).jpg",
+     "author": "Wil Seaman",
+     "license": "CC0 1.0",
+     "attribution": "Wil Seaman (Unsplash), CC0"
+    }
+   }
+  },
+  {
+   "id": "asset-0d0193586220",
+   "file": "tennis-eight-courts-aerial-seeley.jpg",
+   "sha256": "0d0193586220e1982b07ca449a2bd09c756ac07e52b01e37220af0699a86b212",
+   "bytes": 3735743,
+   "format": "jpeg",
+   "width": 2428,
+   "height": 2428,
+   "aspect": 1,
+   "orientation": "square",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-0d0193586220",
+    "title": "Eight blue tennis courts from above (2 x 4)",
+    "category": "sport",
+    "subjects": [
+     "tennis",
+     "court",
+     "courts",
+     "aerial",
+     "facility"
+    ],
+    "mood": [
+     "calm",
+     "bold",
+     "graphic"
+    ],
+    "art": [
+     "top-down",
+     "aerial",
+     "symmetry",
+     "has-signature-top-right"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#65756F",
+      "#0975B6",
+      "#5C6E6A"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/wiki/File:Tennis,_anyone%3F_(35491038106).jpg",
+     "author": "Michael Seeley",
+     "license": "CC BY 2.0",
+     "attribution": "Michael Seeley, Wikimedia Commons, CC BY 2.0"
+    }
+   }
+  },
+  {
+   "id": "asset-ee7c80be750e",
+   "file": "tennis-swing-blue-court-burns.jpg",
+   "sha256": "ee7c80be750e2387501760552c57f458c9fc25748597de720de10b32baa1f840",
+   "bytes": 2975097,
+   "format": "jpeg",
+   "width": 3840,
+   "height": 2669,
+   "aspect": 1.439,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-ee7c80be750e",
+    "title": "Tennis player from above on a blue court, long shadow",
+    "category": "sport",
+    "subjects": [
+     "tennis",
+     "player",
+     "racket",
+     "court",
+     "shadow"
+    ],
+    "mood": [
+     "energetic",
+     "sunny",
+     "bold"
+    ],
+    "art": [
+     "top-down",
+     "hard-light",
+     "long-shadow",
+     "saturated",
+     "action"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "cool",
+     "dominant": [
+      "#014B8F"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/wiki/File:Swing_(Unsplash).jpg",
+     "author": "Christopher Burns",
+     "license": "CC0 1.0",
+     "attribution": "Christopher Burns (Unsplash), CC0"
+    }
+   }
+  },
+  {
+   "id": "asset-935689f877e7",
+   "file": "tree-pose-vineyard-rows-pale-sky.jpg",
+   "sha256": "935689f877e75cb641b182090dfc49dc46ecb7ed1d278010753044742526671b",
+   "bytes": 1387368,
+   "format": "jpeg",
+   "width": 960,
+   "height": 1440,
+   "aspect": 0.667,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-935689f877e7",
+    "title": "Woman in tree pose between green vineyard rows, pale sky, seen from behind",
+    "category": "fitness",
+    "subjects": [
+     "yoga",
+     "stretch",
+     "balance",
+     "woman",
+     "outdoor",
+     "green",
+     "vineyard"
+    ],
+    "mood": [
+     "calm",
+     "fresh",
+     "quiet"
+    ],
+    "art": [
+     "back-view",
+     "full-body",
+     "symmetry",
+     "natural-light"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "neutral",
+     "dominant": [
+      "#F4F1F7"
+     ]
+    },
+    "source": {
+     "url": "https://stocksnap.io/photo/woman-yoga-TL7LKEE0HR",
+     "author": "Burst",
+     "license": "CC0 1.0 (StockSnap, via Openverse; 960 px copy)",
+     "attribution": null
+    }
+   }
+  },
+  {
    "id": "asset-bea55338e5cf",
    "file": "warm-window-arch.png",
    "sha256": "bea55338e5cf1cb50f2e5a5a380b01fd3b40a54bc1ad69fefe29b07439413371",
@@ -2084,13 +4665,64 @@
      "attribution": null
     }
    }
+  },
+  {
+   "id": "asset-74aeb48128c2",
+   "file": "warung-in-garut.jpg",
+   "sha256": "74aeb48128c2179a3cdc511fa847c2bfde8a1650ba4cae8a591ea8879dd847a1",
+   "bytes": 2605548,
+   "format": "jpeg",
+   "width": 1871,
+   "height": 1398,
+   "aspect": 1.338,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-74aeb48128c2",
+    "title": "Village warung in Garut, bamboo kiosk, locals buying, green trees, bright midday",
+    "category": "retail",
+    "subjects": [
+     "warung",
+     "shop",
+     "small-business",
+     "kiosk",
+     "indonesia",
+     "people",
+     "village"
+    ],
+    "mood": [
+     "warm",
+     "friendly",
+     "everyday"
+    ],
+    "art": [
+     "documentary",
+     "daylight",
+     "eye-level"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "warm",
+     "dominant": [
+      "#B09276",
+      "#13110F"
+     ]
+    },
+    "source": {
+     "url": "https://commons.wikimedia.org/wiki/File:Warung_in_Garut.JPG",
+     "author": "Gunawan Kartapranata",
+     "license": "CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)",
+     "attribution": "\"Warung in Garut\" by Gunawan Kartapranata, Wikimedia Commons, CC BY-SA 3.0"
+    }
+   }
   }
  ],
  "rejected": [],
  "totals": {
-  "files": 44,
-  "unique": 44,
-  "ready": 44,
+  "files": 97,
+  "unique": 97,
+  "ready": 97,
   "rejected": 0
  }
 }

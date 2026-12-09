@@ -44,6 +44,18 @@ test('icon names resolve only to package SVGs; unknown names get suggestions', (
   assert.ok(suggestIcons('tshirt').includes('t-shirt'));
 });
 
+test('brand icons resolve from Simple Icons as clean single-colour SVG', () => {
+  const svg = readIcon('whatsapp', 'brand');
+  assert.match(svg, /^<svg[^>]*viewBox="0 0 24 24"/);
+  assert.doesNotMatch(svg, /<title>|role=/);
+  assert.throws(() => readIcon('whatsap', 'brand'), /Unknown brand icon "whatsap".*whatsapp/);
+  assert.throws(() => readIcon('../whatsapp', 'brand'), /is not an icon name/);
+  assert.throws(() => readIcon('whatsapp', 'regular'), /Unknown icon "whatsapp"/);
+  const [icon] = compileBlueprint(doc([{ kind: 'icon', icon: 'whatsapp', weight: 'brand', color: 'ink' }])).root.children;
+  assert.equal(icon.weight, 'brand');
+  assert.deepEqual(Object.keys(resolveDesignIcons(compileBlueprint(doc([{ kind: 'icon', icon: 'whatsapp', weight: 'brand', color: 'ink' }])))), ['whatsapp:brand']);
+});
+
 test('SVG checks reject scripts, links, styles and foreign content', () => {
   const ok = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><g><path d="M0 0"/><circle cx="1" cy="1" r="1"/></g></svg>';
   assert.equal(checkIconSvg(ok), ok);

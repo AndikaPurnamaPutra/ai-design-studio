@@ -1,0 +1,37 @@
+{
+ "id": "asset-8e17c051da46",
+ "title": "Tennis Action Shot 1: player from above, racket up, ball flying at the camera",
+ "category": "sport",
+ "subjects": [
+  "tennis",
+  "player",
+  "racket",
+  "ball",
+  "court"
+ ],
+ "mood": [
+  "energetic",
+  "bold",
+  "dramatic"
+ ],
+ "art": [
+  "high-angle",
+  "close-up",
+  "action",
+  "motion-blur"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "cool",
+  "dominant": [
+   "#010205",
+   "#01496C"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "Lummi License (free commercial use, no attribution required)",
+  "attribution": "Lummi (placed by the user in Figma)"
+ }
+}

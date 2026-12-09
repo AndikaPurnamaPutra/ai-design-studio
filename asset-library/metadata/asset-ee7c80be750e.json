@@ -1,0 +1,37 @@
+{
+ "id": "asset-ee7c80be750e",
+ "title": "Tennis player from above on a blue court, long shadow",
+ "category": "sport",
+ "subjects": [
+  "tennis",
+  "player",
+  "racket",
+  "court",
+  "shadow"
+ ],
+ "mood": [
+  "energetic",
+  "sunny",
+  "bold"
+ ],
+ "art": [
+  "top-down",
+  "hard-light",
+  "long-shadow",
+  "saturated",
+  "action"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "cool",
+  "dominant": [
+   "#014B8F"
+  ]
+ },
+ "source": {
+  "url": "https://commons.wikimedia.org/wiki/File:Swing_(Unsplash).jpg",
+  "author": "Christopher Burns",
+  "license": "CC0 1.0",
+  "attribution": "Christopher Burns (Unsplash), CC0"
+ }
+}

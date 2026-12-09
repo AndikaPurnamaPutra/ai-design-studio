@@ -1,0 +1,33 @@
+{
+ "id": "asset-dfcffe13ea81",
+ "title": "Cut-out of the hill portrait, transparent background",
+ "category": "fitness",
+ "subjects": [
+  "woman",
+  "portrait",
+  "cutout",
+  "transparent"
+ ],
+ "mood": [
+  "confident",
+  "warm"
+ ],
+ "art": [
+  "cutout",
+  "layer-over-type",
+  "same-frame-as-b3a11de0a693"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "warm",
+  "dominant": [
+   "#0A0F09"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": "Lummi (cut-out made by the UI designer)",
+  "license": "Lummi License (free commercial use, no attribution required); inferred from the source layer name, to confirm",
+  "attribution": "Lummi \"Outdoor Portrait Scene 1\", background removed by the UI designer in Figma"
+ }
+}

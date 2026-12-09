@@ -57,6 +57,12 @@ const paintOptions = {
   fillOpacity: z.number().min(0).max(1).optional(),
   gradient: gradient.optional(),
   backgroundBlur: z.number().min(0).max(100).optional(),
+  // Drop shadows (up to two, e.g. a soft ambient and a tight contact shadow). Colour is a palette token.
+  shadows: z.array(z.strictObject({
+    color: id, opacity: z.number().min(0).max(1),
+    x: z.number().min(-200).max(200), y: z.number().min(-200).max(200),
+    blur: z.number().min(0).max(200), spread: z.number().min(-100).max(100),
+  })).min(1).max(2).optional(),
 };
 
 export const MAX_NODES = 200;
@@ -199,6 +205,9 @@ export function validateDesign(input: unknown): DesignDocument {
       if (node.gradient && node.fill) throw new Error(`${path}: use either fill or gradient, not both.`);
       if (node.type === 'rectangle' && !node.gradient && !node.fill) throw new Error(`${path}: rectangles need a fill or a gradient.`);
       if (node.fillOpacity !== undefined && !node.fill) throw new Error(`${path}: fillOpacity needs fill.`);
+      for (const shadow of node.shadows ?? []) {
+        if (!colors.has(shadow.color)) throw new Error(`${path}: unknown color token "${shadow.color}".`);
+      }
       let at = -1;
       for (const stop of node.gradient?.stops ?? []) {
         if (!colors.has(stop.color)) throw new Error(`${path}: unknown color token "${stop.color}".`);

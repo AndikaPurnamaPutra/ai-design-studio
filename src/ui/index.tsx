@@ -32,6 +32,9 @@ const T = {
     doneTitle: 'Selesai! Cek canvas-mu',
     doneLede: 'Desainnya sudah ada di canvas. Minta revisi atau section berikutnya di Claude/Codex.',
     tryTitle: 'Contoh permintaan',
+    adoptTitle: 'Edit frame yang sudah ada',
+    adoptHint: 'Pilih frame atau halaman di kanvas, lalu klik. AI boleh mengedit frame itu dan section di dalamnya.',
+    adoptButton: 'Serahkan pilihan ke AI',
     tryHint: 'Klik untuk menyalin, lalu tempel di chat Claude/Codex',
     copied: 'Disalin! Tempel di chat Claude/Codex.',
     flow: ['Tulis di Claude/Codex', 'AI bekerja', 'Hasil di canvas'],
@@ -51,8 +54,8 @@ const T = {
     disconnect: 'Putuskan sambungan', disconnectConfirm: 'Yakin? Nanti perlu kode baru.', yes: 'Ya, putuskan', no: 'Tidak',
     justNow: 'baru saja', minutes: (n: number) => `${n} mnt lalu`,
     failed: 'gagal',
-    running: { create_design: 'Sedang membuat desain…', inspect_design: 'Sedang membaca canvas…', edit_design: 'Sedang merevisi layer…', export_design_preview: 'Sedang mengambil pratinjau…', get_available_fonts: 'Sedang mengecek font…' } as Record<string, string>,
-    done: { create_design: 'Membuat desain', inspect_design: 'Membaca canvas', edit_design: 'Merevisi layer', export_design_preview: 'Mengambil pratinjau', get_available_fonts: 'Mengecek font' } as Record<string, string>,
+    running: { create_design: 'Sedang membuat desain…', inspect_design: 'Sedang membaca canvas…', edit_design: 'Sedang merevisi layer…', get_blueprint: 'Sedang membaca blueprint…', export_design_preview: 'Sedang mengambil pratinjau…', get_available_fonts: 'Sedang mengecek font…' } as Record<string, string>,
+    done: { create_design: 'Membuat desain', inspect_design: 'Membaca canvas', edit_design: 'Merevisi layer', get_blueprint: 'Membaca blueprint', export_design_preview: 'Mengambil pratinjau', get_available_fonts: 'Mengecek font' } as Record<string, string>,
     suggestions: ['Buatkan landing page untuk studio arsitektur', 'Tambahkan section testimoni di bawahnya', 'Ganti warna tombol utama jadi hitam', 'Pakai Figma variables untuk warnanya'],
     errors: {
       expired: 'Kodenya salah atau sudah kedaluwarsa. Minta kode baru ke AI-mu, ya.',
@@ -61,6 +64,7 @@ const T = {
       page: 'Kamu pindah halaman. Buka halaman yang tadi, lalu sambungkan lagi.',
       resume: 'Sambungan lama sudah berakhir. Minta kode baru ke AI-mu, ya.',
     },
+    noId: 'Plugin ini belum punya ID Figma, jadi sambungan dan daftar frame hilang setiap plugin ditutup. Perbaiki sekali: lihat Tutorial, bagian "Pasang ID plugin".',
     dev: 'Untuk pengembang', devBody: 'Demo FORMA lewat backend lokal (port 3847).', devRun: 'Jalankan demo FORMA',
   },
   en: {
@@ -85,6 +89,9 @@ const T = {
     doneTitle: 'Done! Check your canvas',
     doneLede: 'The design is on the canvas. Ask for changes or the next section in Claude/Codex.',
     tryTitle: 'Example requests',
+    adoptTitle: 'Edit existing frames',
+    adoptHint: 'Select a frame or page on the canvas, then click. The AI may then edit it and the sections inside.',
+    adoptButton: 'Hand selection to the AI',
     tryHint: 'Click to copy, then paste in the Claude/Codex chat',
     copied: 'Copied! Paste it in the Claude/Codex chat.',
     flow: ['Type in Claude/Codex', 'AI works', 'Result on canvas'],
@@ -104,8 +111,8 @@ const T = {
     disconnect: 'Disconnect', disconnectConfirm: "Sure? You'll need a new code.", yes: 'Yes, disconnect', no: 'No',
     justNow: 'just now', minutes: (n: number) => `${n} min ago`,
     failed: 'failed',
-    running: { create_design: 'Creating your design…', inspect_design: 'Reading the canvas…', edit_design: 'Revising layers…', export_design_preview: 'Taking a preview…', get_available_fonts: 'Checking fonts…' } as Record<string, string>,
-    done: { create_design: 'Created a design', inspect_design: 'Read the canvas', edit_design: 'Revised layers', export_design_preview: 'Took a preview', get_available_fonts: 'Checked fonts' } as Record<string, string>,
+    running: { create_design: 'Creating your design…', inspect_design: 'Reading the canvas…', edit_design: 'Revising layers…', get_blueprint: 'Reading the blueprint…', export_design_preview: 'Taking a preview…', get_available_fonts: 'Checking fonts…' } as Record<string, string>,
+    done: { create_design: 'Created a design', inspect_design: 'Read the canvas', edit_design: 'Revised layers', get_blueprint: 'Read the blueprint', export_design_preview: 'Took a preview', get_available_fonts: 'Checked fonts' } as Record<string, string>,
     suggestions: ['Design a landing page for an architecture studio', 'Add a testimonials section below it', 'Make the main button black', 'Use Figma variables for the colours'],
     errors: {
       expired: 'That code is wrong or has expired. Ask your AI for a new one.',
@@ -114,6 +121,7 @@ const T = {
       page: 'You switched pages. Go back to that page and connect again.',
       resume: 'The saved connection ended. Ask your AI for a new code.',
     },
+    noId: 'This plugin has no Figma ID, so the connection and frame list are lost each time it closes. Fix it once: see the tutorial, "Set the plugin ID".',
     dev: 'For developers', devBody: 'FORMA demo through the local backend (port 3847).', devRun: 'Run FORMA demo',
   },
 }[lang];
@@ -315,6 +323,12 @@ function Connected({ bridge, log, notify }: { bridge: BridgeState; log: Entry[];
           ))}
         </div>
       </div>
+      <div className="card">
+        <p className="card-title">{T.adoptTitle}</p>
+        <p className="soft">{T.adoptHint}</p>
+        <button type="button" className="link-button" onClick={() => send({ type: 'bridge-adopt' })}>{T.adoptButton}</button>
+        {bridge.activity?.startsWith('Handed ') && <p className="soft">{bridge.activity}</p>}
+      </div>
       {log.length > 0 && (
         <div className="card">
           <p className="card-title">{T.recent}</p>
@@ -436,6 +450,7 @@ function App() {
       </section>
 
       <section className="content">
+        {bridge.persistent === false && <p className="alert" role="status">{T.noId}</p>}
         {status === 'disconnected' && <Pairing error={friendly(bridge.error)} notify={notify} />}
         {status === 'connected' && <Connected bridge={bridge} log={log} notify={notify} />}
       </section>
