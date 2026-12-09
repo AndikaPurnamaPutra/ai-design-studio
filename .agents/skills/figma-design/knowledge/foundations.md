@@ -9,7 +9,7 @@ Load when: always. These are judged first; a distinctive idea does not excuse a 
 
 **Hierarchy.** One focal element per viewport, then a clear second, then a calm rest. Each level differs from the next by at least two of size, weight, colour and space. Reading order follows size order. One primary action per viewport.
 
-**Colour.** Choose the brand hue for the category, audience and culture; follow or break its norm on purpose. A primary with grey in it reads dull: prefer a pure, deep hue that still carries white text, plus a near-black deep and a light glint of that hue, and use it in full on one or two blocks, not only buttons. Roles, not hues (ground, surface, ink, muted, line), each from one tonal scale per hue. Neutrals dominate; the primary carries actions; a secondary (its own hue and scale) marks one meaning at component scale (a card, a chip, a day), never section grounds or unseen dots. One hue alone is a stated choice. Status colours (paid, late, error) stay apart from brand hues. Neutrals lean toward the brand hue unless technical. A surface separates from its ground: lighter plus a shadow on light grounds, a lighter tone on dark ones. At most three accents, each repeated and meaning one thing.
+**Colour.** See the [colour](colour.md) module: roles from tonal scales, a living primary, a secondary at component scale.
 
 **Accessibility.** Text contrast ≥ 4.5:1 (≥ 3:1 at 24 px+ or 18.66 px bold) against what is really behind it. Targets ≥ 44 px high. Colour is never the only signal: a status also has a word or icon.
 

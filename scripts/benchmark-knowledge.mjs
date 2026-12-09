@@ -10,7 +10,7 @@ const bytes = (v) => Buffer.byteLength(typeof v === 'string' ? v : JSON.stringif
 const file = (path) => bytes(readFileSync(new URL(path, skill), 'utf8'));
 const k = (name) => `knowledge/${name}.md`;
 
-const always = ['foundations', 'composition', 'copy', 'critique'];
+const always = ['foundations', 'colour', 'composition', 'copy', 'critique'];
 const workflows = {
   'Baseline skill (POC 03)': null,
   'Single section, no photos': always,

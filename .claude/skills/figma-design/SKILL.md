@@ -5,13 +5,13 @@ description: Create original, editable Figma UI with the local ai-design-studio 
 
 # Figma design
 
-Think like a designer, not a template. Every rule here is a principle; none is a layout. If a file is unavailable, call `get_design_guidelines` with its module name.
+Think like a designer, not a template. Every rule is a principle, never a layout. If a file is missing, call `get_design_guidelines` with its name.
 
 ## Read
 
 | When | File |
 | --- | --- |
-| Always | [foundations](knowledge/foundations.md), [composition](knowledge/composition.md), [copy](knowledge/copy.md) |
+| Always | [foundations](knowledge/foundations.md), [colour](knowledge/colour.md), [composition](knowledge/composition.md), [copy](knowledge/copy.md) |
 | The design has photos | [imagery](knowledge/imagery.md) |
 | After every preview | [critique](knowledge/critique.md); [rubric](knowledge/rubric.md) only for benchmarks or a borderline score |
 | Writing a Blueprint | [syntax](references/blueprint.md) |
