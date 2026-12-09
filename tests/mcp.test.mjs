@@ -10,7 +10,7 @@ import blueprint from './fixtures/forma-blueprint.json' with { type: 'json' };
 const fixture = JSON.parse(readFileSync(new URL('../src/fixtures/forma.json', import.meta.url)));
 const input = { document: 'Test file', page: 'Test page' };
 const output = { type: 'create_design', output: { nodeId: '1:23', warnings: ['Used Inter Regular for a missing face.'] } };
-const names = ['create_design', 'edit_design', 'export_design_preview', 'get_asset_preview', 'get_available_fonts', 'get_connection_status', 'get_design_guidelines', 'get_design_references', 'import_canvas_image', 'inspect_design', 'search_assets'];
+const names = ['create_design', 'edit_design', 'export_design_preview', 'get_asset_preview', 'get_available_fonts', 'get_blueprint', 'get_connection_status', 'get_design_guidelines', 'get_design_references', 'import_canvas_image', 'inspect_design', 'search_assets'];
 const call = (client, name, args = {}) => client.callTool({ name, arguments: args });
 const result = (reply) => JSON.parse(reply.content[0].text);
 

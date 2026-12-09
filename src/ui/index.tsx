@@ -54,8 +54,8 @@ const T = {
     disconnect: 'Putuskan sambungan', disconnectConfirm: 'Yakin? Nanti perlu kode baru.', yes: 'Ya, putuskan', no: 'Tidak',
     justNow: 'baru saja', minutes: (n: number) => `${n} mnt lalu`,
     failed: 'gagal',
-    running: { create_design: 'Sedang membuat desain…', inspect_design: 'Sedang membaca canvas…', edit_design: 'Sedang merevisi layer…', export_design_preview: 'Sedang mengambil pratinjau…', get_available_fonts: 'Sedang mengecek font…' } as Record<string, string>,
-    done: { create_design: 'Membuat desain', inspect_design: 'Membaca canvas', edit_design: 'Merevisi layer', export_design_preview: 'Mengambil pratinjau', get_available_fonts: 'Mengecek font' } as Record<string, string>,
+    running: { create_design: 'Sedang membuat desain…', inspect_design: 'Sedang membaca canvas…', edit_design: 'Sedang merevisi layer…', get_blueprint: 'Sedang membaca blueprint…', export_design_preview: 'Sedang mengambil pratinjau…', get_available_fonts: 'Sedang mengecek font…' } as Record<string, string>,
+    done: { create_design: 'Membuat desain', inspect_design: 'Membaca canvas', edit_design: 'Merevisi layer', get_blueprint: 'Membaca blueprint', export_design_preview: 'Mengambil pratinjau', get_available_fonts: 'Mengecek font' } as Record<string, string>,
     suggestions: ['Buatkan landing page untuk studio arsitektur', 'Tambahkan section testimoni di bawahnya', 'Ganti warna tombol utama jadi hitam', 'Pakai Figma variables untuk warnanya'],
     errors: {
       expired: 'Kodenya salah atau sudah kedaluwarsa. Minta kode baru ke AI-mu, ya.',
@@ -111,8 +111,8 @@ const T = {
     disconnect: 'Disconnect', disconnectConfirm: "Sure? You'll need a new code.", yes: 'Yes, disconnect', no: 'No',
     justNow: 'just now', minutes: (n: number) => `${n} min ago`,
     failed: 'failed',
-    running: { create_design: 'Creating your design…', inspect_design: 'Reading the canvas…', edit_design: 'Revising layers…', export_design_preview: 'Taking a preview…', get_available_fonts: 'Checking fonts…' } as Record<string, string>,
-    done: { create_design: 'Created a design', inspect_design: 'Read the canvas', edit_design: 'Revised layers', export_design_preview: 'Took a preview', get_available_fonts: 'Checked fonts' } as Record<string, string>,
+    running: { create_design: 'Creating your design…', inspect_design: 'Reading the canvas…', edit_design: 'Revising layers…', get_blueprint: 'Reading the blueprint…', export_design_preview: 'Taking a preview…', get_available_fonts: 'Checking fonts…' } as Record<string, string>,
+    done: { create_design: 'Created a design', inspect_design: 'Read the canvas', edit_design: 'Revised layers', get_blueprint: 'Read the blueprint', export_design_preview: 'Took a preview', get_available_fonts: 'Checked fonts' } as Record<string, string>,
     suggestions: ['Design a landing page for an architecture studio', 'Add a testimonials section below it', 'Make the main button black', 'Use Figma variables for the colours'],
     errors: {
       expired: 'That code is wrong or has expired. Ask your AI for a new one.',

@@ -72,8 +72,16 @@ function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom
       },
       ranges: [],
       // Development plugins without a manifest ID cannot use plugin data; the mock enforces that.
-      setPluginData() { throw new Error('in setPluginData: Cannot set private plugin data in a plugin without an ID.'); },
-      getPluginData() { throw new Error('in getPluginData: Cannot get private plugin data in a plugin without an ID.'); },
+      data: new Map(),
+      setPluginData(key, value) {
+        if (!pluginId) throw new Error('in setPluginData: Cannot set private plugin data in a plugin without an ID.');
+        assert.equal(typeof value, 'string');
+        this.data.set(key, value);
+      },
+      getPluginData(key) {
+        if (!pluginId) throw new Error('in getPluginData: Cannot get private plugin data in a plugin without an ID.');
+        return this.data.get(key) ?? '';
+      },
       ...Object.fromEntries(['FontName', 'FontSize', 'LineHeight', 'Fills', 'LetterSpacing', 'TextCase', 'TextDecoration'].map((kind) => [`setRange${kind}`, function (start, end, value) {
         assert.ok(start >= 0 && end <= this.content.length && start < end, 'range within characters');
         if (kind === 'FontName') assert.ok(loaded.has(JSON.stringify(value)), 'range font loaded');
@@ -1025,4 +1033,116 @@ test('a text edit keeps each line of a two-colour headline in its own colour', a
   assert.equal(headline.content, 'See profit\nbefore closing.');
   const fills = headline.ranges.filter(([kind]) => kind === 'Fills').map(([, start, end, value]) => [start, end, value[0].color.r]);
   assert.deepEqual(fills, [[0, 11, 0], [11, 26, 0.5]]);
+});
+
+// Layout, order, radius, stroke and icon-colour edits (protocol 12).
+const tuned = compileBlueprint({ version: 1, name: 'Tuned', palette: { paper: '#EEEAE3', ink: '#151412' },
+  root: { kind: 'stack', name: 'Tuned', width: 800, fill: 'paper', pad: 20, gap: 10, children: [
+    { kind: 'rect', name: 'First', fill: 'ink', width: 40, height: 40, radius: 4, stroke: 'ink', strokeWidth: 1 },
+    { kind: 'rect', name: 'Second', fill: 'ink', width: 40, height: 40 },
+    { kind: 'icon', name: 'Mark', icon: 'crown-simple', size: 24, color: 'ink' },
+  ] } });
+
+test('edit_design changes layout, order, radius, stroke and icon colour, and a failing batch undoes them', async () => {
+  const ids = {};
+  const { plugin, outputs } = await runSequence([
+    () => ({ type: 'create_design', design: tuned, icons: { 'crown-simple:regular': crown } }),
+    ([made], mock) => {
+      const root = mock.page.children.find((n) => n.id === made.output.nodeId);
+      ids.root = root.id;
+      for (const name of ['First', 'Second', 'Mark']) ids[name] = find(root, name).id;
+      return { type: 'edit_design', edits: [
+        { op: 'layout', id: ids.root, gap: 24, pad: [8, 16, 8, 16], align: 'center', justify: 'space-between' },
+        { op: 'order', id: ids.Second, index: 0 },
+        { op: 'radius', id: ids.First, radius: 12 },
+        { op: 'stroke', id: ids.First, color: '#C2522B', weight: 2, align: 'outside' },
+        { op: 'recolor', id: ids.Mark, color: '#00804B' },
+      ] };
+    },
+    () => ({ type: 'inspect_design', query: { nodeId: ids.root, depth: 1 } }),
+    () => ({ type: 'edit_design', edits: [
+      { op: 'layout', id: ids.root, gap: 99 },
+      { op: 'stroke', id: ids.First, weight: 0 },
+      { op: 'order', id: ids.First, index: 9 },
+    ] }),
+    () => ({ type: 'edit_design', edits: [{ op: 'recolor', id: ids.root, color: '#000000' }] }),
+  ]);
+  assert.equal(outputs[1].output?.applied, 5, outputs[1].message);
+  const root = plugin.page.children.find((n) => n.id === ids.root);
+  assert.deepEqual([root.itemSpacing, root.paddingTop, root.paddingRight, root.counterAxisAlignItems, root.primaryAxisAlignItems], [24, 8, 16, 'CENTER', 'SPACE_BETWEEN']);
+  assert.deepEqual(root.children.map((n) => n.name), ['Second', 'First', 'Mark']);
+  const first = find(root, 'First');
+  assert.equal(first.cornerRadius, 12);
+  const plain = (value) => JSON.parse(JSON.stringify(value)); // values from the plugin's sandbox realm
+  assert.deepEqual(plain([first.strokes[0].color, first.strokeWeight, first.strokeAlign]), [{ r: 194 / 255, g: 82 / 255, b: 43 / 255 }, 2, 'OUTSIDE']);
+  assert.deepEqual(plain(find(root, 'Mark').vector.fills[0].color), { r: 0, g: 128 / 255, b: 75 / 255 });
+  const tree = outputs[2].output.node;
+  assert.deepEqual([tree.layout.align, tree.layout.justify], ['center', 'space-between']);
+  assert.equal(tree.children.find((c) => c.name === 'First').stroke, '#C2522B 2 outside');
+  assert.match(outputs[3].message, /index 9 is past the last of 3/);
+  assert.equal(root.itemSpacing, 24, 'a refused batch changes nothing');
+  assert.equal(first.strokes.length, 1);
+  assert.match(outputs[4].message, /no vector shapes to recolour/);
+});
+
+test('a failure part-way through a batch undoes layout, order and stroke edits', async () => {
+  const ids = {};
+  const { plugin, outputs } = await runSequence([
+    () => ({ type: 'create_design', design: tuned, icons: { 'crown-simple:regular': crown } }),
+    ([made], mock) => {
+      const root = mock.page.children.find((n) => n.id === made.output.nodeId);
+      ids.root = root.id;
+      for (const name of ['First', 'Second']) ids[name] = find(root, name).id;
+      // The stroke is a gradient, so an opacity-only change fails after the earlier edits ran.
+      find(root, 'Second').strokes = [{ type: 'GRADIENT_LINEAR', gradientStops: [] }];
+      return { type: 'edit_design', edits: [
+        { op: 'layout', id: ids.root, gap: 40, align: 'end' },
+        { op: 'order', id: ids.Second, index: 0 },
+        { op: 'stroke', id: ids.First, weight: 0 },
+        { op: 'stroke', id: ids.Second, opacity: 0.5 },
+      ] };
+    },
+  ]);
+  assert.match(outputs[1].message, /not a solid colour/);
+  const root = plugin.page.children.find((n) => n.id === ids.root);
+  assert.equal(root.itemSpacing, 10);
+  assert.notEqual(root.counterAxisAlignItems, 'MAX');
+  assert.deepEqual(root.children.map((n) => n.name), ['First', 'Second', 'Mark']);
+  assert.equal(find(root, 'First').strokes.length, 1);
+});
+
+test('create_design keeps the blueprint on the root and get_blueprint returns it with later edits', async () => {
+  const ids = {};
+  const source = { kind: 'blueprint', json: JSON.stringify({ version: 1, name: 'Tuned' }) };
+  const { outputs } = await runSequence([
+    () => ({ type: 'create_design', design: tuned, icons: { 'crown-simple:regular': crown }, source }),
+    ([made], mock) => {
+      const root = mock.page.children.find((n) => n.id === made.output.nodeId);
+      ids.root = root.id;
+      ids.First = find(root, 'First').id;
+      ids.Second = find(root, 'Second').id;
+      return { type: 'edit_design', edits: [{ op: 'radius', id: ids.First, radius: 8 }, { op: 'remove', id: ids.Second }] };
+    },
+    () => ({ type: 'get_blueprint', query: { nodeId: ids.First } }),
+    (_, mock) => ({ type: 'get_blueprint', query: { nodeId: mock.existing.id } }),
+  ], { pluginId: '1234567890' });
+  assert.equal(outputs[0].output.warnings, undefined, JSON.stringify(outputs[0]));
+  assert.equal(outputs[1].output?.applied, 2, outputs[1].message);
+  const record = outputs[2].output;
+  assert.equal(record.nodeId, ids.root, 'a child resolves to its section');
+  assert.equal(record.kind, 'blueprint');
+  assert.equal(record.source, source.json);
+  assert.deepEqual(record.edits.map((e) => [e.path, e.op.op]), [['First', 'radius'], ['Second', 'remove']]);
+  assert.match(outputs[3].message, /limited to layers created in this session/);
+});
+
+test('without plugin storage the design still renders, with a warning, and get_blueprint explains', async () => {
+  let rootId;
+  const { outputs } = await runSequence([
+    () => ({ type: 'create_design', design: section('Plain'), source: { kind: 'blueprint', json: '{}' } }),
+    ([made]) => { rootId = made.output.nodeId; return { type: 'get_blueprint', query: { nodeId: rootId } }; },
+  ]);
+  assert.equal(outputs[0].type, 'create_design');
+  assert.match(outputs[0].output.warnings.join(' '), /did not allow the blueprint/);
+  assert.match(outputs[1].message, /No blueprint is stored/);
 });

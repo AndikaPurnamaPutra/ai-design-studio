@@ -1,5 +1,6 @@
 import { fontQuery, fontResult } from './schema/fonts.ts';
 import { editList, editResult, inspectQuery, inspectResult } from './schema/canvas.ts';
+import { blueprintQuery, blueprintRecord, sourceInput } from './schema/stored.ts';
 import { ICON_KEY, MAX_DESIGN_ICONS, MAX_ICON_SVG } from './schema/icons.ts';
 import { ASSET_ID, MAX_DESIGN_ASSETS, MAX_DESIGN_ASSET_BYTES, MAX_ENCODED_ASSET, MAX_ENCODED_IMPORT } from './schema/image.ts';
 import { z } from './schema/validation.ts';
@@ -42,10 +43,13 @@ export const commandInput = z.discriminatedUnion('type', [
     icons: z.record(z.string().regex(ICON_KEY), z.string().min(10).max(MAX_ICON_SVG))
       .refine((icons) => Object.keys(icons).length <= MAX_DESIGN_ICONS, `At most ${MAX_DESIGN_ICONS} icons per design.`)
       .optional(),
+    // The blueprint (or legacy design) as the AI sent it, kept on the rendered root for get_blueprint.
+    source: sourceInput.optional(),
   }),
   z.strictObject({ type: z.literal('export_design_preview'), nodeId, maxEdge: previewEdge.optional() }),
   z.strictObject({ type: z.literal('inspect_design'), query: inspectQuery }),
   z.strictObject({ type: z.literal('edit_design'), edits: editList }),
+  z.strictObject({ type: z.literal('get_blueprint'), query: blueprintQuery }),
   // Takes no node ID: the plugin reads only the image the user has selected on the approved page.
   z.strictObject({ type: z.literal('import_canvas_image') }),
 ]);
@@ -56,6 +60,7 @@ export const pollReply = z.strictObject({ command: commandEnvelope.nullable() })
 const outputs = {
   inspect_design: inspectResult,
   edit_design: editResult,
+  get_blueprint: blueprintRecord,
   get_available_fonts: fontResult,
   create_design: z.strictObject({ nodeId, pageId: nodeId.optional(), warnings: z.array(z.string().max(300)).max(200).optional() }),
   export_design_preview: z.strictObject({
@@ -73,6 +78,7 @@ export const commandResult = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('export_design_preview'), output: outputs.export_design_preview }),
   z.strictObject({ type: z.literal('inspect_design'), output: outputs.inspect_design }),
   z.strictObject({ type: z.literal('edit_design'), output: outputs.edit_design }),
+  z.strictObject({ type: z.literal('get_blueprint'), output: outputs.get_blueprint }),
   z.strictObject({ type: z.literal('import_canvas_image'), output: outputs.import_canvas_image }),
   z.strictObject({ type: z.literal('error'), message: z.string().min(1).max(500) }),
 ]);

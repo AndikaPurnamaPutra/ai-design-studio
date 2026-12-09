@@ -9,6 +9,7 @@ import { KNOWLEDGE_MODULES, knowledge, knowledgeIndex } from './knowledge.ts';
 import { getDesignReferences, loadLibrary, MAX_K } from './references.ts';
 import { resolveDesignIcons } from './icons.ts';
 import { editList, inspectQuery, MAX_EDITS } from '../src/schema/canvas.ts';
+import { blueprintQuery, MAX_SOURCE_CHARS } from '../src/schema/stored.ts';
 import { assetPreview, assetQuery, DEFAULT_ASSETS, importImage, importMetadata, loadAssets, MAX_ASSET_K, resolveDesignAssets, searchAssets } from './assets.ts';
 import type { BridgePort } from './session.ts';
 
@@ -63,7 +64,7 @@ export function createMcp(broker: BridgePort, options: { library?: URL; assets?:
   }, async (args, { signal }) => text((await broker.execute({ type: 'get_available_fonts', query: fontQuery.parse(args) }, signal)).output));
 
   server.registerTool('create_design', {
-    description: 'Render native editable layers on the approved page. Supply either a v1 blueprint or a legacy v0.1 design. Set appendTo to a section or root ID from this session to insert the design directly below it, or to a pageId to add it at the end of the page, or replace to a section or root ID from this session to swap it in place (same position; the old one is removed only after the new one renders).',
+    description: 'Render native editable layers on the approved page. Supply either a v1 blueprint or a legacy v0.1 design. Set appendTo to a section or root ID from this session to insert the design directly below it, or to a pageId to add it at the end of the page, or replace to a section or root ID from this session to swap it in place (same position; the old one is removed only after the new one renders). The blueprint is kept on the new root for get_blueprint.',
     inputSchema: {
       appendTo: z.string().min(1).max(80).optional(),
       replace: z.string().min(1).max(80).optional(),
@@ -77,7 +78,14 @@ export function createMcp(broker: BridgePort, options: { library?: URL; assets?:
     const compiled = blueprint === undefined ? validateDesign(design) : compileBlueprint(blueprint);
     const { design: validated, images } = resolveDesignAssets(compiled, assets);
     const icons = resolveDesignIcons(validated);
-    return text((await broker.execute({ type: 'create_design', design: validated, ...(images ? { images } : {}), ...(icons ? { icons } : {}), ...(appendTo ? { appendTo } : {}), ...(replace ? { replace } : {}) }, signal)).output);
+    // The source as sent, so get_blueprint can return it later; too large a source is simply not kept.
+    const json = JSON.stringify(blueprint ?? design);
+    const source = json.length <= MAX_SOURCE_CHARS ? { kind: blueprint === undefined ? 'design' as const : 'blueprint' as const, json } : undefined;
+    const result = await broker.execute({ type: 'create_design', design: validated, ...(images ? { images } : {}), ...(icons ? { icons } : {}), ...(appendTo ? { appendTo } : {}), ...(replace ? { replace } : {}), ...(source ? { source } : {}) }, signal);
+    if (!source && result.type === 'create_design') {
+      return text({ ...result.output, warnings: [...(result.output.warnings ?? []), 'The blueprint is too large to keep on the layer; get_blueprint will not find it.'] });
+    }
+    return text(result.output);
   });
 
   server.registerTool('inspect_design', {
@@ -87,21 +95,37 @@ export function createMcp(broker: BridgePort, options: { library?: URL; assets?:
   }, async (args, { signal }) => text((await broker.execute({ type: 'inspect_design', query: inspectQuery.parse(args) }, signal)).output));
 
   server.registerTool('edit_design', {
-    description: 'Apply typed edits to layers created in this session: text, fill, opacity, fontSize, move (absolute or top-level only), resize, rename, remove, grid (layout guide: columns, gutter, margin, baseline; columns 0 removes). All-or-nothing; inspect_design first.',
+    description: 'Apply typed edits to layers created in this session: text, fill, opacity, fontSize, move (absolute or top-level only), resize, rename, remove, grid (layout guide: columns, gutter, margin, baseline; columns 0 removes), layout (Auto Layout gap, pad as one value or [top,right,bottom,left], align start|center|end, justify start|center|end|space-between), order (index among siblings, 0 first), radius (one value or [tl,tr,br,bl]), stroke (color, opacity, weight as one value or [t,r,b,l], align inside|center|outside; weight 0 removes), recolor (every vector shape of an icon or vector group). All-or-nothing; inspect_design first.',
     // A flat advertised shape keeps discovery small; each edit is then validated per operation by editList.
     inputSchema: {
       edits: z.array(z.object({
-        op: z.enum(['text', 'fill', 'opacity', 'fontSize', 'move', 'resize', 'rename', 'remove', 'grid']), id: z.string().max(80),
+        op: z.enum(['text', 'fill', 'opacity', 'fontSize', 'move', 'resize', 'rename', 'remove', 'grid', 'layout', 'order', 'radius', 'stroke', 'recolor']), id: z.string().max(80),
         text: z.string().optional(), color: z.string().optional(), opacity: z.number().optional(), value: z.number().optional(),
         size: z.number().optional(), x: z.number().optional(), y: z.number().optional(),
         width: z.number().optional(), height: z.number().optional(), name: z.string().optional(),
         columns: z.number().optional(), gutter: z.number().optional(), margin: z.number().optional(), baseline: z.number().optional(),
+        gap: z.number().optional(), pad: z.union([z.number(), z.array(z.number())]).optional(),
+        align: z.string().optional(), justify: z.string().optional(), index: z.number().optional(),
+        radius: z.union([z.number(), z.array(z.number())]).optional(), weight: z.union([z.number(), z.array(z.number())]).optional(),
       })).min(1).max(MAX_EDITS),
     },
     annotations: { destructiveHint: true, idempotentHint: false },
   }, async ({ edits }, { signal }) => {
     const checked = editList.parse(edits.map((edit) => Object.fromEntries(Object.entries(edit).filter(([, v]) => v !== undefined))));
     return text((await broker.execute({ type: 'edit_design', edits: checked }, signal)).output);
+  });
+
+  server.registerTool('get_blueprint', {
+    description: 'Get the blueprint a session section or root was rendered from, plus the edit_design changes made to it since (in order, each with the layer path from the section). Start a rebuild from this: apply the logged edits to the blueprint, then create_design with replace. Changes made by hand in Figma are not logged; inspect_design shows the current layers.',
+    inputSchema: blueprintQuery.shape,
+    annotations: { readOnlyHint: true },
+  }, async (args, { signal }) => {
+    const result = await broker.execute({ type: 'get_blueprint', query: blueprintQuery.parse(args) }, signal);
+    if (result.type !== 'get_blueprint') throw new Error('Unexpected blueprint response.');
+    const { source, ...rest } = result.output;
+    let parsed: unknown;
+    try { parsed = JSON.parse(source); } catch { throw new Error('The stored blueprint is not valid JSON.'); }
+    return text({ ...rest, [rest.kind]: parsed });
   });
 
   server.registerTool('import_canvas_image', {

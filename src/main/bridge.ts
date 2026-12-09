@@ -7,6 +7,7 @@ import { formaAssets } from '../fixtures/assets';
 import { MAX_IMPORT_BYTES, inspectImage } from '../schema/image';
 import { adoptPageContainer, isPageContainer, releasePageContainer, renderDesign } from './render';
 import { applyEdits, inspectCanvas } from './canvas';
+import { readBlueprint, recordEdits, saveSource } from './stored-blueprint';
 import { MAX_REMEMBERED, keepRemembered, type Remembered } from './remembered';
 import { adoption, type AdoptNode } from './adopt';
 
@@ -247,6 +248,10 @@ export function createBridgeController() {
           }
           return undefined;
         }, replace);
+        if (command.source) {
+          const warning = saveSource(root, command.source);
+          if (warning) warnings.push(warning);
+        }
         if (replace) current.frames.delete(replace.id);
         current.frames.set(root.id, root);
         if (page) current.frames.set(page.id, page);
@@ -264,8 +269,17 @@ export function createBridgeController() {
           check(current, deadline);
           await post('/check', { ...current.identity, requestId });
           check(current, deadline);
-        });
+        }, recordEdits);
         await remember(); // Renames and removals change what can be restored later.
+        return { type: command.type, output };
+      }
+      case 'get_blueprint': {
+        const node = await figma.getNodeByIdAsync(command.query.nodeId);
+        let onPage = false;
+        for (let n: BaseNode | null = node; n; n = n.parent) if (n.id === current.page.id) { onPage = true; break; }
+        if (!node || !onPage || !owns(current, node)) throw new Error('get_blueprint is limited to layers created in this session on the approved page.');
+        const output = readBlueprint(node);
+        if (!output) throw new Error('No blueprint is stored on this layer or its parents. Sections rendered before protocol 12, or by a plugin without storage, have none; inspect_design instead.');
         return { type: command.type, output };
       }
       case 'import_canvas_image': {
