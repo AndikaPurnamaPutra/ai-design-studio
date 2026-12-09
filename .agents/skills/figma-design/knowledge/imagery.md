@@ -16,3 +16,5 @@ Load when: the design uses photographs.
 **One treatment per page.** Same crop logic, radius family and grade on every image. Source at ≥ 1.5× display size. Name images "Image — subject, framing, light, crop".
 
 **Respect the asset.** A trick that needs a cut-out or plain ground does not work on a normal photo; choose the move the photo supports.
+
+**A photo must read at its size.** A photo too small to show its subject, such as a pill inside a heading, is cut and the line set in type. If one stays, it sits by the word it shows and is cap height, never the full line, so descenders above keep clear.

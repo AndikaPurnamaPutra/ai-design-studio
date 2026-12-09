@@ -277,6 +277,7 @@ Skill baru hanya berisi prinsip yang berlaku untuk brand apa pun:
   - Uang, tanggal dan jam memakai satu format di semua tempat.
   - Saat menerjemahkan, tulis ulang untuk pembaca baru, bukan kata per kata. Sesuaikan format angka dan jam, sapaan (misalnya "Mbak"), dan apostrof tipografis (’). Ukur lagi lebar teksnya, karena label bisa memanjang dan tombol perlu dilebarkan.
 - **`imagery`:** sumber foto yang sah, foto dan layout diputuskan bersama, teks di area tenang (kontras diukur), warna diambil dari foto hero, emosi lebih dulu daripada foto yang literal.
+- **`imagery`** (tambahan, foto harus terbaca): foto yang terlalu kecil untuk menunjukkan subjeknya, misalnya pill foto di dalam heading, dibuang dan barisnya cukup tipografi. Kalau tetap dipakai, letakkan di samping kata yang digambarkannya dan buat setinggi huruf kapital, bukan setinggi satu baris, supaya ekor huruf (y, g, p) dari baris di atas tidak tertabrak.
 - **`critique`** dan **`rubric`:** pengecekan otomatis, skor (ditandai sebagai penilaian AI sendiri), revisi di tempat, aturan bahwa versi desainer dikunci, dan elemen yang tetap tidak cocok setelah satu kali ganti aset dihapus (sisanya diseimbangkan ulang), bukan diganti lagi.
 
 Tidak ada lagi file gaya (sport, editorial, luxury, …) maupun house style. Gaya sekarang diturunkan dari brief dan referensi. Koreksi darimu baru masuk ke skill kalau berlaku untuk brand lain. Koreksi yang khusus satu proyek dicatat di catatan proyek itu.
