@@ -1,0 +1,35 @@
+{
+ "id": "asset-3608775f1d9c",
+ "title": "Steel and walnut espresso machine centred on a plain white studio ground",
+ "category": "coffee",
+ "subjects": [
+  "espresso-machine",
+  "coffee",
+  "kitchen-appliance"
+ ],
+ "mood": [
+  "calm",
+  "minimal",
+  "premium"
+ ],
+ "art": [
+  "product-shot",
+  "eye-level",
+  "studio-ground",
+  "centred-subject",
+  "letter-d-mark-on-panel"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "neutral",
+  "dominant": [
+   "#F5F6F7"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "Lummi License (free commercial use, no attribution required); placed by the user from Lummi",
+  "attribution": "Lummi"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "asset-b69137970ea3",
+ "title": "Home brewing kit: grinder, scale, orange V60 dripper, olive cloth on white",
+ "category": "coffee",
+ "subjects": [
+  "coffee-grinder",
+  "v60-dripper",
+  "kitchen-scale",
+  "home-brewing"
+ ],
+ "mood": [
+  "calm",
+  "minimal",
+  "precise",
+  "clean"
+ ],
+ "art": [
+  "still-life",
+  "eye-level",
+  "negative-space-top",
+  "soft-light",
+  "white-ground",
+  "third-party-logo-on-grinder"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "neutral",
+  "dominant": [
+   "#EDEBEC",
+   "#D5D3D3"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": "Lummi",
+  "license": "Lummi License (free commercial use, no attribution required); placed by the user from Lummi",
+  "attribution": "Lummi \"Coffee Brewing Setup 1\", placed by the user in Figma"
+ }
+}

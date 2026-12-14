@@ -1,0 +1,38 @@
+{
+ "id": "asset-100e46c8edc1",
+ "title": "Bright bakery interior, terrazzo counter, bread shelves, warm pendant bulbs",
+ "category": "retail",
+ "subjects": [
+  "bakery",
+  "shop",
+  "small-business",
+  "interior",
+  "counter",
+  "bread"
+ ],
+ "mood": [
+  "bright",
+  "calm",
+  "inviting"
+ ],
+ "art": [
+  "eye-level",
+  "clean-lines",
+  "negative-space-bottom",
+  "daylight"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "neutral",
+  "dominant": [
+   "#B1AFB0",
+   "#CECCCD"
+  ]
+ },
+ "source": {
+  "url": "https://commons.wikimedia.org/wiki/File:Interior_of_bakery_in_Krak%C3%B3w,_2023.jpg",
+  "author": "Kgbo",
+  "license": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)",
+  "attribution": "\"Interior of bakery in Kraków, 2023\" by Kgbo, Wikimedia Commons, CC BY-SA 4.0"
+ }
+}

@@ -61,6 +61,11 @@ const imageFields = {
 // Phosphor icon by name (e.g. "crown-simple"); size is the square edge in pixels.
 const iconFields = { icon: z.string().regex(ICON_NAME), weight: z.enum(ICON_WEIGHTS).optional(), size: z.number().min(8).max(512).optional() };
 // Glass and scrims: fill transparency that leaves children opaque, linear gradients and background blur.
+const shadowSpec = z.strictObject({
+  color: alias, opacity: z.number().min(0).max(1).optional(),
+  x: z.number().min(-200).max(200).optional(), y: z.number().min(-200).max(200).optional(),
+  blur: z.number().min(0).max(200).optional(), spread: z.number().min(-100).max(100).optional(),
+});
 const paint = {
   fillOpacity: z.number().min(0).max(1).optional(),
   gradient: z.strictObject({
@@ -68,11 +73,15 @@ const paint = {
     stops: z.array(z.strictObject({ color: alias, opacity: z.number().min(0).max(1).optional(), at: z.number().min(0).max(1).optional() })).min(2).max(4),
   }).optional(),
   blur: z.number().min(0).max(100).optional(),
+  // Drop shadow, or two (ambient + contact). Colour is a palette alias.
+  shadow: z.union([shadowSpec, z.array(shadowSpec).min(1).max(2)]).optional(),
 };
-function paintOutput(item: { fillOpacity?: number; gradient?: z.infer<typeof paint.gradient>; blur?: number }) {
+function paintOutput(item: { fillOpacity?: number; gradient?: z.infer<typeof paint.gradient>; blur?: number; shadow?: z.infer<typeof paint.shadow> }) {
   const stops = item.gradient?.stops;
+  const shadows = item.shadow === undefined ? undefined : (Array.isArray(item.shadow) ? item.shadow : [item.shadow])
+    .map((s) => ({ color: s.color, opacity: s.opacity ?? 0.12, x: s.x ?? 0, y: s.y ?? 8, blur: s.blur ?? 24, spread: s.spread ?? 0 }));
   return defined({
-    fillOpacity: item.fillOpacity, backgroundBlur: item.blur,
+    fillOpacity: item.fillOpacity, backgroundBlur: item.blur, shadows,
     gradient: stops && {
       angle: item.gradient!.angle ?? 180,
       stops: stops.map((s, i) => ({ color: s.color, opacity: s.opacity ?? 1, at: s.at ?? i / (stops.length - 1) })),

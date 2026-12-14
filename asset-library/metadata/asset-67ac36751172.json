@@ -1,0 +1,37 @@
+{
+ "id": "asset-67ac36751172",
+ "title": "Four blue padel courts with glass walls from above, beside old stone buildings",
+ "category": "sport",
+ "subjects": [
+  "padel",
+  "court",
+  "glass",
+  "aerial",
+  "town"
+ ],
+ "mood": [
+  "bold",
+  "energetic"
+ ],
+ "art": [
+  "high-angle",
+  "graphic",
+  "saturated",
+  "geometric"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "cool",
+  "dominant": [
+   "#70716B",
+   "#515451",
+   "#90918A"
+  ]
+ },
+ "source": {
+  "url": "https://commons.wikimedia.org/w/index.php?curid=169862568",
+  "author": "OathOn",
+  "license": "CC0 1.0 (Openverse, source: Wikimedia Commons)",
+  "attribution": "OathOn, Wikimedia Commons, CC0"
+ }
+}

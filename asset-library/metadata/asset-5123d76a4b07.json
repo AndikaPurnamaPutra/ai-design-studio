@@ -1,0 +1,35 @@
+{
+ "id": "asset-5123d76a4b07",
+ "title": "Tabletop leg kick on a mat, plain grey wall, full body profile",
+ "category": "fitness",
+ "subjects": [
+  "pilates",
+  "mat",
+  "woman",
+  "stretch",
+  "balance"
+ ],
+ "mood": [
+  "calm",
+  "bright"
+ ],
+ "art": [
+  "eye-level",
+  "full-body",
+  "negative-space",
+  "side-view"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "warm",
+  "dominant": [
+   "#D6D2CE"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "To confirm with the user",
+  "attribution": "Figma canvas (user selection)"
+ }
+}

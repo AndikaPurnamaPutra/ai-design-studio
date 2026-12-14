@@ -1,10 +1,10 @@
 // Icon limits and SVG checks shared by the MCP server and the plugin.
-// Icons are named (Phosphor set); SVG markup is resolved by the server, never authored by the AI.
+// Icons are named (Phosphor set, or the Simple Icons brand set with weight "brand"); SVG markup is resolved by the server, never authored by the AI.
 
 export const ICON_NAME = /^[a-z0-9]+(-[a-z0-9]+){0,7}$/;
-export const ICON_WEIGHTS = ['thin', 'light', 'regular', 'bold', 'fill', 'duotone'] as const;
+export const ICON_WEIGHTS = ['thin', 'light', 'regular', 'bold', 'fill', 'duotone', 'brand'] as const;
 export type IconWeight = typeof ICON_WEIGHTS[number];
-export const ICON_KEY = /^[a-z0-9]+(-[a-z0-9]+){0,7}:(thin|light|regular|bold|fill|duotone)$/;
+export const ICON_KEY = /^[a-z0-9]+(-[a-z0-9]+){0,7}:(thin|light|regular|bold|fill|duotone|brand)$/;
 export const MAX_ICON_SVG = 16_000;
 export const MAX_DESIGN_ICONS = 64;
 export const iconKey = (icon: string, weight: IconWeight) => `${icon}:${weight}`;

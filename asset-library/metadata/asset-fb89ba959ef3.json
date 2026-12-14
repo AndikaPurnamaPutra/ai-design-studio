@@ -1,0 +1,35 @@
+{
+ "id": "asset-fb89ba959ef3",
+ "title": "Market stall piled with tomatoes, peppers and greens, couple blurred at left",
+ "category": "retail",
+ "subjects": [
+  "market",
+  "produce",
+  "vegetables",
+  "shopping",
+  "people",
+  "small-business"
+ ],
+ "mood": [
+  "abundant",
+  "warm",
+  "lively"
+ ],
+ "art": [
+  "shallow-depth",
+  "eye-level",
+  "saturated",
+  "bokeh"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "warm",
+  "dominant": []
+ },
+ "source": {
+  "url": null,
+  "author": "Lummi",
+  "license": "Lummi License (free commercial use, no attribution required); placed by the user from Lummi, to confirm",
+  "attribution": "Lummi \"Vibrant Market Scene 1\", placed by the user in Figma"
+ }
+}

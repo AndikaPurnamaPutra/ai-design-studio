@@ -1,0 +1,39 @@
+{
+ "id": "asset-4b776b974962",
+ "title": "Green padel court from above, player in red with a long shadow",
+ "category": "sport",
+ "subjects": [
+  "padel",
+  "court",
+  "players",
+  "racket",
+  "shadow",
+  "net"
+ ],
+ "mood": [
+  "energetic",
+  "sunny",
+  "bold"
+ ],
+ "art": [
+  "high-angle",
+  "hard-light",
+  "long-shadow",
+  "saturated"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "cool",
+  "dominant": [
+   "#548913",
+   "#67982F",
+   "#02120F"
+  ]
+ },
+ "source": {
+  "url": "https://commons.wikimedia.org/wiki/File:Padel_(1573107558).jpg",
+  "author": "Conor Lawless",
+  "license": "CC BY 2.0",
+  "attribution": "Conor Lawless, Wikimedia Commons, CC BY 2.0"
+ }
+}

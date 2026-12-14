@@ -1,0 +1,41 @@
+{
+ "id": "asset-dc3bf2f360eb",
+ "title": "Blue padel court from above, balls and two rackets, long shadows",
+ "category": "sport",
+ "subjects": [
+  "padel",
+  "court",
+  "ball",
+  "racket",
+  "court-lines",
+  "shadow"
+ ],
+ "mood": [
+  "calm",
+  "bold",
+  "sunny"
+ ],
+ "art": [
+  "top-down",
+  "hard-light",
+  "long-shadow",
+  "negative-space",
+  "graphic",
+  "saturated"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "cool",
+  "dominant": [
+   "#11386E",
+   "#184F8B",
+   "#184379"
+  ]
+ },
+ "source": {
+  "url": "https://unsplash.com/photos/Cj35lHL4atY",
+  "author": null,
+  "license": "Unsplash License",
+  "attribution": "Unsplash (Figma plugin)"
+ }
+}

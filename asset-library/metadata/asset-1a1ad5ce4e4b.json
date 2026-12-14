@@ -1,0 +1,34 @@
+{
+ "id": "asset-1a1ad5ce4e4b",
+ "title": "WhatsApp logo",
+ "category": "logo",
+ "subjects": [
+  "logo",
+  "whatsapp",
+  "chat",
+  "messaging"
+ ],
+ "mood": [
+  "familiar"
+ ],
+ "art": [
+  "flat",
+  "brand",
+  "transparent"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "neutral",
+  "dominant": [
+   "#FEFEFE",
+   "#49C958",
+   "#32BB46"
+  ]
+ },
+ "source": {
+  "url": "https://commons.wikimedia.org/wiki/File:WhatsApp.svg",
+  "author": "WhatsApp (Meta)",
+  "license": "Public domain (trademarked; use only to show the WhatsApp integration)",
+  "attribution": "WhatsApp logo, Wikimedia Commons"
+ }
+}

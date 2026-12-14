@@ -1,0 +1,37 @@
+{
+ "id": "asset-b3a11de0a693",
+ "title": "Woman with curly hair on a grassy hill, blue sky, pines, warm sun",
+ "category": "fitness",
+ "subjects": [
+  "woman",
+  "portrait",
+  "outdoor",
+  "grass",
+  "sky"
+ ],
+ "mood": [
+  "confident",
+  "warm",
+  "sunny"
+ ],
+ "art": [
+  "eye-level",
+  "close",
+  "saturated",
+  "sky-calm-field"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "neutral",
+  "dominant": [
+   "#A6C3D2",
+   "#2E3016"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": "Lummi",
+  "license": "Lummi License (free commercial use, no attribution required); inferred from the layer name, to confirm",
+  "attribution": "Lummi \"Outdoor Portrait Scene 1\", placed by the UI designer in Figma"
+ }
+}

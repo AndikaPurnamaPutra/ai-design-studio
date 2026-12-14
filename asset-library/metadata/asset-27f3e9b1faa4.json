@@ -1,0 +1,38 @@
+{
+ "id": "asset-27f3e9b1faa4",
+ "title": "Yellow ball close-up on a dark blue court, golden light",
+ "category": "sport",
+ "subjects": [
+  "ball",
+  "tennis-ball",
+  "padel",
+  "court"
+ ],
+ "mood": [
+  "cinematic",
+  "warm",
+  "bold"
+ ],
+ "art": [
+  "close-up",
+  "low-angle",
+  "hard-light",
+  "shallow-depth",
+  "dark-negative-space"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "cool",
+  "dominant": [
+   "#10130D",
+   "#263844",
+   "#344951"
+  ]
+ },
+ "source": {
+  "url": "https://commons.wikimedia.org/wiki/File:Closeup_of_a_tennis_ball_(2).jpg",
+  "author": "Miscellaneous contributor (Wikimedia Commons)",
+  "license": "CC0 1.0",
+  "attribution": "Wikimedia Commons, CC0 (lower-left of the ball carries a partial brand print; crop it out)"
+ }
+}

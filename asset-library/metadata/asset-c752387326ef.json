@@ -1,0 +1,37 @@
+{
+ "id": "asset-c752387326ef",
+ "title": "Ladang coffee hero: cream espresso machine, editorial 'Gayo Espresso'",
+ "category": "showcase",
+ "subjects": [
+  "ladang",
+  "coffee",
+  "espresso-machine",
+  "landing-page",
+  "website",
+  "hero",
+  "showcase"
+ ],
+ "mood": [
+  "calm",
+  "editorial",
+  "premium"
+ ],
+ "art": [
+  "ui-screenshot",
+  "website-hero",
+  "full-frame"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "neutral",
+  "dominant": [
+   "#F9F5F3"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": "AI Design Studio",
+  "license": "Own render (AI Design Studio); photos inside keep their own licences",
+  "attribution": "Rendered with AI Design Studio"
+ }
+}

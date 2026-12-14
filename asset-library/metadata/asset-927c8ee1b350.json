@@ -1,0 +1,40 @@
+{
+ "id": "asset-927c8ee1b350",
+ "title": "Hands holding beans over a wooden roasting tub, warm window light",
+ "category": "coffee",
+ "subjects": [
+  "coffee-beans",
+  "hands",
+  "roastery",
+  "wooden-tub",
+  "craft"
+ ],
+ "mood": [
+  "warm",
+  "honest",
+  "golden",
+  "calm"
+ ],
+ "art": [
+  "close-up",
+  "landscape",
+  "window-light",
+  "brown-palette",
+  "subject-centre"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "warm",
+  "dominant": [
+   "#2C1708",
+   "#130904",
+   "#512813"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "Lummi License (free commercial use, no attribution required); placed by the user from Lummi",
+  "attribution": "Lummi"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "asset-f579ff4d5e77",
+ "title": "Indoor market under a green steel roof, produce stalls, warm lights",
+ "category": "photo",
+ "subjects": [
+  "market",
+  "produce",
+  "vegetables",
+  "stall",
+  "small-business",
+  "indoor"
+ ],
+ "mood": [
+  "busy",
+  "warm",
+  "lively"
+ ],
+ "art": [
+  "wide",
+  "perspective",
+  "available-light"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "warm",
+  "dominant": [
+   "#070704"
+  ]
+ },
+ "source": {
+  "url": "https://www.lummi.ai",
+  "author": "Lummi (\"The Vivid Indoor Community Market 1\")",
+  "license": "Lummi License (free commercial use, no attribution required); placed by the user from Lummi, to confirm",
+  "attribution": "Lummi \"The Vivid Indoor Community Market 1\", placed by the user in Figma"
+ }
+}

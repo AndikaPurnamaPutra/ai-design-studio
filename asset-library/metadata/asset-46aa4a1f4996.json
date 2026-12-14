@@ -1,0 +1,25 @@
+{
+ "id": "asset-46aa4a1f4996",
+ "title": "Pilates photo selected by the user (to review)",
+ "category": "fitness",
+ "subjects": [
+  "pilates"
+ ],
+ "mood": [],
+ "art": [],
+ "color": {
+  "tone": "mid",
+  "temperature": "warm",
+  "dominant": [
+   "#B1B1AD",
+   "#080C17",
+   "#999991"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "To confirm with the user",
+  "attribution": "Figma canvas (user selection)"
+ }
+}

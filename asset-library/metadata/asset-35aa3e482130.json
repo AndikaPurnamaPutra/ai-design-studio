@@ -1,0 +1,39 @@
+{
+ "id": "asset-35aa3e482130",
+ "title": "Green painted shopfront, dark brick above, three tall windows, hard sun",
+ "category": "retail",
+ "subjects": [
+  "shopfront",
+  "shop",
+  "storefront",
+  "small-business",
+  "architecture",
+  "window"
+ ],
+ "mood": [
+  "calm",
+  "quiet",
+  "confident"
+ ],
+ "art": [
+  "frontal",
+  "symmetric",
+  "flat-fields",
+  "hard-light"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "neutral",
+  "dominant": [
+   "#090F10",
+   "#282F30",
+   "#1C3129"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": "Lummi",
+  "license": "Lummi License (free commercial use, no attribution required); placed by the user from Lummi, to confirm",
+  "attribution": "Lummi \"The Modern Readers Nook 1\", placed by the user in Figma"
+ }
+}

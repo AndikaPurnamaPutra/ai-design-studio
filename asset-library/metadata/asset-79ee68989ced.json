@@ -1,0 +1,35 @@
+{
+ "id": "asset-79ee68989ced",
+ "title": "Hand holding a raised foot, linen curtain, soft light",
+ "category": "fitness",
+ "subjects": [
+  "pilates",
+  "stretch",
+  "foot",
+  "hand",
+  "detail"
+ ],
+ "mood": [
+  "calm",
+  "soft"
+ ],
+ "art": [
+  "close-up",
+  "detail",
+  "neutral-palette"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "neutral",
+  "dominant": [
+   "#92938E",
+   "#77736C"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "To confirm with the user",
+  "attribution": "Figma canvas (user selection)"
+ }
+}

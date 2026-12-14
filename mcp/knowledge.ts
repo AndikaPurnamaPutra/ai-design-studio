@@ -3,16 +3,10 @@ import { readFileSync } from 'node:fs';
 // Single source of truth: the portable skill folder. The MCP server serves the same files,
 // selected only from this fixed allowlist, so no caller-controlled path ever reaches the filesystem.
 const root = new URL('../skills/figma-design/knowledge/', import.meta.url);
-export const STYLES = ['editorial', 'swiss', 'luxury', 'brutalist', 'cinematic', 'organic', 'technical', 'playful', 'sport'] as const;
-export const CORE = [
-  'brief', 'direction', 'typography', 'grid', 'color', 'rhythm', 'story', 'imagery', 'a11y', 'critique', 'rubric', 'antipatterns', 'house-style', 'craft',
-] as const;
+export const CORE = ['foundations', 'colour', 'composition', 'copy', 'imagery', 'critique', 'rubric'] as const;
 export const MAX_MODULE_BYTES = 3072;
 
-const files: Record<string, string> = Object.fromEntries([
-  ...CORE.map((name) => [name, `${name}.md`]),
-  ...STYLES.map((name) => [`style-${name}`, `styles/${name}.md`]),
-]);
+const files: Record<string, string> = Object.fromEntries(CORE.map((name) => [name, `${name}.md`]));
 export const KNOWLEDGE_MODULES = Object.keys(files) as [string, ...string[]];
 
 function load(path: string) {

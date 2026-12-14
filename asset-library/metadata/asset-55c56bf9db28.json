@@ -1,0 +1,37 @@
+{
+ "id": "asset-55c56bf9db28",
+ "title": "Bell, colour gradient (Fluent UI Color)",
+ "category": "icon",
+ "subjects": [
+  "icon",
+  "bell",
+  "notification",
+  "reminder",
+  "alert"
+ ],
+ "mood": [
+  "friendly",
+  "warm"
+ ],
+ "art": [
+  "flat",
+  "gradient",
+  "vector",
+  "transparent"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "warm",
+  "dominant": [
+   "#FF9136",
+   "#FFAB28",
+   "#FF7644"
+  ]
+ },
+ "source": {
+  "url": "https://github.com/microsoft/fluentui-system-icons (fluent-color:alert-48)",
+  "author": "Microsoft (Fluent UI System Color Icons, via Iconify)",
+  "license": "MIT",
+  "attribution": "Fluent UI System Color Icons by Microsoft, MIT License"
+ }
+}

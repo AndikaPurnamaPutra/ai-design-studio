@@ -1,0 +1,38 @@
+{
+ "id": "asset-02675a15ae2f",
+ "title": "Woman lunging on a reformer with dumbbells, bright studio, fig plant",
+ "category": "fitness",
+ "subjects": [
+  "pilates",
+  "reformer",
+  "woman",
+  "studio",
+  "dumbbells",
+  "plant",
+  "window"
+ ],
+ "mood": [
+  "calm",
+  "bright",
+  "focused"
+ ],
+ "art": [
+  "wide",
+  "natural-light",
+  "full-body"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "neutral",
+  "dominant": [
+   "#F3F3F1",
+   "#D2D2D2"
+  ]
+ },
+ "source": {
+  "url": "https://commons.wikimedia.org/w/index.php?curid=77785256",
+  "author": "Maddi Bazzocco",
+  "license": "CC0 1.0 (Wikimedia Commons, via Unsplash)",
+  "attribution": null
+ }
+}

@@ -1,10 +1,12 @@
 // Local image asset library: indexing, deterministic search and safe byte resolution.
 // Callers only ever name indexed asset IDs; file names come from the index, never from a tool caller.
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, lstatSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { z } from '../src/schema/validation.ts';
 import {
-  ASSET_ID, MAX_ASSET_BYTES, MAX_DESIGN_ASSETS, MAX_DESIGN_ASSET_BYTES, inspectImage, type ImageInfo,
+  ASSET_ID, MAX_ASSET_BYTES, MAX_DESIGN_ASSETS, MAX_DESIGN_ASSET_BYTES, MAX_IMPORT_BYTES, inspectImage, type ImageInfo,
 } from '../src/schema/image.ts';
 import type { DesignDocument } from '../src/schema/design.ts';
 
@@ -247,4 +249,71 @@ export function assetPreview(id: string, library: AssetLibrary = loadAssets(), m
   }
   if (bytes.length > maxBytes) throw new Error(`No preview for "${id}"; run the index command with ffmpeg installed to create one.`);
   return { mimeType: `image/${entry.format}`, data: bytes.toString('base64'), entry };
+}
+
+/** Metadata the agent supplies when importing an image the user placed on the canvas. */
+export const importMetadata = z.strictObject({
+  title: short(80),
+  source: short(80), // where the user got it, for example "Lummi (Figma plugin)"
+  license: short(120),
+  url: z.string().url().max(300).optional(),
+  author: short(120).optional(),
+  attribution: short(200).optional(),
+  category: tag.optional(),
+  subjects: tags(8).min(1),
+  mood: tags(6).optional(),
+  art: tags(8).optional(),
+});
+export type ImportMetadata = z.output<typeof importMetadata>;
+
+const PREPARE_SCRIPT = new URL('../scripts/asset-library.mjs', import.meta.url);
+const runLibrary = (root: URL, command: 'prepare' | 'index') =>
+  execFileSync(process.execPath, [fileURLToPath(PREPARE_SCRIPT), command], {
+    env: { ...process.env, ASSET_LIBRARY: fileURLToPath(root) }, stdio: 'pipe', timeout: 120_000,
+  });
+
+/**
+ * Stores bytes the plugin read from the user's selected image layer: validates the signature, writes a
+ * server-named file to inbox/, runs the same prepare and index steps as the CLI, then writes metadata.
+ * Never takes a path from the caller.
+ */
+export function importImage(root: URL, bytes: Buffer, input: unknown) {
+  const meta = importMetadata.parse(input);
+  if (bytes.length > MAX_IMPORT_BYTES) throw new Error(`Image exceeds ${MAX_IMPORT_BYTES} bytes.`);
+  const info = inspectImage(bytes, false);
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  const stem = meta.title.normalize('NFKD').replace(/[^\x00-\x7f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'image';
+  const ext = info.format === 'jpeg' ? 'jpg' : info.format;
+  const inbox = new URL('inbox/', root);
+  mkdirSync(inbox, { recursive: true });
+  // Re-importing the same image (for example, to correct its metadata) reuses the stored file instead of copying it.
+  const existing = readdirSync(inbox).find((f) => f.endsWith(`-${sha256.slice(0, 8)}.${ext}`)
+    && createHash('sha256').update(readFileSync(new URL(encodeURIComponent(f), inbox))).digest('hex') === sha256);
+  const file = existing ?? `${stem}-${sha256.slice(0, 8)}.${ext}`;
+  const target = new URL(encodeURIComponent(file), inbox);
+  if (!existsSync(target)) {
+    const tmp = new URL(`.${encodeURIComponent(file)}.tmp`, inbox);
+    writeFileSync(tmp, bytes);
+    renameSync(tmp, target);
+  }
+  runLibrary(root, 'prepare');
+  // The index ID comes from the file actually served: the prepared derivative when one was needed.
+  const derived = existsSync(new URL('prepared/manifest.json', root))
+    ? z.object({ entries: z.array(z.object({ source: z.string(), outputSha256: z.string() })) })
+      .parse(JSON.parse(readFileSync(new URL('prepared/manifest.json', root), 'utf8'))).entries.find((e) => e.source === file)
+    : undefined;
+  const id = `asset-${(derived?.outputSha256 ?? sha256).slice(0, 12)}`;
+  const metaUrl = new URL(`metadata/${id}.json`, root);
+  const draft = existsSync(metaUrl) ? assetMetadata.safeParse(JSON.parse(readFileSync(metaUrl, 'utf8'))) : undefined;
+  const color = draft?.success ? draft.data.color : { tone: null, temperature: null, dominant: [] };
+  const metadata = assetMetadata.parse({
+    id, title: meta.title, category: meta.category ?? null, subjects: meta.subjects, mood: meta.mood ?? [], art: meta.art ?? [], color,
+    source: { url: meta.url ?? null, author: meta.author ?? null, license: meta.license, attribution: meta.attribution ?? `${meta.source}${meta.author ? `, ${meta.author}` : ''}`.slice(0, 200) },
+  });
+  mkdirSync(new URL('metadata/', root), { recursive: true });
+  writeFileSync(metaUrl, JSON.stringify(metadata, null, 1) + '\n');
+  runLibrary(root, 'index');
+  const entry = loadAssets(root).index.assets.find((a) => a.id === id);
+  if (!entry) throw new Error('The image was saved but could not be indexed; run the index command to see why.');
+  return { id, file, status: entry.status, size: `${entry.width}x${entry.height}`, original: `${info.width}x${info.height}`, prepared: entry.folder === 'prepared' };
 }

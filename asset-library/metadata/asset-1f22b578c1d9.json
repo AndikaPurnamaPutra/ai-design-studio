@@ -1,0 +1,39 @@
+{
+ "id": "asset-1f22b578c1d9",
+ "title": "Woman in an arm balance on a rock, deep blue sky, sea horizon",
+ "category": "fitness",
+ "subjects": [
+  "yoga",
+  "pilates",
+  "woman",
+  "balance",
+  "core",
+  "outdoor",
+  "sky",
+  "sea"
+ ],
+ "mood": [
+  "strong",
+  "calm",
+  "sunny"
+ ],
+ "art": [
+  "low-angle",
+  "full-body",
+  "negative-space"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "cool",
+  "dominant": [
+   "#B1CFEE",
+   "#71B0E9"
+  ]
+ },
+ "source": {
+  "url": "https://stocksnap.io/photo/people-woman-64KGQ6OSBV",
+  "author": "Chevanon",
+  "license": "CC0 1.0 (StockSnap, via Openverse; 960 px copy)",
+  "attribution": null
+ }
+}

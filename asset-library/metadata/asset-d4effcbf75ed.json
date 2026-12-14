@@ -1,0 +1,36 @@
+{
+ "id": "asset-d4effcbf75ed",
+ "title": "Receipt, colour gradient (Fluent UI Color)",
+ "category": "icon",
+ "subjects": [
+  "icon",
+  "receipt",
+  "invoice",
+  "bill"
+ ],
+ "mood": [
+  "friendly",
+  "warm"
+ ],
+ "art": [
+  "flat",
+  "gradient",
+  "vector",
+  "transparent"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "warm",
+  "dominant": [
+   "#FFB252",
+   "#FFD265",
+   "#FE992D"
+  ]
+ },
+ "source": {
+  "url": "https://github.com/microsoft/fluentui-system-icons (fluent-color:receipt-32)",
+  "author": "Microsoft (Fluent UI System Color Icons, via Iconify)",
+  "license": "MIT",
+  "attribution": "Fluent UI System Color Icons by Microsoft, MIT License"
+ }
+}

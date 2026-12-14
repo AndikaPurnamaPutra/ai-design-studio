@@ -1,0 +1,34 @@
+{
+ "id": "asset-bebfe91e7734",
+ "title": "Bakery counter from above, trays of pastries, warm wood, bright daylight",
+ "category": "retail",
+ "subjects": [
+  "bakery",
+  "pastry",
+  "counter",
+  "shop",
+  "small-business",
+  "food"
+ ],
+ "mood": [
+  "bright",
+  "warm",
+  "inviting"
+ ],
+ "art": [
+  "high-angle",
+  "dense-detail",
+  "daylight"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "neutral",
+  "dominant": []
+ },
+ "source": {
+  "url": "https://commons.wikimedia.org/wiki/File:Food_for_sale_on_the_counter_of_Bee_May_Bakery_2026-09-29.jpg",
+  "author": "Andy Li",
+  "license": "CC0 1.0 (public domain dedication)",
+  "attribution": "\"Food for sale on the counter of Bee May Bakery\" by Andy Li, Wikimedia Commons, CC0 (credit optional)"
+ }
+}

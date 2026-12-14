@@ -1,0 +1,38 @@
+{
+ "id": "asset-310d8a06592b",
+ "title": "Player hitting a forehand on a rooftop court, city skyline",
+ "category": "sport",
+ "subjects": [
+  "player",
+  "racket",
+  "ball",
+  "court",
+  "sky",
+  "skyline"
+ ],
+ "mood": [
+  "energetic",
+  "sunny",
+  "bold"
+ ],
+ "art": [
+  "low-angle",
+  "close",
+  "action",
+  "sky-negative-space",
+  "ai-generated"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "cool",
+  "dominant": [
+   "#D0D2D1"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": "Lummi",
+  "license": "Lummi License (free commercial use, no attribution required)",
+  "attribution": "Lummi, Lummi"
+ }
+}

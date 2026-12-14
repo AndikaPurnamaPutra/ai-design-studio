@@ -1,0 +1,38 @@
+{
+ "id": "asset-0d0193586220",
+ "title": "Eight blue tennis courts from above (2 x 4)",
+ "category": "sport",
+ "subjects": [
+  "tennis",
+  "court",
+  "courts",
+  "aerial",
+  "facility"
+ ],
+ "mood": [
+  "calm",
+  "bold",
+  "graphic"
+ ],
+ "art": [
+  "top-down",
+  "aerial",
+  "symmetry",
+  "has-signature-top-right"
+ ],
+ "color": {
+  "tone": "mid",
+  "temperature": "cool",
+  "dominant": [
+   "#65756F",
+   "#0975B6",
+   "#5C6E6A"
+  ]
+ },
+ "source": {
+  "url": "https://commons.wikimedia.org/wiki/File:Tennis,_anyone%3F_(35491038106).jpg",
+  "author": "Michael Seeley",
+  "license": "CC BY 2.0",
+  "attribution": "Michael Seeley, Wikimedia Commons, CC BY 2.0"
+ }
+}

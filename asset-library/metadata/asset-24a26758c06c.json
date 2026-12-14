@@ -1,0 +1,35 @@
+{
+ "id": "asset-24a26758c06c",
+ "title": "Ladang coffee roaster, full landing page (7 sections), long screenshot",
+ "category": "showcase",
+ "subjects": [
+  "ladang",
+  "coffee",
+  "landing-page",
+  "website",
+  "full-page",
+  "showcase"
+ ],
+ "mood": [
+  "calm",
+  "editorial"
+ ],
+ "art": [
+  "ui-screenshot",
+  "full-page",
+  "tall-portrait"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "neutral",
+  "dominant": [
+   "#F7F5F1"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": "AI Design Studio",
+  "license": "Own render (AI Design Studio); photos inside keep their own licences",
+  "attribution": "Rendered with AI Design Studio"
+ }
+}

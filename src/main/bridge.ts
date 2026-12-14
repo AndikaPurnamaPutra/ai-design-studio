@@ -1,12 +1,15 @@
 import {
-  BRIDGE_URL, DEFAULT_PREVIEW_EDGE, MAX_PREVIEW_BYTES, approval, commandResult, credentials, pollReply,
+  BRIDGE_URL, DEFAULT_PREVIEW_EDGE, MAX_PREVIEW_BYTES, RESUME_MS, approval, commandResult, credentials, pollReply,
   type BridgeAction, type BridgeCredentials, type BridgeState, type CommandEnvelope, type ResultInput,
 } from '../bridge';
 import { lookupFonts } from '../schema/fonts';
 import { formaAssets } from '../fixtures/assets';
-import { inspectImage } from '../schema/image';
-import { adoptPageContainer, isPageContainer, renderDesign } from './render';
+import { MAX_IMPORT_BYTES, inspectImage } from '../schema/image';
+import { adoptPageContainer, isPageContainer, releasePageContainer, renderDesign } from './render';
 import { applyEdits, inspectCanvas } from './canvas';
+import { readBlueprint, recordEdits, saveSource } from './stored-blueprint';
+import { MAX_REMEMBERED, keepRemembered, type Remembered } from './remembered';
+import { adoption, type AdoptNode } from './adopt';
 
 type Session = {
   identity: BridgeCredentials;
@@ -29,10 +32,9 @@ function within<T>(operation: Promise<T>, milliseconds: number, message: string)
 class Rejected extends Error {}
 
 const RESUME_RETRY_MS = 2_000;
-const RESUME_WINDOW_MS = 10 * 60 * 1000;
-const MAX_REMEMBERED = 200;
-type Resume = { token: string; document: string; pageId: string; page: string };
-type Remembered = { id: string; name: string; container?: boolean };
+const RESUME_RETRY_MAX_MS = 15_000;
+// expiresAt mirrors the bridge grant; tokens saved by older builds lack it and get a full window.
+type Resume = { token: string; document: string; pageId: string; page: string; expiresAt?: number };
 
 /** clientStorage is best effort: development plugins without a manifest ID may not support it. */
 async function stored<T>(key: string): Promise<T | undefined> {
@@ -40,6 +42,14 @@ async function stored<T>(key: string): Promise<T | undefined> {
 }
 async function store(key: string, value: unknown) {
   try { if (value === undefined) await figma.clientStorage.deleteAsync(key); else await figma.clientStorage.setAsync(key, value); } catch { /* unavailable */ }
+}
+/** Without a manifest ID, Figma cannot keep clientStorage across runs, so the token and frame list die with the plugin. */
+async function canPersist() {
+  if (!figma.pluginId) return false;
+  try {
+    await figma.clientStorage.setAsync('persist-check', 1);
+    return (await figma.clientStorage.getAsync('persist-check')) === 1;
+  } catch { return false; }
 }
 
 async function post(route: string, body: object): Promise<unknown> {
@@ -81,13 +91,18 @@ export function createBridgeController() {
   // Frames the agent created, kept across sessions while the plugin runs and remembered per document.
   const owned = new Map<string, FrameNode>();
   let resume: Resume | undefined;
+  let persistent: boolean | undefined;
   const docName = () => figma.root.name.slice(0, 200) || 'Figma Design';
   const ownedKey = () => `owned:${docName()}`;
 
   async function remember() {
     const items: Remembered[] = [];
-    for (const [id, frame] of owned) if (!frame.removed) items.push({ id, name: frame.name, ...(isPageContainer(id) ? { container: true } : {}) });
-    await store(ownedKey(), items.slice(-MAX_REMEMBERED));
+    for (const [id, frame] of owned) {
+      if (frame.removed) continue;
+      const inPage = frame.parent?.type === 'FRAME' && isPageContainer(frame.parent.id);
+      items.push({ id, name: frame.name, ...(isPageContainer(id) ? { container: true } : {}), ...(inPage ? { inPage: true } : {}) });
+    }
+    await store(ownedKey(), keepRemembered(items));
   }
 
   /** Restores remembered frames that still exist with the same name; anything else stays read-only. */
@@ -102,6 +117,7 @@ export function createBridgeController() {
     }
     const saved = await stored<Resume>('resume');
     if (saved && typeof saved.token === 'string' && /^[0-9a-f]{32}$/.test(saved.token)) resume = saved;
+    persistent = await canPersist();
   })();
 
   function setResume(next: Resume | undefined) {
@@ -110,7 +126,7 @@ export function createBridgeController() {
   }
 
   function update(next: Omit<BridgeState, 'type'>) {
-    state = { type: 'bridge-state', ...next };
+    state = { type: 'bridge-state', ...next, ...(persistent === undefined ? {} : { persistent }) };
     figma.ui.postMessage(state);
   }
 
@@ -150,10 +166,12 @@ export function createBridgeController() {
     await poll(current);
   }
 
+  /** Keeps trying for as long as the grant lives: the AI client may be closed for a while. Backs off to 15 s. */
   async function reconnect() {
     const attempt = ++connectionAttempt;
-    const until = Date.now() + RESUME_WINDOW_MS;
+    const until = resume?.expiresAt ?? Date.now() + RESUME_MS;
     const page = figma.currentPage;
+    let wait = RESUME_RETRY_MS;
     update({ status: 'connecting', page: page.name.slice(0, 200) || 'Page', activity: 'Reconnecting…' });
     while (attempt === connectionAttempt && resume && Date.now() < until) {
       if (figma.currentPage.id !== resume.pageId) break;
@@ -168,7 +186,9 @@ export function createBridgeController() {
           return;
         }
       }
-      await new Promise((resolve) => setTimeout(resolve, RESUME_RETRY_MS));
+      await new Promise((resolve) => setTimeout(resolve, wait));
+      wait = Math.min(wait * 2, RESUME_RETRY_MAX_MS);
+      if (attempt === connectionAttempt) update({ status: 'connecting', page: page.name.slice(0, 200) || 'Page', activity: 'Waiting for the AI client…' });
     }
     if (attempt === connectionAttempt) disconnect('Could not reconnect. Pair again with a new code.');
   }
@@ -228,6 +248,10 @@ export function createBridgeController() {
           }
           return undefined;
         }, replace);
+        if (command.source) {
+          const warning = saveSource(root, command.source);
+          if (warning) warnings.push(warning);
+        }
         if (replace) current.frames.delete(replace.id);
         current.frames.set(root.id, root);
         if (page) current.frames.set(page.id, page);
@@ -245,9 +269,40 @@ export function createBridgeController() {
           check(current, deadline);
           await post('/check', { ...current.identity, requestId });
           check(current, deadline);
-        });
+        }, recordEdits);
         await remember(); // Renames and removals change what can be restored later.
         return { type: command.type, output };
+      }
+      case 'get_blueprint': {
+        const node = await figma.getNodeByIdAsync(command.query.nodeId);
+        let onPage = false;
+        for (let n: BaseNode | null = node; n; n = n.parent) if (n.id === current.page.id) { onPage = true; break; }
+        if (!node || !onPage || !owns(current, node)) throw new Error('get_blueprint is limited to layers created in this session on the approved page.');
+        const output = readBlueprint(node);
+        if (!output) throw new Error('No blueprint is stored on this layer or its parents. Sections rendered before protocol 12, or by a plugin without storage, have none; inspect_design instead.');
+        return { type: command.type, output };
+      }
+      case 'import_canvas_image': {
+        // Only the user's own selection on the approved page: no node IDs from the agent.
+        const selection = current.page.selection;
+        if (selection.length !== 1) throw new Error('Select exactly one image layer on the approved page, then ask again.');
+        const node = selection[0];
+        const fills = 'fills' in node && Array.isArray(node.fills) ? node.fills as readonly Paint[] : [];
+        const fill = [...fills].reverse().find((p): p is ImagePaint => p.type === 'IMAGE' && p.visible !== false && !!p.imageHash);
+        if (!fill) throw new Error('The selected layer has no image fill. Select the image itself (for example, one placed by the Lummi plugin).');
+        const image = figma.getImageByHash(fill.imageHash!);
+        if (!image) throw new Error('Figma could not read that image.');
+        let bytes = await image.getBytesAsync();
+        check(current, deadline);
+        if (bytes.length > MAX_IMPORT_BYTES && 'exportAsync' in node) {
+          // Very large originals (for example 8K PNGs): export the selected layer as a JPEG up to 4096 px instead.
+          const edge = Math.max(node.width, node.height, 1);
+          bytes = await node.exportAsync({ format: 'JPG', constraint: { type: 'SCALE', value: Math.min(3, 4096 / edge) } });
+          check(current, deadline);
+        }
+        if (bytes.length > MAX_IMPORT_BYTES) throw new Error(`The image is larger than ${MAX_IMPORT_BYTES / 1_000_000} MB.`);
+        inspectImage(bytes, false); // PNG, JPEG or GIF only
+        return { type: command.type, output: { name: node.name.slice(0, 200), data: figma.base64Encode(bytes) } };
       }
       case 'export_design_preview': {
         // Session roots, and any frame inside them (such as one section of a page container).
@@ -306,11 +361,29 @@ export function createBridgeController() {
   return {
     async handle(action: BridgeAction) {
       if (action.type === 'bridge-status') {
-        figma.ui.postMessage(state);
+        await restored; // The UI asks once on open; answer with the persistence check included.
+        figma.ui.postMessage({ ...state, ...(persistent === undefined ? {} : { persistent }) });
         return;
       }
       if (action.type === 'bridge-disconnect') {
         userDisconnect();
+        return;
+      }
+      if (action.type === 'bridge-adopt') {
+        // The user, not the agent, hands selected frames over: only from the plugin UI, only on the approved page.
+        const current = session;
+        try {
+          if (!current) throw new Error('Connect first, then select the frame to hand over.');
+          if (figma.currentPage.id !== current.page.id) throw new Error('Open the connected page first.');
+          const { frames, containers } = adoption(figma.currentPage.selection as unknown as AdoptNode[], current.page.id);
+          for (const frame of frames) current.frames.set(frame.id, frame as unknown as FrameNode);
+          for (const id of containers) adoptPageContainer(id);
+          for (const frame of frames) if (frame.parent?.id === current.page.id && !containers.includes(frame.id)) releasePageContainer(frame.id);
+          await remember();
+          update({ ...state, error: undefined, activity: `Handed ${frames.length} frame${frames.length === 1 ? '' : 's'} to the AI.` });
+        } catch (error) {
+          update({ ...state, error: error instanceof Error ? error.message : 'Could not hand over the selection.' });
+        }
         return;
       }
       if (state.status !== 'disconnected') return;
@@ -322,7 +395,7 @@ export function createBridgeController() {
       try {
         const names = { document: document.name.slice(0, 200) || 'Figma Design', page: page.name.slice(0, 200) || 'Page' };
         const { resume: token, ...identity } = approval.parse(await post('/connect', { code: action.code, ...names }));
-        setResume({ token, document: names.document, page: names.page, pageId: page.id });
+        setResume({ token, document: names.document, page: names.page, pageId: page.id, expiresAt: Date.now() + RESUME_MS });
         if (attempt !== connectionAttempt || figma.currentPage.id !== page.id || figma.root.id !== document.id) {
           void post('/disconnect', identity).catch(() => {});
           if (attempt === connectionAttempt) disconnect('The active page changed. Connect again on the intended page.');
