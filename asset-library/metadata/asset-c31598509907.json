@@ -1,0 +1,37 @@
+{
+ "id": "asset-c31598509907",
+ "title": "Cream espresso machine on the right, wide blank warm-white ground",
+ "category": "coffee",
+ "subjects": [
+  "espresso-machine",
+  "coffee",
+  "cups",
+  "kitchen-appliance"
+ ],
+ "mood": [
+  "calm",
+  "minimal",
+  "premium",
+  "soft"
+ ],
+ "art": [
+  "product-shot",
+  "eye-level",
+  "negative-space-left",
+  "soft-light",
+  "cream-palette"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "neutral",
+  "dominant": [
+   "#FAF4F5"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "Lummi License (free commercial use, no attribution required); placed by the user from Lummi",
+  "attribution": "Lummi"
+ }
+}

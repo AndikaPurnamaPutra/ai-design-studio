@@ -2,6 +2,11 @@
 
 User-facing changes to the plugin, MCP tools, skill and libraries. Newest first. Every change that affects setup, tools or behaviour must add an entry here and update [README.md](README.md) and [docs/TUTORIAL.md](docs/TUTORIAL.md) where relevant.
 
+## 2026-12-14
+
+### Added
+- **Asset library: eight coffee photos for Ladang** (Lummi, placed by the user; metadata only, the image files stay local): a cream espresso machine with blank warm-white space (`asset-c31598509907`, Ladang hero), hand picking roasted beans from a crate (`asset-135fd858584e`, Origin), beans in two portafilters seen from above (`asset-5e8fdc1760e4`, Brew), a steel and walnut espresso machine (`asset-3608775f1d9c`), an espresso stream from a bottomless portafilter (`asset-4604d3fd98eb`), hands over a roasting tub (`asset-927c8ee1b350`), a home brewing kit with an orange V60 (`asset-b69137970ea3`) and cupped hands holding beans on dark (`asset-ef3edb1ee182`). The library now holds 105 images.
+
 ## 2026-12-09
 
 ### Fixed (later the same day)

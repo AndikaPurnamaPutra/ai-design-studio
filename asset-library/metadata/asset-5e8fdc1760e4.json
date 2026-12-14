@@ -1,0 +1,39 @@
+{
+ "id": "asset-5e8fdc1760e4",
+ "title": "Roasted beans and ground coffee in two portafilters, top-down on white",
+ "category": "coffee",
+ "subjects": [
+  "coffee-beans",
+  "ground-coffee",
+  "portafilter",
+  "coffee"
+ ],
+ "mood": [
+  "calm",
+  "minimal",
+  "precise",
+  "premium"
+ ],
+ "art": [
+  "top-down",
+  "negative-space-left",
+  "negative-space-top",
+  "soft-light",
+  "white-ground"
+ ],
+ "color": {
+  "tone": "light",
+  "temperature": "neutral",
+  "dominant": [
+   "#D7DCE3",
+   "#E3E7EC",
+   "#CDD1D8"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": "Lummi",
+  "license": "Lummi License (free commercial use, no attribution required); placed by the user from Lummi",
+  "attribution": "Lummi \"Coffee Transformation 1\", placed by the user in Figma"
+ }
+}

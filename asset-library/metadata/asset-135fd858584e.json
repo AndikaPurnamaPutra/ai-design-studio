@@ -1,0 +1,40 @@
+{
+ "id": "asset-135fd858584e",
+ "title": "Hand picking roasted beans from a wooden crate",
+ "category": "coffee",
+ "subjects": [
+  "coffee-beans",
+  "hands",
+  "roasted-coffee",
+  "wooden-crate",
+  "craft"
+ ],
+ "mood": [
+  "warm",
+  "honest",
+  "earthy",
+  "crafted"
+ ],
+ "art": [
+  "close-up",
+  "square",
+  "warm-light",
+  "brown-palette",
+  "texture"
+ ],
+ "color": {
+  "tone": "dark",
+  "temperature": "warm",
+  "dominant": [
+   "#100D0B",
+   "#4E2F17",
+   "#6D4E31"
+  ]
+ },
+ "source": {
+  "url": null,
+  "author": null,
+  "license": "Lummi License (free commercial use, no attribution required); placed by the user from Lummi",
+  "attribution": "Lummi"
+ }
+}
