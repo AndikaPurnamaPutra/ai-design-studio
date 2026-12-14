@@ -169,6 +169,106 @@
    "folder": "prepared"
   },
   {
+   "id": "asset-24a26758c06c",
+   "file": "aids-showcase-ladang-full-page.jpg",
+   "sha256": "24a26758c06ced5ea322a45f693021512d10add41e381838d401f2b0507e0507",
+   "bytes": 529691,
+   "format": "jpeg",
+   "width": 1147,
+   "height": 4096,
+   "aspect": 0.28,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-24a26758c06c",
+    "title": "Ladang coffee roaster, full landing page (7 sections), long screenshot",
+    "category": "showcase",
+    "subjects": [
+     "ladang",
+     "coffee",
+     "landing-page",
+     "website",
+     "full-page",
+     "showcase"
+    ],
+    "mood": [
+     "calm",
+     "editorial"
+    ],
+    "art": [
+     "ui-screenshot",
+     "full-page",
+     "tall-portrait"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "neutral",
+     "dominant": [
+      "#F7F5F1"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": "AI Design Studio",
+     "license": "Own render (AI Design Studio); photos inside keep their own licences",
+     "attribution": "Rendered with AI Design Studio"
+    }
+   },
+   "folder": "prepared"
+  },
+  {
+   "id": "asset-2776152e5a88",
+   "file": "aids-showcase-lunas-full-page.jpg",
+   "sha256": "2776152e5a889d2249f9676b565ffc51554397282fecbd4888ac988242611cf9",
+   "bytes": 599930,
+   "format": "jpeg",
+   "width": 1056,
+   "height": 4096,
+   "aspect": 0.258,
+   "orientation": "portrait",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-2776152e5a88",
+    "title": "Lunas bookkeeping app, full landing page (7 sections), long screenshot",
+    "category": "showcase",
+    "subjects": [
+     "lunas",
+     "bookkeeping",
+     "whatsapp",
+     "landing-page",
+     "website",
+     "full-page",
+     "showcase"
+    ],
+    "mood": [
+     "calm",
+     "editorial"
+    ],
+    "art": [
+     "ui-screenshot",
+     "full-page",
+     "tall-portrait"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "neutral",
+     "dominant": [
+      "#F7F8F5",
+      "#00301B"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": "AI Design Studio",
+     "license": "Own render (AI Design Studio); photos inside keep their own licences",
+     "attribution": "Rendered with AI Design Studio"
+    }
+   },
+   "folder": "prepared"
+  },
+  {
    "id": "asset-bebfe91e7734",
    "file": "bee-may-bakery-counter.jpg",
    "sha256": "bebfe91e77347fab8ec65b18e17616595c92715beb187e2f8cde47187f7654cb",
@@ -4626,6 +4726,309 @@
    }
   },
   {
+   "id": "asset-c752387326ef",
+   "file": "showcase-ladang-hero.png",
+   "sha256": "c752387326ef4d205736c2ef9c3c43dacfd5f69f22a135457d19f293fe56b57a",
+   "bytes": 738907,
+   "format": "png",
+   "width": 1440,
+   "height": 900,
+   "aspect": 1.6,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-c752387326ef",
+    "title": "Ladang coffee hero: cream espresso machine, editorial 'Gayo Espresso'",
+    "category": "showcase",
+    "subjects": [
+     "ladang",
+     "coffee",
+     "espresso-machine",
+     "landing-page",
+     "website",
+     "hero",
+     "showcase"
+    ],
+    "mood": [
+     "calm",
+     "editorial",
+     "premium"
+    ],
+    "art": [
+     "ui-screenshot",
+     "website-hero",
+     "full-frame"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "neutral",
+     "dominant": [
+      "#F9F5F3"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": "AI Design Studio",
+     "license": "Own render (AI Design Studio); photos inside keep their own licences",
+     "attribution": "Rendered with AI Design Studio"
+    }
+   }
+  },
+  {
+   "id": "asset-708c431d8366",
+   "file": "showcase-lentur-hero.png",
+   "sha256": "708c431d8366b8fb5f3d817abaa4e2c20f02c00b7a3626448085ea4775fcf4ff",
+   "bytes": 2053290,
+   "format": "png",
+   "width": 1440,
+   "height": 900,
+   "aspect": 1.6,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-708c431d8366",
+    "title": "LENTUR pilates hero: woman on a hill, giant serif 'Bend, don't break.'",
+    "category": "showcase",
+    "subjects": [
+     "lentur",
+     "pilates",
+     "woman",
+     "portrait",
+     "landing-page",
+     "website",
+     "hero",
+     "showcase"
+    ],
+    "mood": [
+     "bold",
+     "sunny",
+     "confident"
+    ],
+    "art": [
+     "ui-screenshot",
+     "website-hero",
+     "full-frame"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "neutral",
+     "dominant": []
+    },
+    "source": {
+     "url": null,
+     "author": "AI Design Studio",
+     "license": "Own render (AI Design Studio); photos inside keep their own licences",
+     "attribution": "Rendered with AI Design Studio"
+    }
+   }
+  },
+  {
+   "id": "asset-7fac618d7478",
+   "file": "showcase-lunas-hero-16x10.png",
+   "sha256": "7fac618d74782696c9e9e8b400878023bde71e9376a1a560ce3912fd05ed3bad",
+   "bytes": 437536,
+   "format": "png",
+   "width": 1440,
+   "height": 900,
+   "aspect": 1.6,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-7fac618d7478",
+    "title": "Lunas bookkeeping hero, 16:10 with white side margins (uncropped)",
+    "category": "showcase",
+    "subjects": [
+     "lunas",
+     "fintech",
+     "app-cards",
+     "landing-page",
+     "website",
+     "hero",
+     "showcase"
+    ],
+    "mood": [
+     "friendly",
+     "clear",
+     "tidy"
+    ],
+    "art": [
+     "ui-screenshot",
+     "website-hero",
+     "full-frame"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "neutral",
+     "dominant": [
+      "#F6F6F4"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": "AI Design Studio",
+     "license": "Own render (AI Design Studio); photos inside keep their own licences",
+     "attribution": "Rendered with AI Design Studio"
+    }
+   }
+  },
+  {
+   "id": "asset-6931a6450f7c",
+   "file": "showcase-lunas-hero.png",
+   "sha256": "6931a6450f7c62f2a153974d4e27acbd22ffbdae96364d89c41d5026ad074eed",
+   "bytes": 268198,
+   "format": "png",
+   "width": 1440,
+   "height": 960,
+   "aspect": 1.5,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-6931a6450f7c",
+    "title": "Lunas bookkeeping app hero: centred headline with floating sticky note and cards",
+    "category": "showcase",
+    "subjects": [
+     "lunas",
+     "fintech",
+     "app-cards",
+     "landing-page",
+     "website",
+     "hero",
+     "showcase"
+    ],
+    "mood": [
+     "friendly",
+     "clear",
+     "tidy"
+    ],
+    "art": [
+     "ui-screenshot",
+     "website-hero",
+     "full-frame"
+    ],
+    "color": {
+     "tone": "light",
+     "temperature": "neutral",
+     "dominant": [
+      "#F5F5F4"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": "AI Design Studio",
+     "license": "Own render (AI Design Studio); photos inside keep their own licences",
+     "attribution": "Rendered with AI Design Studio"
+    }
+   }
+  },
+  {
+   "id": "asset-4ba0529038e5",
+   "file": "showcase-rute-hero.png",
+   "sha256": "4ba0529038e5370988ceed80a67e0864ccb43580bc847b4fab0b50454ddceb11",
+   "bytes": 2331809,
+   "format": "png",
+   "width": 1440,
+   "height": 900,
+   "aspect": 1.6,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-4ba0529038e5",
+    "title": "RUTE running club hero: runner from above on asphalt, lime CTA",
+    "category": "showcase",
+    "subjects": [
+     "rute",
+     "running",
+     "runner",
+     "asphalt",
+     "landing-page",
+     "website",
+     "hero",
+     "showcase"
+    ],
+    "mood": [
+     "energetic",
+     "urban",
+     "dawn"
+    ],
+    "art": [
+     "ui-screenshot",
+     "website-hero",
+     "full-frame"
+    ],
+    "color": {
+     "tone": "dark",
+     "temperature": "neutral",
+     "dominant": [
+      "#4A5056",
+      "#545B64",
+      "#2A2E32"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": "AI Design Studio",
+     "license": "Own render (AI Design Studio); photos inside keep their own licences",
+     "attribution": "Rendered with AI Design Studio"
+    }
+   }
+  },
+  {
+   "id": "asset-dc26f2229df4",
+   "file": "showcase-volle-hero.png",
+   "sha256": "dc26f2229df4c21a921dfb9e71fba4705d21a4965eae31893cb9b49415dd8703",
+   "bytes": 1758888,
+   "format": "png",
+   "width": 1440,
+   "height": 900,
+   "aspect": 1.6,
+   "orientation": "landscape",
+   "duplicates": [],
+   "status": "ready",
+   "metadata": {
+    "id": "asset-dc26f2229df4",
+    "title": "VOLLÉ tennis club hero: doubles players, giant white wordmark, lime ball",
+    "category": "showcase",
+    "subjects": [
+     "volle",
+     "tennis",
+     "players",
+     "court",
+     "landing-page",
+     "website",
+     "hero",
+     "showcase"
+    ],
+    "mood": [
+     "energetic",
+     "sporty",
+     "bright"
+    ],
+    "art": [
+     "ui-screenshot",
+     "website-hero",
+     "full-frame"
+    ],
+    "color": {
+     "tone": "mid",
+     "temperature": "cool",
+     "dominant": [
+      "#FEFEFE"
+     ]
+    },
+    "source": {
+     "url": null,
+     "author": "AI Design Studio",
+     "license": "Own render (AI Design Studio); photos inside keep their own licences",
+     "attribution": "Rendered with AI Design Studio"
+    }
+   }
+  },
+  {
    "id": "asset-a9ebe1135777",
    "file": "standing-balance-beach-cloudy-sky.jpg",
    "sha256": "a9ebe11357774b917441d5b706aca42fdfb2760a08cb157f0c817748ad505ff4",
@@ -5135,9 +5538,9 @@
  ],
  "rejected": [],
  "totals": {
-  "files": 105,
-  "unique": 105,
-  "ready": 105,
+  "files": 113,
+  "unique": 113,
+  "ready": 113,
   "rejected": 0
  }
 }

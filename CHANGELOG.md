@@ -4,6 +4,9 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 
 ## 2026-12-14
 
+### Added (later the same day)
+- **Asset library: eight showcase renders** (category `showcase`; metadata only, the image files stay local), screenshots of pages the plugin drew, used on the AI Design Studio landing page: full Ladang and Lunas pages as long screenshots (`asset-24a26758c06c`, `asset-2776152e5a88`) and the Ladang, Lunas (two crops), Lentur, Rute and Vollé heroes (`asset-c752387326ef`, `asset-6931a6450f7c`, `asset-7fac618d7478`, `asset-708c431d8366`, `asset-4ba0529038e5`, `asset-dc26f2229df4`). Licence: own render; the photos inside keep their own licences (those inside Lentur, Rute and Vollé are still to be confirmed). The library now holds 113 images.
+
 ### Added
 - **Asset library: eight coffee photos for Ladang** (Lummi, placed by the user; metadata only, the image files stay local): a cream espresso machine with blank warm-white space (`asset-c31598509907`, Ladang hero), hand picking roasted beans from a crate (`asset-135fd858584e`, Origin), beans in two portafilters seen from above (`asset-5e8fdc1760e4`, Brew), a steel and walnut espresso machine (`asset-3608775f1d9c`), an espresso stream from a bottomless portafilter (`asset-4604d3fd98eb`), hands over a roasting tub (`asset-927c8ee1b350`), a home brewing kit with an orange V60 (`asset-b69137970ea3`) and cupped hands holding beans on dark (`asset-ef3edb1ee182`). The library now holds 105 images.
 
