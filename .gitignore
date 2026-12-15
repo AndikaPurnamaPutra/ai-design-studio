@@ -10,8 +10,15 @@ dist/
 design-library/inbox/*
 !design-library/inbox/.gitkeep
 
-# User image assets stay private and local; metadata and the index may be committed by choice
+# User image assets stay private and local
 asset-library/inbox/*
 !asset-library/inbox/.gitkeep
 asset-library/previews/
 asset-library/prepared/
+
+# Built from each user's own photos: metadata and the index stay local
+asset-library/metadata/
+asset-library/index.json
+
+# Old skill versions, kept locally for comparison only
+archive/

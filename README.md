@@ -195,7 +195,7 @@ claude mcp add lucide-icons -- npx -y lucide-icons-mcp@0.1.67 --stdio
 
 Both libraries live in this folder and stay on your Mac.
 
-**`asset-library/`: photos used in designs.** Your own or licensed photos (PNG, JPEG or GIF).
+**`asset-library/`: photos used in designs.** Your own or licensed photos (PNG, JPEG or GIF). A fresh clone has an empty library: the photos, their metadata and the index stay on your Mac and are git-ignored, so the AI uses placeholders until you add photos.
 - One or two photos: import them from Figma (see [Everyday use](#everyday-use)).
 - Many photos: put them in `asset-library/inbox/` and run
   ```sh
@@ -214,7 +214,7 @@ Both libraries live in this folder and stay on your Mac.
 
 ## The design skill
 
-The skill tells the AI how to design. It was rebuilt from first principles on 2026-12-08 and holds only rules that apply to any brand. `get_design_guidelines` serves the same seven modules. The previous skill, with its style files and project recipes, is kept in [archive/skill-v1](archive/skill-v1/) for comparison only.
+The skill tells the AI how to design. It was rebuilt from first principles on 2026-12-08 and holds only rules that apply to any brand. `get_design_guidelines` serves the same seven modules. The previous skill, with its style files and project recipes, was kept locally in `archive/skill-v1/` (git-ignored) for comparison only; it is no longer in the repository.
 
 **Process** ([SKILL.md](skills/figma-design/SKILL.md)):
 1. Brief.

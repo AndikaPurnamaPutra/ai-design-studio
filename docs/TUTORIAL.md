@@ -162,7 +162,7 @@ Kalau gagal:
 
 ### Banyak foto sekaligus: lewat folder (sekitar 10 menit)
 
-1. **Taruh foto di folder inbox:** `asset-library/inbox/`. Hanya foto yang boleh Anda pakai.
+1. **Taruh foto di folder inbox:** `asset-library/inbox/`. Hanya foto yang boleh Anda pakai. Setelah clone, library ini kosong: foto, metadata dan index milik tiap pengguna tetap di laptopnya sendiri dan tidak ikut ke git.
 2. **Biarkan tool merapikannya.** Jalankan:
    ```sh
    node scripts/asset-library.mjs prepare
@@ -265,7 +265,7 @@ Minta AI memakai variabel, misalnya: *"pakai variables dengan nama koleksi ATELI
 
 ### Cara AI mendesain (skill v2)
 
-Pada 8 Desember 2026 skill `figma-design` disusun ulang dari awal. Skill lama tumbuh dari tambalan koreksi satu proyek (VOLLÉ, LENTUR, ATELIER) dan mulai mengajarkan layout, bukan cara berpikir. Skill lama disimpan di folder `archive/skill-v1/` untuk perbandingan, tetapi tidak dimuat lagi.
+Pada 8 Desember 2026 skill `figma-design` disusun ulang dari awal. Skill lama tumbuh dari tambalan koreksi satu proyek (VOLLÉ, LENTUR, ATELIER) dan mulai mengajarkan layout, bukan cara berpikir. Skill lama disimpan di folder `archive/skill-v1/` di laptop pengembang untuk perbandingan. Folder itu tidak ikut di repositori dan tidak dimuat lagi.
 
 Skill baru hanya berisi prinsip yang berlaku untuk brand apa pun:
 - **Proses:** brief → membuka section referensi yang sesuai → 2–3 kerangka yang benar-benar berbeda → memilih satu dan menjelaskan alasannya → render → critique → review satu halaman penuh (untuk halaman dengan dua section atau lebih). Kamu hanya melihat hasil yang lolos critique.
