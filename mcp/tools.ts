@@ -6,7 +6,8 @@ import { DEFAULT_PREVIEW_EDGE, MAX_PREVIEW_BYTES, previewEdge } from '../src/bri
 import { compileBlueprint } from './blueprint.ts';
 import { blueprintExample, guidance } from './guidelines.ts';
 import { KNOWLEDGE_MODULES, knowledge, knowledgeIndex } from './knowledge.ts';
-import { getDesignReferences, loadLibrary, MAX_K } from './references.ts';
+import { DEFAULT_LIBRARY, getDesignReferences, loadLibrary, MAX_K } from './references.ts';
+import { importReference, referenceImport } from './reference-import.ts';
 import { resolveDesignIcons } from './icons.ts';
 import { editList, inspectQuery, MAX_EDITS } from '../src/schema/canvas.ts';
 import { blueprintQuery, MAX_SOURCE_CHARS } from '../src/schema/stored.ts';
@@ -143,6 +144,19 @@ export function createMcp(broker: BridgePort, options: { library?: URL; assets?:
       content: [{ type: 'text', text: JSON.stringify({ ...saved, layer: result.output.name }) }, { type: 'image', mimeType, data }],
       structuredContent: { ...saved, layer: result.output.name },
     };
+  });
+
+  server.registerTool('import_canvas_reference', {
+    description: 'Save the image layer the user has selected on the approved page (for example, a screenshot of a website they like) into the private design-library inbox as a visual reference. Give a short title. Returns the reference ID and its status; a new reference must then be analysed (design-library/README.md) before get_design_references uses it.',
+    inputSchema: referenceImport.shape,
+    annotations: { destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  }, async (args, { signal }) => {
+    const meta = referenceImport.parse(args);
+    const result = await broker.execute({ type: 'import_canvas_image' }, signal);
+    if (result.type !== 'import_canvas_image') throw new Error('Unexpected import response.');
+    const saved = importReference(options.library ?? DEFAULT_LIBRARY, Buffer.from(result.output.data, 'base64'), meta);
+    const output = { ...saved, layer: result.output.name };
+    return { content: [{ type: 'text', text: JSON.stringify(output) }], structuredContent: output };
   });
 
   server.registerTool('export_design_preview', {

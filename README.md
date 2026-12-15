@@ -91,16 +91,18 @@ Detailed steps, screenshots to expect and troubleshooting are in the [tutorial](
 | `get_blueprint` | Yes | The blueprint a session section or root was rendered from, plus every `edit_design` change made to it since, in order, each with the layer path from the section (for example `Copy / Headline`). A child layer resolves to its nearest section. `create_design` keeps the source on the new root as plugin data (up to 70 000 characters; the log keeps the last 100 edits within 20 000 characters). Use it before rebuilding a section with `replace`. Changes made by hand in Figma are not logged, and sections rendered before bridge protocol 12 have no stored blueprint. |
 | `export_design_preview` | Yes | PNG preview of a frame created in this session |
 | `import_canvas_image` | Yes | Saves the image layer the user has selected on the approved page (for example, one placed with the Lummi Figma plugin) into `asset-library/`, with a title, source, licence and subjects. It takes no node ID, and the file stays local. |
+| `import_canvas_reference` | Yes | Saves the image layer the user has selected on the approved page (for example, a screenshot of a website they like) into the private, git-ignored `design-library/inbox/` and re-indexes the library. Takes only a short title, no path or node ID, and shares the plugin command of `import_canvas_image`, so no plugin update is needed. A repeated import reuses the stored file. The reference is `pending` until the agent writes its analysis. |
 
 ## Libraries
 
-- **`design-library/`:** reference screenshots (private, git-ignored) and their written analyses, used for principles, never copied. See [design-library/README.md](design-library/README.md).
-- **`asset-library/`:** your own or licensed photos. Import them with:
+- **`design-library/`:** reference screenshots (private, git-ignored) and their written analyses, used for principles, never copied. Add one by placing the screenshot on the connected Figma page, selecting the image layer and asking the agent to import and analyse it (`import_canvas_reference`), or put many in `design-library/inbox/` and ask for an analysis. See [design-library/README.md](design-library/README.md).
+- **`asset-library/`:** your own or licensed photos (PNG, JPEG or GIF). For one or two photos, place the photo on the connected Figma page, select the image layer itself (not a frame or group) and ask the agent to import it, naming the source so the licence is recorded (`import_canvas_image`). For many photos at once, put them in `asset-library/inbox/` and run:
   ```sh
-  node scripts/asset-library.mjs prepare
-  node scripts/asset-library.mjs index
+  node scripts/asset-library.mjs prepare   # ≤ 4 MB copies and metadata drafts
+  node scripts/asset-library.mjs index     # gives each photo its ID
+  node scripts/asset-library.mjs pending   # lists photos still missing subjects or a licence
   ```
-  Originals stay untouched. See [asset-library/README.md](asset-library/README.md). A transparent PNG cut-out with the same framing as its source photo (for example `asset-dfcffe13ea81` over `asset-b3a11de0a693`) can be layered above a headline to put the type behind the subject.
+  then fill in `metadata/<asset-id>.json` and run `index` again. Originals stay untouched. See [asset-library/README.md](asset-library/README.md). A transparent PNG cut-out with the same framing as its source photo (for example `asset-dfcffe13ea81` over `asset-b3a11de0a693`) can be layered above a headline to put the type behind the subject.
 
 ## Development
 
@@ -112,7 +114,7 @@ npm run build
 node scripts/sync-skill.mjs                           # after editing skills/figma-design
 ```
 
-After changing code in `mcp/` or `src/`, rebuild, restart the AI client (in VS Code: **Developer: Reload Window**) and reopen the plugin. A running MCP server keeps its old code and tool list until it restarts. When the bridge protocol changes, the restarted client stops the older bridge by itself after verifying it is yours (same private secret and process); a newer or unverified bridge is never stopped. Pair the plugin again afterwards.
+After changing code in `mcp/` or `src/`, rebuild, restart the AI client (in VS Code: **Developer: Reload Window**) and reopen the plugin. A running MCP server keeps its old code and tool list until it restarts. When the bridge protocol changes, the restarted client stops the older bridge by itself after verifying it is yours (same private secret and process); a newer or unverified bridge is never stopped. The plugin then reconnects by itself; pair again only if its 12-hour token has expired or you pressed Disconnect.
 
 The design history and decisions are in [docs/](docs/): architecture in [05](docs/05-SYSTEM-ARCHITECTURE.md), Blueprint features in [13](docs/13-POC04B-EXPRESSIVENESS.md) and [14](docs/14-POC04C-COMPOSITION.md), references in [15](docs/15-POC04E-REFERENCES.md), assets in [16](docs/16-POC05A-ASSETS.md), the craft studies in [17](docs/17-STUDY-GRANGER.md) and [18](docs/18-STUDY-ATELIER-RESTRAINT.md).
 

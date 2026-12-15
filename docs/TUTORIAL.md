@@ -139,20 +139,41 @@ Tips brief yang baik: sebutkan nama brand, jenis bisnis, halaman yang diinginkan
 
 ## 7. Menambahkan foto
 
-Foto adalah faktor terbesar yang membuat desain terasa profesional.
+Foto adalah faktor terbesar yang membuat desain terasa profesional. AI hanya bisa memakai foto yang sudah ada di library-nya. Ada dua cara memasukkan foto: lewat Figma (paling mudah, untuk satu atau dua foto) dan lewat folder (untuk banyak foto sekaligus).
 
-1. Unduh foto dari sumber berlisensi, misalnya Unsplash, Pexels atau Lummi, atau gunakan foto Anda sendiri.
-2. Taruh foto di `asset-library/inbox/`.
-3. Jalankan:
+### Cara cepat: impor dari Figma (sekitar 1 menit)
+
+1. **Taruh foto di halaman Figma yang terhubung.** Seret dari Mac Anda, atau masukkan lewat plugin **Lummi** (Plugins → Lummi). Format PNG, JPEG atau GIF, dan hanya foto yang boleh Anda pakai: Unsplash, Pexels, Lummi atau foto sendiri.
+2. **Pilih fotonya saja.** Klik layer gambarnya sendiri, bukan frame atau grup di luarnya.
+3. **Minta AI mengimpornya.** Di Claude/Codex, ketik misalnya: *"Import the image I selected, it's from Unsplash"*. Sebutkan asal fotonya supaya AI mencatat lisensi yang benar.
+
+AI menyimpan salinannya di `asset-library/` lengkap dengan judul, sumber, lisensi dan subjek, lalu langsung bisa memakainya di desain. Gambar besar dikecilkan otomatis (≤ 4 MB, ≤ 4096 px). Kalau file aslinya lebih dari 10 MB (misalnya PNG 8K dari Lummi), plugin mengekspor layer itu sebagai JPEG berukuran maksimal 4096 px.
+
+AI tidak bisa membaca gambar lain di file Anda: tool ini hanya mengambil layer yang sedang Anda pilih di halaman yang di-approve. File gambar tetap di komputer Anda dan tidak masuk git.
+
+Kalau gagal:
+- `Select exactly one image layer on the approved page…`: klik satu foto saja, di halaman yang terhubung, lalu minta lagi.
+- `The selected layer has no image fill…`: yang terpilih frame atau grup. Klik gambar di dalamnya.
+- AI tidak punya tool impor: tutup dan buka ulang plugin, lalu jalankan Reload Window di VS Code.
+
+### Banyak foto sekaligus: lewat folder (sekitar 10 menit)
+
+1. **Taruh foto di folder inbox:** `asset-library/inbox/`. Hanya foto yang boleh Anda pakai.
+2. **Biarkan tool merapikannya.** Jalankan:
    ```sh
-   node scripts/asset-library.mjs prepare   # rapikan nama, perkecil file > 4 MB, buat draft metadata
+   node scripts/asset-library.mjs prepare
    node scripts/asset-library.mjs index
-   node scripts/asset-library.mjs pending   # lihat apa yang masih perlu diisi
+   node scripts/asset-library.mjs pending
    ```
-4. Buka `asset-library/metadata/<asset-id>.json` dan isi field berikut:
-   - `subjects`, `mood`, `art`: apa yang ada di foto dan nuansanya.
+   - `prepare` membuat salinan yang lebih kecil untuk Figma (≤ 4 MB) dan draft metadata. Foto asli tidak diubah.
+   - `index` memberi setiap foto nama sendiri, yaitu ID-nya, misalnya `asset-0228fb6d8308`.
+   - `pending` menampilkan foto yang deskripsinya belum lengkap.
+3. **Deskripsikan setiap foto dengan beberapa kata.** Buka `asset-library/metadata/<asset-id>.json`; ganti `<asset-id>` dengan ID dari `pending`. Isi:
+   - `subjects`, `category`, `mood`, `art`: apa yang ada di foto, kategorinya, nuansanya dan gaya pengambilannya.
    - `source.license`, misalnya "Unsplash License"; `source.author` (nama fotografer); dan `source.url`.
-5. Jalankan `index` lagi. Foto yang punya subjek **dan** lisensi akan berstatus `ready` dan bisa dipakai AI.
+
+   AI memilih foto dari kata-kata ini, bukan dengan melihat fotonya.
+4. **Jalankan `index` sekali lagi.** Foto yang punya subjek **dan** lisensi akan berstatus `ready` dan bisa dipakai AI.
 
 Foto asli tidak pernah diubah atau diunggah. Folder `inbox/` dan `prepared/` tidak ikut masuk ke git.
 
@@ -299,24 +320,28 @@ Pelajaran pertama dari latihan hero SaaS (Lunas):
 
 ### Sumber foto
 
-- **Aset dari Lummi (lummi.ai):** gratis untuk komersial dan tanpa atribusi, tetapi syarat Lummi melarang pengunduhan otomatis. Masukkan gambarnya ke canvas lewat plugin Figma Lummi, lalu minta AI mengimpornya (lihat "Impor gambar dari canvas"), atau unduh sendiri ke `asset-library/inbox/`. File gambar tetap lokal dan tidak masuk git.
+- **Aset dari Lummi (lummi.ai):** gratis untuk komersial dan tanpa atribusi, tetapi syarat Lummi melarang pengunduhan otomatis. Masukkan gambarnya ke canvas lewat plugin Figma Lummi, lalu minta AI mengimpornya (lihat "Cara cepat: impor dari Figma" di atas), atau unduh sendiri ke `asset-library/inbox/`. File gambar tetap lokal dan tidak masuk git.
 - **Foto cut-out untuk judul di belakang subjek:** library sekarang punya versi cut-out (latar dihapus oleh UI designer) dari potret bukit LENTUR, `asset-dfcffe13ea81`, dengan framing yang sama persis dengan foto aslinya. Taruh foto asli, lalu judul, lalu cut-out di posisi yang sama, sehingga judul tampak berada di belakang kepala. Lisensinya mengikuti Lummi dan masih perlu dikonfirmasi.
 - **Sumber foto terbuka:** AI hanya mengunduh langsung dari API terbuka (Openverse dan Wikimedia Commons). Commons menyimpan foto Unsplash lama berlisensi CC0 dalam resolusi penuh (nama file "… (Unsplash).jpg"). AI tidak pernah mengakali proteksi bot sebuah situs.
 
-### Impor gambar dari canvas (misalnya dari plugin Lummi)
-
-1. Di Figma, buka plugin **Lummi** (Plugins → Lummi), cari gambar, lalu masukkan ke halaman yang sudah terhubung.
-2. Klik gambar itu sampai terseleksi. Pilih satu layer saja: gambarnya sendiri, bukan frame di luarnya.
-3. Di Claude/Codex, ketik misalnya: *"impor gambar yang aku pilih, ini dari Lummi"*.
-4. AI menyimpannya ke `asset-library/` lengkap dengan judul, sumber, lisensi dan subjek, lalu langsung bisa memakainya di desain. Gambar besar dikecilkan otomatis (≤ 4 MB, ≤ 4096 px). Kalau file aslinya lebih dari 10 MB (misalnya PNG 8K dari Lummi), plugin mengekspor layer itu sebagai JPEG berukuran maksimal 4096 px.
-
-AI tidak bisa membaca gambar lain di file Anda: tool ini hanya mengambil layer yang sedang Anda pilih di halaman yang di-approve. File gambar tetap di komputer Anda dan tidak masuk git. Fitur ini butuh plugin versi terbaru: tutup dan buka ulang plugin, lalu jalankan Reload Window di VS Code.
-
 ## 8. Menambahkan referensi desain
 
-1. Taruh screenshot website yang Anda sukai di `design-library/inbox/`. Folder ini privat dan tidak masuk git.
-2. Minta AI menganalisis referensi baru. Hasil analisisnya tersimpan di `design-library/analysis/`.
-3. Mulai saat itu, setiap brief akan memakai **prinsip** dari referensi tersebut. Tata letak, brand dan teksnya tidak pernah disalin.
+Referensi adalah screenshot website yang Anda sukai. AI mempelajari **prinsip**-nya (tipografi, komposisi, warna), tidak pernah menyalin tata letak, brand atau teksnya.
+
+### Cara cepat: impor dari Figma (sekitar 2 menit)
+
+1. **Taruh screenshot di halaman Figma yang terhubung.** Seret dari Mac Anda, atau tempel (Cmd+V). Format PNG, JPEG atau GIF.
+2. **Pilih screenshot-nya saja.** Klik layer gambarnya sendiri, bukan frame atau grup di luarnya.
+3. **Minta AI mengimpor dan menganalisisnya.** Di Claude/Codex, ketik misalnya: *"Import the screenshot I selected as a design reference and analyse it"*.
+
+AI menyimpan salinannya di `design-library/inbox/` (privat, tidak masuk git) lewat tool `import_canvas_reference`, lalu menulis analisisnya di `design-library/analysis/`. Mulai saat itu, setiap brief memakai prinsip dari referensi tersebut. Screenshot yang sama yang diimpor dua kali tetap satu referensi.
+
+Pesan error saat gagal sama dengan impor foto (lihat bagian 7).
+
+### Banyak screenshot sekaligus: lewat folder
+
+1. Taruh screenshot di `design-library/inbox/`.
+2. Minta AI menganalisis referensi baru. AI menganalisisnya per lima gambar.
 
 ## 9. Font
 
@@ -332,17 +357,19 @@ Figma hanya bisa memakai font yang terpasang di Mac Anda, ditambah Google Fonts 
 
 Setelah `git pull`, atau setelah AI mengubah kode:
 
+Cara paling mudah: minta AI di Claude/Codex, misalnya *"Update AI Design Studio: install, test, build and sync the skill"*. AI menjalankan perintah berikut di folder proyek. Anda juga bisa menjalankannya sendiri:
+
 ```sh
 npm ci            # jika package.json berubah
 npm test
-FIGMA_PLUGIN_ID='123456789' npm run build
+npm run build     # memakai ID plugin yang tersimpan di .figma-plugin-id
 node scripts/sync-skill.mjs
 ```
 
 Lalu:
 1. Restart AI client. Di VS Code: **Cmd+Shift+P → Developer: Reload Window**.
-2. Plugin biasanya tersambung kembali sendiri (*Reconnecting…*). Pairing ulang dengan kode baru hanya perlu kalau token 12 jam sudah habis atau Anda menekan Disconnect. Kalau versi protokol naik, AI client yang baru otomatis menghentikan bridge lama milik Anda sendiri (identitasnya dicek dulu), jadi Anda tidak perlu menunggu atau menghentikan proses secara manual.
-3. Lakukan pairing ulang (langkah 5).
+2. Tutup dan buka ulang plugin di Figma, supaya Figma menjalankan build yang baru.
+3. Plugin biasanya tersambung kembali sendiri (*Reconnecting…*), tanpa kode baru. Pairing ulang (langkah 5) hanya perlu kalau token 12 jam sudah habis atau Anda menekan Disconnect. Kalau versi protokol naik, AI client yang baru otomatis menghentikan bridge lama milik Anda sendiri (identitasnya dicek dulu), jadi Anda tidak perlu menunggu atau menghentikan proses secara manual.
 
 Server MCP yang masih berjalan memakai kode lama sampai di-restart. Kalau tool baru tidak muncul, penyebabnya hampir selalu ini.
 

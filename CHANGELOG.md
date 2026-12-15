@@ -2,6 +2,16 @@
 
 User-facing changes to the plugin, MCP tools, skill and libraries. Newest first. Every change that affects setup, tools or behaviour must add an entry here and update [README.md](README.md) and [docs/TUTORIAL.md](docs/TUTORIAL.md) where relevant.
 
+## 2026-12-15
+
+### Added
+- **`import_canvas_reference` tool: add a design reference from Figma.** Place a screenshot of a website you like on the connected page, select the image layer and ask the agent to import it as a reference. The image is saved in the private, git-ignored `design-library/inbox/` under a server-chosen name, the library is re-indexed, and the tool returns the reference ID with status `pending` and the next step (write the analysis). It takes only a short title: no path and no node ID. It reuses the plugin command of `import_canvas_image`, so the bridge protocol stays 12 and the Figma plugin needs no update; restart the AI client (**Developer: Reload Window**) so the MCP server lists the new tool. Importing the same image twice keeps one file and one ID. `scripts/design-library.mjs` now honours `DESIGN_LIBRARY=<dir>`, like `ASSET_LIBRARY` for photos. Covered by a mock-bridge test; not yet verified in Figma Desktop.
+
+### Changed
+- **Docs: updating after a change.** The update section now starts with asking the agent to run the commands, and `npm run build` no longer shows `FIGMA_PLUGIN_ID=…`, because the ID saved by `npm run plugin-id` is used automatically.
+- **Docs: adding photos starts with the Figma import.** TUTORIAL section 7 now opens with the quick route (place the photo on the connected page, select the image layer, ask the agent to import it, about a minute), with the plugin's real error messages and their fixes, and keeps the folder route for many photos at once, with a one-line meaning for `prepare`, `index` and `pending` and the full list of fields `pending` checks (`category` was missing). The separate "Impor gambar dari canvas" section was merged into it. README describes both routes.
+- **Docs: updating after a change.** TUTORIAL section 10 now says to close and reopen the plugin in Figma so it runs the new build, and no longer ends with "pair again": the plugin reconnects by itself, and pairing is needed only when the 12-hour token has expired or after Disconnect. The same correction is in README.
+
 ## 2026-12-14
 
 ### Added (later the same day)

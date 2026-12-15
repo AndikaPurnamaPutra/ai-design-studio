@@ -10,7 +10,7 @@ import blueprint from './fixtures/forma-blueprint.json' with { type: 'json' };
 const fixture = JSON.parse(readFileSync(new URL('../src/fixtures/forma.json', import.meta.url)));
 const input = { document: 'Test file', page: 'Test page' };
 const output = { type: 'create_design', output: { nodeId: '1:23', warnings: ['Used Inter Regular for a missing face.'] } };
-const names = ['create_design', 'edit_design', 'export_design_preview', 'get_asset_preview', 'get_available_fonts', 'get_blueprint', 'get_connection_status', 'get_design_guidelines', 'get_design_references', 'import_canvas_image', 'inspect_design', 'search_assets'];
+const names = ['create_design', 'edit_design', 'export_design_preview', 'get_asset_preview', 'get_available_fonts', 'get_blueprint', 'get_connection_status', 'get_design_guidelines', 'get_design_references', 'import_canvas_image', 'import_canvas_reference', 'inspect_design', 'search_assets'];
 const call = (client, name, args = {}) => client.callTool({ name, arguments: args });
 const result = (reply) => JSON.parse(reply.content[0].text);
 
@@ -176,6 +176,52 @@ test('MCP SDK discovers all tools and validates create_design before dispatch', 
   const image = await preview;
   assert.deepEqual(image.structuredContent, { width: 760, height: 555, bytes: png.length });
   assert.deepEqual(image.content, [{ type: 'image', mimeType: 'image/png', data: png.toString('base64') }]);
+});
+
+test('import_canvas_reference saves the selected image as a pending reference in the design library', async () => {
+  const { mkdtempSync, readdirSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { pathToFileURL } = await import('node:url');
+  const { encodePng } = await import('../scripts/synthetic-png.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'ads-ref-'));
+  try {
+    const broker = createSessionBroker();
+    const local = attachLocal(broker, 'ref-test');
+    const identity = broker.approve({ ...input, code: broker.status(local.identity).approvalCode });
+    const server = createMcp(local, { library: pathToFileURL(dir + '/') });
+    const client = new Client({ name: 'test', version: '1.0.0' });
+    const [a, b] = InMemoryTransport.createLinkedPair();
+    await Promise.all([server.connect(a), client.connect(b)]);
+    assert.equal((await call(client, 'import_canvas_reference', {})).isError, true, 'a title is required');
+    const { tools } = await client.listTools();
+    assert.deepEqual(Object.keys(tools.find((t) => t.name === 'import_canvas_reference').inputSchema.properties), ['title'], 'the only input is a title: no path or node ID');
+    const png = encodePng(48, 30, (x, y) => [x * 5, y * 8, 120, 255]);
+    const send = async (title) => {
+      const pending = call(client, 'import_canvas_reference', { title });
+      await new Promise((resolve) => setImmediate(resolve));
+      const job = broker.poll(identity);
+      assert.deepEqual(job.command, { type: 'import_canvas_image' }, 'the plugin command is shared and carries no node ID or path');
+      broker.complete({ ...identity, requestId: job.requestId, result: { type: 'import_canvas_image', output: { name: 'Screenshot', data: png.toString('base64') } } });
+      const reply = await pending;
+      assert.equal(reply.isError, undefined, reply.content?.[0]?.text);
+      return reply.structuredContent;
+    };
+    const saved = await send('Studio homepage hero');
+    assert.match(saved.id, /^ref-[0-9a-f]{12}$/);
+    assert.equal(saved.status, 'pending');
+    assert.equal(saved.size, '48x30');
+    assert.match(saved.file, /^studio-homepage-hero-[0-9a-f]{8}\.png$/);
+    assert.match(saved.next, /analysis/);
+    assert.deepEqual(readdirSync(join(dir, 'inbox')), [saved.file]);
+    const index = JSON.parse(readFileSync(join(dir, 'index.json'), 'utf8'));
+    assert.equal(index.references[0].id, saved.id);
+    const again = await send('Another title');
+    assert.equal(again.id, saved.id);
+    assert.equal(again.file, saved.file, 'a re-import reuses the stored file');
+    assert.equal(again.reused, true);
+    assert.deepEqual(readdirSync(join(dir, 'inbox')), [saved.file]);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 test('import_canvas_image saves only the selected image, with server-named files, metadata and an index entry', async () => {
