@@ -103,6 +103,9 @@ export const bridgeState = z.strictObject({
   // until when the plugin reconnects by itself (epoch ms).
   document: name.optional(),
   frames: z.number().int().min(0).max(100_000).optional(),
+  // The layer the running (or last) command works on, named from the IDs in the command, never from the user's
+  // selection; "selected" marks the one command that does use the selection (saving the selected image).
+  target: z.strictObject({ name, rel: z.enum(['in', 'below', 'replacing', 'selected']) }).optional(),
   until: z.number().int().optional(),
 });
 

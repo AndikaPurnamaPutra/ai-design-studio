@@ -1,6 +1,6 @@
 import {
   BRIDGE_URL, DEFAULT_PREVIEW_EDGE, MAX_PREVIEW_BYTES, RESUME_MS, approval, commandResult, credentials, pollReply,
-  type BridgeAction, type BridgeCredentials, type BridgeSelection, type BridgeState, type CommandEnvelope, type ResultInput,
+  type BridgeAction, type BridgeCommand, type BridgeCredentials, type BridgeSelection, type BridgeState, type CommandEnvelope, type ResultInput,
 } from '../bridge';
 import { lookupFonts } from '../schema/fonts';
 import { formaAssets } from '../fixtures/assets';
@@ -329,6 +329,34 @@ export function createBridgeController() {
     }
   }
 
+  /** Names what a command works on, from its own node IDs (the nearest session frame or section), for the UI. */
+  async function describe(current: Session, command: BridgeCommand): Promise<BridgeState['target']> {
+    const named = async (id: string) => {
+      const node = await figma.getNodeByIdAsync(id).catch(() => null);
+      let at: BaseNode | null = node;
+      while (at && !current.frames.has(at.id) && at.parent && at.parent.type !== 'PAGE') at = at.parent;
+      return (at ?? node)?.name.slice(0, 200) || undefined;
+    };
+    const target = async (id: string | undefined, rel: 'in' | 'below' | 'replacing') => {
+      const name = id ? await named(id) : undefined;
+      return name ? { name, rel } : undefined;
+    };
+    switch (command.type) {
+      case 'create_design':
+        if (command.replace) return target(command.replace, 'replacing');
+        return command.appendTo ? target(command.appendTo, isPageContainer(command.appendTo) ? 'in' : 'below') : undefined;
+      case 'edit_design': return target(command.edits[0]?.id, 'in');
+      case 'inspect_design': return target(command.query.nodeId, 'in');
+      case 'get_blueprint': return target(command.query.nodeId, 'in');
+      case 'export_design_preview': return target(command.nodeId, 'in');
+      case 'import_canvas_image': {
+        const picked = current.page.selection;
+        return { name: picked.length === 1 ? picked[0].name.slice(0, 200) || 'Image' : `${picked.length} layers`, rel: 'selected' };
+      }
+      default: return undefined;
+    }
+  }
+
   async function poll(current: Session) {
     try {
       check(current);
@@ -336,7 +364,8 @@ export function createBridgeController() {
       check(current);
       if (command) {
         const context = { status: 'connected' as const, sessionId: current.identity.sessionId, page: current.page.name.slice(0, 200) || 'Page' };
-        update({ ...context, activity: `Running ${command.command.type}…` });
+        const target = await describe(current, command.command).catch(() => undefined);
+        update({ ...context, activity: `Running ${command.command.type}…`, ...(target ? { target } : {}) });
         let result: ResultInput['result'];
         try {
           result = commandResult.parse(await within(
@@ -349,7 +378,7 @@ export function createBridgeController() {
         await post('/result', { ...current.identity, requestId: command.requestId, result });
         check(current);
         update({
-          ...context, activity: `${command.command.type} ${result.type === 'error' ? 'failed' : 'completed'}.`,
+          ...context, activity: `${command.command.type} ${result.type === 'error' ? 'failed' : 'completed'}.`, ...(target ? { target } : {}),
           error: result.type === 'error' ? result.message : undefined,
         });
       }

@@ -1172,3 +1172,24 @@ test('a canvas selection change tells the UI what could be handed over, by name 
   assert.deepEqual(last(), { type: 'bridge-selection', count: 0, names: [], owned: 0 });
   assert.equal(existing.name, 'Existing user layer'); // nothing was changed
 });
+
+test('the working state names the frame from the command, not from the user selection', async () => {
+  const ids = {};
+  const { plugin } = await runSequence([
+    () => ({ type: 'create_design', design: editable }),
+    ([made], mock) => {
+      const root = mock.page.children.find((n) => n.id === made.output.nodeId);
+      ids.headline = findName(root, 'Headline').id;
+      mock.page.selection = [mock.existing]; // the user clicks a different layer meanwhile
+      return { type: 'edit_design', edits: [{ op: 'text', id: ids.headline, text: 'Named target' }] };
+    },
+    (_, mock) => { mock.page.selection = [mock.existing]; return { type: 'import_canvas_image' }; },
+  ]);
+  const states = plugin.messages.filter((m) => m.type === 'bridge-state').map((m) => JSON.parse(JSON.stringify(m)));
+  const running = (kind) => states.find((m) => m.activity === `Running ${kind}…`);
+  // The edit names the session frame it changes (the root), not the selected user layer.
+  assert.deepEqual(running('edit_design').target, { name: 'Editable', rel: 'in' });
+  // Saving the selected image is the one command that uses the selection, and says so.
+  assert.deepEqual(running('import_canvas_image').target, { name: 'Existing user layer', rel: 'selected' });
+  assert.equal(running('create_design').target, undefined);
+});

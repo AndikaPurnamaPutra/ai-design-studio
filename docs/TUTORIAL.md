@@ -102,8 +102,9 @@ Cara membaca panel plugin:
 - Panelnya tenang: satu kalimat di atas menjelaskan keadaan, lalu aktivitas AI sebagai linimasa. Mode gelap Figma ikut terpakai.
 - **Kalimat di atas** menunjukkan keadaan saat ini:
   - titik hijau yang "bernapas" dan *Siap*, dengan chip nama halaman tempat hasil akan muncul;
-  - nama tugas yang berkilau pelan, hitungan detik dan garis progres tipis saat AI bekerja (misalnya *Membuat desain…*);
-  - tanda centang dan *Desainmu sudah di canvas, terpilih* beberapa detik setelah desain selesai.
+  - nama tugas yang berkilau pelan **beserta frame yang dikerjakan AI**, hitungan detik dan garis progres tipis saat AI bekerja (misalnya *Merevisi layer di* `LADANG — Pricing`, atau *Menambah section di bawah* `Tutorial — 04`). Nama frame itu diambil dari perintah AI, bukan dari pilihanmu: kalau kamu mengklik frame lain sambil menunggu, AI tetap mengerjakan frame yang tertulis. Satu-satunya pengecualian adalah *Menyimpan gambar pilihanmu* (impor foto atau referensi): perintah ini memakai gambar yang terpilih, jadi panel memintamu membiarkannya tetap terpilih sampai selesai;
+  - tanda centang dan *Desainmu sudah di canvas, terpilih* beberapa detik setelah desain baru selesai, atau *Perubahan sudah di canvas, di* `nama frame` setelah revisi.
+- Setiap baris di **Aktivitas** juga menyebut frame yang dikerjakan.
 - Di bawah kalimat *Siap*, satu baris kecil menyebut berapa frame yang boleh diedit AI dan sampai jam berapa plugin tersambung sendiri tanpa kode baru.
 - **Aktivitas** adalah linimasa perintah terakhir dengan jamnya: titik hijau berhasil, merah gagal, hitam berdenyut sedang berjalan. Kalau satu perintah gagal, sebabnya ditulis di bawahnya dengan bahasa biasa, misalnya *Pilih tepat satu layer gambar di halaman ini*.
 - **Contoh permintaan** muncul sebagai chip selama belum ada aktivitas; klik satu untuk menyalinnya.

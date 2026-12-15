@@ -30,9 +30,13 @@ const T = {
     pairSentence: 'Tempel kode dari AI-mu untuk menyambungkan halaman ini.',
     howGet: 'Cara mendapat kode', how1: 'Buka Claude Code atau Codex', how2: 'Salin “Minta kode pairing Figma”', how3: 'Kirim, lalu tempel balasannya di atas',
     readySentence: (page: ReactNode) => <>Siap. Tulis permintaanmu di Claude atau Codex; hasilnya muncul di {page}</>,
+    rel: { in: 'di', below: 'di bawah', replacing: 'untuk mengganti' } as Record<string, string>,
+    createRel: { below: 'Menambah section di bawah', in: 'Menambah section ke', replacing: 'Menggambar ulang' } as Record<string, string>,
+    savingSelected: 'Menyimpan gambar pilihanmu', keepSelected: 'Biarkan tetap terpilih sampai selesai; hanya perintah ini yang memakai pilihanmu.',
     selNone: 'Tidak ada yang dipilih di canvas.',
     selMore: (n: number) => `+${n} lagi`, selOwned: (all: boolean) => all ? 'Sudah diserahkan: AI bisa mengeditnya.' : 'Sebagian sudah diserahkan; sisanya baru terlihat oleh AI setelah kamu serahkan.',
-    selPrivate: 'AI baru melihatnya setelah kamu serahkan.',
+    selPrivate: 'AI baru melihatnya setelah kamu serahkan.', selInUse: 'Sedang disimpan sekarang. Jangan ganti pilihan dulu.',
+    revisedSentence: (name: ReactNode) => <>Perubahan sudah di canvas, di {name}</>,
     selected: 'Pilihanmu',
     selReasons: { 'Only frames can be handed to the AI.': 'Hanya frame yang bisa diserahkan ke AI.', 'Select a top-level frame on the connected page.': 'Pilih frame paling luar, bukan layer di dalamnya.', 'Open the connected page first.': 'Buka halaman yang tersambung dulu.' } as Record<string, string>,
     editableShort: (n: number) => n === 0 ? 'belum ada frame' : `${n} frame bisa diedit`, untilShort: (t: string) => `sambung sendiri s/d ${t}`,
@@ -102,9 +106,13 @@ const T = {
     pairSentence: 'Paste the code from your AI to connect this page.',
     howGet: 'How to get a code', how1: 'Open Claude Code or Codex', how2: 'Copy “Give me a Figma pairing code”', how3: 'Send it, then paste the reply above',
     readySentence: (page: ReactNode) => <>Ready. Write your request in Claude or Codex; it appears on {page}</>,
+    rel: { in: 'in', below: 'below', replacing: 'to replace' } as Record<string, string>,
+    createRel: { below: 'Adding a section below', in: 'Adding a section to', replacing: 'Redrawing' } as Record<string, string>,
+    savingSelected: 'Saving your selected image', keepSelected: 'Keep it selected until this finishes; only this command uses your selection.',
     selNone: 'Nothing selected on the canvas.',
     selMore: (n: number) => `+${n} more`, selOwned: (all: boolean) => all ? 'Already handed over: the AI can edit it.' : 'Partly handed over; the AI sees the rest only after you hand it over.',
-    selPrivate: 'The AI only sees it after you hand it over.',
+    selPrivate: 'The AI only sees it after you hand it over.', selInUse: 'Being saved right now. Keep it selected.',
+    revisedSentence: (name: ReactNode) => <>The changes are on the canvas, in {name}</>,
     selected: 'Your selection',
     selReasons: { 'Only frames can be handed to the AI.': 'Only frames can be handed to the AI.', 'Select a top-level frame on the connected page.': 'Select the outer frame, not a layer inside it.', 'Open the connected page first.': 'Open the connected page first.' } as Record<string, string>,
     editableShort: (n: number) => n === 0 ? 'no frames yet' : `${n} frame${n === 1 ? '' : 's'} editable`, untilShort: (t: string) => `reconnects until ${t}`,
@@ -169,7 +177,8 @@ function friendly(error?: string) {
   return error;
 }
 
-type Entry = { id: number; kind: string; ok: boolean; at: number; error?: string };
+type Entry = { id: number; kind: string; ok: boolean; at: number; error?: string; target?: string };
+type Target = BridgeState['target'];
 type Now = 'idle' | 'busy' | 'done';
 
 function send(action: BridgeAction) {
@@ -200,17 +209,28 @@ const clock = (at: number) => new Date(at).toLocaleTimeString(lang === 'id' ? 'i
 
 const Check = () => <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
+const Chip = ({ name }: { name: string }) => <span className="page" title={name}><span className="chip-name">{name}</span></span>;
+
+/** The working sentence names the frame from the command itself, so a click elsewhere is never mistaken for the AI's target. */
+function busyLine(kind: string | undefined, target: Target) {
+  const label = (T.running[kind ?? ''] ?? kind ?? '…').replace(/…$/, '');
+  if (!target) return <>{label}…</>;
+  if (target.rel === 'selected') return <>{T.savingSelected} <Chip name={target.name} /></>;
+  if (kind === 'create_design') return <>{T.createRel[target.rel] ?? label} <Chip name={target.name} /></>;
+  return <>{label} {T.rel[target.rel]} <Chip name={target.name} /></>;
+}
+
 const Pointer = () => <svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l10.5 4.6-4.4 1.5-1.6 4.4z" fill="currentColor" /></svg>;
 
 /** What "Hand selection to AI" would hand over: the selected names, or why it cannot. */
-function Selection({ sel }: { sel?: BridgeSelection }) {
+function Selection({ sel, inUse }: { sel?: BridgeSelection; inUse?: boolean }) {
   if (!sel || sel.count === 0) return <p className="sel muted">{T.selNone}</p>;
   const reason = sel.reason ? T.selReasons[sel.reason] ?? sel.reason : undefined;
   return (
     <p className={`sel${reason ? ' no' : ''}`}>
       <span className="sel-label">{T.selected}</span>
       <span className="sel-names">{sel.names.join(', ')}{sel.count > sel.names.length ? ` ${T.selMore(sel.count - sel.names.length)}` : ''}</span>
-      <span className="sel-note">{reason ?? (sel.owned > 0 ? T.selOwned(sel.owned === sel.count) : T.selPrivate)}</span>
+      <span className="sel-note">{inUse ? T.selInUse : reason ?? (sel.owned > 0 ? T.selOwned(sel.owned === sel.count) : T.selPrivate)}</span>
     </p>
   );
 }
@@ -306,8 +326,8 @@ function Pairing({ error, checking, notify }: { error?: string; checking: boolea
 
 const PageIcon = () => <svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /></svg>;
 
-function Connected({ bridge, log, notify, state, seconds, task }: {
-  bridge: BridgeState; log: Entry[]; notify: (text: string) => void; state: Now; seconds: number; task?: string;
+function Connected({ bridge, log, notify, state, seconds, task, kind }: {
+  bridge: BridgeState; log: Entry[]; notify: (text: string) => void; state: Now; seconds: number; task?: string; kind?: string;
 }) {
   const error = friendly(bridge.error);
   const page = <span className="page"><PageIcon />{bridge.page ?? 'Page'}</span>;
@@ -317,13 +337,13 @@ function Connected({ bridge, log, notify, state, seconds, task }: {
       <div className={`state state-${state}`} role="status" aria-live="polite">
         {state === 'busy' ? (
           <>
-            <p className="lead"><span className="pulse" aria-hidden="true" /><span className="shimmer">{task}</span></p>
-            <p className="meta">{T.busyLede(T.seconds(seconds))}</p>
+            <p className="lead"><span className="pulse" aria-hidden="true" /><span className="shimmer">{busyLine(kind, bridge.target)}</span></p>
+            <p className="meta">{bridge.target?.rel === 'selected' ? `${T.seconds(seconds)} · ${T.keepSelected}` : T.busyLede(T.seconds(seconds))}</p>
             <div className="progress" aria-hidden="true"><i /></div>
           </>
         ) : state === 'done' ? (
           <>
-            <p className="lead"><span className="tick" aria-hidden="true"><Check /></span>{T.doneSentence}</p>
+            <p className="lead"><span className="tick" aria-hidden="true"><Check /></span>{log[0]?.kind === 'edit_design' && log[0].target ? T.revisedSentence(<Chip name={log[0].target} />) : T.doneSentence}</p>
             <p className="meta">{T.doneHint}</p>
           </>
         ) : (
@@ -338,11 +358,11 @@ function Connected({ bridge, log, notify, state, seconds, task }: {
       {(log.length > 0 || state === 'busy') && (
         <Group title={T.recent}>
           <ul className="thread">
-            {state === 'busy' && <li className="now"><i /><span>{task?.replace(/…$/, '')}</span><span className="k">{T.seconds(seconds)}</span></li>}
+            {state === 'busy' && <li className="now"><i /><span>{task?.replace(/…$/, '')}{bridge.target && <small>{bridge.target.name}</small>}</span><span className="k">{T.seconds(seconds)}</span></li>}
             {log.slice(0, state === 'busy' ? 3 : 4).map((entry) => (
               <li key={entry.id} className={entry.ok ? 'good' : 'bad'}>
                 <i />
-                <span>{T.done[entry.kind] ?? entry.kind}{entry.ok ? '' : ` · ${T.failed}`}{entry.error && <small>{entry.error}</small>}</span>
+                <span>{T.done[entry.kind] ?? entry.kind}{entry.ok ? '' : ` · ${T.failed}`}{entry.target && <small>{entry.target}</small>}{entry.error && <small className="why">{entry.error}</small>}</span>
                 <time className="k">{clock(entry.at)}</time>
               </li>
             ))}
@@ -404,7 +424,7 @@ function App() {
       if (!state.success) return;
       setBridge(state.data);
       const { done, ok } = parseActivity(state.data.activity);
-      if (done) setLog((items) => [{ id: ++seq.current, kind: done, ok: ok!, at: Date.now(), ...(ok ? {} : { error: friendly(state.data.error) }) }, ...items].slice(0, MAX_LOG));
+      if (done) setLog((items) => [{ id: ++seq.current, kind: done, ok: ok!, at: Date.now(), ...(state.data.target ? { target: state.data.target.name } : {}), ...(ok ? {} : { error: friendly(state.data.error) }) }, ...items].slice(0, MAX_LOG));
     }
     window.addEventListener('message', receive);
     send({ type: 'bridge-status' });
@@ -461,7 +481,7 @@ function App() {
           <Connected
             bridge={bridge} log={log} notify={notify} seconds={seconds}
             state={running ? 'busy' : justDone ? 'done' : 'idle'}
-            task={running ? T.running[running] ?? running : undefined}
+            task={running ? T.running[running] ?? running : undefined} kind={running}
           />
         )}
       </div>
@@ -478,7 +498,7 @@ function App() {
           </div>
         ) : (
           <div className="foot-stack">
-          <Selection sel={sel} />
+          <Selection sel={sel} inUse={Boolean(running) && bridge.target?.rel === 'selected'} />
           <div className="foot-row">
             <button type="button" className="pill-button" disabled={Boolean(running) || !sel?.count || Boolean(sel?.reason)} onClick={() => send({ type: 'bridge-adopt' })} title={T.adoptHint}><Pointer />{T.adoptButton}</button>
             <button type="button" className="link quiet" onClick={() => setConfirm(true)}>{T.disconnect}</button>
