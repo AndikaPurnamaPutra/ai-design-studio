@@ -42,7 +42,7 @@ The references are third-party work. They stay local and git-ignored, are not pu
 
 ## Retrieval and skill integration
 
-Implemented in `mcp/references.ts` and exposed as the read-only MCP tool `get_design_references`; see docs/15-POC04E-REFERENCES.md for scoring, confidence, coverage and measurements. New analyses must use tags from `vocabulary.json` (or add aliases there) and then run `normalize`.
+Implemented in `mcp/references.ts` and exposed as the read-only MCP tool `get_design_references`; see docs/15-POC04E-REFERENCES.md in the repository (not in releases) for scoring, confidence, coverage and measurements. New analyses must use tags from `vocabulary.json` (or add aliases there) and then run `normalize`.
 
 ## Token budget
 

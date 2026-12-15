@@ -33,14 +33,16 @@ Tidak perlu API key AI. Semua berjalan lokal di komputer Anda.
 
 ## 2. Pasang dan build
 
+1. Buka halaman [Releases](https://github.com/AndikaPurnamaPutra/ai-design-studio/releases/latest). Di bagian **Assets**, klik **Source code (zip)**.
+2. Unzip, ganti nama foldernya menjadi `ai-design-studio`, lalu pindahkan ke tempat yang tetap, misalnya folder home. Jangan dipindah lagi nanti, karena server MCP didaftarkan dengan alamat folder ini (langkah 4).
+3. Jalankan:
+
 ```sh
-git clone https://github.com/AndikaPurnamaPutra/ai-design-studio.git
-cd ai-design-studio
+cd ~/ai-design-studio
 npm ci
-npm test
 ```
 
-Kalau semua tes lulus, lanjutkan ke langkah berikutnya.
+Rilis hanya berisi yang dibutuhkan untuk menjalankan plugin, server MCP dan skill. Tes, benchmark dan catatan pengembangan hanya ada di repositori, untuk pengembang.
 
 ## 3. Pasang plugin di Figma
 
@@ -359,13 +361,16 @@ Figma hanya bisa memakai font yang terpasang di Mac Anda, ditambah Google Fonts 
 
 ## 10. Memperbarui setelah ada perubahan
 
-Setelah `git pull`, atau setelah AI mengubah kode:
+Kalau ada rilis baru: unduh zip-nya dari halaman Releases dan unzip. Lalu salin isinya ke atas folder Anda. Foto, referensi dan ID plugin Anda tetap aman:
 
-Cara paling mudah: minta AI di Claude/Codex, misalnya *"Update AI Design Studio: install, test, build and sync the skill"*. AI menjalankan perintah berikut di folder proyek. Anda juga bisa menjalankannya sendiri:
+```sh
+rsync -a ~/Downloads/ai-design-studio-<versi>/ ~/ai-design-studio/
+```
+
+Sesudah itu, atau setelah AI mengubah kode, minta AI di Claude/Codex, misalnya *"Update AI Design Studio: install, build and sync the skill"*. AI menjalankan perintah berikut di folder proyek. Anda juga bisa menjalankannya sendiri:
 
 ```sh
 npm ci            # jika package.json berubah
-npm test
 npm run build     # memakai ID plugin yang tersimpan di .figma-plugin-id
 node scripts/sync-skill.mjs
 ```
