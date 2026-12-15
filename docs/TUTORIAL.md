@@ -334,7 +334,7 @@ Referensi adalah screenshot website yang Anda sukai. AI mempelajari **prinsip**-
 2. **Pilih screenshot-nya saja.** Klik layer gambarnya sendiri, bukan frame atau grup di luarnya.
 3. **Minta AI mengimpor dan menganalisisnya.** Di Claude/Codex, ketik misalnya: *"Import the screenshot I selected as a design reference and analyse it"*.
 
-AI menyimpan salinannya di `design-library/inbox/` (privat, tidak masuk git) lewat tool `import_canvas_reference`, lalu menulis analisisnya di `design-library/analysis/`. Mulai saat itu, setiap brief memakai prinsip dari referensi tersebut. Screenshot yang sama yang diimpor dua kali tetap satu referensi.
+AI menyimpan salinannya di `design-library/inbox/` (privat, tidak masuk git) lewat tool `import_canvas_reference`, dengan nama file dari judul yang kamu sebut (misalnya `Granger homepage hero.png`), lalu menulis analisisnya di `design-library/analysis/`. Mulai saat itu, setiap brief memakai prinsip dari referensi tersebut. Screenshot yang sama yang diimpor dua kali tetap satu referensi.
 
 Pesan error saat gagal sama dengan impor foto (lihat bagian 7).
 

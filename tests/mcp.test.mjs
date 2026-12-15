@@ -211,16 +211,19 @@ test('import_canvas_reference saves the selected image as a pending reference in
     assert.match(saved.id, /^ref-[0-9a-f]{12}$/);
     assert.equal(saved.status, 'pending');
     assert.equal(saved.size, '48x30');
-    assert.match(saved.file, /^studio-homepage-hero-[0-9a-f]{8}\.png$/);
+    assert.equal(saved.file, 'Studio homepage hero.png', 'the file is named after the title');
     assert.match(saved.next, /analysis/);
     assert.deepEqual(readdirSync(join(dir, 'inbox')), [saved.file]);
     const index = JSON.parse(readFileSync(join(dir, 'index.json'), 'utf8'));
     assert.equal(index.references[0].id, saved.id);
+    assert.equal(index.references[0].title, 'Studio homepage hero', 'the index keeps the given title');
     const again = await send('Another title');
     assert.equal(again.id, saved.id);
     assert.equal(again.file, saved.file, 'a re-import reuses the stored file');
     assert.equal(again.reused, true);
     assert.deepEqual(readdirSync(join(dir, 'inbox')), [saved.file]);
+    const unsafe = await send('../Hero: draft / v2');
+    assert.equal(unsafe.file, saved.file, 'same bytes, same file, whatever the title');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
