@@ -187,6 +187,8 @@ type Entry = { id: number; kind: string; ok: boolean; at: number; error?: string
 type Target = BridgeState['target'];
 type Now = 'idle' | 'busy' | 'done';
 
+const UNDO_MS = 60_000;
+
 function send(action: BridgeAction) {
   parent.postMessage({ pluginMessage: action }, '*');
 }
@@ -429,6 +431,10 @@ function App() {
   const [confirm, setConfirm] = useState(false);
   const [sel, setSel] = useState<BridgeSelection>();
   const [shared, setShared] = useState<BridgeHanded>({ type: 'bridge-handed', frames: [], last: [] });
+  // The latest hand-over stays undoable for a minute, whatever the AI runs meanwhile.
+  const [undo, setUndo] = useState<{ ids: string[]; names: string[] } | null>(null);
+  const lastKey = useRef('');
+  useEffect(() => { if (!undo) return; const t = setTimeout(() => setUndo(null), UNDO_MS); return () => clearTimeout(t); }, [undo]);
   const seq = useRef(0);
   const toastTimer = useRef<number | undefined>(undefined);
   const notify = (text: string) => {
@@ -442,7 +448,17 @@ function App() {
       const picked = bridgeSelection.safeParse(event.data?.pluginMessage);
       if (picked.success) { setSel(picked.data); return; }
       const list = bridgeHanded.safeParse(event.data?.pluginMessage);
-      if (list.success) { setShared(list.data); return; }
+      if (list.success) {
+        const { frames, last } = list.data;
+        setShared(list.data);
+        // A new hand-over starts the minute; a list change elsewhere (× on another frame) keeps or ends it, never restarts it.
+        const key = last.join(',');
+        if (key !== lastKey.current) {
+          lastKey.current = key;
+          setUndo(last.length ? { ids: last, names: frames.filter((frame) => last.includes(frame.id)).map((frame) => frame.name) } : null);
+        }
+        return;
+      }
       const state = bridgeState.safeParse(event.data?.pluginMessage);
       if (!state.success) return;
       setBridge(state.data);
@@ -480,7 +496,6 @@ function App() {
   const handedMatch = bridge.activity?.match(/^Handed (\d+) frame/);
   const handed = handedMatch ? Number(handedMatch[1]) : undefined;
   const tookMatch = bridge.activity?.match(/^Took back (\d+) frame/);
-  const lastNames = shared.frames.filter((frame) => shared.last.includes(frame.id)).map((frame) => frame.name);
 
   return (
     <main>
@@ -512,12 +527,12 @@ function App() {
       </div>
 
       <footer className="foot">
-        {handed !== undefined && status === 'connected' && (
-          <p className={`meta handed${handed ? ' ok' : ''}`}>
-            {handed && lastNames.length ? T.handedNamed(<Chip name={lastNames.length === 1 ? lastNames[0] : `${lastNames[0]} +${lastNames.length - 1}`} />) : T.handed(handed)}
-            {shared.last.length > 0 && <> <button type="button" className="link" disabled={Boolean(running)} onClick={() => send({ type: 'bridge-release', ids: shared.last })}>{T.undo}</button></>}
+        {undo && status === 'connected' ? (
+          <p className="meta handed ok">
+            {T.handedNamed(<Chip name={undo.names.length > 1 ? `${undo.names[0]} +${undo.names.length - 1}` : undo.names[0] ?? 'Frame'} />)}
+            {' '}<button type="button" className="link" disabled={Boolean(running)} onClick={() => { send({ type: 'bridge-release', ids: undo.ids }); setUndo(null); }}>{T.undo}</button>
           </p>
-        )}
+        ) : handed !== undefined && status === 'connected' && <p className={`meta handed${handed ? ' ok' : ''}`}>{T.handed(handed)}</p>}
         {tookMatch && status === 'connected' && <p className="meta handed">{T.tookBack(Number(tookMatch[1]))}</p>}
         {status === 'connected' && (confirm ? (
           <div className="foot-row">

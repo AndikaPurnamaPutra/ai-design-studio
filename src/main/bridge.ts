@@ -457,8 +457,7 @@ export function createBridgeController() {
           for (const id of group.ids) owned.delete(id);
           for (const id of group.containers) releasePageContainer(id);
         }
-        handed = handed.filter((group) => !taking.includes(group));
-        lastHanded = [];
+        handed = handed.filter((group) => !taking.includes(group)); // postHanded drops them from lastHanded too.
         await remember();
         await store(handedKey(), handed);
         selection();
