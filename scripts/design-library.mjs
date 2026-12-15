@@ -11,7 +11,8 @@ import { join } from 'node:path';
 import { z } from 'zod';
 import { analysisFile, getDesignReferences, loadLibrary, normalize } from '../mcp/references.ts';
 
-const ROOT = new URL('../design-library/', import.meta.url).pathname;
+// DESIGN_LIBRARY=<dir> works on another library (used by tests and the import tool).
+const ROOT = process.env.DESIGN_LIBRARY ?? new URL('../design-library/', import.meta.url).pathname;
 const SCHEMA_VERSION = 1;
 const IMAGE = /\.(png|jpe?g|webp|gif)$/i;
 
@@ -56,7 +57,7 @@ async function readJson(path) {
 }
 
 async function buildIndex() {
-  const files = (await readdir(join(ROOT, 'inbox'))).filter((name) => IMAGE.test(name)).sort();
+  const files = (await readdir(join(ROOT, 'inbox')).catch(() => [])).filter((name) => IMAGE.test(name)).sort();
   const byHash = new Map();
   for (const file of files) {
     const buffer = await readFile(join(ROOT, 'inbox', file));
