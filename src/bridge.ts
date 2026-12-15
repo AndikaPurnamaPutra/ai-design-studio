@@ -106,7 +106,19 @@ export const bridgeState = z.strictObject({
   until: z.number().int().optional(),
 });
 
+// What is selected on the canvas, so the plugin can say what "Hand selection to AI" would hand over.
+export const bridgeSelection = z.strictObject({
+  type: z.literal('bridge-selection'),
+  count: z.number().int().min(0).max(100_000),
+  names: z.array(z.string().max(80)).max(3),
+  // Selected frames the AI may already edit.
+  owned: z.number().int().min(0).max(100_000),
+  // Set when the selection cannot be handed over, in plain words.
+  reason: z.string().max(200).optional(),
+});
+
 export type BridgeAction = z.infer<typeof bridgeAction>;
+export type BridgeSelection = z.infer<typeof bridgeSelection>;
 export type BridgeState = z.infer<typeof bridgeState>;
 export type BridgeCommand = z.infer<typeof commandInput>;
 export type CommandEnvelope = z.infer<typeof commandEnvelope>;

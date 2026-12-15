@@ -1,6 +1,6 @@
 import {
   BRIDGE_URL, DEFAULT_PREVIEW_EDGE, MAX_PREVIEW_BYTES, RESUME_MS, approval, commandResult, credentials, pollReply,
-  type BridgeAction, type BridgeCredentials, type BridgeState, type CommandEnvelope, type ResultInput,
+  type BridgeAction, type BridgeCredentials, type BridgeSelection, type BridgeState, type CommandEnvelope, type ResultInput,
 } from '../bridge';
 import { lookupFonts } from '../schema/fonts';
 import { formaAssets } from '../fixtures/assets';
@@ -364,11 +364,33 @@ export function createBridgeController() {
     if (state.status === 'disconnected' && resume && resume.document === docName() && resume.pageId === figma.currentPage.id) void reconnect();
   });
 
+  /** Tells the UI what is selected and whether it could be handed over. Names only; nothing is changed. */
+  function selection() {
+    const nodes = figma.currentPage.selection;
+    const pageId = session?.page.id ?? figma.currentPage.id;
+    let reason: string | undefined;
+    if (nodes.length > 0) {
+      if (session && figma.currentPage.id !== session.page.id) reason = 'Open the connected page first.';
+      else {
+        try { adoption(nodes as unknown as AdoptNode[], pageId); } catch (error) { reason = error instanceof Error ? error.message.slice(0, 200) : 'This selection cannot be handed over.'; }
+      }
+    }
+    figma.ui.postMessage({
+      type: 'bridge-selection',
+      count: nodes.length,
+      names: nodes.slice(0, 3).map((node) => node.name.slice(0, 80)),
+      owned: nodes.filter((node) => owned.has(node.id)).length,
+      ...(reason ? { reason } : {}),
+    } satisfies BridgeSelection);
+  }
+
   return {
+    selection,
     async handle(action: BridgeAction) {
       if (action.type === 'bridge-status') {
         await restored; // The UI asks once on open; answer with the persistence check included.
         figma.ui.postMessage({ ...state, ...(persistent === undefined ? {} : { persistent }) });
+        selection();
         return;
       }
       if (action.type === 'bridge-disconnect') {
@@ -386,6 +408,7 @@ export function createBridgeController() {
           for (const id of containers) adoptPageContainer(id);
           for (const frame of frames) if (frame.parent?.id === current.page.id && !containers.includes(frame.id)) releasePageContainer(frame.id);
           await remember();
+          selection(); // The handed frames now count as editable.
           update({ status: state.status, sessionId: state.sessionId, page: state.page, error: undefined, activity: `Handed ${frames.length} frame${frames.length === 1 ? '' : 's'} to the AI.` });
         } catch (error) {
           update({ status: state.status, sessionId: state.sessionId, page: state.page, activity: state.activity, error: error instanceof Error ? error.message : 'Could not hand over the selection.' });

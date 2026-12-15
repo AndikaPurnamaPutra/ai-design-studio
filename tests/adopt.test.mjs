@@ -45,3 +45,13 @@ test('the UI can only send a bare adopt action, with no node IDs from outside', 
   assert.ok(bridgeAction.safeParse({ type: 'bridge-adopt' }).success);
   assert.ok(!bridgeAction.safeParse({ type: 'bridge-adopt', ids: ['1:1'] }).success);
 });
+
+test('the selection message the plugin shows is bounded and strict', async () => {
+  const { bridgeSelection } = await import('../src/bridge.ts');
+  assert.equal(bridgeSelection.safeParse({ type: 'bridge-selection', count: 2, names: ['Hero', 'Pricing'], owned: 1 }).success, true);
+  assert.equal(bridgeSelection.safeParse({ type: 'bridge-selection', count: 0, names: [], owned: 0, reason: 'Open the connected page first.' }).success, true);
+  // At most three names of 80 characters, no unknown fields.
+  assert.equal(bridgeSelection.safeParse({ type: 'bridge-selection', count: 4, names: ['a', 'b', 'c', 'd'], owned: 0 }).success, false);
+  assert.equal(bridgeSelection.safeParse({ type: 'bridge-selection', count: 1, names: ['x'.repeat(81)], owned: 0 }).success, false);
+  assert.equal(bridgeSelection.safeParse({ type: 'bridge-selection', count: 1, names: ['Hero'], owned: 0, id: '1:2' }).success, false);
+});

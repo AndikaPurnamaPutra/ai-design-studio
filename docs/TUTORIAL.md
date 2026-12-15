@@ -107,7 +107,7 @@ Cara membaca panel plugin:
 - Di bawah kalimat *Siap*, satu baris kecil menyebut berapa frame yang boleh diedit AI dan sampai jam berapa plugin tersambung sendiri tanpa kode baru.
 - **Aktivitas** adalah linimasa perintah terakhir dengan jamnya: titik hijau berhasil, merah gagal, hitam berdenyut sedang berjalan. Kalau satu perintah gagal, sebabnya ditulis di bawahnya dengan bahasa biasa, misalnya *Pilih tepat satu layer gambar di halaman ini*.
 - **Contoh permintaan** muncul sebagai chip selama belum ada aktivitas; klik satu untuk menyalinnya.
-- Di bagian bawah: tombol **Serahkan pilihan ke AI** (pilih frame di canvas dulu) dan tautan **Putuskan sambungan**, yang meminta konfirmasi. Tombol **?** di kanan atas menjelaskan cara kerja dan menjawab pertanyaan umum.
+- Di bagian bawah, panel menulis **Pilihanmu**, yaitu apa yang sedang kamu pilih di canvas: nama frame (paling banyak tiga, sisanya *+n lagi*). Ini hanya pilihanmu sendiri; AI **tidak** melihat atau mengerjakannya, dan panel menegaskan *AI baru melihatnya setelah kamu serahkan*. Kalau frame itu sudah pernah diserahkan, tertulis *Sudah diserahkan: AI bisa mengeditnya*. Kalau tidak bisa diserahkan, panel menulis sebabnya (misalnya *Pilih frame paling luar, bukan layer di dalamnya*). Tombol **Serahkan pilihan ke AI** hanya aktif kalau pilihannya bisa diserahkan. Di sebelahnya ada tautan **Putuskan sambungan**, yang meminta konfirmasi. Tombol **?** di kanan atas menjelaskan cara kerja dan menjawab pertanyaan umum.
 
 Penting:
 - Kode berlaku **5 menit**. Kalau kedaluwarsa, minta kode baru.

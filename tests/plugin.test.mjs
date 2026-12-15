@@ -20,6 +20,7 @@ const [{ text: bundle }] = buildSync({
 
 function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom = false, deliver = () => {}, fetch, pluginId, storage } = {}) {
   const messages = [];
+  const handlers = {};
   const loaded = new Set();
   let nextId = 0;
   let requestId = 0;
@@ -194,10 +195,12 @@ function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom
       async deleteAsync(key) { storage.delete(key); },
     } } : {}),
     showUI() {},
+    // Event handlers the plugin registers (selectionchange, currentpagechange), fired by tests with emit().
+    on(event, handler) { (handlers[event] ??= []).push(handler); },
     ui: { postMessage(message) { messages.push(message); deliver(message); } },
   };
   runInNewContext(bundle, { Error, figma, fetch, setTimeout, clearTimeout, __html__: '<html></html>' }, { contextCodeGeneration: { strings: false } });
-  return { figma, page, existing, messages, exportScales, images, request: (message = { type: 'generate-forma', requestId: ++requestId }) => figma.ui.onmessage(message) };
+  return { figma, page, existing, messages, exportScales, images, emit: (event) => (handlers[event] ?? []).forEach((handler) => handler()), request: (message = { type: 'generate-forma', requestId: ++requestId }) => figma.ui.onmessage(message) };
 }
 
 test('bundled main rejects unexpected messages without mutating the page', async () => {
@@ -378,10 +381,10 @@ test('a lost session reconnects with the resume token; Disconnect forgets it', a
 test('the plugin reports whether it can remember the session between runs', async () => {
   const noId = startPlugin();
   await noId.request({ type: 'bridge-status' });
-  assert.equal(noId.messages.at(-1).persistent, false);
+  assert.equal(noId.messages.filter((m) => m.type === 'bridge-state').at(-1).persistent, false);
   const withId = startPlugin({ pluginId: '1234567890', storage: new Map() });
   await withId.request({ type: 'bridge-status' });
-  assert.equal(withId.messages.at(-1).persistent, true);
+  assert.equal(withId.messages.filter((m) => m.type === 'bridge-state').at(-1).persistent, true);
 });
 
 test('the saved resume token carries its 12-hour expiry', async () => {
@@ -1155,4 +1158,17 @@ test('without plugin storage the design still renders, with a warning, and get_b
   assert.equal(outputs[0].type, 'create_design');
   assert.match(outputs[0].output.warnings.join(' '), /did not allow the blueprint/);
   assert.match(outputs[1].message, /No blueprint is stored/);
+});
+
+test('a canvas selection change tells the UI what could be handed over, by name only', async () => {
+  const { page, existing, messages, emit } = startPlugin();
+  emit('selectionchange');
+  // Messages come from the plugin's own realm: compare their JSON.
+  const last = () => JSON.parse(JSON.stringify(messages.filter((m) => m.type === 'bridge-selection').at(-1)));
+  // A rectangle is not a frame: named, with the reason, nothing editable.
+  assert.deepEqual(last(), { type: 'bridge-selection', count: 1, names: ['Existing user layer'], owned: 0, reason: 'Only frames can be handed to the AI.' });
+  page.selection = [];
+  emit('selectionchange');
+  assert.deepEqual(last(), { type: 'bridge-selection', count: 0, names: [], owned: 0 });
+  assert.equal(existing.name, 'Existing user layer'); // nothing was changed
 });

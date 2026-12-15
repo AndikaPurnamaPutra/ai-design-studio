@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { bridgeState, type BridgeAction, type BridgeState } from '../bridge';
+import { bridgeSelection, bridgeState, type BridgeAction, type BridgeSelection, type BridgeState } from '../bridge';
 import type { PluginStatus } from '../messages';
 import { requestHero } from './generate';
 
@@ -30,6 +30,11 @@ const T = {
     pairSentence: 'Tempel kode dari AI-mu untuk menyambungkan halaman ini.',
     howGet: 'Cara mendapat kode', how1: 'Buka Claude Code atau Codex', how2: 'Salin “Minta kode pairing Figma”', how3: 'Kirim, lalu tempel balasannya di atas',
     readySentence: (page: ReactNode) => <>Siap. Tulis permintaanmu di Claude atau Codex; hasilnya muncul di {page}</>,
+    selNone: 'Tidak ada yang dipilih di canvas.',
+    selMore: (n: number) => `+${n} lagi`, selOwned: (all: boolean) => all ? 'Sudah diserahkan: AI bisa mengeditnya.' : 'Sebagian sudah diserahkan; sisanya baru terlihat oleh AI setelah kamu serahkan.',
+    selPrivate: 'AI baru melihatnya setelah kamu serahkan.',
+    selected: 'Pilihanmu',
+    selReasons: { 'Only frames can be handed to the AI.': 'Hanya frame yang bisa diserahkan ke AI.', 'Select a top-level frame on the connected page.': 'Pilih frame paling luar, bukan layer di dalamnya.', 'Open the connected page first.': 'Buka halaman yang tersambung dulu.' } as Record<string, string>,
     editableShort: (n: number) => n === 0 ? 'belum ada frame' : `${n} frame bisa diedit`, untilShort: (t: string) => `sambung sendiri s/d ${t}`,
     doneHint: 'Minta revisi di Claude atau Codex.',
     doneSentence: <>Desainmu sudah di canvas, <span className="ok">terpilih</span>.</>,
@@ -47,7 +52,7 @@ const T = {
     handed: (n: number) => n === 0 ? 'Belum ada yang dipilih. Pilih frame di canvas dulu.' : `${n} frame diserahkan ke AI.`,
     recent: 'Aktivitas',
     ideas: 'Contoh permintaan', ideasHint: 'Klik untuk menyalin, lalu tempel di Claude atau Codex.',
-    suggestions: ['Buatkan landing page untuk studio arsitektur', 'Tambahkan section testimoni di bawahnya', 'Ganti warna tombol utama jadi hitam', 'Pakai Figma variables untuk warnanya'],
+    suggestions: ['Landing page studio arsitektur', 'Tambah section testimoni', 'Tombol utama jadi hitam', 'Pakai Figma variables'],
     copied: 'Disalin. Tempel di Claude atau Codex.',
     lastFailed: 'Perintah terakhir gagal',
     flow: ['Tulis di Claude/Codex', 'AI bekerja', 'Hasil di canvas'],
@@ -97,6 +102,11 @@ const T = {
     pairSentence: 'Paste the code from your AI to connect this page.',
     howGet: 'How to get a code', how1: 'Open Claude Code or Codex', how2: 'Copy “Give me a Figma pairing code”', how3: 'Send it, then paste the reply above',
     readySentence: (page: ReactNode) => <>Ready. Write your request in Claude or Codex; it appears on {page}</>,
+    selNone: 'Nothing selected on the canvas.',
+    selMore: (n: number) => `+${n} more`, selOwned: (all: boolean) => all ? 'Already handed over: the AI can edit it.' : 'Partly handed over; the AI sees the rest only after you hand it over.',
+    selPrivate: 'The AI only sees it after you hand it over.',
+    selected: 'Your selection',
+    selReasons: { 'Only frames can be handed to the AI.': 'Only frames can be handed to the AI.', 'Select a top-level frame on the connected page.': 'Select the outer frame, not a layer inside it.', 'Open the connected page first.': 'Open the connected page first.' } as Record<string, string>,
     editableShort: (n: number) => n === 0 ? 'no frames yet' : `${n} frame${n === 1 ? '' : 's'} editable`, untilShort: (t: string) => `reconnects until ${t}`,
     doneHint: 'Ask for changes in Claude or Codex.',
     doneSentence: <>Your design is on the canvas, <span className="ok">selected</span>.</>,
@@ -114,7 +124,7 @@ const T = {
     handed: (n: number) => n === 0 ? 'Nothing selected. Select a frame on the canvas first.' : `Handed ${n} frame${n === 1 ? '' : 's'} to the AI.`,
     recent: 'Activity',
     ideas: 'Example requests', ideasHint: 'Click to copy, then paste in Claude or Codex.',
-    suggestions: ['Design a landing page for an architecture studio', 'Add a testimonials section below it', 'Make the main button black', 'Use Figma variables for the colours'],
+    suggestions: ['Landing page for an architecture studio', 'Add a testimonials section', 'Make the main button black', 'Use Figma variables'],
     copied: 'Copied. Paste it in Claude or Codex.',
     lastFailed: 'The last command failed',
     flow: ['Type in Claude/Codex', 'AI works', 'Result on canvas'],
@@ -191,6 +201,19 @@ const clock = (at: number) => new Date(at).toLocaleTimeString(lang === 'id' ? 'i
 const Check = () => <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
 const Pointer = () => <svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l10.5 4.6-4.4 1.5-1.6 4.4z" fill="currentColor" /></svg>;
+
+/** What "Hand selection to AI" would hand over: the selected names, or why it cannot. */
+function Selection({ sel }: { sel?: BridgeSelection }) {
+  if (!sel || sel.count === 0) return <p className="sel muted">{T.selNone}</p>;
+  const reason = sel.reason ? T.selReasons[sel.reason] ?? sel.reason : undefined;
+  return (
+    <p className={`sel${reason ? ' no' : ''}`}>
+      <span className="sel-label">{T.selected}</span>
+      <span className="sel-names">{sel.names.join(', ')}{sel.count > sel.names.length ? ` ${T.selMore(sel.count - sel.names.length)}` : ''}</span>
+      <span className="sel-note">{reason ?? (sel.owned > 0 ? T.selOwned(sel.owned === sel.count) : T.selPrivate)}</span>
+    </p>
+  );
+}
 
 function Toast({ text }: { text: string | null }) {
   return <div className={`toast${text ? ' show' : ''}`} role="status" aria-live="polite">{text && <><Check />{text}</>}</div>;
@@ -364,6 +387,7 @@ function App() {
   const [toast, setToast] = useState<string | null>(null);
   const [help, setHelp] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  const [sel, setSel] = useState<BridgeSelection>();
   const seq = useRef(0);
   const toastTimer = useRef<number | undefined>(undefined);
   const notify = (text: string) => {
@@ -374,6 +398,8 @@ function App() {
 
   useEffect(() => {
     function receive(event: MessageEvent) {
+      const picked = bridgeSelection.safeParse(event.data?.pluginMessage);
+      if (picked.success) { setSel(picked.data); return; }
       const state = bridgeState.safeParse(event.data?.pluginMessage);
       if (!state.success) return;
       setBridge(state.data);
@@ -451,9 +477,12 @@ function App() {
             </span>
           </div>
         ) : (
+          <div className="foot-stack">
+          <Selection sel={sel} />
           <div className="foot-row">
-            <button type="button" className="pill-button" disabled={Boolean(running)} onClick={() => send({ type: 'bridge-adopt' })} title={T.adoptHint}><Pointer />{T.adoptButton}</button>
+            <button type="button" className="pill-button" disabled={Boolean(running) || !sel?.count || Boolean(sel?.reason)} onClick={() => send({ type: 'bridge-adopt' })} title={T.adoptHint}><Pointer />{T.adoptButton}</button>
             <button type="button" className="link quiet" onClick={() => setConfirm(true)}>{T.disconnect}</button>
+          </div>
           </div>
         ))}
         {status === 'connecting' && !checking && (

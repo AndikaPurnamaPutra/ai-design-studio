@@ -76,6 +76,12 @@
     .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; }
     .foot-actions { display: inline-flex; gap: 14px; }
     .handed { margin: 0 0 8px; }
+    .sel { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-bottom: 10px; font-size: 11.5px; }
+    .sel.muted { color: var(--dim); }
+    .sel-label { color: var(--dim); }
+    .sel-names { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+    .sel-note { flex-basis: 100%; color: var(--dim); font-size: 11px; }
+    .sel.no .sel-note { color: var(--bad); }
 
     .spin { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--rule); border-top-color: var(--text); animation: spin .8s linear infinite; vertical-align: -1px; }
 
@@ -121,7 +127,7 @@
     .thread li:nth-child(n+3) { opacity: .7; }
 
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .chip { padding: 6px 10px; border: 1px solid var(--rule); border-radius: 999px; background: none; font-size: 11.5px; text-align: left; cursor: pointer; transition: border-color .15s, background .15s, transform .1s; }
+    .chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 999px; background: none; font-size: 11.5px; text-align: left; cursor: pointer; transition: border-color .15s, background .15s, transform .1s; }
     .chip:hover { border-color: var(--dim); background: var(--rule-2); }
     .chip:active { transform: scale(.97); }
 
