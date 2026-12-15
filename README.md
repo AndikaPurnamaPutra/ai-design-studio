@@ -320,7 +320,7 @@ The optional OpenAI and Gemini adapters remain in `backend/` (`npm run backend`)
 
 ### Working on more than one Mac
 
-Some files stay out of this public repository: Claude Code's memory for the project, your photos with their metadata and index, reference screenshots, `archive/` and the plugin ID. Keep them in a private repository beside this folder, named `ai-design-studio-private`.
+Some files stay out of this public repository: Claude Code's memory for the project, your photos with their metadata and index, reference screenshots, `archive/`, the plugin ID and your personal Claude Code settings (`.claude/settings.local.json`, git-ignored). Keep them in a private repository beside this folder, named `ai-design-studio-private`.
 
 ```sh
 node scripts/private-sync.mjs save      # after working: copy, commit and push the private files
@@ -329,6 +329,13 @@ node scripts/private-sync.mjs status    # what would be saved
 ```
 
 On a new Mac, clone both repositories into the same folder, run `npm ci` here, then `restore`. Copies only add files or replace them with newer ones; nothing is deleted on either side. `PRIVATE_DIR` points to another location of the private repository. `.env` is never copied.
+
+To save after every Claude Code turn, add a Stop hook to `.claude/settings.local.json`. It is saved with the rest, so `restore` installs it on the next Mac; open `/hooks` once or restart Claude Code to load it. It pushes only when something changed.
+
+```json
+{ "hooks": { "Stop": [ { "hooks": [ { "type": "command", "async": true, "timeout": 60,
+  "command": "cd \"$CLAUDE_PROJECT_DIR\" && node scripts/private-sync.mjs save >/dev/null 2>&1 || true" } ] } ] } }
+```
 
 ### Releasing
 

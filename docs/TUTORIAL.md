@@ -384,7 +384,7 @@ Server MCP yang masih berjalan memakai kode lama sampai di-restart. Kalau tool b
 
 ### Bekerja di dua laptop (untuk pengembang)
 
-Sebagian file tidak ikut repositori publik: memori Claude Code untuk proyek ini, foto beserta metadata dan index-nya, screenshot referensi, folder `archive/` dan ID plugin. Simpan semuanya di repositori GitHub **privat** bernama `ai-design-studio-private`, di samping folder proyek.
+Sebagian file tidak ikut repositori publik: memori Claude Code untuk proyek ini, foto beserta metadata dan index-nya, screenshot referensi, folder `archive/`, ID plugin, dan pengaturan Claude Code pribadi (`.claude/settings.local.json`, diabaikan git). Simpan semuanya di repositori GitHub **privat** bernama `ai-design-studio-private`, di samping folder proyek.
 
 ```sh
 node scripts/private-sync.mjs save      # setelah bekerja: salin, commit, lalu push file pribadi
@@ -393,6 +393,13 @@ node scripts/private-sync.mjs status    # lihat apa yang belum tersimpan
 ```
 
 Di laptop baru: clone kedua repositori ke folder yang sama, jalankan `npm ci` di folder proyek, lalu `restore`. Skrip hanya menambah file atau mengganti dengan versi yang lebih baru, tidak pernah menghapus. File `.env` tidak pernah ikut disalin.
+
+Supaya tersimpan otomatis setiap Claude Code selesai menjawab, tambahkan hook Stop di `.claude/settings.local.json`. File ini ikut tersimpan, jadi `restore` langsung memasangnya di laptop berikutnya; buka `/hooks` sekali atau restart Claude Code supaya aktif. Push hanya terjadi kalau ada perubahan.
+
+```json
+{ "hooks": { "Stop": [ { "hooks": [ { "type": "command", "async": true, "timeout": 60,
+  "command": "cd \"$CLAUDE_PROJECT_DIR\" && node scripts/private-sync.mjs save >/dev/null 2>&1 || true" } ] } ] } }
+```
 
 ## 11. Masalah umum
 
