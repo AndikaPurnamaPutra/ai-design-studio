@@ -321,6 +321,6 @@ The optional OpenAI and Gemini adapters remain in `backend/` (`npm run backend`)
 ### Releasing
 
 Release only from `main`, after typecheck, tests and a check in Figma Desktop.
-1. Set the version in `package.json` and move the CHANGELOG entries under a heading with that version.
+1. Set the version in `package.json`. In CHANGELOG.md, add a `## v<version> — <date>` heading above the dated entries the release ships.
 2. Check what users will get: `git archive --format=zip --prefix=ai-design-studio/ -o /tmp/release.zip HEAD`. Unzip it, then run `npm ci`, `npm run build` and `node scripts/sync-skill.mjs` in it.
 3. Tag and publish: `gh release create v<version> --title "v<version>" --notes-file <notes>`. GitHub builds **Source code (zip)** from the tag and applies `.gitattributes`.

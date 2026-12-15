@@ -2,6 +2,12 @@
 
 User-facing changes to the plugin, MCP tools, skill and libraries. Newest first. Every change that affects setup, tools or behaviour must add an entry here and update [README.md](README.md) and [docs/TUTORIAL.md](docs/TUTORIAL.md) where relevant.
 
+New entries go under a dated heading. A release adds a version heading above the dated entries it ships, so each version includes everything below its heading down to the previous version.
+
+## v0.1.0 — 2026-12-15
+
+First release, [published on GitHub](https://github.com/AndikaPurnamaPutra/ai-design-studio/releases/tag/v0.1.0). It includes every change below.
+
 ## 2026-12-15
 
 ### Changed (repository)
