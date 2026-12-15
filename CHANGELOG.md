@@ -4,6 +4,11 @@ User-facing changes to the plugin, MCP tools, skill and libraries. Newest first.
 
 New entries go under a dated heading. A release adds a version heading above the dated entries it ships, so each version includes everything below its heading down to the previous version.
 
+## 2026-12-15
+
+### Added
+- **`scripts/private-sync.mjs`: carry private files to another Mac.** A private repository beside this folder (`ai-design-studio-private`) keeps what the public repository must not hold: Claude Code's project memory, photos with their metadata and index, reference screenshots, `archive/` and the plugin ID. `save` copies newer files there, commits and pushes. `restore` pulls and copies them back, including the memory into `~/.claude/projects/<project path>/memory`. `status` lists what is not saved yet. Files are only added or replaced by newer ones and never deleted; `.env` is never copied. `PRIVATE_DIR` and `CLAUDE_CONFIG_DIR` override the locations. Checked by saving 323 files from this Mac, then restoring them into fresh clones of both repositories with a temporary Claude folder: the photos and the memory matched the originals, and git in the public clone stayed clean. Left out of release zips (`.gitattributes`); README Development and tutorial section 10 describe it.
+
 ## v0.1.0 — 2026-12-15
 
 First release, [published on GitHub](https://github.com/AndikaPurnamaPutra/ai-design-studio/releases/tag/v0.1.0). It includes every change below.
