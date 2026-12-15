@@ -12,3 +12,4 @@
 /scripts/evaluate-blueprints.mjs export-ignore
 /docs/0*.md export-ignore
 /docs/1*.md export-ignore
+/scripts/private-sync.mjs export-ignore

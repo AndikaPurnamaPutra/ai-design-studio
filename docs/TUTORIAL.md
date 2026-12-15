@@ -382,6 +382,18 @@ Lalu:
 
 Server MCP yang masih berjalan memakai kode lama sampai di-restart. Kalau tool baru tidak muncul, penyebabnya hampir selalu ini.
 
+### Bekerja di dua laptop (untuk pengembang)
+
+Sebagian file tidak ikut repositori publik: memori Claude Code untuk proyek ini, foto beserta metadata dan index-nya, screenshot referensi, folder `archive/` dan ID plugin. Simpan semuanya di repositori GitHub **privat** bernama `ai-design-studio-private`, di samping folder proyek.
+
+```sh
+node scripts/private-sync.mjs save      # setelah bekerja: salin, commit, lalu push file pribadi
+node scripts/private-sync.mjs restore   # di laptop lain: pull, lalu salin kembali ke tempatnya
+node scripts/private-sync.mjs status    # lihat apa yang belum tersimpan
+```
+
+Di laptop baru: clone kedua repositori ke folder yang sama, jalankan `npm ci` di folder proyek, lalu `restore`. Skrip hanya menambah file atau mengganti dengan versi yang lebih baru, tidak pernah menghapus. File `.env` tidak pernah ikut disalin.
+
 ## 11. Masalah umum
 
 | Gejala | Penyebab | Solusi |

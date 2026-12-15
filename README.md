@@ -318,6 +318,18 @@ Design history and decisions are in [docs/](docs/):
 
 The optional OpenAI and Gemini adapters remain in `backend/` (`npm run backend`) for experiments. The MCP workflow does not use them.
 
+### Working on more than one Mac
+
+Some files stay out of this public repository: Claude Code's memory for the project, your photos with their metadata and index, reference screenshots, `archive/` and the plugin ID. Keep them in a private repository beside this folder, named `ai-design-studio-private`.
+
+```sh
+node scripts/private-sync.mjs save      # after working: copy, commit and push the private files
+node scripts/private-sync.mjs restore   # on another Mac: pull, then copy them back into place
+node scripts/private-sync.mjs status    # what would be saved
+```
+
+On a new Mac, clone both repositories into the same folder, run `npm ci` here, then `restore`. Copies only add files or replace them with newer ones; nothing is deleted on either side. `PRIVATE_DIR` points to another location of the private repository. `.env` is never copied.
+
 ### Releasing
 
 Release only from `main`, after typecheck, tests and a check in Figma Desktop.
