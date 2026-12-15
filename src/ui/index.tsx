@@ -18,12 +18,19 @@ const T = {
     where1: 'Di Claude/Codex', where2: 'Di sini',
     step1: 'Kirim kalimat ini ke AI-mu', step1Hint: 'Klik untuk menyalin, lalu tempel di chat Claude atau Codex:',
     askCode: 'Minta kode pairing Figma',
-    step2: 'Tempel kode yang diberikan AI', placeholder: 'Tempel kode di sini…',
+    step2: 'Tempel kode yang diberikan AI', step2Hint: 'Plugin langsung tersambung begitu kodenya lengkap. Tidak perlu klik apa pun.', placeholder: 'Tempel kode di sini…',
+    checking: 'Memeriksa kode…', checkingTitle: 'Memeriksa kodemu…', checkingLede: 'Biasanya hanya satu detik.',
+    tryAgain: 'Tempel kode baru untuk mencoba lagi.',
     almost: (n: number) => `Kurang ${n} karakter lagi`, looksGood: 'Kodenya pas!', notCode: 'Sepertinya ini bukan kode dari AI. Coba salin ulang.',
-    connect: 'Sambungkan',
     why: 'Kenapa perlu kode?',
     whyBody: 'Supaya hanya AI milikmu yang bisa mengubah file ini, dan hanya di halaman yang sedang terbuka. Kode berlaku 5 menit.',
     backTitle: 'Sebentar, menyambung lagi…',
+    waitingLede: 'Menunggu AI-mu berjalan lagi. Buka Claude atau Codex; plugin tersambung sendiri tanpa kode baru.',
+    session: 'Sesi ini', file: 'File', pageLabel: 'Halaman', editable: 'Bisa diedit AI', autoUntil: 'Tersambung sendiri',
+    frames: (n: number) => n === 0 ? 'Belum ada frame' : `${n} frame`,
+    until: (t: string) => `sampai ${t}`,
+    handed: (n: number) => n === 0 ? 'Tidak ada frame yang dipilih. Pilih frame di canvas dulu.' : `${n} frame diserahkan ke AI.`,
+    lastFailed: 'Perintah terakhir gagal',
     backLede: 'AI-mu baru saja dimulai ulang. Tidak perlu kode baru, tunggu beberapa detik saja.',
     cancel: 'Batalkan',
     readyTitle: 'Tersambung! Sekarang kembali ke Claude/Codex',
@@ -54,8 +61,8 @@ const T = {
     disconnect: 'Putuskan sambungan', disconnectConfirm: 'Yakin? Nanti perlu kode baru.', yes: 'Ya, putuskan', no: 'Tidak',
     justNow: 'baru saja', minutes: (n: number) => `${n} mnt lalu`,
     failed: 'gagal',
-    running: { create_design: 'Sedang membuat desain…', inspect_design: 'Sedang membaca canvas…', edit_design: 'Sedang merevisi layer…', get_blueprint: 'Sedang membaca blueprint…', export_design_preview: 'Sedang mengambil pratinjau…', get_available_fonts: 'Sedang mengecek font…' } as Record<string, string>,
-    done: { create_design: 'Membuat desain', inspect_design: 'Membaca canvas', edit_design: 'Merevisi layer', get_blueprint: 'Membaca blueprint', export_design_preview: 'Mengambil pratinjau', get_available_fonts: 'Mengecek font' } as Record<string, string>,
+    running: { create_design: 'Sedang membuat desain…', inspect_design: 'Sedang membaca canvas…', edit_design: 'Sedang merevisi layer…', get_blueprint: 'Sedang membaca blueprint…', export_design_preview: 'Sedang mengambil pratinjau…', get_available_fonts: 'Sedang mengecek font…', import_canvas_image: 'Sedang menyimpan gambar terpilih…' } as Record<string, string>,
+    done: { create_design: 'Membuat desain', inspect_design: 'Membaca canvas', edit_design: 'Merevisi layer', get_blueprint: 'Membaca blueprint', export_design_preview: 'Mengambil pratinjau', get_available_fonts: 'Mengecek font', import_canvas_image: 'Menyimpan gambar terpilih' } as Record<string, string>,
     suggestions: ['Buatkan landing page untuk studio arsitektur', 'Tambahkan section testimoni di bawahnya', 'Ganti warna tombol utama jadi hitam', 'Pakai Figma variables untuk warnanya'],
     errors: {
       expired: 'Kodenya salah atau sudah kedaluwarsa. Minta kode baru ke AI-mu, ya.',
@@ -63,6 +70,8 @@ const T = {
       unreachable: 'AI-mu belum berjalan. Buka Claude atau Codex dulu, lalu minta kode lagi.',
       page: 'Kamu pindah halaman. Buka halaman yang tadi, lalu sambungkan lagi.',
       resume: 'Sambungan lama sudah berakhir. Minta kode baru ke AI-mu, ya.',
+      selection: 'Pilih tepat satu layer gambar di halaman ini, lalu minta lagi ke AI.',
+      expiredCommand: 'Perintahnya kehabisan waktu. Cek canvas sebelum mencoba lagi.',
     },
     noId: 'Plugin ini belum punya ID Figma, jadi sambungan dan daftar frame hilang setiap plugin ditutup. Perbaiki sekali: lihat Tutorial, bagian "Pasang ID plugin".',
     dev: 'Untuk pengembang', devBody: 'Demo FORMA lewat backend lokal (port 3847).', devRun: 'Jalankan demo FORMA',
@@ -75,12 +84,19 @@ const T = {
     where1: 'In Claude/Codex', where2: 'Here',
     step1: 'Send this sentence to your AI', step1Hint: 'Click to copy, then paste it in the Claude or Codex chat:',
     askCode: 'Give me a Figma pairing code',
-    step2: 'Paste the code your AI gives you', placeholder: 'Paste the code here…',
+    step2: 'Paste the code your AI gives you', step2Hint: 'The plugin connects as soon as the code is complete. Nothing to click.', placeholder: 'Paste the code here…',
+    checking: 'Checking the code…', checkingTitle: 'Checking your code…', checkingLede: 'This usually takes a second.',
+    tryAgain: 'Paste a new code to try again.',
     almost: (n: number) => `${n} more characters`, looksGood: 'That looks right!', notCode: "This doesn't look like a code from your AI. Try copying it again.",
-    connect: 'Connect',
     why: 'Why a code?',
     whyBody: 'So only your own AI can change this file, and only on the page that is open. Codes last 5 minutes.',
     backTitle: 'One moment, reconnecting…',
+    waitingLede: 'Waiting for your AI to run again. Open Claude or Codex; the plugin reconnects without a new code.',
+    session: 'This session', file: 'File', pageLabel: 'Page', editable: 'AI can edit', autoUntil: 'Reconnects by itself',
+    frames: (n: number) => n === 0 ? 'No frames yet' : `${n} frame${n === 1 ? '' : 's'}`,
+    until: (t: string) => `until ${t}`,
+    handed: (n: number) => n === 0 ? 'Nothing was selected. Select a frame on the canvas first.' : `Handed ${n} frame${n === 1 ? '' : 's'} to the AI.`,
+    lastFailed: 'The last command failed',
     backLede: 'Your AI just restarted. No new code needed, this takes a few seconds.',
     cancel: 'Cancel',
     readyTitle: 'Connected! Now go back to Claude/Codex',
@@ -111,8 +127,8 @@ const T = {
     disconnect: 'Disconnect', disconnectConfirm: "Sure? You'll need a new code.", yes: 'Yes, disconnect', no: 'No',
     justNow: 'just now', minutes: (n: number) => `${n} min ago`,
     failed: 'failed',
-    running: { create_design: 'Creating your design…', inspect_design: 'Reading the canvas…', edit_design: 'Revising layers…', get_blueprint: 'Reading the blueprint…', export_design_preview: 'Taking a preview…', get_available_fonts: 'Checking fonts…' } as Record<string, string>,
-    done: { create_design: 'Created a design', inspect_design: 'Read the canvas', edit_design: 'Revised layers', get_blueprint: 'Read the blueprint', export_design_preview: 'Took a preview', get_available_fonts: 'Checked fonts' } as Record<string, string>,
+    running: { create_design: 'Creating your design…', inspect_design: 'Reading the canvas…', edit_design: 'Revising layers…', get_blueprint: 'Reading the blueprint…', export_design_preview: 'Taking a preview…', get_available_fonts: 'Checking fonts…', import_canvas_image: 'Saving the selected image…' } as Record<string, string>,
+    done: { create_design: 'Created a design', inspect_design: 'Read the canvas', edit_design: 'Revised layers', get_blueprint: 'Read the blueprint', export_design_preview: 'Took a preview', get_available_fonts: 'Checked fonts', import_canvas_image: 'Saved the selected image' } as Record<string, string>,
     suggestions: ['Design a landing page for an architecture studio', 'Add a testimonials section below it', 'Make the main button black', 'Use Figma variables for the colours'],
     errors: {
       expired: 'That code is wrong or has expired. Ask your AI for a new one.',
@@ -120,6 +136,8 @@ const T = {
       unreachable: "Your AI isn't running yet. Open Claude or Codex, then ask for a code again.",
       page: 'You switched pages. Go back to that page and connect again.',
       resume: 'The saved connection ended. Ask your AI for a new code.',
+      selection: 'Select exactly one image layer on this page, then ask your AI again.',
+      expiredCommand: 'The command ran out of time. Check the canvas before retrying.',
     },
     noId: 'This plugin has no Figma ID, so the connection and frame list are lost each time it closes. Fix it once: see the tutorial, "Set the plugin ID".',
     dev: 'For developers', devBody: 'FORMA demo through the local backend (port 3847).', devRun: 'Run FORMA demo',
@@ -134,10 +152,12 @@ function friendly(error?: string) {
   if (/reach the local bridge|did not respond/i.test(error)) return T.errors.unreachable;
   if (/page (changed|is no longer active)|active page/i.test(error)) return T.errors.page;
   if (/Pair again|resume|saved connection/i.test(error)) return T.errors.resume;
+  if (/Select exactly one image|no image fill/i.test(error)) return T.errors.selection;
+  if (/command expired|timed out/i.test(error)) return T.errors.expiredCommand;
   return error;
 }
 
-type Entry = { id: number; kind: string; ok: boolean; at: number };
+type Entry = { id: number; kind: string; ok: boolean; at: number; error?: string };
 
 function send(action: BridgeAction) {
   parent.postMessage({ pluginMessage: action }, '*');
@@ -162,6 +182,8 @@ function parseActivity(activity?: string) {
   if (done) return { done: done[1], ok: done[2] === 'completed' };
   return {};
 }
+
+const clock = (at: number) => new Date(at).toLocaleTimeString(lang === 'id' ? 'id-ID' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
 
 function useNow(ms = 30_000) {
   const [now, setNow] = useState(Date.now());
@@ -261,13 +283,25 @@ function Help({ onClose }: { onClose: () => void }) {
   );
 }
 
-function Pairing({ error, notify }: { error?: string; notify: (text: string) => void }) {
+function Pairing({ error, checking, notify }: { error?: string; checking: boolean; notify: (text: string) => void }) {
   const [code, setCode] = useState('');
   const input = useRef<HTMLInputElement>(null);
+  // The last code sent: a rejected code is not sent again until it changes.
+  const sent = useRef('');
   const clean = code.replace(/\s+/g, '').toLowerCase();
   const valid = CODE.test(clean);
   const wrong = clean.length > 0 && !/^[0-9a-f]*$/.test(clean);
-  const connect = (value: string) => { if (CODE.test(value)) send({ type: 'bridge-connect', code: value }); };
+  const connect = (value: string) => {
+    if (!CODE.test(value) || checking) return;
+    sent.current = value;
+    send({ type: 'bridge-connect', code: value });
+  };
+  // Connect as soon as a complete code is typed or pasted: there is no button to press.
+  useEffect(() => { if (valid && clean !== sent.current) connect(clean); }, [clean, valid]); // eslint-disable-line react-hooks/exhaustive-deps
+  // After a rejection, select the old code so the next paste replaces it.
+  useEffect(() => { if (error) input.current?.select(); }, [error]);
+  const rejected = Boolean(error) && sent.current !== '' && clean === sent.current;
+  const help = checking ? T.checking : wrong ? T.notCode : rejected ? T.tryAgain : valid ? T.looksGood : clean.length ? T.almost(32 - clean.length) : T.step2Hint;
   return (
     <div className="stack">
       <p className="intro">{T.intro}</p>
@@ -278,25 +312,18 @@ function Pairing({ error, notify }: { error?: string; notify: (text: string) => 
         </button>
       </Card>
       <Card n={2} where={T.where2} title={T.step2}>
-        <form onSubmit={(event) => { event.preventDefault(); connect(clean); }}>
+        <form onSubmit={(event) => { event.preventDefault(); if (valid) connect(clean); }}>
           <label htmlFor="code" className="sr-only">{T.step2}</label>
-          <div className={`input${valid ? ' ok' : ''}${wrong ? ' bad' : ''}`}>
+          <div className={`input${checking ? ' checking' : valid && !rejected ? ' ok' : ''}${wrong || rejected ? ' bad' : ''}`}>
             <input
               id="code" ref={input} autoComplete="off" spellCheck={false} value={code} placeholder={T.placeholder} maxLength={48}
-              aria-describedby="code-help" aria-invalid={wrong}
+              aria-describedby="code-help" aria-invalid={wrong || rejected} readOnly={checking} autoFocus
               onChange={(event) => setCode(event.target.value)}
-              onPaste={(event) => {
-                const pasted = event.clipboardData.getData('text').replace(/\s+/g, '').toLowerCase();
-                if (CODE.test(pasted)) { event.preventDefault(); setCode(pasted); connect(pasted); }
-              }}
             />
-            {valid && <span className="input-ok"><Check /></span>}
+            {checking ? <span className="input-spin" aria-hidden="true" /> : valid && !rejected && <span className="input-ok"><Check /></span>}
           </div>
-          <p id="code-help" className={`help${wrong ? ' bad' : ''}${valid ? ' ok' : ''}`}>
-            {wrong ? T.notCode : valid ? T.looksGood : clean.length ? T.almost(32 - clean.length) : ' '}
-          </p>
-          {error && <p className="alert" role="alert">{error}</p>}
-          <button className="primary" disabled={!valid}>{T.connect}</button>
+          <p id="code-help" className={`help${wrong || rejected ? ' bad' : ''}${valid && !rejected && !checking ? ' ok' : ''}`} aria-live="polite">{help}</p>
+          {error && !checking && <p className="alert" role="alert">{error}</p>}
         </form>
       </Card>
       <details className="why">
@@ -307,13 +334,34 @@ function Pairing({ error, notify }: { error?: string; notify: (text: string) => 
   );
 }
 
+/** What is shared right now: file, page, how many frames the AI may edit, and until when it reconnects by itself. */
+function Session({ bridge }: { bridge: BridgeState }) {
+  const rows: [string, ReactNode][] = [
+    [T.file, bridge.document ?? '—'],
+    [T.pageLabel, bridge.page ?? '—'],
+    [T.editable, T.frames(bridge.frames ?? 0)],
+  ];
+  if (bridge.until) rows.push([T.autoUntil, T.until(clock(bridge.until))]);
+  return (
+    <div className="card">
+      <p className="card-title">{T.session}</p>
+      <dl className="facts">
+        {rows.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd title={typeof v === 'string' ? v : undefined}>{v}</dd></div>))}
+      </dl>
+    </div>
+  );
+}
+
 function Connected({ bridge, log, notify }: { bridge: BridgeState; log: Entry[]; notify: (text: string) => void }) {
   const now = useNow();
   const [confirm, setConfirm] = useState(false);
   const ago = (at: number) => { const m = Math.floor((now - at) / 60_000); return m < 1 ? T.justNow : T.minutes(m); };
+  const handedMatch = bridge.activity?.match(/^Handed (\d+) frame/);
+  const handed = handedMatch ? Number(handedMatch[1]) : undefined;
   return (
     <div className="stack">
-      {friendly(bridge.error) && <p className="alert" role="alert">{friendly(bridge.error)}</p>}
+      {friendly(bridge.error) && <div className="alert" role="alert"><strong>{T.lastFailed}</strong><span>{friendly(bridge.error)}</span></div>}
+      <Session bridge={bridge} />
       <div className="card">
         <p className="card-title"><Sparkle size={13} />{T.tryTitle}</p>
         <p className="soft">{T.tryHint}</p>
@@ -327,7 +375,7 @@ function Connected({ bridge, log, notify }: { bridge: BridgeState; log: Entry[];
         <p className="card-title">{T.adoptTitle}</p>
         <p className="soft">{T.adoptHint}</p>
         <button type="button" className="link-button" onClick={() => send({ type: 'bridge-adopt' })}>{T.adoptButton}</button>
-        {bridge.activity?.startsWith('Handed ') && <p className="soft">{bridge.activity}</p>}
+        {handed !== undefined && <p className={`note${handed ? ' ok' : ''}`}>{handed ? <Check /> : null}{T.handed(handed)}</p>}
       </div>
       {log.length > 0 && (
         <div className="card">
@@ -336,7 +384,10 @@ function Connected({ bridge, log, notify }: { bridge: BridgeState; log: Entry[];
             {log.map((entry) => (
               <li key={entry.id} className={entry.ok ? '' : 'bad'}>
                 <span className="bullet">{entry.ok ? <Check /> : '!'}</span>
-                <span className="what">{T.done[entry.kind] ?? entry.kind}{entry.ok ? '' : ` · ${T.failed}`}</span>
+                <span className="what">
+                  {T.done[entry.kind] ?? entry.kind}{entry.ok ? '' : ` · ${T.failed}`}
+                  {entry.error && <small>{entry.error}</small>}
+                </span>
                 <span className="when">{ago(entry.at)}</span>
               </li>
             ))}
@@ -392,7 +443,7 @@ function App() {
       if (!state.success) return;
       setBridge(state.data);
       const { done, ok } = parseActivity(state.data.activity);
-      if (done) setLog((items) => [{ id: ++seq.current, kind: done, ok: ok!, at: Date.now() }, ...items].slice(0, MAX_LOG));
+      if (done) setLog((items) => [{ id: ++seq.current, kind: done, ok: ok!, at: Date.now(), ...(ok ? {} : { error: friendly(state.data.error) }) }, ...items].slice(0, MAX_LOG));
     }
     window.addEventListener('message', receive);
     send({ type: 'bridge-status' });
@@ -420,14 +471,19 @@ function App() {
   useEffect(() => { if (!last) return; const t = setTimeout(() => setNow(Date.now()), 8_000); return () => clearTimeout(t); }, [last]);
   const justDone = !running && last && last.ok && (last.kind === 'create_design' || last.kind === 'edit_design') && Date.now() - last.at < 8_000;
 
-  const head = status === 'connected'
+  // A first pairing shows "connecting" while the code is checked; it keeps the code field instead of the reconnect screen.
+  const checking = status === 'connecting' && bridge.activity === 'Checking the code…';
+  const waiting = status === 'connecting' && bridge.activity === 'Waiting for the AI client…';
+  const head = checking
+    ? { title: T.checkingTitle, lede: T.checkingLede }
+    : status === 'connected'
     ? running
       ? { title: T.running[running] ?? '…', lede: T.workingLede(seconds) }
       : justDone
         ? { title: T.doneTitle, lede: T.doneLede }
         : { title: T.readyTitle, lede: T.readyLede(page) }
     : status === 'connecting'
-      ? { title: T.backTitle, lede: T.backLede }
+      ? { title: T.backTitle, lede: waiting ? T.waitingLede : T.backLede }
       : { title: T.pairTitle, lede: T.pairLede };
 
   return (
@@ -446,12 +502,12 @@ function App() {
         <p>{head.lede}</p>
         {status === 'connected' && (running || justDone) && <StateBanner kind={running ? 'busy' : 'done'} task={running ? (T.running[running] ?? running).replace(/…$/, '') : undefined} seconds={seconds} />}
         {status === 'connected' && <Flow active={running ? 1 : justDone ? 2 : 0} seconds={seconds} />}
-        {status === 'connecting' && <button type="button" className="link-button" onClick={() => send({ type: 'bridge-disconnect' })}>{T.cancel}</button>}
+        {status === 'connecting' && !checking && <button type="button" className="link-button" onClick={() => send({ type: 'bridge-disconnect' })}>{T.cancel}</button>}
       </section>
 
       <section className="content">
         {bridge.persistent === false && <p className="alert" role="status">{T.noId}</p>}
-        {status === 'disconnected' && <Pairing error={friendly(bridge.error)} notify={notify} />}
+        {(status === 'disconnected' || checking) && <Pairing error={checking ? undefined : friendly(bridge.error)} checking={checking} notify={notify} />}
         {status === 'connected' && <Connected bridge={bridge} log={log} notify={notify} />}
       </section>
 

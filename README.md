@@ -71,7 +71,7 @@ This copies `skills/figma-design` into `.claude/skills/` and `.agents/skills/`.
 
 **5. Pair Figma with your AI**
 
-Open the plugin in Figma, ask your AI to run `get_connection_status`, and paste the code it gives you into the plugin. Codes last 5 minutes. The plugin shows *Ready.* when connected, then a live timeline of what the AI is doing.
+Open the plugin in Figma, ask your AI to run `get_connection_status`, and paste the code it gives you into the plugin. There is no button: the plugin checks the code as soon as it is complete and connects. Codes last 5 minutes. Once connected, the plugin shows the file, the page, how many frames the AI may edit and until when it reconnects by itself, then what the AI is doing.
 
 ## Everyday use
 

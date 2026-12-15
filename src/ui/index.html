@@ -100,6 +100,17 @@
     .primary:disabled { opacity: .4; cursor: not-allowed; }
 
     .alert { margin-top: 8px; padding: 9px 12px; border-radius: 12px; background: var(--bad-soft); color: var(--bad); font-size: 11.5px; line-height: 1.45; }
+    .alert strong { display: block; margin-bottom: 1px; font-weight: 650; }
+    .input.checking input { border-color: var(--accent); color: var(--text-2); }
+    .input-spin { position: absolute; right: 12px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; border: 2px solid var(--accent-soft); border-top-color: var(--accent); animation: spin .8s linear infinite; }
+    .facts { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    .facts div { display: flex; justify-content: space-between; gap: 12px; font-size: 11.5px; }
+    .facts dt { flex: none; color: var(--text-2); }
+    .facts dd { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; text-align: right; }
+    .note { display: flex; align-items: center; gap: 6px; margin-top: 8px; color: var(--text-2); font-size: 11.5px; }
+    .note.ok { color: var(--good); }
+    .recent small { display: block; margin-top: 1px; color: var(--text-2); font-size: 11px; line-height: 1.4; }
+    .recent li { align-items: flex-start; }
     .stack > .alert { margin-top: 0; }
 
     .why { padding: 0 6px; }
@@ -138,7 +149,7 @@
     .top-right { display: inline-flex; align-items: center; gap: 6px; }
     .help-button { width: 24px; height: 24px; border: 0; border-radius: 50%; background: var(--soft); color: var(--text-2); font-weight: 700; font-size: 12px; cursor: pointer; }
     .help-button:hover { background: var(--accent-soft); color: var(--accent-ink); }
-    .intro { padding: 12px 14px; border-radius: 14px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; line-height: 1.5; }
+    .intro { padding: 0 6px; color: var(--text-2); font-size: 11.5px; line-height: 1.5; }
     .where { display: inline-block; margin-bottom: 2px; padding: 2px 7px; border-radius: 99px; background: var(--soft); color: var(--text-2); font-size: 10px; font-weight: 600; }
     .step-title { line-height: 1.35; margin-bottom: 2px; }
 

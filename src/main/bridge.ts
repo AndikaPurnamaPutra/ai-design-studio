@@ -125,8 +125,14 @@ export function createBridgeController() {
     void store('resume', next);
   }
 
-  function update(next: Omit<BridgeState, 'type'>) {
-    state = { type: 'bridge-state', ...next, ...(persistent === undefined ? {} : { persistent }) };
+  function update(next: Omit<BridgeState, 'type' | 'document' | 'frames' | 'until'>) {
+    let frames = 0;
+    for (const frame of owned.values()) if (!frame.removed) frames++;
+    const live = next.status !== 'disconnected';
+    state = {
+      type: 'bridge-state', ...next, ...(persistent === undefined ? {} : { persistent }),
+      ...(live ? { document: docName(), frames, ...(resume?.expiresAt ? { until: Math.round(resume.expiresAt) } : {}) } : {}),
+    };
     figma.ui.postMessage(state);
   }
 
@@ -380,9 +386,9 @@ export function createBridgeController() {
           for (const id of containers) adoptPageContainer(id);
           for (const frame of frames) if (frame.parent?.id === current.page.id && !containers.includes(frame.id)) releasePageContainer(frame.id);
           await remember();
-          update({ ...state, error: undefined, activity: `Handed ${frames.length} frame${frames.length === 1 ? '' : 's'} to the AI.` });
+          update({ status: state.status, sessionId: state.sessionId, page: state.page, error: undefined, activity: `Handed ${frames.length} frame${frames.length === 1 ? '' : 's'} to the AI.` });
         } catch (error) {
-          update({ ...state, error: error instanceof Error ? error.message : 'Could not hand over the selection.' });
+          update({ status: state.status, sessionId: state.sessionId, page: state.page, activity: state.activity, error: error instanceof Error ? error.message : 'Could not hand over the selection.' });
         }
         return;
       }
@@ -391,7 +397,8 @@ export function createBridgeController() {
       const attempt = ++connectionAttempt;
       const document = figma.root;
       const page = figma.currentPage;
-      update({ status: 'connecting', page: page.name.slice(0, 200) || 'Page' });
+      // First pairing, not a reconnect: the UI keeps the code field and shows that the code is being checked.
+      update({ status: 'connecting', page: page.name.slice(0, 200) || 'Page', activity: 'Checking the code…' });
       try {
         const names = { document: document.name.slice(0, 200) || 'Figma Design', page: page.name.slice(0, 200) || 'Page' };
         const { resume: token, ...identity } = approval.parse(await post('/connect', { code: action.code, ...names }));

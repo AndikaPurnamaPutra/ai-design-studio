@@ -99,6 +99,11 @@ export const bridgeState = z.strictObject({
   error: z.string().max(500).optional(),
   // false: the plugin runs without a manifest ID, so Figma cannot keep its token or frame list after it closes.
   persistent: z.boolean().optional(),
+  // Shown in the plugin so the user sees what is shared: the file, how many frames the AI may edit, and
+  // until when the plugin reconnects by itself (epoch ms).
+  document: name.optional(),
+  frames: z.number().int().min(0).max(100_000).optional(),
+  until: z.number().int().optional(),
 });
 
 export type BridgeAction = z.infer<typeof bridgeAction>;
