@@ -1,0 +1,14 @@
+# What a GitHub Release zip leaves out. Users get what runs the plugin, the MCP server and the skill;
+# developers keep everything in the repository. See "Releasing" in README.md.
+/.gitattributes export-ignore
+/AGENTS.md export-ignore
+/.env.example export-ignore
+/backend export-ignore
+/tsconfig.backend.json export-ignore
+/benchmarks export-ignore
+/tests export-ignore
+/scripts/benchmark-knowledge.mjs export-ignore
+/scripts/benchmark-mcp.mjs export-ignore
+/scripts/evaluate-blueprints.mjs export-ignore
+/docs/0*.md export-ignore
+/docs/1*.md export-ignore

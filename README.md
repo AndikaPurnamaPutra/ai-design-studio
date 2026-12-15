@@ -31,13 +31,17 @@ Under the hood, the AI writes a compact **Design Blueprint**, a local MCP server
 
 You do this once.
 
-**1. Install and build**
+**1. Download, install and build**
+
+Download the latest release from [Releases](https://github.com/AndikaPurnamaPutra/ai-design-studio/releases/latest): under **Assets**, choose **Source code (zip)**. Unzip it, rename the folder to `ai-design-studio` and move it where it can stay, for example your home folder. The MCP server is registered by this path in step 3, so do not move it later.
 
 ```sh
+cd ~/ai-design-studio
 npm ci
-npm test
 npm run plugin-id -- '<your Figma plugin id>'   # once: saves the ID and builds
 ```
+
+A release holds only what runs the plugin, the MCP server and the skill. Tests, benchmarks and design history stay in the repository (see [Development](#development)).
 
 The plugin ID lets Figma remember the connection and your AI-made frames after you close the plugin. Get one in Figma Desktop from **Plugins → Development → New plugin…**, copy its ID, then delete that scaffold plugin. The ID is saved in the git-ignored `.figma-plugin-id`, so later builds are just `npm run build` (`FIGMA_PLUGIN_ID` still overrides it).
 
@@ -83,7 +87,13 @@ Open the plugin in Figma, ask your AI to run `get_connection_status`, and paste 
 
 **Add a design reference.** Place a screenshot of a website you like on the connected page, select it and ask: *Import the screenshot I selected as a design reference and analyse it.* Its principles are used in later briefs; the screenshot itself is never copied.
 
-**Update AI Design Studio.** Ask your AI: *Update AI Design Studio: install, test, build and sync the skill.* Then restart the AI client (in VS Code: **Cmd+Shift+P → Developer: Reload Window**) and reopen the plugin. It reconnects by itself; you pair again only if 12 hours have passed or you pressed **Disconnect**.
+**Update AI Design Studio.** Download the new release zip and unzip it. Copy its contents over your folder, which keeps your photos, references and plugin ID:
+
+```sh
+rsync -a ~/Downloads/ai-design-studio-<version>/ ~/ai-design-studio/
+```
+
+Then ask your AI: *Update AI Design Studio: install, build and sync the skill.* Then restart the AI client (in VS Code: **Cmd+Shift+P → Developer: Reload Window**) and reopen the plugin. It reconnects by itself; you pair again only if 12 hours have passed or you pressed **Disconnect**.
 
 ## When something goes wrong
 
@@ -195,7 +205,7 @@ claude mcp add lucide-icons -- npx -y lucide-icons-mcp@0.1.67 --stdio
 
 Both libraries live in this folder and stay on your Mac.
 
-**`asset-library/`: photos used in designs.** Your own or licensed photos (PNG, JPEG or GIF). A fresh clone has an empty library: the photos, their metadata and the index stay on your Mac and are git-ignored, so the AI uses placeholders until you add photos.
+**`asset-library/`: photos used in designs.** Your own or licensed photos (PNG, JPEG or GIF). A fresh install has an empty library: the photos, their metadata and the index stay on your Mac and are git-ignored, so the AI uses placeholders until you add photos.
 - One or two photos: import them from Figma (see [Everyday use](#everyday-use)).
 - Many photos: put them in `asset-library/inbox/` and run
   ```sh
@@ -278,7 +288,13 @@ The skill tells the AI how to design. It was rebuilt from first principles on 20
 
 ## Development
 
+Developers work in a clone of the repository, which also holds the tests, benchmarks, the optional `backend/` and the design history in `docs/`. Users install from a release, which leaves those out (the list is in `.gitattributes`).
+
 ```sh
+git clone https://github.com/AndikaPurnamaPutra/ai-design-studio.git
+cd ai-design-studio
+npm ci
+
 npm run typecheck
 npm test                                              # unit and mock-plugin tests
 TEST_MCP_LOOPBACK=1 node --test tests/bridge.test.mjs # real child-process bridge tests
@@ -301,3 +317,10 @@ Design history and decisions are in [docs/](docs/):
 - craft studies: [17](docs/17-STUDY-GRANGER.md) and [18](docs/18-STUDY-ATELIER-RESTRAINT.md).
 
 The optional OpenAI and Gemini adapters remain in `backend/` (`npm run backend`) for experiments. The MCP workflow does not use them.
+
+### Releasing
+
+Release only from `main`, after typecheck, tests and a check in Figma Desktop.
+1. Set the version in `package.json` and move the CHANGELOG entries under a heading with that version.
+2. Check what users will get: `git archive --format=zip --prefix=ai-design-studio/ -o /tmp/release.zip HEAD`. Unzip it, then run `npm ci`, `npm run build` and `node scripts/sync-skill.mjs` in it.
+3. Tag and publish: `gh release create v<version> --title "v<version>" --notes-file <notes>`. GitHub builds **Source code (zip)** from the tag and applies `.gitattributes`.
