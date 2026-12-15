@@ -89,6 +89,8 @@ export const bridgeAction = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('bridge-disconnect') }),
   z.strictObject({ type: z.literal('bridge-status') }),
   z.strictObject({ type: z.literal('bridge-adopt') }),
+  // Takes back frames the user handed over (top-level IDs from bridge-handed); the AI's own frames are never released.
+  z.strictObject({ type: z.literal('bridge-release'), ids: z.array(nodeId).min(1).max(100) }),
 ]);
 export const bridgeState = z.strictObject({
   type: z.literal('bridge-state'),
@@ -120,7 +122,16 @@ export const bridgeSelection = z.strictObject({
   reason: z.string().max(200).optional(),
 });
 
+// The frames the user handed over, for the panel's list and Undo. Names only.
+export const bridgeHanded = z.strictObject({
+  type: z.literal('bridge-handed'),
+  frames: z.array(z.strictObject({ id: nodeId, name: z.string().max(80) })).max(100),
+  // The latest hand-over, which Undo takes back.
+  last: z.array(nodeId).max(100),
+});
+
 export type BridgeAction = z.infer<typeof bridgeAction>;
+export type BridgeHanded = z.infer<typeof bridgeHanded>;
 export type BridgeSelection = z.infer<typeof bridgeSelection>;
 export type BridgeState = z.infer<typeof bridgeState>;
 export type BridgeCommand = z.infer<typeof commandInput>;

@@ -1193,3 +1193,58 @@ test('the working state names the frame from the command, not from the user sele
   assert.deepEqual(running('import_canvas_image').target, { name: 'Existing user layer', rel: 'selected' });
   assert.equal(running('create_design').target, undefined);
 });
+
+test('Undo takes back only the frames the user handed over; the AI keeps its own', async () => {
+  const identity = { sessionId: randomUUID(), token: '1'.repeat(32) };
+  const queue = [{ type: 'create_design', design: editable }];
+  const results = [];
+  const respond = (payload) => ({ ok: true, json: async () => payload });
+  const plugin = startPlugin({
+    async fetch(url, init) {
+      const path = new URL(url).pathname;
+      if (path === '/connect') return respond({ ...identity, resume: '3'.repeat(32) });
+      if (path === '/poll') {
+        const command = queue.shift();
+        return respond({ command: command ? { requestId: randomUUID(), deadline: Date.now() + 10_000, command } : null });
+      }
+      if (path === '/result') results.push(JSON.parse(init.body).result);
+      return respond({});
+    },
+  });
+  const json = (m) => JSON.parse(JSON.stringify(m));
+  const states = () => plugin.messages.filter((m) => m.type === 'bridge-state').map(json);
+  const handed = () => json(plugin.messages.filter((m) => m.type === 'bridge-handed').at(-1));
+  try {
+    await plugin.request({ type: 'bridge-connect', code: '2'.repeat(32) });
+    for (let i = 0; results.length < 1 && i < 200; i++) await new Promise((resolve) => setTimeout(resolve, 20));
+    const aiFrames = states().at(-1).frames;
+    assert.ok(aiFrames >= 1);
+    // The AI's own frame is never listed as handed over.
+    assert.deepEqual(handed(), { type: 'bridge-handed', frames: [], last: [] });
+
+    const mine = plugin.figma.createFrame();
+    mine.name = 'My hero';
+    mine.layoutMode = 'NONE';
+    plugin.page.selection = [mine];
+    await plugin.request({ type: 'bridge-adopt' });
+    assert.deepEqual(handed(), { type: 'bridge-handed', frames: [{ id: mine.id, name: 'My hero' }], last: [mine.id] });
+    assert.equal(states().at(-1).frames, aiFrames + 1);
+
+    // Only IDs from the handed list are accepted: releasing the AI's frame changes nothing.
+    const aiRoot = results[0].output.nodeId;
+    await plugin.request({ type: 'bridge-release', ids: [aiRoot] });
+    assert.equal(states().at(-1).frames, aiFrames + 1);
+
+    await plugin.request({ type: 'bridge-release', ids: [mine.id] });
+    assert.deepEqual(handed(), { type: 'bridge-handed', frames: [], last: [] });
+    assert.equal(states().at(-1).frames, aiFrames);
+    assert.equal(states().at(-1).activity, 'Took back 1 frame from the AI.');
+    // After Undo the frame is private again: an edit is refused.
+    queue.push({ type: 'edit_design', edits: [{ op: 'text', id: mine.id, text: 'x' }] });
+    for (let i = 0; results.length < 2 && i < 200; i++) await new Promise((resolve) => setTimeout(resolve, 20));
+    assert.match(results[1].message, /session|owned|read-only/i);
+    assert.equal(mine.name, 'My hero');
+  } finally {
+    await plugin.request({ type: 'bridge-disconnect' });
+  }
+});

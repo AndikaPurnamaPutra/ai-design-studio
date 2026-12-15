@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { bridgeSelection, bridgeState, type BridgeAction, type BridgeSelection, type BridgeState } from '../bridge';
+import { bridgeHanded, bridgeSelection, bridgeState, type BridgeAction, type BridgeHanded, type BridgeSelection, type BridgeState } from '../bridge';
 import type { PluginStatus } from '../messages';
 import { requestHero } from './generate';
 
@@ -54,6 +54,9 @@ const T = {
     adoptHint: 'Pilih frame atau halaman di canvas, lalu serahkan ke AI.',
     adoptButton: 'Serahkan pilihan ke AI',
     handed: (n: number) => n === 0 ? 'Belum ada yang dipilih. Pilih frame di canvas dulu.' : `${n} frame diserahkan ke AI.`,
+    handedNamed: (name: ReactNode) => <>{name} diserahkan ke AI.</>,
+    undo: 'Urungkan', tookBack: (n: number) => `${n} frame ditarik kembali dari AI.`,
+    sharedTitle: 'Diserahkan ke AI', sharedAside: 'hanya yang kamu serahkan', stopSharing: (name: string) => `Tarik kembali ${name}`,
     recent: 'Aktivitas',
     ideas: 'Contoh permintaan', ideasHint: 'Klik untuk menyalin, lalu tempel di Claude atau Codex.',
     suggestions: ['Landing page studio arsitektur', 'Tambah section testimoni', 'Tombol utama jadi hitam', 'Pakai Figma variables'],
@@ -130,6 +133,9 @@ const T = {
     adoptHint: 'Select a frame or page on the canvas, then hand it to the AI.',
     adoptButton: 'Hand selection to AI',
     handed: (n: number) => n === 0 ? 'Nothing selected. Select a frame on the canvas first.' : `Handed ${n} frame${n === 1 ? '' : 's'} to the AI.`,
+    handedNamed: (name: ReactNode) => <>Handed {name} to the AI.</>,
+    undo: 'Undo', tookBack: (n: number) => `Took back ${n} frame${n === 1 ? '' : 's'} from the AI.`,
+    sharedTitle: 'Handed to the AI', sharedAside: 'only what you handed over', stopSharing: (name: string) => `Take back ${name}`,
     recent: 'Activity',
     ideas: 'Example requests', ideasHint: 'Click to copy, then paste in Claude or Codex.',
     suggestions: ['Landing page for an architecture studio', 'Add a testimonials section', 'Make the main button black', 'Use Figma variables'],
@@ -326,8 +332,9 @@ function Pairing({ error, checking, notify }: { error?: string; checking: boolea
 
 const PageIcon = () => <svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /></svg>;
 
-function Connected({ bridge, log, notify, state, seconds, task, kind }: {
+function Connected({ bridge, log, notify, state, seconds, task, kind, shared = [] }: {
   bridge: BridgeState; log: Entry[]; notify: (text: string) => void; state: Now; seconds: number; task?: string; kind?: string;
+  shared?: BridgeHanded['frames'];
 }) {
   const error = friendly(bridge.error);
   const page = <span className="page"><PageIcon />{bridge.page ?? 'Page'}</span>;
@@ -364,6 +371,19 @@ function Connected({ bridge, log, notify, state, seconds, task, kind }: {
                 <i />
                 <span>{T.done[entry.kind] ?? entry.kind}{entry.ok ? '' : ` · ${T.failed}`}{entry.target && <small>{entry.target}</small>}{entry.error && <small className="why">{entry.error}</small>}</span>
                 <time className="k">{clock(entry.at)}</time>
+              </li>
+            ))}
+          </ul>
+        </Group>
+      )}
+
+      {shared.length > 0 && (
+        <Group title={T.sharedTitle} aside={T.sharedAside}>
+          <ul className="shared">
+            {shared.map((frame) => (
+              <li key={frame.id}>
+                <span className="chip-name" title={frame.name}>{frame.name}</span>
+                <button type="button" aria-label={T.stopSharing(frame.name)} title={T.stopSharing(frame.name)} disabled={state === 'busy'} onClick={() => send({ type: 'bridge-release', ids: [frame.id] })}>×</button>
               </li>
             ))}
           </ul>
@@ -408,6 +428,7 @@ function App() {
   const [help, setHelp] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const [sel, setSel] = useState<BridgeSelection>();
+  const [shared, setShared] = useState<BridgeHanded>({ type: 'bridge-handed', frames: [], last: [] });
   const seq = useRef(0);
   const toastTimer = useRef<number | undefined>(undefined);
   const notify = (text: string) => {
@@ -420,6 +441,8 @@ function App() {
     function receive(event: MessageEvent) {
       const picked = bridgeSelection.safeParse(event.data?.pluginMessage);
       if (picked.success) { setSel(picked.data); return; }
+      const list = bridgeHanded.safeParse(event.data?.pluginMessage);
+      if (list.success) { setShared(list.data); return; }
       const state = bridgeState.safeParse(event.data?.pluginMessage);
       if (!state.success) return;
       setBridge(state.data);
@@ -456,6 +479,8 @@ function App() {
 
   const handedMatch = bridge.activity?.match(/^Handed (\d+) frame/);
   const handed = handedMatch ? Number(handedMatch[1]) : undefined;
+  const tookMatch = bridge.activity?.match(/^Took back (\d+) frame/);
+  const lastNames = shared.frames.filter((frame) => shared.last.includes(frame.id)).map((frame) => frame.name);
 
   return (
     <main>
@@ -481,13 +506,19 @@ function App() {
           <Connected
             bridge={bridge} log={log} notify={notify} seconds={seconds}
             state={running ? 'busy' : justDone ? 'done' : 'idle'}
-            task={running ? T.running[running] ?? running : undefined} kind={running}
+            task={running ? T.running[running] ?? running : undefined} kind={running} shared={shared.frames}
           />
         )}
       </div>
 
       <footer className="foot">
-        {handed !== undefined && status === 'connected' && <p className={`meta handed${handed ? ' ok' : ''}`}>{T.handed(handed)}</p>}
+        {handed !== undefined && status === 'connected' && (
+          <p className={`meta handed${handed ? ' ok' : ''}`}>
+            {handed && lastNames.length ? T.handedNamed(<Chip name={lastNames.length === 1 ? lastNames[0] : `${lastNames[0]} +${lastNames.length - 1}`} />) : T.handed(handed)}
+            {shared.last.length > 0 && <> <button type="button" className="link" disabled={Boolean(running)} onClick={() => send({ type: 'bridge-release', ids: shared.last })}>{T.undo}</button></>}
+          </p>
+        )}
+        {tookMatch && status === 'connected' && <p className="meta handed">{T.tookBack(Number(tookMatch[1]))}</p>}
         {status === 'connected' && (confirm ? (
           <div className="foot-row">
             <span>{T.disconnectConfirm}</span>

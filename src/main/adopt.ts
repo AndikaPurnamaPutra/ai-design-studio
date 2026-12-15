@@ -50,3 +50,41 @@ export function adoption(selection: readonly AdoptNode[], pageId: string): Adopt
   if (frames.length > MAX_ADOPT) throw new Error(`Select fewer frames (at most ${MAX_ADOPT}, sections included).`);
   return { frames, containers };
 }
+
+/** Frames the user handed over in one action, so the hand-over can be taken back without touching anything else. */
+export type Handed = {
+  id: string; // the selected top-level frame
+  name: string;
+  ids: string[]; // every frame this hand-over made editable that was not editable before (the frame, its sections)
+  containers: string[]; // frames this hand-over marked as page containers
+};
+
+export const MAX_HANDED = 100;
+
+/**
+ * Records one hand-over per selected top-level frame. Frames the AI could already edit (its own designs, or an
+ * earlier hand-over) are left out, so taking it back never revokes them.
+ */
+export function handOver(adopted: Adoption, selection: readonly AdoptNode[], names: Map<string, string>, owned: ReadonlySet<string>, containers: ReadonlySet<string>): Handed[] {
+  const groups: Handed[] = [];
+  for (const top of selection) {
+    const members = [top, ...(adopted.containers.includes(top.id) ? (top.children ?? []) : [])];
+    const ids = members.map((node) => node.id).filter((id) => !owned.has(id));
+    const newContainers = adopted.containers.filter((id) => id === top.id && !containers.has(id));
+    if (ids.length || newContainers.length) groups.push({ id: top.id, name: (names.get(top.id) ?? 'Frame').slice(0, 80), ids, containers: newContainers });
+  }
+  return groups;
+}
+
+/** Keeps the newest hand-over per frame and at most MAX_HANDED, dropping ids the AI no longer owns. */
+export function keepHanded(list: Handed[], owned: ReadonlySet<string>): Handed[] {
+  const byId = new Map<string, Handed>();
+  for (const group of list) {
+    const previous = byId.get(group.id);
+    const ids = [...new Set([...(previous?.ids ?? []), ...group.ids])].filter((id) => owned.has(id));
+    const containers = [...new Set([...(previous?.containers ?? []), ...group.containers])];
+    byId.delete(group.id);
+    if (ids.length) byId.set(group.id, { ...group, ids, containers });
+  }
+  return [...byId.values()].slice(-MAX_HANDED);
+}

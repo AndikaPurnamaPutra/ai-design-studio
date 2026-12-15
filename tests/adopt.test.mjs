@@ -55,3 +55,20 @@ test('the selection message the plugin shows is bounded and strict', async () =>
   assert.equal(bridgeSelection.safeParse({ type: 'bridge-selection', count: 1, names: ['x'.repeat(81)], owned: 0 }).success, false);
   assert.equal(bridgeSelection.safeParse({ type: 'bridge-selection', count: 1, names: ['Hero'], owned: 0, id: '1:2' }).success, false);
 });
+
+test('a hand-over records only what it newly shared, and release lists are bounded', async () => {
+  const { handOver, keepHanded } = await import('../src/main/adopt.ts');
+  const names = new Map([['1:1', 'Page'], ['2:1', 'Hero']]);
+  const plain = { id: '2:1', type: 'FRAME', layoutMode: 'NONE', parent: page };
+  // A page container hands over itself and its sections; IDs the AI already owns are left out.
+  const groups = handOver(adoption([pageFrame, plain], '0:1'), [pageFrame, plain], names, new Set(['1:3']), new Set());
+  assert.deepEqual(groups, [{ id: '1:1', name: 'Page', ids: ['1:1', '1:2'], containers: ['1:1'] }, { id: '2:1', name: 'Hero', ids: ['2:1'], containers: [] }]);
+  // Handing over an already owned frame again records nothing to take back.
+  assert.deepEqual(handOver(adoption([plain], '0:1'), [plain], names, new Set(['2:1']), new Set()), []);
+  // keepHanded drops IDs no longer owned (a replaced frame) and empty groups.
+  assert.deepEqual(keepHanded(groups, new Set(['1:2'])), [{ id: '1:1', name: 'Page', ids: ['1:2'], containers: ['1:1'] }]);
+  assert.ok(bridgeAction.safeParse({ type: 'bridge-release', ids: ['2:1'] }).success);
+  assert.ok(!bridgeAction.safeParse({ type: 'bridge-release', ids: [] }).success);
+  assert.ok(!bridgeAction.safeParse({ type: 'bridge-release', ids: ['x'.repeat(81)] }).success);
+  assert.ok(!bridgeAction.safeParse({ type: 'bridge-release', ids: Array.from({ length: 101 }, (_, i) => `9:${i}`) }).success);
+});

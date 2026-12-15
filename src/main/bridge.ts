@@ -1,6 +1,6 @@
 import {
   BRIDGE_URL, DEFAULT_PREVIEW_EDGE, MAX_PREVIEW_BYTES, RESUME_MS, approval, commandResult, credentials, pollReply,
-  type BridgeAction, type BridgeCommand, type BridgeCredentials, type BridgeSelection, type BridgeState, type CommandEnvelope, type ResultInput,
+  type BridgeAction, type BridgeCommand, type BridgeCredentials, type BridgeHanded, type BridgeSelection, type BridgeState, type CommandEnvelope, type ResultInput,
 } from '../bridge';
 import { lookupFonts } from '../schema/fonts';
 import { formaAssets } from '../fixtures/assets';
@@ -9,7 +9,7 @@ import { adoptPageContainer, isPageContainer, releasePageContainer, renderDesign
 import { applyEdits, inspectCanvas } from './canvas';
 import { readBlueprint, recordEdits, saveSource } from './stored-blueprint';
 import { MAX_REMEMBERED, keepRemembered, type Remembered } from './remembered';
-import { adoption, type AdoptNode } from './adopt';
+import { adoption, handOver, keepHanded, type AdoptNode, type Handed } from './adopt';
 
 type Session = {
   identity: BridgeCredentials;
@@ -94,6 +94,11 @@ export function createBridgeController() {
   let persistent: boolean | undefined;
   const docName = () => figma.root.name.slice(0, 200) || 'Figma Design';
   const ownedKey = () => `owned:${docName()}`;
+  // Frames the user handed over (not the AI's own), so each hand-over can be taken back; newest last.
+  const handedKey = () => `handed:${docName()}`;
+  let handed: Handed[] = [];
+  let lastHanded: string[] = [];
+  let sentHanded = '';
 
   async function remember() {
     const items: Remembered[] = [];
@@ -115,6 +120,11 @@ export function createBridgeController() {
       owned.set(node.id, node);
       if (item.container) adoptPageContainer(node.id);
     }
+    const savedHanded = await stored<Handed[]>(handedKey());
+    if (Array.isArray(savedHanded)) {
+      handed = keepHanded(savedHanded.filter((group) => group && typeof group.id === 'string' && typeof group.name === 'string'
+        && Array.isArray(group.ids) && Array.isArray(group.containers)), new Set(owned.keys()));
+    }
     const saved = await stored<Resume>('resume');
     if (saved && typeof saved.token === 'string' && /^[0-9a-f]{32}$/.test(saved.token)) resume = saved;
     persistent = await canPersist();
@@ -123,6 +133,17 @@ export function createBridgeController() {
   function setResume(next: Resume | undefined) {
     resume = next;
     void store('resume', next);
+  }
+
+  /** Lists the user's hand-overs for the panel (names only), with the latest one for Undo. */
+  function postHanded() {
+    handed = keepHanded(handed, new Set(owned.keys()));
+    lastHanded = lastHanded.filter((id) => handed.some((group) => group.id === id));
+    const message = { type: 'bridge-handed', frames: handed.map(({ id, name }) => ({ id, name })), last: lastHanded } satisfies BridgeHanded;
+    const text = JSON.stringify(message);
+    if (text === sentHanded) return; // Sent only when the list changes.
+    sentHanded = text;
+    figma.ui.postMessage(message);
   }
 
   function update(next: Omit<BridgeState, 'type' | 'document' | 'frames' | 'until'>) {
@@ -134,6 +155,7 @@ export function createBridgeController() {
       ...(live ? { document: docName(), frames, ...(resume?.expiresAt ? { until: Math.round(resume.expiresAt) } : {}) } : {}),
     };
     figma.ui.postMessage(state);
+    postHanded();
   }
 
   function disconnect(error?: string) {
@@ -420,10 +442,27 @@ export function createBridgeController() {
         await restored; // The UI asks once on open; answer with the persistence check included.
         figma.ui.postMessage({ ...state, ...(persistent === undefined ? {} : { persistent }) });
         selection();
+        sentHanded = ''; // A reopened panel needs the list again.
+        postHanded();
         return;
       }
       if (action.type === 'bridge-disconnect') {
         userDisconnect();
+        return;
+      }
+      if (action.type === 'bridge-release') {
+        // The user takes back frames they handed over. Only their own hand-overs: the AI's frames stay editable.
+        const taking = handed.filter((group) => action.ids.includes(group.id));
+        for (const group of taking) {
+          for (const id of group.ids) owned.delete(id);
+          for (const id of group.containers) releasePageContainer(id);
+        }
+        handed = handed.filter((group) => !taking.includes(group));
+        lastHanded = [];
+        await remember();
+        await store(handedKey(), handed);
+        selection();
+        update({ status: state.status, sessionId: state.sessionId, page: state.page, error: undefined, activity: `Took back ${taking.length} frame${taking.length === 1 ? '' : 's'} from the AI.` });
         return;
       }
       if (action.type === 'bridge-adopt') {
@@ -432,11 +471,18 @@ export function createBridgeController() {
         try {
           if (!current) throw new Error('Connect first, then select the frame to hand over.');
           if (figma.currentPage.id !== current.page.id) throw new Error('Open the connected page first.');
-          const { frames, containers } = adoption(figma.currentPage.selection as unknown as AdoptNode[], current.page.id);
+          const picked = figma.currentPage.selection as unknown as AdoptNode[];
+          const adopted = adoption(picked, current.page.id);
+          const { frames, containers } = adopted;
+          const names = new Map(figma.currentPage.selection.map((node) => [node.id, node.name]));
+          const groups = handOver(adopted, picked, names, new Set(owned.keys()), new Set(containers.filter(isPageContainer)));
           for (const frame of frames) current.frames.set(frame.id, frame as unknown as FrameNode);
           for (const id of containers) adoptPageContainer(id);
           for (const frame of frames) if (frame.parent?.id === current.page.id && !containers.includes(frame.id)) releasePageContainer(frame.id);
           await remember();
+          handed = keepHanded([...handed, ...groups], new Set(owned.keys()));
+          lastHanded = groups.map((group) => group.id);
+          await store(handedKey(), handed);
           selection(); // The handed frames now count as editable.
           update({ status: state.status, sessionId: state.sessionId, page: state.page, error: undefined, activity: `Handed ${frames.length} frame${frames.length === 1 ? '' : 's'} to the AI.` });
         } catch (error) {
