@@ -25,6 +25,8 @@ const PAIRS = [
   [join(ROOT, 'design-library/inbox'), 'design-library/inbox'],
   [join(ROOT, 'archive'), 'archive'],
   [join(ROOT, '.figma-plugin-id'), 'figma-plugin-id'],
+  // Personal Claude Code settings, such as the Stop hook that runs `save` after every turn.
+  [join(ROOT, '.claude/settings.local.json'), 'claude/settings.local.json'],
 ];
 const SKIP = new Set(['.DS_Store', '.gitkeep']);
 

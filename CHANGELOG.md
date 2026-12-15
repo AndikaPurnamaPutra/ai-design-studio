@@ -7,6 +7,7 @@ New entries go under a dated heading. A release adds a version heading above the
 ## 2026-12-15
 
 ### Added
+- **`private-sync` carries the auto-save hook to the next Mac.** `.claude/settings.local.json` (personal Claude Code settings, now git-ignored) is saved to the private repository as `claude/settings.local.json`, so `restore` puts it back. README and tutorial section 10 show the Stop hook that runs `save` after every turn, silently, pushing only when something changed.
 - **`scripts/private-sync.mjs`: carry private files to another Mac.** A private repository beside this folder (`ai-design-studio-private`) keeps what the public repository must not hold: Claude Code's project memory, photos with their metadata and index, reference screenshots, `archive/` and the plugin ID. `save` copies newer files there, commits and pushes. `restore` pulls and copies them back, including the memory into `~/.claude/projects/<project path>/memory`. `status` lists what is not saved yet. Files are only added or replaced by newer ones and never deleted; `.env` is never copied. `PRIVATE_DIR` and `CLAUDE_CONFIG_DIR` override the locations. Checked by saving 323 files from this Mac, then restoring them into fresh clones of both repositories with a temporary Claude folder: the photos and the memory matched the originals, and git in the public clone stayed clean. Left out of release zips (`.gitattributes`); README Development and tutorial section 10 describe it.
 
 ## v0.1.0 — 2026-12-15
