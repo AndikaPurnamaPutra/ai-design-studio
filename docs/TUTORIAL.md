@@ -99,14 +99,15 @@ Lalu jalankan `node scripts/sync-skill.mjs` dan restart extension Codex.
 
 Cara membaca panel plugin:
 - Plugin **tidak punya kolom ketik**. Semua permintaan desain diketik di chat Claude Code atau Codex. Plugin cukup dibiarkan terbuka sebagai jembatan.
-- Alur tiga langkah di panel (**Tulis di Claude/Codex → AI bekerja → Hasil di canvas**) menunjukkan posisi Anda saat ini.
-- Tombol **?** di kanan atas menjelaskan cara kerja dan menjawab pertanyaan umum.
-- Kartu **Sesi ini** menunjukkan apa yang sedang dibagikan ke AI: nama file, halaman, berapa frame yang boleh diedit AI, dan sampai jam berapa plugin tersambung sendiri tanpa kode baru.
-- Riwayat **Barusan** mencatat empat perintah terakhir. Kalau satu perintah gagal, sebabnya ditulis di bawahnya dengan bahasa biasa, misalnya *Pilih tepat satu layer gambar di halaman ini*.
-- **Alur 1-2-3 menunjukkan keadaan saat ini:**
-  - langkah 1 bertanda *Giliranmu* saat AI menunggu permintaan;
-  - langkah 2 berputar dengan hitungan detik saat AI bekerja, di bawah banner oranye;
-  - langkah 3 berubah hijau *Selesai!* saat desain sudah ada di canvas.
+- Panelnya tenang: satu kalimat di atas menjelaskan keadaan, lalu aktivitas AI sebagai linimasa. Mode gelap Figma ikut terpakai.
+- **Kalimat di atas** menunjukkan keadaan saat ini:
+  - titik hijau yang "bernapas" dan *Siap*, dengan chip nama halaman tempat hasil akan muncul;
+  - nama tugas yang berkilau pelan, hitungan detik dan garis progres tipis saat AI bekerja (misalnya *Membuat desain…*);
+  - tanda centang dan *Desainmu sudah di canvas, terpilih* beberapa detik setelah desain selesai.
+- Di bawah kalimat *Siap*, satu baris kecil menyebut berapa frame yang boleh diedit AI dan sampai jam berapa plugin tersambung sendiri tanpa kode baru.
+- **Aktivitas** adalah linimasa perintah terakhir dengan jamnya: titik hijau berhasil, merah gagal, hitam berdenyut sedang berjalan. Kalau satu perintah gagal, sebabnya ditulis di bawahnya dengan bahasa biasa, misalnya *Pilih tepat satu layer gambar di halaman ini*.
+- **Contoh permintaan** muncul sebagai chip selama belum ada aktivitas; klik satu untuk menyalinnya.
+- Di bagian bawah: tombol **Serahkan pilihan ke AI** (pilih frame di canvas dulu) dan tautan **Putuskan sambungan**, yang meminta konfirmasi. Tombol **?** di kanan atas menjelaskan cara kerja dan menjawab pertanyaan umum.
 
 Penting:
 - Kode berlaku **5 menit**. Kalau kedaluwarsa, minta kode baru.

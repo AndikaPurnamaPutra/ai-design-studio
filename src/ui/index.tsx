@@ -11,43 +11,46 @@ const MAX_LOG = 4;
 const lang = (navigator.languages?.[0] ?? navigator.language ?? 'en').toLowerCase().startsWith('id') ? 'id' : 'en';
 const T = {
   id: {
-    connected: 'Tersambung', connecting: 'Menyambung', offline: 'Belum tersambung',
-    pairTitle: 'Hai! Sambungkan AI-mu dulu',
-    pairLede: 'Cukup sekali. Setelah itu plugin tersambung sendiri selama 12 jam.',
-    intro: 'Plugin ini menghubungkan AI-mu (Claude atau Codex) dengan Figma. Kamu tetap mengetik di Claude/Codex, dan hasilnya muncul di canvas.',
-    where1: 'Di Claude/Codex', where2: 'Di sini',
-    step1: 'Kirim kalimat ini ke AI-mu', step1Hint: 'Klik untuk menyalin, lalu tempel di chat Claude atau Codex:',
-    askCode: 'Minta kode pairing Figma',
-    step2: 'Tempel kode yang diberikan AI', step2Hint: 'Plugin langsung tersambung begitu kodenya lengkap. Tidak perlu klik apa pun.', placeholder: 'Tempel kode di sini…',
-    checking: 'Memeriksa kode…', checkingTitle: 'Memeriksa kodemu…', checkingLede: 'Biasanya hanya satu detik.',
-    tryAgain: 'Tempel kode baru untuk mencoba lagi.',
-    almost: (n: number) => `Kurang ${n} karakter lagi`, looksGood: 'Kodenya pas!', notCode: 'Sepertinya ini bukan kode dari AI. Coba salin ulang.',
+    connected: 'Tersambung', connecting: 'Menyambung', offline: 'Belum tersambung', checkingPill: 'Memeriksa',
+    pairTitle: 'Sambungkan AI-mu.',
+    pairLede: 'Plugin ini jembatan antara Claude atau Codex dan Figma. Kamu mengetik di sana, hasilnya muncul di canvas. Cukup sekali, lalu tersambung sendiri selama 12 jam.',
+    step1: 'Di Claude atau Codex, kirim:', askCode: 'Minta kode pairing Figma', copy: 'Salin',
+    step2: 'Tempel kode dari AI di sini', placeholder: 'Kode 32 karakter',
+    step2Hint: 'Tersambung otomatis begitu kodenya lengkap.',
+    almost: (n: number) => `Kurang ${n} karakter lagi`, looksGood: 'Kodenya pas', notCode: 'Ini bukan kode dari AI. Coba salin ulang.',
+    checking: 'Memeriksa kode…', tryAgain: 'Tempel kode baru untuk mencoba lagi.',
     why: 'Kenapa perlu kode?',
     whyBody: 'Supaya hanya AI milikmu yang bisa mengubah file ini, dan hanya di halaman yang sedang terbuka. Kode berlaku 5 menit.',
-    backTitle: 'Sebentar, menyambung lagi…',
-    waitingLede: 'Menunggu AI-mu berjalan lagi. Buka Claude atau Codex; plugin tersambung sendiri tanpa kode baru.',
-    session: 'Sesi ini', file: 'File', pageLabel: 'Halaman', editable: 'Bisa diedit AI', autoUntil: 'Tersambung sendiri',
-    frames: (n: number) => n === 0 ? 'Belum ada frame' : `${n} frame`,
-    until: (t: string) => `sampai ${t}`,
-    handed: (n: number) => n === 0 ? 'Tidak ada frame yang dipilih. Pilih frame di canvas dulu.' : `${n} frame diserahkan ke AI.`,
-    lastFailed: 'Perintah terakhir gagal',
-    backLede: 'AI-mu baru saja dimulai ulang. Tidak perlu kode baru, tunggu beberapa detik saja.',
+    backTitle: 'Menyambung lagi.',
+    backLede: 'AI-mu baru saja dimulai ulang. Tidak perlu kode baru.',
+    waitingLede: 'Menunggu Claude atau Codex berjalan lagi. Plugin tersambung sendiri tanpa kode baru.',
     cancel: 'Batalkan',
-    readyTitle: 'Tersambung! Sekarang kembali ke Claude/Codex',
-    readyLede: (page: string) => <>Tulis permintaan desainmu di sana. Hasilnya akan muncul di halaman <b>{page}</b>. Biarkan plugin ini tetap terbuka.</>,
-    workingLede: (s: number) => `AI-mu sedang bekerja (${s} detik). Hasilnya muncul di canvas sebentar lagi. Jangan pindah halaman.`,
-    doneTitle: 'Selesai! Cek canvas-mu',
-    doneLede: 'Desainnya sudah ada di canvas. Minta revisi atau section berikutnya di Claude/Codex.',
-    tryTitle: 'Contoh permintaan',
+    idleTitle: 'Siap.',
+    idleLede: (page: string) => <>Ketik permintaanmu di Claude atau Codex. Hasilnya muncul di <b>{page}</b>.</>,
+    pairSentence: 'Tempel kode dari AI-mu untuk menyambungkan halaman ini.',
+    howGet: 'Cara mendapat kode', how1: 'Buka Claude Code atau Codex', how2: 'Salin “Minta kode pairing Figma”', how3: 'Kirim, lalu tempel balasannya di atas',
+    readySentence: (page: ReactNode) => <>Siap. Tulis permintaanmu di Claude atau Codex; hasilnya muncul di {page}</>,
+    editableShort: (n: number) => n === 0 ? 'belum ada frame' : `${n} frame bisa diedit`, untilShort: (t: string) => `sambung sendiri s/d ${t}`,
+    doneHint: 'Minta revisi di Claude atau Codex.',
+    doneSentence: <>Desainmu sudah di canvas, <span className="ok">terpilih</span>.</>,
+    waitSentence: 'Menyambung lagi ke Claude atau Codex.',
+    wire: ['Claude / Codex', 'Figma'], step: 'Langkah', stay: 'Tetap di halaman ini.', editableLong: 'Bisa diedit', reconnectShort: 'Sambung ulang', handTitle: 'Serahkan',
+    busyLede: (s: string) => `${s} · tetap di halaman ini`, codeCount: (n: number) => `${n} / 32`,
+    doneTitle: 'Sudah di canvas.',
+    doneLede: 'Sudah terpilih di canvas. Minta revisi di Claude atau Codex.',
+    session: 'Sesi', file: 'File', pageLabel: 'Halaman', editable: 'Bisa diedit AI', autoUntil: 'Sambung otomatis',
+    frames: (n: number) => n === 0 ? 'Belum ada' : `${n} frame`,
+    until: (t: string) => `sampai ${t}`,
     adoptTitle: 'Edit frame yang sudah ada',
-    adoptHint: 'Pilih frame atau halaman di kanvas, lalu klik. AI boleh mengedit frame itu dan section di dalamnya.',
+    adoptHint: 'Pilih frame atau halaman di canvas, lalu serahkan ke AI.',
     adoptButton: 'Serahkan pilihan ke AI',
-    tryHint: 'Klik untuk menyalin, lalu tempel di chat Claude/Codex',
-    copied: 'Disalin! Tempel di chat Claude/Codex.',
+    handed: (n: number) => n === 0 ? 'Belum ada yang dipilih. Pilih frame di canvas dulu.' : `${n} frame diserahkan ke AI.`,
+    recent: 'Aktivitas',
+    ideas: 'Contoh permintaan', ideasHint: 'Klik untuk menyalin, lalu tempel di Claude atau Codex.',
+    suggestions: ['Buatkan landing page untuk studio arsitektur', 'Tambahkan section testimoni di bawahnya', 'Ganti warna tombol utama jadi hitam', 'Pakai Figma variables untuk warnanya'],
+    copied: 'Disalin. Tempel di Claude atau Codex.',
+    lastFailed: 'Perintah terakhir gagal',
     flow: ['Tulis di Claude/Codex', 'AI bekerja', 'Hasil di canvas'],
-    now: 'Sekarang', yourTurn: 'Giliranmu', doneShort: 'Selesai!',
-    idleState: 'Menunggu permintaanmu', idleHint: 'Ketik permintaan desain di Claude/Codex.',
-    busyState: 'AI sedang bekerja', doneState: 'Selesai, cek canvas', doneHint: 'Desain baru sudah terpilih di canvas.',
     seconds: (n: number) => `${n} dtk`,
     help: 'Cara kerja', close: 'Tutup',
     faq: [
@@ -57,19 +60,17 @@ const T = {
       ['Boleh menutup plugin?', 'Boleh. Saat dibuka lagi di halaman yang sama, plugin tersambung sendiri selama 12 jam.'],
       ['Kenapa perlu kode?', 'Supaya hanya AI milikmu yang bisa mengubah file ini, dan hanya di halaman ini. Kode berlaku 5 menit.'],
     ] as [string, string][],
-    recent: 'Barusan',
-    disconnect: 'Putuskan sambungan', disconnectConfirm: 'Yakin? Nanti perlu kode baru.', yes: 'Ya, putuskan', no: 'Tidak',
+    disconnect: 'Putuskan sambungan', disconnectConfirm: 'Putuskan? Nanti perlu kode baru.', yes: 'Ya, putuskan', no: 'Batal',
     justNow: 'baru saja', minutes: (n: number) => `${n} mnt lalu`,
     failed: 'gagal',
-    running: { create_design: 'Sedang membuat desain…', inspect_design: 'Sedang membaca canvas…', edit_design: 'Sedang merevisi layer…', get_blueprint: 'Sedang membaca blueprint…', export_design_preview: 'Sedang mengambil pratinjau…', get_available_fonts: 'Sedang mengecek font…', import_canvas_image: 'Sedang menyimpan gambar terpilih…' } as Record<string, string>,
+    running: { create_design: 'Membuat desain…', inspect_design: 'Membaca canvas…', edit_design: 'Merevisi layer…', get_blueprint: 'Membaca blueprint…', export_design_preview: 'Mengambil pratinjau…', get_available_fonts: 'Mengecek font…', import_canvas_image: 'Menyimpan gambar terpilih…' } as Record<string, string>,
     done: { create_design: 'Membuat desain', inspect_design: 'Membaca canvas', edit_design: 'Merevisi layer', get_blueprint: 'Membaca blueprint', export_design_preview: 'Mengambil pratinjau', get_available_fonts: 'Mengecek font', import_canvas_image: 'Menyimpan gambar terpilih' } as Record<string, string>,
-    suggestions: ['Buatkan landing page untuk studio arsitektur', 'Tambahkan section testimoni di bawahnya', 'Ganti warna tombol utama jadi hitam', 'Pakai Figma variables untuk warnanya'],
     errors: {
-      expired: 'Kodenya salah atau sudah kedaluwarsa. Minta kode baru ke AI-mu, ya.',
+      expired: 'Kodenya salah atau sudah kedaluwarsa. Minta kode baru ke AI-mu.',
       busy: 'File ini sedang tersambung ke AI lain. Putuskan dulu sambungan itu.',
       unreachable: 'AI-mu belum berjalan. Buka Claude atau Codex dulu, lalu minta kode lagi.',
       page: 'Kamu pindah halaman. Buka halaman yang tadi, lalu sambungkan lagi.',
-      resume: 'Sambungan lama sudah berakhir. Minta kode baru ke AI-mu, ya.',
+      resume: 'Sambungan lama sudah berakhir. Minta kode baru ke AI-mu.',
       selection: 'Pilih tepat satu layer gambar di halaman ini, lalu minta lagi ke AI.',
       expiredCommand: 'Perintahnya kehabisan waktu. Cek canvas sebelum mencoba lagi.',
     },
@@ -77,43 +78,46 @@ const T = {
     dev: 'Untuk pengembang', devBody: 'Demo FORMA lewat backend lokal (port 3847).', devRun: 'Jalankan demo FORMA',
   },
   en: {
-    connected: 'Connected', connecting: 'Connecting', offline: 'Not connected',
-    pairTitle: 'Hi! Connect your AI first',
-    pairLede: 'Just once. After that the plugin reconnects by itself for 12 hours.',
-    intro: 'This plugin connects your AI (Claude or Codex) to Figma. You keep typing in Claude/Codex; results appear on the canvas.',
-    where1: 'In Claude/Codex', where2: 'Here',
-    step1: 'Send this sentence to your AI', step1Hint: 'Click to copy, then paste it in the Claude or Codex chat:',
-    askCode: 'Give me a Figma pairing code',
-    step2: 'Paste the code your AI gives you', step2Hint: 'The plugin connects as soon as the code is complete. Nothing to click.', placeholder: 'Paste the code here…',
-    checking: 'Checking the code…', checkingTitle: 'Checking your code…', checkingLede: 'This usually takes a second.',
-    tryAgain: 'Paste a new code to try again.',
-    almost: (n: number) => `${n} more characters`, looksGood: 'That looks right!', notCode: "This doesn't look like a code from your AI. Try copying it again.",
+    connected: 'Connected', connecting: 'Connecting', offline: 'Not connected', checkingPill: 'Checking',
+    pairTitle: 'Connect your AI.',
+    pairLede: 'This plugin bridges Claude or Codex and Figma. You type there; results appear on the canvas. Just once: then it reconnects by itself for 12 hours.',
+    step1: 'In Claude or Codex, send:', askCode: 'Give me a Figma pairing code', copy: 'Copy',
+    step2: 'Paste the code from your AI', placeholder: '32-character code',
+    step2Hint: 'Connects by itself as soon as the code is complete.',
+    almost: (n: number) => `${n} more characters`, looksGood: 'That looks right', notCode: "This isn't a code from your AI. Try copying it again.",
+    checking: 'Checking the code…', tryAgain: 'Paste a new code to try again.',
     why: 'Why a code?',
     whyBody: 'So only your own AI can change this file, and only on the page that is open. Codes last 5 minutes.',
-    backTitle: 'One moment, reconnecting…',
-    waitingLede: 'Waiting for your AI to run again. Open Claude or Codex; the plugin reconnects without a new code.',
-    session: 'This session', file: 'File', pageLabel: 'Page', editable: 'AI can edit', autoUntil: 'Reconnects by itself',
-    frames: (n: number) => n === 0 ? 'No frames yet' : `${n} frame${n === 1 ? '' : 's'}`,
-    until: (t: string) => `until ${t}`,
-    handed: (n: number) => n === 0 ? 'Nothing was selected. Select a frame on the canvas first.' : `Handed ${n} frame${n === 1 ? '' : 's'} to the AI.`,
-    lastFailed: 'The last command failed',
-    backLede: 'Your AI just restarted. No new code needed, this takes a few seconds.',
+    backTitle: 'Reconnecting.',
+    backLede: 'Your AI just restarted. No new code needed.',
+    waitingLede: 'Waiting for Claude or Codex to run again. The plugin reconnects without a new code.',
     cancel: 'Cancel',
-    readyTitle: 'Connected! Now go back to Claude/Codex',
-    readyLede: (page: string) => <>Write your design request there. Results appear on <b>{page}</b>. Keep this plugin open.</>,
-    workingLede: (s: number) => `Your AI is working (${s}s). The result appears on the canvas shortly. Stay on this page.`,
-    doneTitle: 'Done! Check your canvas',
-    doneLede: 'The design is on the canvas. Ask for changes or the next section in Claude/Codex.',
-    tryTitle: 'Example requests',
+    idleTitle: 'Ready.',
+    idleLede: (page: string) => <>Type your request in Claude or Codex. It lands on <b>{page}</b>.</>,
+    pairSentence: 'Paste the code from your AI to connect this page.',
+    howGet: 'How to get a code', how1: 'Open Claude Code or Codex', how2: 'Copy “Give me a Figma pairing code”', how3: 'Send it, then paste the reply above',
+    readySentence: (page: ReactNode) => <>Ready. Write your request in Claude or Codex; it appears on {page}</>,
+    editableShort: (n: number) => n === 0 ? 'no frames yet' : `${n} frame${n === 1 ? '' : 's'} editable`, untilShort: (t: string) => `reconnects until ${t}`,
+    doneHint: 'Ask for changes in Claude or Codex.',
+    doneSentence: <>Your design is on the canvas, <span className="ok">selected</span>.</>,
+    waitSentence: 'Reconnecting to Claude or Codex.',
+    wire: ['Claude / Codex', 'Figma'], step: 'Step', stay: 'Stay on this page.', editableLong: 'Editable', reconnectShort: 'Reconnect', handTitle: 'Hand over',
+    busyLede: (s: string) => `${s} · stay on this page`, codeCount: (n: number) => `${n} / 32`,
+    doneTitle: 'On the canvas.',
+    doneLede: "It's selected on the canvas. Ask for changes in Claude or Codex.",
+    session: 'Session', file: 'File', pageLabel: 'Page', editable: 'AI can edit', autoUntil: 'Auto-reconnect',
+    frames: (n: number) => n === 0 ? 'None yet' : `${n} frame${n === 1 ? '' : 's'}`,
+    until: (t: string) => `until ${t}`,
     adoptTitle: 'Edit existing frames',
-    adoptHint: 'Select a frame or page on the canvas, then click. The AI may then edit it and the sections inside.',
-    adoptButton: 'Hand selection to the AI',
-    tryHint: 'Click to copy, then paste in the Claude/Codex chat',
-    copied: 'Copied! Paste it in the Claude/Codex chat.',
+    adoptHint: 'Select a frame or page on the canvas, then hand it to the AI.',
+    adoptButton: 'Hand selection to AI',
+    handed: (n: number) => n === 0 ? 'Nothing selected. Select a frame on the canvas first.' : `Handed ${n} frame${n === 1 ? '' : 's'} to the AI.`,
+    recent: 'Activity',
+    ideas: 'Example requests', ideasHint: 'Click to copy, then paste in Claude or Codex.',
+    suggestions: ['Design a landing page for an architecture studio', 'Add a testimonials section below it', 'Make the main button black', 'Use Figma variables for the colours'],
+    copied: 'Copied. Paste it in Claude or Codex.',
+    lastFailed: 'The last command failed',
     flow: ['Type in Claude/Codex', 'AI works', 'Result on canvas'],
-    now: 'Now', yourTurn: 'Your turn', doneShort: 'Done!',
-    idleState: 'Waiting for your request', idleHint: 'Type a design request in Claude/Codex.',
-    busyState: 'AI is working', doneState: 'Done, check the canvas', doneHint: 'The new design is selected on the canvas.',
     seconds: (n: number) => `${n}s`,
     help: 'How it works', close: 'Close',
     faq: [
@@ -123,13 +127,11 @@ const T = {
       ['Can I close the plugin?', 'Yes. Reopen it on the same page and it reconnects by itself for 12 hours.'],
       ['Why a code?', 'So only your own AI can change this file, and only on this page. Codes last 5 minutes.'],
     ] as [string, string][],
-    recent: 'Just now',
-    disconnect: 'Disconnect', disconnectConfirm: "Sure? You'll need a new code.", yes: 'Yes, disconnect', no: 'No',
+    disconnect: 'Disconnect', disconnectConfirm: "Disconnect? You'll need a new code.", yes: 'Disconnect', no: 'Cancel',
     justNow: 'just now', minutes: (n: number) => `${n} min ago`,
     failed: 'failed',
     running: { create_design: 'Creating your design…', inspect_design: 'Reading the canvas…', edit_design: 'Revising layers…', get_blueprint: 'Reading the blueprint…', export_design_preview: 'Taking a preview…', get_available_fonts: 'Checking fonts…', import_canvas_image: 'Saving the selected image…' } as Record<string, string>,
     done: { create_design: 'Created a design', inspect_design: 'Read the canvas', edit_design: 'Revised layers', get_blueprint: 'Read the blueprint', export_design_preview: 'Took a preview', get_available_fonts: 'Checked fonts', import_canvas_image: 'Saved the selected image' } as Record<string, string>,
-    suggestions: ['Design a landing page for an architecture studio', 'Add a testimonials section below it', 'Make the main button black', 'Use Figma variables for the colours'],
     errors: {
       expired: 'That code is wrong or has expired. Ask your AI for a new one.',
       busy: 'This file is connected to another AI. Disconnect that one first.',
@@ -158,6 +160,7 @@ function friendly(error?: string) {
 }
 
 type Entry = { id: number; kind: string; ok: boolean; at: number; error?: string };
+type Now = 'idle' | 'busy' | 'done';
 
 function send(action: BridgeAction) {
   parent.postMessage({ pluginMessage: action }, '*');
@@ -185,80 +188,12 @@ function parseActivity(activity?: string) {
 
 const clock = (at: number) => new Date(at).toLocaleTimeString(lang === 'id' ? 'id-ID' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
 
-function useNow(ms = 30_000) {
-  const [now, setNow] = useState(Date.now());
-  useEffect(() => { const t = setInterval(() => setNow(Date.now()), ms); return () => clearInterval(t); }, [ms]);
-  return now;
-}
-
-const Sparkle = ({ size = 16 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.5 4.6 2.4 6.5 7 7-4.6.5-6.5 2.4-7 7-.5-4.6-2.4-6.5-7-7 4.6-.5 6.5-2.4 7-7z" fill="currentColor" /><path d="M19 15.5c.2 1.8 1 2.6 2.8 2.8-1.8.2-2.6 1-2.8 2.8-.2-1.8-1-2.6-2.8-2.8 1.8-.2 2.6-1 2.8-2.8z" fill="currentColor" opacity=".55" /></svg>
-);
-const Frame = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M4 10h16M10 10v10" stroke="currentColor" strokeWidth="1.8" /></svg>
-);
 const Check = () => <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
-/** AI ⇄ Figma illustration: dots travel while connected, the link breaks while offline. */
-function Link({ status, busy }: { status: BridgeState['status']; busy: boolean }) {
-  return (
-    <div className={`link link-${status}${busy ? ' link-busy' : ''}`} aria-hidden="true">
-      <span className="tile tile-ai"><Sparkle size={20} /></span>
-      <span className="path">
-        <i /><i /><i />
-        {status === 'disconnected' && <span className="gap" />}
-      </span>
-      <span className="tile tile-figma"><Frame /></span>
-    </div>
-  );
-}
+const Pointer = () => <svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l10.5 4.6-4.4 1.5-1.6 4.4z" fill="currentColor" /></svg>;
 
 function Toast({ text }: { text: string | null }) {
   return <div className={`toast${text ? ' show' : ''}`} role="status" aria-live="polite">{text && <><Check />{text}</>}</div>;
-}
-
-function Card({ n, where, title, children }: { n: number; where: string; title: string; children: ReactNode }) {
-  return (
-    <div className="card step">
-      <span className="num">{n}</span>
-      <div className="step-body"><span className="where">{where}</span><p className="step-title">{title}</p>{children}</div>
-    </div>
-  );
-}
-
-/** One unmistakable status line: waiting, working (with elapsed seconds) or just done. */
-function StateBanner({ kind, task, seconds }: { kind: 'idle' | 'busy' | 'done'; task?: string; seconds: number }) {
-  return (
-    <div className={`state state-${kind}`} role="status" aria-live="polite">
-      <span className="state-icon" aria-hidden="true">{kind === 'busy' ? <span className="state-spin" /> : kind === 'done' ? <Check /> : <span className="state-dot" />}</span>
-      <span className="state-text">
-        <strong>{kind === 'busy' ? T.busyState : kind === 'done' ? T.doneState : T.idleState}</strong>
-        <span>{kind === 'busy' ? `${task ?? ''} · ${T.seconds(seconds)}` : kind === 'done' ? T.doneHint : T.idleHint}</span>
-      </span>
-    </div>
-  );
-}
-
-/** The three-step mental model, with the current step highlighted (-1 shows it as a plain explainer). */
-/**
- * The three steps double as the live state: step 1 is "your turn", step 2 spins with elapsed seconds while
- * the AI works, step 3 turns green when a design lands. -1 shows a plain explainer (help sheet).
- */
-function Flow({ active, seconds = 0 }: { active: number; seconds?: number }) {
-  const badge = active === 0 ? T.yourTurn : active === 1 ? T.seconds(seconds) : active === 2 ? T.doneShort : T.now;
-  return (
-    <ol className={`flow flow-step-${active}`} aria-label={T.help}>
-      {T.flow.map((label, i) => (
-        <li key={label} className={i === active ? 'on' : i < active ? 'past' : 'next'} aria-current={i === active ? 'step' : undefined}>
-          <span className="flow-dot">
-            {i < active || (i === active && active === 2) ? <Check /> : i === active && active === 1 ? <span className="flow-spin" /> : i + 1}
-          </span>
-          <span>{label}</span>
-          {i === active && active >= 0 && <span className="flow-now">{badge}</span>}
-        </li>
-      ))}
-    </ol>
-  );
 }
 
 function Help({ onClose }: { onClose: () => void }) {
@@ -271,15 +206,28 @@ function Help({ onClose }: { onClose: () => void }) {
   }, [onClose]);
   return (
     <div className="sheet" role="dialog" aria-modal="true" aria-labelledby="help-title">
-      <div className="sheet-head">
+      <div className="head">
         <h2 id="help-title">{T.help}</h2>
-        <button type="button" ref={close} className="link-button" onClick={onClose}>{T.close}</button>
+        <button type="button" ref={close} className="link quiet" onClick={onClose}>{T.close}</button>
       </div>
-      <Flow active={-1} />
+      <ol className="list">
+        {T.flow.map((label, i) => (<li key={label}><span className="k">{i + 1}</span><span>{label}</span></li>))}
+      </ol>
       <dl className="faq">
         {T.faq.map(([q, a]) => (<div key={q}><dt>{q}</dt><dd>{a}</dd></div>))}
       </dl>
+      <Developer />
     </div>
+  );
+}
+
+/** A small grey heading over a hairline list. */
+function Group({ title, aside, children }: { title: string; aside?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="group">
+      <h2><span>{title}</span>{aside !== undefined && <span>{aside}</span>}</h2>
+      {children}
+    </section>
   );
 }
 
@@ -302,108 +250,93 @@ function Pairing({ error, checking, notify }: { error?: string; checking: boolea
   useEffect(() => { if (error) input.current?.select(); }, [error]);
   const rejected = Boolean(error) && sent.current !== '' && clean === sent.current;
   const help = checking ? T.checking : wrong ? T.notCode : rejected ? T.tryAgain : valid ? T.looksGood : clean.length ? T.almost(32 - clean.length) : T.step2Hint;
+  const tone = checking ? 'checking' : wrong || rejected ? 'bad' : valid ? 'ok' : '';
   return (
-    <div className="stack">
-      <p className="intro">{T.intro}</p>
-      <Card n={1} where={T.where1} title={T.step1}>
-        <p className="soft">{T.step1Hint}</p>
-        <button type="button" className="quote" onClick={() => { copy(T.askCode); notify(T.copied); input.current?.focus(); }}>
-          <span>“{T.askCode}”</span><span className="quote-tag">{lang === 'id' ? 'Salin' : 'Copy'}</span>
-        </button>
-      </Card>
-      <Card n={2} where={T.where2} title={T.step2}>
-        <form onSubmit={(event) => { event.preventDefault(); if (valid) connect(clean); }}>
-          <label htmlFor="code" className="sr-only">{T.step2}</label>
-          <div className={`input${checking ? ' checking' : valid && !rejected ? ' ok' : ''}${wrong || rejected ? ' bad' : ''}`}>
-            <input
-              id="code" ref={input} autoComplete="off" spellCheck={false} value={code} placeholder={T.placeholder} maxLength={48}
-              aria-describedby="code-help" aria-invalid={wrong || rejected} readOnly={checking} autoFocus
-              onChange={(event) => setCode(event.target.value)}
-            />
-            {checking ? <span className="input-spin" aria-hidden="true" /> : valid && !rejected && <span className="input-ok"><Check /></span>}
-          </div>
-          <p id="code-help" className={`help${wrong || rejected ? ' bad' : ''}${valid && !rejected && !checking ? ' ok' : ''}`} aria-live="polite">{help}</p>
-          {error && !checking && <p className="alert" role="alert">{error}</p>}
-        </form>
-      </Card>
-      <details className="why">
-        <summary>{T.why}</summary>
-        <p>{T.whyBody}</p>
-      </details>
-    </div>
-  );
-}
-
-/** What is shared right now: file, page, how many frames the AI may edit, and until when it reconnects by itself. */
-function Session({ bridge }: { bridge: BridgeState }) {
-  const rows: [string, ReactNode][] = [
-    [T.file, bridge.document ?? '—'],
-    [T.pageLabel, bridge.page ?? '—'],
-    [T.editable, T.frames(bridge.frames ?? 0)],
-  ];
-  if (bridge.until) rows.push([T.autoUntil, T.until(clock(bridge.until))]);
-  return (
-    <div className="card">
-      <p className="card-title">{T.session}</p>
-      <dl className="facts">
-        {rows.map(([k, v]) => (<div key={k}><dt>{k}</dt><dd title={typeof v === 'string' ? v : undefined}>{v}</dd></div>))}
-      </dl>
-    </div>
-  );
-}
-
-function Connected({ bridge, log, notify }: { bridge: BridgeState; log: Entry[]; notify: (text: string) => void }) {
-  const now = useNow();
-  const [confirm, setConfirm] = useState(false);
-  const ago = (at: number) => { const m = Math.floor((now - at) / 60_000); return m < 1 ? T.justNow : T.minutes(m); };
-  const handedMatch = bridge.activity?.match(/^Handed (\d+) frame/);
-  const handed = handedMatch ? Number(handedMatch[1]) : undefined;
-  return (
-    <div className="stack">
-      {friendly(bridge.error) && <div className="alert" role="alert"><strong>{T.lastFailed}</strong><span>{friendly(bridge.error)}</span></div>}
-      <Session bridge={bridge} />
-      <div className="card">
-        <p className="card-title"><Sparkle size={13} />{T.tryTitle}</p>
-        <p className="soft">{T.tryHint}</p>
-        <div className="chips">
-          {T.suggestions.map((text) => (
-            <button key={text} type="button" className="chip" title={T.tryHint} onClick={() => { copy(text); notify(T.copied); }}>{text}</button>
-          ))}
+    <>
+      <p className="lead">{T.pairSentence}</p>
+      <form onSubmit={(event) => { event.preventDefault(); if (valid) connect(clean); }}>
+        <label htmlFor="code" className="sr-only">{T.step2}</label>
+        <div className={`code ${tone}`}>
+          <input
+            id="code" ref={input} autoComplete="off" spellCheck={false} value={code} placeholder={T.placeholder} maxLength={48}
+            aria-describedby="code-help" aria-invalid={wrong || rejected} readOnly={checking} autoFocus
+            onChange={(event) => setCode(event.target.value)}
+          />
+          <span className="count">{checking ? <span className="spin" aria-hidden="true" /> : `${Math.min(32, clean.length)} / 32`}</span>
         </div>
+        <p id="code-help" className={`meta ${tone}`} aria-live="polite">{help}</p>
+        {error && !checking && <p className="error" role="alert">{error}</p>}
+      </form>
+      <Group title={T.howGet}>
+        <ol className="list">
+          <li><span className="k">1</span><span>{T.how1}</span></li>
+          <li><span className="k">2</span><button type="button" className="link" onClick={() => { copy(T.askCode); notify(T.copied); input.current?.focus(); }}>{T.how2}</button></li>
+          <li><span className="k">3</span><span>{T.how3}</span></li>
+        </ol>
+      </Group>
+      <Group title={T.why}>
+        <p className="meta">{T.whyBody}</p>
+      </Group>
+    </>
+  );
+}
+
+const PageIcon = () => <svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /><path d="M9.5 1.5V5H13" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" /></svg>;
+
+function Connected({ bridge, log, notify, state, seconds, task }: {
+  bridge: BridgeState; log: Entry[]; notify: (text: string) => void; state: Now; seconds: number; task?: string;
+}) {
+  const error = friendly(bridge.error);
+  const page = <span className="page"><PageIcon />{bridge.page ?? 'Page'}</span>;
+  const facts = [T.editableShort(bridge.frames ?? 0), bridge.until ? T.untilShort(clock(bridge.until)) : undefined].filter(Boolean);
+  return (
+    <>
+      <div className={`state state-${state}`} role="status" aria-live="polite">
+        {state === 'busy' ? (
+          <>
+            <p className="lead"><span className="pulse" aria-hidden="true" /><span className="shimmer">{task}</span></p>
+            <p className="meta">{T.busyLede(T.seconds(seconds))}</p>
+            <div className="progress" aria-hidden="true"><i /></div>
+          </>
+        ) : state === 'done' ? (
+          <>
+            <p className="lead"><span className="tick" aria-hidden="true"><Check /></span>{T.doneSentence}</p>
+            <p className="meta">{T.doneHint}</p>
+          </>
+        ) : (
+          <>
+            <p className="lead"><span className="breath" aria-hidden="true" />{T.readySentence(page)}</p>
+            <p className="facts">{facts.map((f, i) => <span key={i}>{f}</span>)}</p>
+          </>
+        )}
+        {error && state !== 'busy' && log[0]?.ok !== false && <p className="error" role="alert"><b>{T.lastFailed}.</b> {error}</p>}
       </div>
-      <div className="card">
-        <p className="card-title">{T.adoptTitle}</p>
-        <p className="soft">{T.adoptHint}</p>
-        <button type="button" className="link-button" onClick={() => send({ type: 'bridge-adopt' })}>{T.adoptButton}</button>
-        {handed !== undefined && <p className={`note${handed ? ' ok' : ''}`}>{handed ? <Check /> : null}{T.handed(handed)}</p>}
-      </div>
-      {log.length > 0 && (
-        <div className="card">
-          <p className="card-title">{T.recent}</p>
-          <ul className="recent">
-            {log.map((entry) => (
-              <li key={entry.id} className={entry.ok ? '' : 'bad'}>
-                <span className="bullet">{entry.ok ? <Check /> : '!'}</span>
-                <span className="what">
-                  {T.done[entry.kind] ?? entry.kind}{entry.ok ? '' : ` · ${T.failed}`}
-                  {entry.error && <small>{entry.error}</small>}
-                </span>
-                <span className="when">{ago(entry.at)}</span>
+
+      {(log.length > 0 || state === 'busy') && (
+        <Group title={T.recent}>
+          <ul className="thread">
+            {state === 'busy' && <li className="now"><i /><span>{task?.replace(/…$/, '')}</span><span className="k">{T.seconds(seconds)}</span></li>}
+            {log.slice(0, state === 'busy' ? 3 : 4).map((entry) => (
+              <li key={entry.id} className={entry.ok ? 'good' : 'bad'}>
+                <i />
+                <span>{T.done[entry.kind] ?? entry.kind}{entry.ok ? '' : ` · ${T.failed}`}{entry.error && <small>{entry.error}</small>}</span>
+                <time className="k">{clock(entry.at)}</time>
               </li>
             ))}
           </ul>
-        </div>
+        </Group>
       )}
-      <div className="leave">
-        {confirm ? (
-          <>
-            <span>{T.disconnectConfirm}</span>
-            <button type="button" className="link-button danger" onClick={() => send({ type: 'bridge-disconnect' })}>{T.yes}</button>
-            <button type="button" className="link-button" onClick={() => setConfirm(false)}>{T.no}</button>
-          </>
-        ) : <button type="button" className="link-button" onClick={() => setConfirm(true)}>{T.disconnect}</button>}
-      </div>
-    </div>
+
+      {state === 'idle' && log.length === 0 && (
+        <Group title={T.ideas}>
+          <div className="chips">
+            {T.suggestions.map((text) => (
+              <button key={text} type="button" className="chip" title={T.ideasHint} onClick={() => { copy(text); notify(T.copied); }}>{text}</button>
+            ))}
+          </div>
+        </Group>
+      )}
+    </>
   );
 }
 
@@ -419,7 +352,7 @@ function Developer() {
     <details className="dev">
       <summary>{T.dev}</summary>
       <p>{T.devBody}</p>
-      <button type="button" className="link-button" disabled={demo === 'working'} onClick={() => void run()}>{demo === 'working' ? '…' : T.devRun}</button>
+      <button type="button" className="link quiet" disabled={demo === 'working'} onClick={() => void run()}>{demo === 'working' ? '…' : T.devRun}</button>
       {demo && demo !== 'working' && <p>{demo.type === 'success' ? '✓' : demo.message}</p>}
     </details>
   );
@@ -429,6 +362,8 @@ function App() {
   const [bridge, setBridge] = useState<BridgeState>({ type: 'bridge-state', status: 'disconnected' });
   const [log, setLog] = useState<Entry[]>([]);
   const [toast, setToast] = useState<string | null>(null);
+  const [help, setHelp] = useState(false);
+  const [confirm, setConfirm] = useState(false);
   const seq = useRef(0);
   const toastTimer = useRef<number | undefined>(undefined);
   const notify = (text: string) => {
@@ -452,12 +387,11 @@ function App() {
 
   const { running } = parseActivity(bridge.activity);
   const status = bridge.status;
-  const page = bridge.page ?? 'Page';
-  const [help, setHelp] = useState(false);
+  useEffect(() => { if (status !== 'connected') setConfirm(false); }, [status]);
 
   // Seconds since the current command started, and a short "done" moment after a design lands.
   const [startedAt, setStartedAt] = useState<number | null>(null);
-  const [tick, setTick] = useState(0);
+  const [, setTick] = useState(0);
   useEffect(() => { setStartedAt(running ? Date.now() : null); }, [running]);
   useEffect(() => {
     if (!startedAt) return;
@@ -465,53 +399,70 @@ function App() {
     return () => clearInterval(t);
   }, [startedAt]);
   const seconds = startedAt ? Math.max(0, Math.round((Date.now() - startedAt) / 1000)) : 0;
-  void tick;
   const last = log[0];
-  const [, setNow] = useState(0);
-  useEffect(() => { if (!last) return; const t = setTimeout(() => setNow(Date.now()), 8_000); return () => clearTimeout(t); }, [last]);
+  useEffect(() => { if (!last) return; const t = setTimeout(() => setTick((n) => n + 1), 8_000); return () => clearTimeout(t); }, [last]);
   const justDone = !running && last && last.ok && (last.kind === 'create_design' || last.kind === 'edit_design') && Date.now() - last.at < 8_000;
 
   // A first pairing shows "connecting" while the code is checked; it keeps the code field instead of the reconnect screen.
   const checking = status === 'connecting' && bridge.activity === 'Checking the code…';
   const waiting = status === 'connecting' && bridge.activity === 'Waiting for the AI client…';
-  const head = checking
-    ? { title: T.checkingTitle, lede: T.checkingLede }
-    : status === 'connected'
-    ? running
-      ? { title: T.running[running] ?? '…', lede: T.workingLede(seconds) }
-      : justDone
-        ? { title: T.doneTitle, lede: T.doneLede }
-        : { title: T.readyTitle, lede: T.readyLede(page) }
-    : status === 'connecting'
-      ? { title: T.backTitle, lede: waiting ? T.waitingLede : T.backLede }
-      : { title: T.pairTitle, lede: T.pairLede };
+  const pill = checking ? T.checkingPill : status === 'connected' ? T.connected : status === 'connecting' ? T.connecting : T.offline;
+
+  const handedMatch = bridge.activity?.match(/^Handed (\d+) frame/);
+  const handed = handedMatch ? Number(handedMatch[1]) : undefined;
 
   return (
     <main>
       <header className="top">
-        <span className="brand"><span className="logo"><Sparkle size={14} /></span>Design Studio</span>
+        <span>AI Design Studio</span>
         <span className="top-right">
-          <span className={`status status-${status}`}><span className="dot" />{status === 'connected' ? T.connected : status === 'connecting' ? T.connecting : T.offline}</span>
-          <button type="button" className="help-button" aria-label={T.help} title={T.help} onClick={() => setHelp(true)}>?</button>
+          <span className={`status status-${checking ? 'connecting' : status}`}><span className="dot" />{pill}</span>
+          <button type="button" className="link quiet" aria-label={T.help} title={T.help} onClick={() => setHelp(true)}>?</button>
         </span>
       </header>
 
-      <section className={`hero${running ? ' hero-busy' : ''}`}>
-        <Link status={status} busy={Boolean(running)} />
-        <h1>{head.title}</h1>
-        <p>{head.lede}</p>
-        {status === 'connected' && (running || justDone) && <StateBanner kind={running ? 'busy' : 'done'} task={running ? (T.running[running] ?? running).replace(/…$/, '') : undefined} seconds={seconds} />}
-        {status === 'connected' && <Flow active={running ? 1 : justDone ? 2 : 0} seconds={seconds} />}
-        {status === 'connecting' && !checking && <button type="button" className="link-button" onClick={() => send({ type: 'bridge-disconnect' })}>{T.cancel}</button>}
-      </section>
-
-      <section className="content">
-        {bridge.persistent === false && <p className="alert" role="status">{T.noId}</p>}
+      <div className="body">
+        {bridge.persistent === false && <p className="error warn" role="status">{T.noId}</p>}
         {(status === 'disconnected' || checking) && <Pairing error={checking ? undefined : friendly(bridge.error)} checking={checking} notify={notify} />}
-        {status === 'connected' && <Connected bridge={bridge} log={log} notify={notify} />}
-      </section>
+        {status === 'connecting' && !checking && (
+          <>
+            <p className="lead">{T.waitSentence}</p>
+            <p className="meta">{waiting ? T.waitingLede : T.backLede}</p>
+            <div className="progress" aria-hidden="true"><i /></div>
+          </>
+        )}
+        {status === 'connected' && (
+          <Connected
+            bridge={bridge} log={log} notify={notify} seconds={seconds}
+            state={running ? 'busy' : justDone ? 'done' : 'idle'}
+            task={running ? T.running[running] ?? running : undefined}
+          />
+        )}
+      </div>
 
-      <Developer />
+      <footer className="foot">
+        {handed !== undefined && status === 'connected' && <p className={`meta handed${handed ? ' ok' : ''}`}>{T.handed(handed)}</p>}
+        {status === 'connected' && (confirm ? (
+          <div className="foot-row">
+            <span>{T.disconnectConfirm}</span>
+            <span className="foot-actions">
+              <button type="button" className="link quiet" onClick={() => setConfirm(false)}>{T.no}</button>
+              <button type="button" className="link danger" onClick={() => send({ type: 'bridge-disconnect' })}>{T.yes}</button>
+            </span>
+          </div>
+        ) : (
+          <div className="foot-row">
+            <button type="button" className="pill-button" disabled={Boolean(running)} onClick={() => send({ type: 'bridge-adopt' })} title={T.adoptHint}><Pointer />{T.adoptButton}</button>
+            <button type="button" className="link quiet" onClick={() => setConfirm(true)}>{T.disconnect}</button>
+          </div>
+        ))}
+        {status === 'connecting' && !checking && (
+          <div className="foot-row"><span /><button type="button" className="link quiet" onClick={() => send({ type: 'bridge-disconnect' })}>{T.cancel}</button></div>
+        )}
+        {(status === 'disconnected' || checking) && (
+          <div className="foot-row"><button type="button" className="link quiet" onClick={() => setHelp(true)}>{T.help}</button><span /></div>
+        )}
+      </footer>
       <Toast text={toast} />
       {help && <Help onClose={() => setHelp(false)} />}
     </main>
