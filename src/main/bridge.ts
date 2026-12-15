@@ -1,6 +1,6 @@
 import {
   BRIDGE_URL, DEFAULT_PREVIEW_EDGE, MAX_PREVIEW_BYTES, RESUME_MS, approval, commandResult, credentials, pollReply,
-  type BridgeAction, type BridgeCredentials, type BridgeState, type CommandEnvelope, type ResultInput,
+  type BridgeAction, type BridgeCommand, type BridgeCredentials, type BridgeHanded, type BridgeSelection, type BridgeState, type CommandEnvelope, type ResultInput,
 } from '../bridge';
 import { lookupFonts } from '../schema/fonts';
 import { formaAssets } from '../fixtures/assets';
@@ -9,7 +9,7 @@ import { adoptPageContainer, isPageContainer, releasePageContainer, renderDesign
 import { applyEdits, inspectCanvas } from './canvas';
 import { readBlueprint, recordEdits, saveSource } from './stored-blueprint';
 import { MAX_REMEMBERED, keepRemembered, type Remembered } from './remembered';
-import { adoption, type AdoptNode } from './adopt';
+import { adoption, handOver, keepHanded, type AdoptNode, type Handed } from './adopt';
 
 type Session = {
   identity: BridgeCredentials;
@@ -94,6 +94,11 @@ export function createBridgeController() {
   let persistent: boolean | undefined;
   const docName = () => figma.root.name.slice(0, 200) || 'Figma Design';
   const ownedKey = () => `owned:${docName()}`;
+  // Frames the user handed over (not the AI's own), so each hand-over can be taken back; newest last.
+  const handedKey = () => `handed:${docName()}`;
+  let handed: Handed[] = [];
+  let lastHanded: string[] = [];
+  let sentHanded = '';
 
   async function remember() {
     const items: Remembered[] = [];
@@ -115,6 +120,11 @@ export function createBridgeController() {
       owned.set(node.id, node);
       if (item.container) adoptPageContainer(node.id);
     }
+    const savedHanded = await stored<Handed[]>(handedKey());
+    if (Array.isArray(savedHanded)) {
+      handed = keepHanded(savedHanded.filter((group) => group && typeof group.id === 'string' && typeof group.name === 'string'
+        && Array.isArray(group.ids) && Array.isArray(group.containers)), new Set(owned.keys()));
+    }
     const saved = await stored<Resume>('resume');
     if (saved && typeof saved.token === 'string' && /^[0-9a-f]{32}$/.test(saved.token)) resume = saved;
     persistent = await canPersist();
@@ -125,9 +135,27 @@ export function createBridgeController() {
     void store('resume', next);
   }
 
-  function update(next: Omit<BridgeState, 'type'>) {
-    state = { type: 'bridge-state', ...next, ...(persistent === undefined ? {} : { persistent }) };
+  /** Lists the user's hand-overs for the panel (names only), with the latest one for Undo. */
+  function postHanded() {
+    handed = keepHanded(handed, new Set(owned.keys()));
+    lastHanded = lastHanded.filter((id) => handed.some((group) => group.id === id));
+    const message = { type: 'bridge-handed', frames: handed.map(({ id, name }) => ({ id, name })), last: lastHanded } satisfies BridgeHanded;
+    const text = JSON.stringify(message);
+    if (text === sentHanded) return; // Sent only when the list changes.
+    sentHanded = text;
+    figma.ui.postMessage(message);
+  }
+
+  function update(next: Omit<BridgeState, 'type' | 'document' | 'frames' | 'until'>) {
+    let frames = 0;
+    for (const frame of owned.values()) if (!frame.removed) frames++;
+    const live = next.status !== 'disconnected';
+    state = {
+      type: 'bridge-state', ...next, ...(persistent === undefined ? {} : { persistent }),
+      ...(live ? { document: docName(), frames, ...(resume?.expiresAt ? { until: Math.round(resume.expiresAt) } : {}) } : {}),
+    };
     figma.ui.postMessage(state);
+    postHanded();
   }
 
   function disconnect(error?: string) {
@@ -323,6 +351,34 @@ export function createBridgeController() {
     }
   }
 
+  /** Names what a command works on, from its own node IDs (the nearest session frame or section), for the UI. */
+  async function describe(current: Session, command: BridgeCommand): Promise<BridgeState['target']> {
+    const named = async (id: string) => {
+      const node = await figma.getNodeByIdAsync(id).catch(() => null);
+      let at: BaseNode | null = node;
+      while (at && !current.frames.has(at.id) && at.parent && at.parent.type !== 'PAGE') at = at.parent;
+      return (at ?? node)?.name.slice(0, 200) || undefined;
+    };
+    const target = async (id: string | undefined, rel: 'in' | 'below' | 'replacing') => {
+      const name = id ? await named(id) : undefined;
+      return name ? { name, rel } : undefined;
+    };
+    switch (command.type) {
+      case 'create_design':
+        if (command.replace) return target(command.replace, 'replacing');
+        return command.appendTo ? target(command.appendTo, isPageContainer(command.appendTo) ? 'in' : 'below') : undefined;
+      case 'edit_design': return target(command.edits[0]?.id, 'in');
+      case 'inspect_design': return target(command.query.nodeId, 'in');
+      case 'get_blueprint': return target(command.query.nodeId, 'in');
+      case 'export_design_preview': return target(command.nodeId, 'in');
+      case 'import_canvas_image': {
+        const picked = current.page.selection;
+        return { name: picked.length === 1 ? picked[0].name.slice(0, 200) || 'Image' : `${picked.length} layers`, rel: 'selected' };
+      }
+      default: return undefined;
+    }
+  }
+
   async function poll(current: Session) {
     try {
       check(current);
@@ -330,7 +386,8 @@ export function createBridgeController() {
       check(current);
       if (command) {
         const context = { status: 'connected' as const, sessionId: current.identity.sessionId, page: current.page.name.slice(0, 200) || 'Page' };
-        update({ ...context, activity: `Running ${command.command.type}…` });
+        const target = await describe(current, command.command).catch(() => undefined);
+        update({ ...context, activity: `Running ${command.command.type}…`, ...(target ? { target } : {}) });
         let result: ResultInput['result'];
         try {
           result = commandResult.parse(await within(
@@ -343,7 +400,7 @@ export function createBridgeController() {
         await post('/result', { ...current.identity, requestId: command.requestId, result });
         check(current);
         update({
-          ...context, activity: `${command.command.type} ${result.type === 'error' ? 'failed' : 'completed'}.`,
+          ...context, activity: `${command.command.type} ${result.type === 'error' ? 'failed' : 'completed'}.`, ...(target ? { target } : {}),
           error: result.type === 'error' ? result.message : undefined,
         });
       }
@@ -358,15 +415,53 @@ export function createBridgeController() {
     if (state.status === 'disconnected' && resume && resume.document === docName() && resume.pageId === figma.currentPage.id) void reconnect();
   });
 
+  /** Tells the UI what is selected and whether it could be handed over. Names only; nothing is changed. */
+  function selection() {
+    const nodes = figma.currentPage.selection;
+    const pageId = session?.page.id ?? figma.currentPage.id;
+    let reason: string | undefined;
+    if (nodes.length > 0) {
+      if (session && figma.currentPage.id !== session.page.id) reason = 'Open the connected page first.';
+      else {
+        try { adoption(nodes as unknown as AdoptNode[], pageId); } catch (error) { reason = error instanceof Error ? error.message.slice(0, 200) : 'This selection cannot be handed over.'; }
+      }
+    }
+    figma.ui.postMessage({
+      type: 'bridge-selection',
+      count: nodes.length,
+      names: nodes.slice(0, 3).map((node) => node.name.slice(0, 80)),
+      owned: nodes.filter((node) => owned.has(node.id)).length,
+      ...(reason ? { reason } : {}),
+    } satisfies BridgeSelection);
+  }
+
   return {
+    selection,
     async handle(action: BridgeAction) {
       if (action.type === 'bridge-status') {
         await restored; // The UI asks once on open; answer with the persistence check included.
         figma.ui.postMessage({ ...state, ...(persistent === undefined ? {} : { persistent }) });
+        selection();
+        sentHanded = ''; // A reopened panel needs the list again.
+        postHanded();
         return;
       }
       if (action.type === 'bridge-disconnect') {
         userDisconnect();
+        return;
+      }
+      if (action.type === 'bridge-release') {
+        // The user takes back frames they handed over. Only their own hand-overs: the AI's frames stay editable.
+        const taking = handed.filter((group) => action.ids.includes(group.id));
+        for (const group of taking) {
+          for (const id of group.ids) owned.delete(id);
+          for (const id of group.containers) releasePageContainer(id);
+        }
+        handed = handed.filter((group) => !taking.includes(group)); // postHanded drops them from lastHanded too.
+        await remember();
+        await store(handedKey(), handed);
+        selection();
+        update({ status: state.status, sessionId: state.sessionId, page: state.page, error: undefined, activity: `Took back ${taking.length} frame${taking.length === 1 ? '' : 's'} from the AI.` });
         return;
       }
       if (action.type === 'bridge-adopt') {
@@ -375,14 +470,22 @@ export function createBridgeController() {
         try {
           if (!current) throw new Error('Connect first, then select the frame to hand over.');
           if (figma.currentPage.id !== current.page.id) throw new Error('Open the connected page first.');
-          const { frames, containers } = adoption(figma.currentPage.selection as unknown as AdoptNode[], current.page.id);
+          const picked = figma.currentPage.selection as unknown as AdoptNode[];
+          const adopted = adoption(picked, current.page.id);
+          const { frames, containers } = adopted;
+          const names = new Map(figma.currentPage.selection.map((node) => [node.id, node.name]));
+          const groups = handOver(adopted, picked, names, new Set(owned.keys()), new Set(containers.filter(isPageContainer)));
           for (const frame of frames) current.frames.set(frame.id, frame as unknown as FrameNode);
           for (const id of containers) adoptPageContainer(id);
           for (const frame of frames) if (frame.parent?.id === current.page.id && !containers.includes(frame.id)) releasePageContainer(frame.id);
           await remember();
-          update({ ...state, error: undefined, activity: `Handed ${frames.length} frame${frames.length === 1 ? '' : 's'} to the AI.` });
+          handed = keepHanded([...handed, ...groups], new Set(owned.keys()));
+          lastHanded = groups.map((group) => group.id);
+          await store(handedKey(), handed);
+          selection(); // The handed frames now count as editable.
+          update({ status: state.status, sessionId: state.sessionId, page: state.page, error: undefined, activity: `Handed ${frames.length} frame${frames.length === 1 ? '' : 's'} to the AI.` });
         } catch (error) {
-          update({ ...state, error: error instanceof Error ? error.message : 'Could not hand over the selection.' });
+          update({ status: state.status, sessionId: state.sessionId, page: state.page, activity: state.activity, error: error instanceof Error ? error.message : 'Could not hand over the selection.' });
         }
         return;
       }
@@ -391,7 +494,8 @@ export function createBridgeController() {
       const attempt = ++connectionAttempt;
       const document = figma.root;
       const page = figma.currentPage;
-      update({ status: 'connecting', page: page.name.slice(0, 200) || 'Page' });
+      // First pairing, not a reconnect: the UI keeps the code field and shows that the code is being checked.
+      update({ status: 'connecting', page: page.name.slice(0, 200) || 'Page', activity: 'Checking the code…' });
       try {
         const names = { document: document.name.slice(0, 200) || 'Figma Design', page: page.name.slice(0, 200) || 'Page' };
         const { resume: token, ...identity } = approval.parse(await post('/connect', { code: action.code, ...names }));

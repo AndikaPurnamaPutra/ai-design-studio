@@ -71,13 +71,13 @@ This copies `skills/figma-design` into `.claude/skills/` and `.agents/skills/`.
 
 **5. Pair Figma with your AI**
 
-Open the plugin in Figma, ask your AI to run `get_connection_status`, and paste the code it gives you into the plugin. Codes last 5 minutes. The plugin shows *Ready.* when connected, then a live timeline of what the AI is doing.
+Open the plugin in Figma, ask your AI to run `get_connection_status`, and paste the code it gives you into the plugin. There is no button: the plugin checks the code as soon as it is complete and connects. Codes last 5 minutes. Once connected, the plugin shows the file, the page, how many frames the AI may edit and until when it reconnects by itself, then what the AI is doing.
 
 ## Everyday use
 
 **Design a page.** In Claude Code type `/figma-design <brief>`; in Codex type `$figma-design <brief>`. For example: `/figma-design a landing page for a tennis club with open matches every night`.
 
-**Change a design.** Ask in plain words ("make the headline shorter", "swap the hero photo"). The AI edits the layers it made. To let it edit a frame you made yourself, select the frame and click **Hand selection to the AI** in the plugin; the AI cannot do this on its own.
+**Change a design.** Ask in plain words ("make the headline shorter", "swap the hero photo"). The AI edits the layers it made. To let it edit a frame you made yourself, select the frame and click **Hand selection to the AI** in the plugin; the AI cannot do this on its own. Handed the wrong frame? Click **Undo** in the note (it stays for a minute), or **×** next to it under **Handed to the AI**, to make it read-only again; frames the AI made are never affected.
 
 **Add a photo.** Place the photo on the connected Figma page, select the image layer itself (not a frame or group) and ask your AI to import it, saying where it came from so the licence is recorded. For many photos at once, see [Photo and reference libraries](#photo-and-reference-libraries).
 

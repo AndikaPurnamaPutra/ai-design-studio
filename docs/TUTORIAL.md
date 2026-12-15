@@ -94,17 +94,21 @@ Lalu jalankan `node scripts/sync-skill.mjs` dan restart extension Codex.
 
 1. Di Figma, buka **halaman** tempat desain akan dibuat, lalu jalankan plugin.
 2. Minta AI: *"cek connection status"*. AI akan memberi kode 32 karakter.
-3. Tempel kode itu ke kolom **Approval code** di plugin. Plugin langsung tersambung saat kode lengkap ditempel, atau klik **Connect**.
+3. Tempel kode itu ke kolom kode di plugin. Tidak ada tombol yang perlu diklik: begitu kodenya lengkap (ditempel atau diketik), plugin menampilkan *Memeriksa kode…* lalu langsung tersambung. Kalau kode ditolak, pesan merah menjelaskan sebabnya dan kode lama sudah terpilih, jadi tempel saja kode baru.
 4. Minta AI cek status lagi. Hasilnya harus `connected: true` dengan nama dokumen dan halaman Anda.
 
 Cara membaca panel plugin:
 - Plugin **tidak punya kolom ketik**. Semua permintaan desain diketik di chat Claude Code atau Codex. Plugin cukup dibiarkan terbuka sebagai jembatan.
-- Alur tiga langkah di panel (**Tulis di Claude/Codex → AI bekerja → Hasil di canvas**) menunjukkan posisi Anda saat ini.
-- Tombol **?** di kanan atas menjelaskan cara kerja dan menjawab pertanyaan umum.
-- **Alur 1-2-3 menunjukkan keadaan saat ini:**
-  - langkah 1 bertanda *Giliranmu* saat AI menunggu permintaan;
-  - langkah 2 berputar dengan hitungan detik saat AI bekerja, di bawah banner oranye;
-  - langkah 3 berubah hijau *Selesai!* saat desain sudah ada di canvas.
+- Panelnya tenang: satu kalimat di atas menjelaskan keadaan, lalu aktivitas AI sebagai linimasa. Mode gelap Figma ikut terpakai.
+- **Kalimat di atas** menunjukkan keadaan saat ini:
+  - titik hijau yang "bernapas" dan *Siap*, dengan chip nama halaman tempat hasil akan muncul;
+  - nama tugas yang berkilau pelan **beserta frame yang dikerjakan AI**, hitungan detik dan garis progres tipis saat AI bekerja (misalnya *Merevisi layer di* `LADANG — Pricing`, atau *Menambah section di bawah* `Tutorial — 04`). Nama frame itu diambil dari perintah AI, bukan dari pilihanmu: kalau kamu mengklik frame lain sambil menunggu, AI tetap mengerjakan frame yang tertulis. Satu-satunya pengecualian adalah *Menyimpan gambar pilihanmu* (impor foto atau referensi): perintah ini memakai gambar yang terpilih, jadi panel memintamu membiarkannya tetap terpilih sampai selesai;
+  - tanda centang dan *Desainmu sudah di canvas, terpilih* beberapa detik setelah desain baru selesai, atau *Perubahan sudah di canvas, di* `nama frame` setelah revisi.
+- Setiap baris di **Aktivitas** juga menyebut frame yang dikerjakan.
+- Di bawah kalimat *Siap*, satu baris kecil menyebut berapa frame yang boleh diedit AI dan sampai jam berapa plugin tersambung sendiri tanpa kode baru.
+- **Aktivitas** adalah linimasa perintah terakhir dengan jamnya: titik hijau berhasil, merah gagal, hitam berdenyut sedang berjalan. Kalau satu perintah gagal, sebabnya ditulis di bawahnya dengan bahasa biasa, misalnya *Pilih tepat satu layer gambar di halaman ini*.
+- **Contoh permintaan** muncul sebagai chip selama belum ada aktivitas; klik satu untuk menyalinnya.
+- Di bagian bawah, panel menulis **Pilihanmu**, yaitu apa yang sedang kamu pilih di canvas: nama frame (paling banyak tiga, sisanya *+n lagi*). Ini hanya pilihanmu sendiri; AI **tidak** melihat atau mengerjakannya, dan panel menegaskan *AI baru melihatnya setelah kamu serahkan*. Kalau frame itu sudah pernah diserahkan, tertulis *Sudah diserahkan: AI bisa mengeditnya*. Kalau tidak bisa diserahkan, panel menulis sebabnya (misalnya *Pilih frame paling luar, bukan layer di dalamnya*). Tombol **Serahkan pilihan ke AI** hanya aktif kalau pilihannya bisa diserahkan. Setelah kamu klik tombol itu, panel menulis frame yang baru diserahkan (*`My hero` diserahkan ke AI*) dengan tautan **Urungkan**. Klik **Urungkan** kalau ternyata salah pilih frame: frame itu kembali hanya bisa dibaca AI. Tautan ini tetap ada selama satu menit, walau AI sedang menjalankan perintah, dan hilang lebih cepat kalau kamu menyerahkan frame lain. Semua frame yang pernah kamu serahkan di dokumen ini tampil di grup **Diserahkan ke AI**, masing-masing dengan tombol **×** untuk menariknya kembali kapan saja. Menarik kembali hanya membatalkan apa yang kamu serahkan; frame buatan AI tidak pernah masuk daftar ini dan tetap bisa diedit. Di sebelah tombol ada tautan **Putuskan sambungan**, yang meminta konfirmasi. Tombol **?** di kanan atas menjelaskan cara kerja dan menjawab pertanyaan umum.
 
 Penting:
 - Kode berlaku **5 menit**. Kalau kedaluwarsa, minta kode baru.

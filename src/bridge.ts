@@ -89,6 +89,8 @@ export const bridgeAction = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('bridge-disconnect') }),
   z.strictObject({ type: z.literal('bridge-status') }),
   z.strictObject({ type: z.literal('bridge-adopt') }),
+  // Takes back frames the user handed over (top-level IDs from bridge-handed); the AI's own frames are never released.
+  z.strictObject({ type: z.literal('bridge-release'), ids: z.array(nodeId).min(1).max(100) }),
 ]);
 export const bridgeState = z.strictObject({
   type: z.literal('bridge-state'),
@@ -99,9 +101,38 @@ export const bridgeState = z.strictObject({
   error: z.string().max(500).optional(),
   // false: the plugin runs without a manifest ID, so Figma cannot keep its token or frame list after it closes.
   persistent: z.boolean().optional(),
+  // Shown in the plugin so the user sees what is shared: the file, how many frames the AI may edit, and
+  // until when the plugin reconnects by itself (epoch ms).
+  document: name.optional(),
+  frames: z.number().int().min(0).max(100_000).optional(),
+  // The layer the running (or last) command works on, named from the IDs in the command, never from the user's
+  // selection; "selected" marks the one command that does use the selection (saving the selected image).
+  target: z.strictObject({ name, rel: z.enum(['in', 'below', 'replacing', 'selected']) }).optional(),
+  until: z.number().int().optional(),
+});
+
+// What is selected on the canvas, so the plugin can say what "Hand selection to AI" would hand over.
+export const bridgeSelection = z.strictObject({
+  type: z.literal('bridge-selection'),
+  count: z.number().int().min(0).max(100_000),
+  names: z.array(z.string().max(80)).max(3),
+  // Selected frames the AI may already edit.
+  owned: z.number().int().min(0).max(100_000),
+  // Set when the selection cannot be handed over, in plain words.
+  reason: z.string().max(200).optional(),
+});
+
+// The frames the user handed over, for the panel's list and Undo. Names only.
+export const bridgeHanded = z.strictObject({
+  type: z.literal('bridge-handed'),
+  frames: z.array(z.strictObject({ id: nodeId, name: z.string().max(80) })).max(100),
+  // The latest hand-over, which Undo takes back.
+  last: z.array(nodeId).max(100),
 });
 
 export type BridgeAction = z.infer<typeof bridgeAction>;
+export type BridgeHanded = z.infer<typeof bridgeHanded>;
+export type BridgeSelection = z.infer<typeof bridgeSelection>;
 export type BridgeState = z.infer<typeof bridgeState>;
 export type BridgeCommand = z.infer<typeof commandInput>;
 export type CommandEnvelope = z.infer<typeof commandEnvelope>;

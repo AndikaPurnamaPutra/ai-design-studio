@@ -20,6 +20,7 @@ const [{ text: bundle }] = buildSync({
 
 function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom = false, deliver = () => {}, fetch, pluginId, storage } = {}) {
   const messages = [];
+  const handlers = {};
   const loaded = new Set();
   let nextId = 0;
   let requestId = 0;
@@ -194,10 +195,12 @@ function startPlugin({ failOnAppend = false, missingSerif = false, failFirstZoom
       async deleteAsync(key) { storage.delete(key); },
     } } : {}),
     showUI() {},
+    // Event handlers the plugin registers (selectionchange, currentpagechange), fired by tests with emit().
+    on(event, handler) { (handlers[event] ??= []).push(handler); },
     ui: { postMessage(message) { messages.push(message); deliver(message); } },
   };
   runInNewContext(bundle, { Error, figma, fetch, setTimeout, clearTimeout, __html__: '<html></html>' }, { contextCodeGeneration: { strings: false } });
-  return { figma, page, existing, messages, exportScales, images, request: (message = { type: 'generate-forma', requestId: ++requestId }) => figma.ui.onmessage(message) };
+  return { figma, page, existing, messages, exportScales, images, emit: (event) => (handlers[event] ?? []).forEach((handler) => handler()), request: (message = { type: 'generate-forma', requestId: ++requestId }) => figma.ui.onmessage(message) };
 }
 
 test('bundled main rejects unexpected messages without mutating the page', async () => {
@@ -378,10 +381,10 @@ test('a lost session reconnects with the resume token; Disconnect forgets it', a
 test('the plugin reports whether it can remember the session between runs', async () => {
   const noId = startPlugin();
   await noId.request({ type: 'bridge-status' });
-  assert.equal(noId.messages.at(-1).persistent, false);
+  assert.equal(noId.messages.filter((m) => m.type === 'bridge-state').at(-1).persistent, false);
   const withId = startPlugin({ pluginId: '1234567890', storage: new Map() });
   await withId.request({ type: 'bridge-status' });
-  assert.equal(withId.messages.at(-1).persistent, true);
+  assert.equal(withId.messages.filter((m) => m.type === 'bridge-state').at(-1).persistent, true);
 });
 
 test('the saved resume token carries its 12-hour expiry', async () => {
@@ -1155,4 +1158,93 @@ test('without plugin storage the design still renders, with a warning, and get_b
   assert.equal(outputs[0].type, 'create_design');
   assert.match(outputs[0].output.warnings.join(' '), /did not allow the blueprint/);
   assert.match(outputs[1].message, /No blueprint is stored/);
+});
+
+test('a canvas selection change tells the UI what could be handed over, by name only', async () => {
+  const { page, existing, messages, emit } = startPlugin();
+  emit('selectionchange');
+  // Messages come from the plugin's own realm: compare their JSON.
+  const last = () => JSON.parse(JSON.stringify(messages.filter((m) => m.type === 'bridge-selection').at(-1)));
+  // A rectangle is not a frame: named, with the reason, nothing editable.
+  assert.deepEqual(last(), { type: 'bridge-selection', count: 1, names: ['Existing user layer'], owned: 0, reason: 'Only frames can be handed to the AI.' });
+  page.selection = [];
+  emit('selectionchange');
+  assert.deepEqual(last(), { type: 'bridge-selection', count: 0, names: [], owned: 0 });
+  assert.equal(existing.name, 'Existing user layer'); // nothing was changed
+});
+
+test('the working state names the frame from the command, not from the user selection', async () => {
+  const ids = {};
+  const { plugin } = await runSequence([
+    () => ({ type: 'create_design', design: editable }),
+    ([made], mock) => {
+      const root = mock.page.children.find((n) => n.id === made.output.nodeId);
+      ids.headline = findName(root, 'Headline').id;
+      mock.page.selection = [mock.existing]; // the user clicks a different layer meanwhile
+      return { type: 'edit_design', edits: [{ op: 'text', id: ids.headline, text: 'Named target' }] };
+    },
+    (_, mock) => { mock.page.selection = [mock.existing]; return { type: 'import_canvas_image' }; },
+  ]);
+  const states = plugin.messages.filter((m) => m.type === 'bridge-state').map((m) => JSON.parse(JSON.stringify(m)));
+  const running = (kind) => states.find((m) => m.activity === `Running ${kind}…`);
+  // The edit names the session frame it changes (the root), not the selected user layer.
+  assert.deepEqual(running('edit_design').target, { name: 'Editable', rel: 'in' });
+  // Saving the selected image is the one command that uses the selection, and says so.
+  assert.deepEqual(running('import_canvas_image').target, { name: 'Existing user layer', rel: 'selected' });
+  assert.equal(running('create_design').target, undefined);
+});
+
+test('Undo takes back only the frames the user handed over; the AI keeps its own', async () => {
+  const identity = { sessionId: randomUUID(), token: '1'.repeat(32) };
+  const queue = [{ type: 'create_design', design: editable }];
+  const results = [];
+  const respond = (payload) => ({ ok: true, json: async () => payload });
+  const plugin = startPlugin({
+    async fetch(url, init) {
+      const path = new URL(url).pathname;
+      if (path === '/connect') return respond({ ...identity, resume: '3'.repeat(32) });
+      if (path === '/poll') {
+        const command = queue.shift();
+        return respond({ command: command ? { requestId: randomUUID(), deadline: Date.now() + 10_000, command } : null });
+      }
+      if (path === '/result') results.push(JSON.parse(init.body).result);
+      return respond({});
+    },
+  });
+  const json = (m) => JSON.parse(JSON.stringify(m));
+  const states = () => plugin.messages.filter((m) => m.type === 'bridge-state').map(json);
+  const handed = () => json(plugin.messages.filter((m) => m.type === 'bridge-handed').at(-1));
+  try {
+    await plugin.request({ type: 'bridge-connect', code: '2'.repeat(32) });
+    for (let i = 0; results.length < 1 && i < 200; i++) await new Promise((resolve) => setTimeout(resolve, 20));
+    const aiFrames = states().at(-1).frames;
+    assert.ok(aiFrames >= 1);
+    // The AI's own frame is never listed as handed over.
+    assert.deepEqual(handed(), { type: 'bridge-handed', frames: [], last: [] });
+
+    const mine = plugin.figma.createFrame();
+    mine.name = 'My hero';
+    mine.layoutMode = 'NONE';
+    plugin.page.selection = [mine];
+    await plugin.request({ type: 'bridge-adopt' });
+    assert.deepEqual(handed(), { type: 'bridge-handed', frames: [{ id: mine.id, name: 'My hero' }], last: [mine.id] });
+    assert.equal(states().at(-1).frames, aiFrames + 1);
+
+    // Only IDs from the handed list are accepted: releasing the AI's frame changes nothing.
+    const aiRoot = results[0].output.nodeId;
+    await plugin.request({ type: 'bridge-release', ids: [aiRoot] });
+    assert.equal(states().at(-1).frames, aiFrames + 1);
+
+    await plugin.request({ type: 'bridge-release', ids: [mine.id] });
+    assert.deepEqual(handed(), { type: 'bridge-handed', frames: [], last: [] });
+    assert.equal(states().at(-1).frames, aiFrames);
+    assert.equal(states().at(-1).activity, 'Took back 1 frame from the AI.');
+    // After Undo the frame is private again: an edit is refused.
+    queue.push({ type: 'edit_design', edits: [{ op: 'text', id: mine.id, text: 'x' }] });
+    for (let i = 0; results.length < 2 && i < 200; i++) await new Promise((resolve) => setTimeout(resolve, 20));
+    assert.match(results[1].message, /session|owned|read-only/i);
+    assert.equal(mine.name, 'My hero');
+  } finally {
+    await plugin.request({ type: 'bridge-disconnect' });
+  }
 });

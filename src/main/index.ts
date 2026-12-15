@@ -9,6 +9,8 @@ import { renderDesign } from './render';
 figma.showUI(__html__, { width: 320, height: 560, themeColors: true });
 
 const bridge = createBridgeController();
+figma.on('selectionchange', () => bridge.selection());
+figma.on('currentpagechange', () => bridge.selection());
 let busy = false;
 function send(status: PluginStatus | PluginProgress) {
   try {
